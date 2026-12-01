@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-13T21:16:08Z",
+  "generated": "2026-12-01T22:07:23Z",
   "devices": {
     "akita": {
       "model": "Pixel 8a",
@@ -16,12 +16,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "akita/akita_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "akita/akita_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "a58ed61f25111a587d16976bfa29d9fc6c859af810a5259b7b3b45fcd79dd5aa",
+          "vbmeta_digest": "e87ace40ad8c9302b1538f2adf37e207c4f7c064fe1654ef02032b847e1366e4",
           "source": "ci"
         },
         "canary": {
@@ -50,12 +50,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "blazer/blazer_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "blazer/blazer_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "bb13320858527a57737b803bd44991ad972e2a95959fdc1a7881b1191d068710",
+          "vbmeta_digest": "9fdfef3d8019ce9bc077d3e4ea2b54507ecaad02fd1e99c64a6207619e0f9055",
           "source": "ci"
         },
         "canary": {
@@ -84,12 +84,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "bluejay/bluejay_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "bluejay/bluejay_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "c17306e90f5b135d2e7423be731d2be41ea9d7d2f7a01f035ecc27e1125da4c2",
+          "vbmeta_digest": "82f8c6a48e9990cf38b208cd90d7faa2e9838809193b328126d2425235f788e3",
           "source": "ci"
         },
         "canary": {
@@ -118,12 +118,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "caiman/caiman_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "caiman/caiman_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "7f4fe0e902da84330123396d67e373548df00e075c83c00df7abf307185e7bf6",
+          "vbmeta_digest": "dcd67c0e754316177fc3d5b1bd58babeb0f9f60e3b90f2356b38304c20702bd6",
           "source": "ci"
         },
         "canary": {
@@ -152,12 +152,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "cheetah/cheetah_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "cheetah/cheetah_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "5e8585f71da1033fe2f26887a2df92f4ce749661e1e89a7d2e2584b7bc3cf725",
+          "vbmeta_digest": "fdf44c5cb99657fc73896a22dd9da542850351716fdd072cc263501e125e2ec9",
           "source": "ci"
         },
         "canary": {
@@ -186,12 +186,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "comet/comet_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "comet/comet_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "4754443275a12dfa597070e4b5061f05c4a821074e9ed2b6d88caccc3da6f9f1",
+          "vbmeta_digest": "a6307623c443fe1744f384dd9a69f2ef58c778618aef30f7f1c3ade9edc529c0",
           "source": "ci"
         },
         "canary": {
@@ -220,12 +220,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "cubs/cubs_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "cubs/cubs_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "86a68c117c5276fa3b879b662e6a46d3b12dca450b043e216c2ed02c43c96647",
+          "vbmeta_digest": "f9ba31becff76caeded133c945af2ead4dced963a5e4313ee76164e23ab7819b",
           "source": "ci"
         },
         "canary": {
@@ -254,12 +254,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "felix/felix_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "felix/felix_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "5de28969cf249a2edb2c9fcea0d3433acd93e50bfede050847295bf1c8344e39",
+          "vbmeta_digest": "a7f9b4fada470d38099b620db4d3568a7c5796963d31dcb9ec4d761437fe0e3c",
           "source": "ci"
         },
         "canary": {
@@ -288,12 +288,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "frankel/frankel_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "frankel/frankel_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "0e57d7ef33fea36609b5ff35982526198ba5705739de4c1e2217287495f6b6b4",
+          "vbmeta_digest": "02d4c96ba55383b8ba145edcb75c55c37f22b5d37cb1b339f561fde5ceede3f9",
           "source": "ci"
         },
         "canary": {
@@ -322,12 +322,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "grizzly/grizzly_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "grizzly/grizzly_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "2da07c22e4fceab29b0caf512dca7bffb2e61c2f422edaa9ad31ea75f21f0285",
+          "vbmeta_digest": "1d9213265ca1675ff209b3c1d61bff4215f8bcf5effa5d2ee699b914d532eb08",
           "source": "ci"
         },
         "canary": {
@@ -356,12 +356,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "husky/husky_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "husky/husky_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "53462afa91e9c0d38e65d1d17e2a1df8752e2613ca93bdf3989a55a7fda632da",
+          "vbmeta_digest": "5e38e2cb8eb5b9a4b540f8dabda1d3f4098613b85982728703dec905a07093e1",
           "source": "ci"
         },
         "canary": {
@@ -390,12 +390,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "kodiak/kodiak_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "kodiak/kodiak_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "9df0bc876dd71407688074a597a98e6f1081f2030ae1ee0909247aa089b5afa5",
+          "vbmeta_digest": "fd5a898c282b914e4a2e4c383a79c7eb9b847ed53166d22965bc9e45b9b600a1",
           "source": "ci"
         },
         "canary": {
@@ -424,12 +424,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "komodo/komodo_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "komodo/komodo_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "dcd24e8fb9e75c648e0fc75262544c06b5c433e3e58bc26a2008e2fceef625b0",
+          "vbmeta_digest": "f9a78f45661a43ac8f1bdf2c309cea64e748c495af0183fb09b41e579af94a60",
           "source": "ci"
         },
         "canary": {
@@ -458,12 +458,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "lynx/lynx_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "lynx/lynx_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "4173f4f6af7740543dd9f6dc304ddad23567068e9b0c501e0806bcfc7b0d2a43",
+          "vbmeta_digest": "78a57a31d660a7e7412d7cbf2a0e46aebfc534574ce278e87bbf62b3007f2fc0",
           "source": "ci"
         },
         "canary": {
@@ -492,12 +492,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "mustang/mustang_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "mustang/mustang_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "95dc9b6200d733c9f786c65956fa7687958ade3e308d71c30c45009eb3faae6d",
+          "vbmeta_digest": "eb4e3dc8d6e12f74a01740ffb6eca4c2a18f59556b72723fcc0fd118ef6c0102",
           "source": "ci"
         },
         "canary": {
@@ -560,12 +560,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "panther/panther_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "panther/panther_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "be06c849b4d8278a21edf4a0269ed76117e4e19400374f264e319d6cc43f9242",
+          "vbmeta_digest": "198942703a1d80f8a8ce9dbaf144efc8226187f7eb75f18d14e0d0b2d742a9e4",
           "source": "ci"
         },
         "canary": {
@@ -594,12 +594,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "rango/rango_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "rango/rango_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "5fdcb2bc64df69dfafa656e7e18092d49daddda3b0b0e4329bbccc831b5158d3",
+          "vbmeta_digest": "3e29f32346cbd97341fba992e0190553e7f2aab829d9b7e2da8b09403b7e8845",
           "source": "ci"
         },
         "canary": {
@@ -662,12 +662,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "shiba/shiba_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "shiba/shiba_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "dd4dc19a4b8d05e6f29a5e181b83ff2a182dfe03965efc925797c12d44c19467",
+          "vbmeta_digest": "1cb2adc2c80d0c2ba109498c5b2793ef50e62dca0289e346c80672d199b33e79",
           "source": "ci"
         },
         "canary": {
@@ -696,12 +696,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "stallion/stallion_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "stallion/stallion_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "2df7ee9893ed8b643559001c72cc72b6d8acfb3b93d9c7df8c01411f6abc2d8e",
+          "vbmeta_digest": "2639182913f993c8a935753ce3b15442f4043a268a02dc47d3f025fe359b664d",
           "source": "ci"
         },
         "canary": {
@@ -730,12 +730,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "tangorpro/tangorpro_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "tangorpro/tangorpro_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "8842f7de8a38de86860e66bc2cfe1d3723d47e6888d2b6766f1f99184baa4cab",
+          "vbmeta_digest": "b617256605913b83d7164fe06eba9f56da5da9098a05440fea2153537ff08034",
           "source": "ci"
         },
         "canary": {
@@ -764,12 +764,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "tegu/tegu_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "tegu/tegu_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "24c44630716414566cc507c550769e52902d099b67a06116dd6b82361bef28f4",
+          "vbmeta_digest": "f0ef7329891a1097acb9eb2910b8d94bc0ff4602f4ff7d7246f471a7820d34b7",
           "source": "ci"
         },
         "canary": {
@@ -798,12 +798,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "tokay/tokay_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "tokay/tokay_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "3d0653c9822d3a4d4b6271fa4f27ea35de7171a02b192f5d08b31970a06be52e",
+          "vbmeta_digest": "bf9476722cfde6d0bcfb10e270aec0806b64db034d07a49b7d9f4c20e9815f5f",
           "source": "ci"
         },
         "canary": {
@@ -832,12 +832,12 @@
           "source": "ci"
         },
         "beta": {
-          "latest": "yogi/yogi_beta_16847878.prop",
-          "build": "DP11.261030.003",
-          "incremental": "16847878",
-          "security_patch": "2026-10-05",
+          "latest": "yogi/yogi_beta_17035420.prop",
+          "build": "DP11.261109.008",
+          "incremental": "17035420",
+          "security_patch": "2026-11-05",
           "android": "17",
-          "vbmeta_digest": "3cdf1587ad9b90a51a590190a247e3e12329efe158ba6c06820ef081782c5ec0",
+          "vbmeta_digest": "46e96cb12ce9153e6f04677cdcb4fe3ab10733214cf48c986cd6df09e8210337",
           "source": "ci"
         },
         "canary": {
