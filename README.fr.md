@@ -51,7 +51,7 @@ Un `.github/workflows/build.yml` générique et à la demande est également dis
 
 ## Remerciements
 
-Ce projet est un fork de **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** par **[@T3SL4](https://github.com/T3SL4)**, qui a été le pionnier du pipeline d'extraction d'OTA vers prop. Tout le crédit du travail original revient à son auteur.
+Ce projet est un fork de **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** par **[@T3SL4](https://github.com/0x11DFE)**, qui a été le pionnier du pipeline d'extraction d'OTA vers prop. Tout le crédit du travail original revient à son auteur.
 
 ## Voir aussi
 

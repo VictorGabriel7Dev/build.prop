@@ -51,7 +51,7 @@ Er is ook een generieke `.github/workflows/build.yml` op aanvraag beschikbaar (`
 
 ## Acknowledgements
 
-Dit project is een fork van **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** door **[@T3SL4](https://github.com/T3SL4)**, die de OTA-naar-prop-extractiepijplijn als eerste ontwikkelde. Alle erkenning voor het oorspronkelijke werk gaat naar de auteur ervan.
+Dit project is een fork van **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** door **[@T3SL4](https://github.com/0x11DFE)**, die de OTA-naar-prop-extractiepijplijn als eerste ontwikkelde. Alle erkenning voor het oorspronkelijke werk gaat naar de auteur ervan.
 
 ## Zie ook
 

@@ -51,7 +51,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 ## Подяки
 
-Цей проєкт є форком **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** від **[@T3SL4](https://github.com/T3SL4)**, який започаткував конвеєр витягування OTA-to-prop. Уся заслуга за оригінальну роботу належить її автору.
+Цей проєкт є форком **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** від **[@T3SL4](https://github.com/0x11DFE)**, який започаткував конвеєр витягування OTA-to-prop. Уся заслуга за оригінальну роботу належить її автору.
 
 ## Дивіться також
 

@@ -51,7 +51,7 @@ L'archivio resta aggiornato automaticamente: man mano che Google pubblica nuovi 
 
 ## Ringraziamenti
 
-Questo progetto è un fork di **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** di **[@T3SL4](https://github.com/T3SL4)**, che ha dato il via alla pipeline di estrazione da OTA a prop. Tutto il merito del lavoro originale va al suo autore.
+Questo progetto è un fork di **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** di **[@T3SL4](https://github.com/0x11DFE)**, che ha dato il via alla pipeline di estrazione da OTA a prop. Tutto il merito del lavoro originale va al suo autore.
 
 ## Vedi anche
 
