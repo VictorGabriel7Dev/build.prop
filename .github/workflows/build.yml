@@ -33,6 +33,9 @@ on:
       commit:
         description: 'Commit + release the result (false = artifacts only, for testing)'
         default: 'true'
+      renotes:
+        description: 'Maintenance: space-separated release tags to refresh notes on (skips the build).'
+        default: ''
   # No `schedule:` on purpose. This is a fork, and GitHub disables workflows on forks that carry a
   # schedule trigger (fork-cron prevention), which also blocks manual dispatch until re-enabled. The
   # trigger comes from an external scheduler via `gh workflow run` only when new builds actually exist.
@@ -45,7 +48,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  renotes:
+    if: ${{ github.event.inputs.renotes != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Refresh release notes (drop the trailing footer line)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          for TAG in ${{ github.event.inputs.renotes }}; do
+            body="$(gh release view "$TAG" -R "$REPO" --json body -q .body)"
+            new="$(printf '%s\n' "$body" | grep -v 'Fork of Pixel-Props' | sed -e :a -e '/^[[:space:]]*$/{$d;N;ba}')"
+            gh release edit "$TAG" -R "$REPO" --notes "$new"
+            echo "refreshed notes: $TAG"
+          done
+
   prepare:
+    if: ${{ github.event.inputs.renotes == '' }}
     runs-on: ubuntu-latest
     outputs:
       devices: ${{ steps.set.outputs.devices }}
@@ -125,7 +145,7 @@ jobs:
 
   aggregate:
     needs: [prepare, build]
-    if: always()
+    if: ${{ always() && github.event.inputs.renotes == '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -184,7 +204,7 @@ jobs:
   # TG_BOT_TOKEN and TG_ALERTAS_CHAT repository secrets are set.
   notify-failure:
     needs: [prepare, build, aggregate]
-    if: failure()
+    if: ${{ failure() && github.event.inputs.renotes == '' }}
     runs-on: ubuntu-latest
     steps:
       - name: Telegram alert
