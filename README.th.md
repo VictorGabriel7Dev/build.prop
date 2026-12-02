@@ -51,7 +51,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 ## Acknowledgements
 
-โปรเจกต์นี้เป็น fork ของ **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** โดย **[@T3SL4](https://github.com/T3SL4)** ผู้บุกเบิกไปป์ไลน์การแยกจาก OTA ไปเป็น prop เครดิตทั้งหมดของงานต้นฉบับเป็นของผู้เขียน
+โปรเจกต์นี้เป็น fork ของ **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** โดย **[@T3SL4](https://github.com/0x11DFE)** ผู้บุกเบิกไปป์ไลน์การแยกจาก OTA ไปเป็น prop เครดิตทั้งหมดของงานต้นฉบับเป็นของผู้เขียน
 
 ## ดูเพิ่มเติม
 

@@ -168,8 +168,7 @@ jobs:
           # dated release: individual .prop assets + index.json; create (notifies) or update
           DEVS=$(python3 -c "import json;print(', '.join(sorted(json.load(open('index.json'))['devices'])))")
           { printf '%s\n\n' "Pixel build.prop corpus - the last builds of each channel (stable / beta / canary) per device, all partitions merged plus ro.boot.vbmeta.digest. .prop attached individually; index.json maps device -> channel -> latest." ; \
-            printf '%s\n\n' "Devices: ${DEVS}." ; \
-            printf '%s\n'   "Fork of Pixel-Props/build.prop by @T3SL4." ; } > "$RUNNER_TEMP/notes.md"
+            printf '%s\n'   "Devices: ${DEVS}." ; } > "$RUNNER_TEMP/notes.md"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
           else

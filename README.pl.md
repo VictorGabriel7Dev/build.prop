@@ -51,7 +51,7 @@ Dostępny jest też uniwersalny `.github/workflows/build.yml` na żądanie (`wor
 
 ## Acknowledgements
 
-Ten projekt jest forkiem **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** autorstwa **[@T3SL4](https://github.com/T3SL4)**, który jako pierwszy opracował potok wyodrębniania OTA-do-prop. Pełne uznanie za oryginalną pracę należy się jej autorowi.
+Ten projekt jest forkiem **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** autorstwa **[@T3SL4](https://github.com/0x11DFE)**, który jako pierwszy opracował potok wyodrębniania OTA-do-prop. Pełne uznanie za oryginalną pracę należy się jej autorowi.
 
 ## Zobacz także
 
