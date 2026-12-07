@@ -4,9 +4,8 @@
 #  PIXEL PROP BUILDER  ::  Pixel build.prop archive
 #  Flashstation client and build.prop reader over HTTP Range for Pixel factory images.
 #
-#  Copyright (C) 2026  @T3SL4 & VictorGabriel7Dev
+#  Copyright (C) 2026  VictorGabriel7Dev
 #  SPDX-License-Identifier: GPL-3.0-or-later
-#  Fork of Pixel-Props/build.prop by @T3SL4.
 #
 #  Free software under the GNU GPL v3 or later: distribute a modified
 #  version and you MUST offer its source under the same terms.
