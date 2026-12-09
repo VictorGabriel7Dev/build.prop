@@ -176,14 +176,25 @@ jobs:
         if: steps.merge.outputs.changed != '0' && (github.event.inputs.commit || 'true') == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VGD_SIGNING_KEY: ${{ secrets.VGD_SIGNING_KEY }}
         run: |
           git config user.name  "VictorGabriel7Dev"
           git config user.email "contato@victorgabriel.dev"
+          # Sign the wave commit when the SSH signing key is provided (GitHub shows Verified);
+          # absent secret -> plain commit, the pipeline is never blocked by signing.
+          SIGN=""
+          if [ -n "${VGD_SIGNING_KEY:-}" ]; then
+            install -m 600 /dev/null "$RUNNER_TEMP/vgd_sign"
+            printf '%s\n' "$VGD_SIGNING_KEY" > "$RUNNER_TEMP/vgd_sign"
+            git config gpg.format ssh
+            git config user.signingkey "$RUNNER_TEMP/vgd_sign"
+            SIGN="-S"
+          fi
           git add -A -- $(ls -d */ | grep -vE '^(\.github|payload_dumper|output|incoming)') index.json
           mapfile -t NEWPROPS < <(git diff --cached --name-only | grep -E '\.prop$')
           TAG="build-$(date +%Y%m%d)"
           PT="${{ github.event.inputs.per_track || '4' }}"
-          git commit -m "props: ${#NEWPROPS[@]} new/updated .prop (${TAG})" \
+          git commit $SIGN -m "props: ${#NEWPROPS[@]} new/updated .prop (${TAG})" \
                      -m "Built in GitHub Actions (last ${PT} per channel, full partitions + ro.boot.vbmeta.digest)."
           git push
           # dated release: individual .prop assets + index.json; create (notifies) or update
