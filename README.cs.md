@@ -91,7 +91,6 @@ Tento projekt je fork **[Pixel-Props/build.prop](https://github.com/Pixel-Props/
 ## Viz také
 
 - [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store), používejte Telegram jako objektové úložiště z malého CLI v Go.
-- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot), moderační bot proti spamu pro skupiny Telegramu.
 
 ## Kontakty
 

@@ -91,7 +91,6 @@ Dieses Projekt ist ein Fork von **[Pixel-Props/build.prop](https://github.com/Pi
 ## Siehe auch
 
 - [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store), Telegram als Objektspeicher über eine winzige Go-CLI nutzen.
-- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot), Anti-Spam-Moderationsbot für Telegram-Gruppen.
 
 ## Kontakte
 

@@ -91,7 +91,6 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 ## Смотрите также
 
 - [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - используйте Telegram как объектное хранилище из крошечного CLI на Go.
-- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot) - бот-модератор против спама для групп Telegram.
 
 ## Контакты
 

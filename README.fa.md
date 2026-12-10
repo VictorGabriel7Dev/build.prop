@@ -91,7 +91,6 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 ## همچنین ببینید
 
 - [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - از Telegram به عنوان یک فضای ذخیره‌سازی شیء از طریق یک CLI کوچک Go استفاده کنید.
-- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot) - یک bot مدیریتی ضد هرزنامه برای گروه‌های Telegram.
 
 ## راه‌های ارتباطی
 

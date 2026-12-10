@@ -91,7 +91,6 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 ## यह भी देखें
 
 - [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - एक छोटे Go CLI से Telegram को ऑब्जेक्ट स्टोर के रूप में उपयोग करें।
-- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot) - Telegram समूहों के लिए एक एंटी-स्पैम मॉडरेशन bot।
 
 ## संपर्क
 

@@ -91,7 +91,6 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 ## 関連情報
 
 - [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - 小さな Go CLI から Telegram をオブジェクトストレージとして利用。
-- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot) - Telegram グループ向けのスパム対策モデレーション bot。
 
 ## 連絡先
 

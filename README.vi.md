@@ -91,7 +91,6 @@ Dự án này là một fork của **[Pixel-Props/build.prop](https://github.com
 ## Xem thêm
 
 - [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - dùng Telegram làm kho lưu trữ đối tượng từ một CLI Go nhỏ gọn.
-- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot) - bot kiểm duyệt chống spam cho các nhóm Telegram.
 
 ## Liên hệ
 

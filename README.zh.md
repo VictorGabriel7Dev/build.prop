@@ -91,7 +91,6 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 ## 另见
 
 - [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store)：通过一个小巧的 Go CLI 把 Telegram 当作对象存储。
-- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot)：用于 Telegram 群组的反垃圾信息审核机器人。
 
 ## 联系方式
 
