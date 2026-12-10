@@ -35,7 +35,7 @@ Her `<codename>/<codename>[_<channel>]_<incremental>.prop`, tam olarak bir cihaz
 
 - `key=value`, satır başına bir özellik.
 - `#` ile başlayan satırlar yorumdur (yalnızca başlık afişi).
-- Özellikler **her bölümden birleştirilir**: system, system_ext, product, vendor, odm ve `_dlkm` imajları. Gerçek bir cihaz `build.prop` dosyasını bunların hepsinden oluşturur; külliyat bu oluşturulmuş görünümü yeniden üretir.
+- Özellikler **her bölümden birleştirilir**: system, system_ext, product, vendor, odm ve `_dlkm` imajları. Gerçek bir cihaz `build.prop` dosyasını bunların hepsinden oluşturur. Külliyat bu oluşturulmuş görünümü yeniden üretir.
 - Verified-boot hash'i, özelliklerin yanında **`ro.boot.vbmeta.digest`** olarak dahil edilir (cihazın `vbmeta` değerinin küçük harfli onaltılık SHA-256 değeri).
 - Sayı tipik olarak derleme başına ~300-390 özelliktir.
 
@@ -43,7 +43,7 @@ Kanal dosya adında kodlanmıştır: ek yok = stable, `_beta_` = beta, `_canary_
 
 ## `index.json`
 
-Depo kökünde makine tarafından okunabilir bir manifesto. Üst düzey `devices`, kod adlarının sıralanmış listesidir; her kod adı, kanalı en son derlemenin meta verilerine eşler:
+Depo kökünde makine tarafından okunabilir bir manifesto. Üst düzey `devices`, kod adlarının sıralanmış listesidir. Her kod adı, kanalı en son derlemenin meta verilerine eşler:
 
 | Alan | Anlamı |
 |---|---|
@@ -57,15 +57,15 @@ Depo kökünde makine tarafından okunabilir bir manifesto. Üst düzey `devices
 | `vbmeta_digest` | Bu derleme için `ro.boot.vbmeta.digest`. |
 | `file` | `.prop` dosyasına depoya göreli yol. Dosyayı bulmak için bunu kullanın. |
 
-Mevcut alan adları kararlıdır; yeni alanlar eklenebilir, hiçbiri yeniden adlandırılmaz.
+Mevcut alan adları kararlıdır. Yeni alanlar eklenebilir, hiçbiri yeniden adlandırılmaz.
 
 ## Sürümler
 
-Her veri dalgası, `build-YYYYMMDD` etiketli bir sürümdür; her `.prop` ayrı ayrı eklenir, artı `index.json`. Sabitlenmiş bir anlık görüntü için bir sürümü, her zaman en güncel için depo `raw` yolunu kullanın.
+Her veri dalgası, `build-YYYYMMDD` etiketli bir sürümdür. Her `.prop` ayrı ayrı eklenir, artı `index.json`. Sabitlenmiş bir anlık görüntü için bir sürümü, her zaman en güncel için depo `raw` yolunu kullanın.
 
 ## Doğruluk kaynağı
 
-Her şey Google'ın resmi fabrika ve OTA imajlarından çıkarılır ([Google Android Images](https://developers.google.com/android/images), [Beta OTA sayfaları](https://developer.android.com/about/versions/17/download-ota)). Hiçbir şey elle yazılmaz; nasıl düzenlendiği için [FILE-STRUCTURE](FILE-STRUCTURE.md) ve tüketim sözleşmesi için [AI-AGENTS](AI-AGENTS.md) dosyalarına bakın.
+Her şey Google'ın resmi fabrika ve OTA imajlarından çıkarılır ([Google Android Images](https://developers.google.com/android/images), [Beta OTA sayfaları](https://developer.android.com/about/versions/17/download-ota)). Hiçbir şey elle yazılmaz. Nasıl düzenlendiği için [FILE-STRUCTURE](FILE-STRUCTURE.md) ve tüketim sözleşmesi için [AI-AGENTS](AI-AGENTS.md) dosyalarına bakın.
 
 <!-- doc-footer -->
 

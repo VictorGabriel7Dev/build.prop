@@ -35,7 +35,7 @@
 
 - `key=value`，每行一个属性。
 - 以 `#` 开头的行是注释（仅头部横幅）。
-- 属性**跨所有分区合并**：system、system_ext、product、vendor、odm 以及 `_dlkm` 镜像。真实设备会从所有这些分区组合出 `build.prop`；语料库重现了这个组合后的视图。
+- 属性**跨所有分区合并**：system、system_ext、product、vendor、odm 以及 `_dlkm` 镜像。真实设备会从所有这些分区组合出 `build.prop`。语料库重现了这个组合后的视图。
 - verified boot 哈希以 **`ro.boot.vbmeta.digest`**（设备 `vbmeta` 的小写十六进制 SHA-256）的形式包含在属性旁边。
 - 每个构建的属性数量通常约为 300-390 个。
 
@@ -43,7 +43,7 @@
 
 ## `index.json`
 
-位于仓库根目录的一份机器可读清单。顶层的 `devices` 是排序后的代号列表；每个代号将渠道映射到最新构建的元数据：
+位于仓库根目录的一份机器可读清单。顶层的 `devices` 是排序后的代号列表。每个代号将渠道映射到最新构建的元数据：
 
 | 字段 | 含义 |
 |---|---|
@@ -57,7 +57,7 @@
 | `vbmeta_digest` | 此构建的 `ro.boot.vbmeta.digest`。 |
 | `file` | `.prop` 的仓库相对路径。用它来定位文件。 |
 
-现有字段名是稳定的；可能会新增字段，但不会重命名任何字段。
+现有字段名是稳定的。可能会新增字段，但不会重命名任何字段。
 
 ## 发布
 
@@ -65,7 +65,7 @@
 
 ## 事实来源
 
-所有内容都从 Google 官方工厂镜像和 OTA 镜像中提取（[Google Android Images](https://developers.google.com/android/images) 、[Beta OTA pages](https://developer.android.com/about/versions/17/download-ota) ）。没有任何内容是手写的；布局方式参见 [FILE-STRUCTURE](FILE-STRUCTURE.md) ，使用契约参见 [AI-AGENTS](AI-AGENTS.md) 。
+所有内容都从 Google 官方工厂镜像和 OTA 镜像中提取（[Google Android Images](https://developers.google.com/android/images) 、[Beta OTA pages](https://developer.android.com/about/versions/17/download-ota) ）。没有任何内容是手写的。布局方式参见 [FILE-STRUCTURE](FILE-STRUCTURE.md) ，使用契约参见 [AI-AGENTS](AI-AGENTS.md) 。
 
 <!-- doc-footer -->
 

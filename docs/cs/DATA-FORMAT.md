@@ -35,7 +35,7 @@ Každý `<codename>/<codename>[_<channel>]_<incremental>.prop` je **kompletní**
 
 - `key=value`, jedna vlastnost na řádek.
 - Řádky začínající `#` jsou komentáře (pouze hlavičkový banner).
-- Vlastnosti jsou **sloučeny napříč všemi oddíly**: system, system_ext, product, vendor, odm a obrazy `_dlkm`. Skutečné zařízení skládá `build.prop` ze všech těchto; korpus reprodukuje tento složený pohled.
+- Vlastnosti jsou **sloučeny napříč všemi oddíly**: system, system_ext, product, vendor, odm a obrazy `_dlkm`. Skutečné zařízení skládá `build.prop` ze všech těchto. Korpus reprodukuje tento složený pohled.
 - Hash verified boot je zahrnut jako **`ro.boot.vbmeta.digest`** (SHA-256 v malých hexadecimálních znacích z `vbmeta` zařízení), spolu s vlastnostmi.
 - Počet je obvykle ~300-390 vlastností na sestavení.
 
@@ -43,7 +43,7 @@ Kanál je zakódován v názvu souboru: žádný infix = stable, `_beta_` = beta
 
 ## `index.json`
 
-Strojově čitelný manifest v kořeni repozitáře. Nejvyšší úroveň `devices` je seřazený seznam kódových názvů; každý kódový název mapuje kanál na metadata nejnovějšího sestavení:
+Strojově čitelný manifest v kořeni repozitáře. Nejvyšší úroveň `devices` je seřazený seznam kódových názvů. Každý kódový název mapuje kanál na metadata nejnovějšího sestavení:
 
 | Pole | Význam |
 |---|---|
@@ -57,7 +57,7 @@ Strojově čitelný manifest v kořeni repozitáře. Nejvyšší úroveň `devic
 | `vbmeta_digest` | `ro.boot.vbmeta.digest` pro toto sestavení. |
 | `file` | Cesta k `.prop` relativní k repozitáři. Použijte ji k nalezení souboru. |
 
-Existující názvy polí jsou stabilní; nová pole mohou být přidána, žádné nejsou přejmenovávány.
+Existující názvy polí jsou stabilní. Nová pole mohou být přidána, žádné nejsou přejmenovávány.
 
 ## Vydání
 
@@ -65,7 +65,7 @@ Každá datová vlna je vydání se značkou `build-YYYYMMDD`, s každým `.prop
 
 ## Zdroj pravdy
 
-Vše je extrahováno z oficiálních továrních a OTA obrazů Googlu ([Google Android Images](https://developers.google.com/android/images), [stránky Beta OTA](https://developer.android.com/about/versions/17/download-ota)). Nic není psáno ručně; viz [FILE-STRUCTURE](FILE-STRUCTURE.md) ohledně uspořádání a [AI-AGENTS](AI-AGENTS.md) ohledně kontraktu pro konzumaci.
+Vše je extrahováno z oficiálních továrních a OTA obrazů Googlu ([Google Android Images](https://developers.google.com/android/images), [stránky Beta OTA](https://developer.android.com/about/versions/17/download-ota)). Nic není psáno ručně. Viz [FILE-STRUCTURE](FILE-STRUCTURE.md) ohledně uspořádání a [AI-AGENTS](AI-AGENTS.md) ohledně kontraktu pro konzumaci.
 
 <!-- doc-footer -->
 

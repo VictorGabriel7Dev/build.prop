@@ -41,7 +41,7 @@ Les fichiers `.prop` et `index.json` sont **générés** à partir des images of
 
 ## Règles
 
-- **N'éditez pas à la main les fichiers `.prop` ou `index.json`.** Ils sont régénérés ; une édition manuelle est écrasée à la vague suivante. Corrigez plutôt l'extracteur.
+- **N'éditez pas à la main les fichiers `.prop` ou `index.json`.** Ils sont régénérés. Une édition manuelle est écrasée à la vague suivante. Corrigez plutôt l'extracteur.
 - **Anglais** pour le code, les commentaires et les messages de commit.
 - Gardez l'extraction **à faible consommation de mémoire et déterministe** (une partition à la fois), comme les scripts fonctionnent déjà.
 - Exécutez `./requirements.sh` puis l'extraction localement pour vérifier une modification de la chaîne d'outils avant d'ouvrir une PR.

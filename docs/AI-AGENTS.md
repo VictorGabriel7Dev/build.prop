@@ -58,7 +58,7 @@ A JSON object keyed by device codename. Each device maps channel (`stable`/`beta
 }
 ```
 
-Field names are stable; new fields may be added over time but existing ones are not renamed. Always key by the `file` field to locate the `.prop`, do not reconstruct the path by hand.
+Field names are stable. New fields may be added over time but existing ones are not renamed. Always key by the `file` field to locate the `.prop`, do not reconstruct the path by hand.
 
 ## `.prop` shape
 
@@ -69,13 +69,13 @@ Each `.prop` is the **full** property set for that build, merged across **every 
 1. Fetch `index.json` (raw from the repo, or from the latest release asset).
 2. Pick the device and channel you need, read its `file`.
 3. Fetch that `.prop` (raw from the repo, or the matching release asset).
-4. Parse `key=value` lines; ignore comment lines.
+4. Parse `key=value` lines, ignore comment lines.
 
-Prefer the release assets for a pinned, point-in-time snapshot; prefer the repo `raw` for always-latest.
+Prefer the release assets for a pinned, point-in-time snapshot. Prefer the repo `raw` for always-latest.
 
 ## Contributing as an agent
 
-Agent and automation contributors are welcome, held to the same review bar as humans. Do not hand-edit `.prop` or `index.json` (they are regenerated); propose toolchain changes instead. See [CONTRIBUTING](../CONTRIBUTING.md).
+Agent and automation contributors are welcome, held to the same review bar as humans. Do not hand-edit `.prop` or `index.json` (they are regenerated). Propose toolchain changes instead. See [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

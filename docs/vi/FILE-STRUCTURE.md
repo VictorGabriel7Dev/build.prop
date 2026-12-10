@@ -63,7 +63,7 @@ Tối đa 4 bản build gần nhất cho mỗi kênh được giữ lại. Xem [
 
 ## Chuỗi công cụ
 
-Các script trích xuất một `.prop` từ các ảnh chính thức của Google, mỗi lần một phân vùng payload (ít bộ nhớ), xử lý các ảnh EROFS, ext4, sparse và boot/init_boot. `requirements.sh` cài đặt các phụ thuộc; `download_latest_ota_build.sh` lấy một ảnh; `extract_images.sh` tạo ra `.prop`. `gen_index.py` dựng lại `index.json`. Pipeline chạy tự động trong `.github/workflows/build.yml`.
+Các script trích xuất một `.prop` từ các ảnh chính thức của Google, mỗi lần một phân vùng payload (ít bộ nhớ), xử lý các ảnh EROFS, ext4, sparse và boot/init_boot. `requirements.sh` cài đặt các phụ thuộc. `download_latest_ota_build.sh` lấy một ảnh. `extract_images.sh` tạo ra `.prop`. `gen_index.py` dựng lại `index.json`. Pipeline chạy tự động trong `.github/workflows/build.yml`.
 
 ## Tài liệu
 

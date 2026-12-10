@@ -35,7 +35,7 @@
 
 - `key=value`، خاصية واحدة لكل سطر.
 - الأسطر التي تبدأ بـ `#` هي تعليقات (شريط الترويسة فقط).
-- الخصائص **مدموجة عبر كل الأقسام**: system وsystem_ext وproduct وvendor وodm وصور `_dlkm`. الجهاز الحقيقي يُركِّب `build.prop` من كل هذه؛ وتُعيد المجموعة إنتاج هذا العرض المُركَّب.
+- الخصائص **مدموجة عبر كل الأقسام**: system وsystem_ext وproduct وvendor وodm وصور `_dlkm`. الجهاز الحقيقي يُركِّب `build.prop` من كل هذه. وتُعيد المجموعة إنتاج هذا العرض المُركَّب.
 - تُضمَّن قيمة تجزئة verified boot بوصفها **`ro.boot.vbmeta.digest`** (قيمة SHA-256 بالنظام الست عشري بأحرف صغيرة لـ `vbmeta` الخاص بالجهاز)، جنباً إلى جنب مع الخصائص.
 - العدد عادةً نحو 300-390 خاصية لكل إصدار.
 
@@ -43,7 +43,7 @@
 
 ## `index.json`
 
-بيان قابل للقراءة آلياً في جذر المستودع. الحقل الأعلى `devices` هو القائمة المرتَّبة للأسماء الرمزية؛ وكل اسم رمزي يربط القناة ببيانات أحدث build الوصفية:
+بيان قابل للقراءة آلياً في جذر المستودع. الحقل الأعلى `devices` هو القائمة المرتَّبة للأسماء الرمزية. وكل اسم رمزي يربط القناة ببيانات أحدث build الوصفية:
 
 | الحقل | المعنى |
 |---|---|
@@ -57,7 +57,7 @@
 | `vbmeta_digest` | قيمة `ro.boot.vbmeta.digest` لهذا الإصدار. |
 | `file` | المسار النسبي لملف `.prop` داخل المستودع. استخدمه لتحديد موقع الملف. |
 
-أسماء الحقول الموجودة ثابتة؛ قد تُضاف حقول جديدة، ولا يُعاد تسمية أي منها.
+أسماء الحقول الموجودة ثابتة. قد تُضاف حقول جديدة، ولا يُعاد تسمية أي منها.
 
 ## الإصدارات
 
@@ -65,7 +65,7 @@
 
 ## مصدر الحقيقة
 
-كل شيء مُستخرَج من صور factory وOTA الرسمية من Google ([Google Android Images](https://developers.google.com/android/images) و[صفحات Beta OTA](https://developer.android.com/about/versions/17/download-ota)). لا شيء مكتوب يدوياً؛ راجع [FILE-STRUCTURE](FILE-STRUCTURE.md) لمعرفة كيفية تنظيمه و[AI-AGENTS](AI-AGENTS.md) لمعرفة عقد الاستهلاك.
+كل شيء مُستخرَج من صور factory وOTA الرسمية من Google ([Google Android Images](https://developers.google.com/android/images) و[صفحات Beta OTA](https://developer.android.com/about/versions/17/download-ota)). لا شيء مكتوب يدوياً. راجع [FILE-STRUCTURE](FILE-STRUCTURE.md) لمعرفة كيفية تنظيمه و[AI-AGENTS](AI-AGENTS.md) لمعرفة عقد الاستهلاك.
 
 <!-- doc-footer -->
 

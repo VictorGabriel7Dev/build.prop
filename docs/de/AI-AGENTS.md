@@ -58,7 +58,7 @@ Ein JSON-Objekt, das nach Gerätecodenamen verschlüsselt ist. Jedes Gerät ordn
 }
 ```
 
-Feldnamen sind stabil; neue Felder können mit der Zeit hinzukommen, bestehende werden aber nicht umbenannt. Lokalisiere die `.prop` immer über das Feld `file`, konstruiere den Pfad nicht von Hand.
+Feldnamen sind stabil. Neue Felder können mit der Zeit hinzukommen, bestehende werden aber nicht umbenannt. Lokalisiere die `.prop` immer über das Feld `file`, konstruiere den Pfad nicht von Hand.
 
 ## Form von `.prop`
 
@@ -69,13 +69,13 @@ Jede `.prop` ist der **vollständige** Satz von Eigenschaften für diesen Build,
 1. Hole `index.json` (raw aus dem Repo oder aus dem neuesten Release-Asset).
 2. Wähle das Gerät und den Kanal, den du brauchst, lies dessen `file`.
 3. Hole diese `.prop` (raw aus dem Repo oder das passende Release-Asset).
-4. Parse die `key=value`-Zeilen; ignoriere Kommentarzeilen.
+4. Parse die `key=value`-Zeilen, ignoriere Kommentarzeilen.
 
-Bevorzuge die Release-Assets für einen gepinnten, zeitpunktbezogenen Snapshot; bevorzuge das Repo-`raw` für den jeweils aktuellsten Stand.
+Bevorzuge die Release-Assets für einen gepinnten, zeitpunktbezogenen Snapshot. Bevorzuge das Repo-`raw` für den jeweils aktuellsten Stand.
 
 ## Als Agent beitragen
 
-Beitragende aus Agenten und Automatisierung sind willkommen, gemessen an derselben Review-Latte wie Menschen. Bearbeite `.prop` oder `index.json` nicht von Hand (sie werden neu generiert); schlage stattdessen Änderungen an der Toolchain vor. Siehe [CONTRIBUTING](../CONTRIBUTING.md).
+Beitragende aus Agenten und Automatisierung sind willkommen, gemessen an derselben Review-Latte wie Menschen. Bearbeite `.prop` oder `index.json` nicht von Hand (sie werden neu generiert). Schlage stattdessen Änderungen an der Toolchain vor. Siehe [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

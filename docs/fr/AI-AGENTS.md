@@ -58,7 +58,7 @@ Un objet JSON indexé par codename d'appareil. Chaque appareil associe le canal 
 }
 ```
 
-Les noms de champs sont stables ; de nouveaux champs peuvent être ajoutés au fil du temps mais les champs existants ne sont pas renommés. Indexez toujours par le champ `file` pour localiser le `.prop`, ne reconstruisez pas le chemin à la main.
+Les noms de champs sont stables. De nouveaux champs peuvent être ajoutés au fil du temps mais les champs existants ne sont pas renommés. Indexez toujours par le champ `file` pour localiser le `.prop`, ne reconstruisez pas le chemin à la main.
 
 ## Forme de `.prop`
 
@@ -69,13 +69,13 @@ Chaque `.prop` est l'ensemble **complet** des propriétés de ce build, fusionn�
 1. Récupérez `index.json` (en raw depuis le dépôt, ou depuis l'asset de la release la plus récente).
 2. Choisissez l'appareil et le canal dont vous avez besoin, lisez son `file`.
 3. Récupérez ce `.prop` (en raw depuis le dépôt, ou l'asset de release correspondant).
-4. Analysez les lignes `key=value` ; ignorez les lignes de commentaire.
+4. Analysez les lignes `key=value`, ignorez les lignes de commentaire.
 
-Préférez les assets de release pour un instantané figé à un moment précis ; préférez le `raw` du dépôt pour toujours le plus récent.
+Préférez les assets de release pour un instantané figé à un moment précis. Préférez le `raw` du dépôt pour toujours le plus récent.
 
 ## Contribuer en tant qu'agent
 
-Les contributeurs agents et d'automatisation sont les bienvenus, soumis au même niveau d'exigence de revue que les humains. N'éditez pas `.prop` ou `index.json` à la main (ils sont régénérés) ; proposez plutôt des modifications de la chaîne d'outils. Voir [CONTRIBUTING](../CONTRIBUTING.md).
+Les contributeurs agents et d'automatisation sont les bienvenus, soumis au même niveau d'exigence de revue que les humains. N'éditez pas `.prop` ou `index.json` à la main (ils sont régénérés). Proposez plutôt des modifications de la chaîne d'outils. Voir [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

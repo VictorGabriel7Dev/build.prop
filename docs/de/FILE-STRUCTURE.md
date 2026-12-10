@@ -63,7 +63,7 @@ Bis zu den letzten 4 Builds pro Kanal werden aufbewahrt. Siehe [DATA-FORMAT](DAT
 
 ## Die Toolchain
 
-Die Skripte extrahieren eine `.prop` aus Googles offiziellen Images, eine Payload-Partition nach der anderen (geringer Speicherbedarf), und verarbeiten EROFS-, ext4-, sparse- und boot/init_boot-Images. `requirements.sh` installiert die Abhängigkeiten; `download_latest_ota_build.sh` holt ein Image; `extract_images.sh` erzeugt die `.prop`. `gen_index.py` baut `index.json` neu auf. Die Pipeline läuft automatisch in `.github/workflows/build.yml`.
+Die Skripte extrahieren eine `.prop` aus Googles offiziellen Images, eine Payload-Partition nach der anderen (geringer Speicherbedarf), und verarbeiten EROFS-, ext4-, sparse- und boot/init_boot-Images. `requirements.sh` installiert die Abhängigkeiten. `download_latest_ota_build.sh` holt ein Image. `extract_images.sh` erzeugt die `.prop`. `gen_index.py` baut `index.json` neu auf. Die Pipeline läuft automatisch in `.github/workflows/build.yml`.
 
 ## Dokumentation
 

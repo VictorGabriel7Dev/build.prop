@@ -63,7 +63,7 @@ Upp till de senaste 4 byggena per kanal behålls. Se [DATA-FORMAT](DATA-FORMAT.m
 
 ## Verktygskedjan
 
-Skripten extraherar en `.prop` från Googles officiella avbilder, en payload-partition i taget (lågt minnesbehov), och hanterar EROFS-, ext4-, sparse- och boot/init_boot-avbilder. `requirements.sh` installerar beroendena; `download_latest_ota_build.sh` hämtar en avbild; `extract_images.sh` producerar `.prop`. `gen_index.py` bygger om `index.json`. Pipelinen körs automatiskt i `.github/workflows/build.yml`.
+Skripten extraherar en `.prop` från Googles officiella avbilder, en payload-partition i taget (lågt minnesbehov), och hanterar EROFS-, ext4-, sparse- och boot/init_boot-avbilder. `requirements.sh` installerar beroendena. `download_latest_ota_build.sh` hämtar en avbild. `extract_images.sh` producerar `.prop`. `gen_index.py` bygger om `index.json`. Pipelinen körs automatiskt i `.github/workflows/build.yml`.
 
 ## Dokumentation
 

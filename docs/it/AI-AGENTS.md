@@ -58,7 +58,7 @@ Un oggetto JSON con chiave il codename del dispositivo. Ogni dispositivo mappa i
 }
 ```
 
-I nomi dei campi sono stabili; nuovi campi possono essere aggiunti nel tempo, ma quelli esistenti non vengono rinominati. Individua sempre il `.prop` tramite il campo `file`, non ricostruire il percorso a mano.
+I nomi dei campi sono stabili. Nuovi campi possono essere aggiunti nel tempo, ma quelli esistenti non vengono rinominati. Individua sempre il `.prop` tramite il campo `file`, non ricostruire il percorso a mano.
 
 ## Forma di `.prop`
 
@@ -69,13 +69,13 @@ Ogni `.prop` è l'insieme di proprietà **completo** per quel build, unito da **
 1. Scarica `index.json` (raw dal repo, o come asset dell'ultima release).
 2. Scegli il dispositivo e il canale che ti servono, leggi il suo `file`.
 3. Scarica quel `.prop` (raw dal repo, o l'asset di release corrispondente).
-4. Analizza le righe `key=value`; ignora le righe di commento.
+4. Analizza le righe `key=value`, ignora le righe di commento.
 
-Preferisci gli asset di release per uno snapshot fissato a un momento preciso; preferisci il `raw` del repo per avere sempre l'ultima versione.
+Preferisci gli asset di release per uno snapshot fissato a un momento preciso. Preferisci il `raw` del repo per avere sempre l'ultima versione.
 
 ## Contribuire come agente
 
-I contributori agenti e di automazione sono i benvenuti, soggetti allo stesso standard di revisione degli esseri umani. Non modificare a mano `.prop` o `index.json` (vengono rigenerati); proponi invece modifiche alla toolchain. Vedi [CONTRIBUTING](../CONTRIBUTING.md).
+I contributori agenti e di automazione sono i benvenuti, soggetti allo stesso standard di revisione degli esseri umani. Non modificare a mano `.prop` o `index.json` (vengono rigenerati). Proponi invece modifiche alla toolchain. Vedi [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

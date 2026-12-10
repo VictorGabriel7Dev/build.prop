@@ -58,7 +58,7 @@ Một đối tượng JSON được khóa theo codename của thiết bị. Mỗ
 }
 ```
 
-Tên các trường là ổn định; các trường mới có thể được thêm vào theo thời gian nhưng các trường hiện có không bị đổi tên. Luôn khóa theo trường `file` để định vị `.prop`, đừng tự dựng lại đường dẫn bằng tay.
+Tên các trường là ổn định. Các trường mới có thể được thêm vào theo thời gian nhưng các trường hiện có không bị đổi tên. Luôn khóa theo trường `file` để định vị `.prop`, đừng tự dựng lại đường dẫn bằng tay.
 
 ## Hình dạng của `.prop`
 
@@ -69,13 +69,13 @@ Mỗi `.prop` là tập hợp thuộc tính **đầy đủ** cho bản build đ�
 1. Lấy `index.json` (raw từ kho, hoặc từ tài nguyên release mới nhất).
 2. Chọn thiết bị và kênh bạn cần, đọc `file` của nó.
 3. Lấy `.prop` đó (raw từ kho, hoặc tài nguyên release khớp).
-4. Phân tích các dòng `key=value`; bỏ qua các dòng chú thích.
+4. Phân tích các dòng `key=value`, bỏ qua các dòng chú thích.
 
-Ưu tiên các tài nguyên release cho một ảnh chụp tại một thời điểm, được ghim; ưu tiên `raw` của kho cho bản luôn mới nhất.
+Ưu tiên các tài nguyên release cho một ảnh chụp tại một thời điểm, được ghim. Ưu tiên `raw` của kho cho bản luôn mới nhất.
 
 ## Đóng góp với tư cách tác nhân
 
-Những người đóng góp là tác nhân và tự động hóa được chào đón, giữ ở cùng mức xét duyệt như con người. Đừng sửa `.prop` hay `index.json` bằng tay (chúng được tạo lại); thay vào đó hãy đề xuất thay đổi cho chuỗi công cụ. Xem [CONTRIBUTING](../CONTRIBUTING.md).
+Những người đóng góp là tác nhân và tự động hóa được chào đón, giữ ở cùng mức xét duyệt như con người. Đừng sửa `.prop` hay `index.json` bằng tay (chúng được tạo lại). Thay vào đó hãy đề xuất thay đổi cho chuỗi công cụ. Xem [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

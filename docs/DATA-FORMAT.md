@@ -35,7 +35,7 @@ Each `<codename>/<codename>[_<channel>]_<incremental>.prop` is the **full** `bui
 
 - `key=value`, one property per line.
 - Lines starting with `#` are comments (header banner only).
-- Properties are **merged across every partition**: system, system_ext, product, vendor, odm and the `_dlkm` images. A real device composes `build.prop` from all of these; the corpus reproduces that composed view.
+- Properties are **merged across every partition**: system, system_ext, product, vendor, odm and the `_dlkm` images. A real device composes `build.prop` from all of these. The corpus reproduces that composed view.
 - The verified-boot hash is included as **`ro.boot.vbmeta.digest`** (lowercase hex SHA-256 of the device's `vbmeta`), alongside the properties.
 - Count is typically ~300-390 properties per build.
 
@@ -43,7 +43,7 @@ Channel is encoded in the filename: no infix = stable, `_beta_` = beta, `_canary
 
 ## `index.json`
 
-A machine-readable manifest at the repository root. Top-level `devices` is the sorted list of codenames; each codename maps channel to the latest build's metadata:
+A machine-readable manifest at the repository root. Top-level `devices` is the sorted list of codenames. Each codename maps channel to the latest build's metadata:
 
 | Field | Meaning |
 |---|---|
@@ -57,7 +57,7 @@ A machine-readable manifest at the repository root. Top-level `devices` is the s
 | `vbmeta_digest` | The `ro.boot.vbmeta.digest` for this build. |
 | `file` | Repo-relative path to the `.prop`. Use this to locate the file. |
 
-Existing field names are stable; new fields may be added, none are renamed.
+Existing field names are stable. New fields may be added, none are renamed.
 
 ## Releases
 
@@ -65,7 +65,7 @@ Each data wave is a release tagged `build-YYYYMMDD`, with every `.prop` attached
 
 ## Source of truth
 
-Everything is extracted from Google's official factory and OTA images ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Nothing is hand-written; see [FILE-STRUCTURE](FILE-STRUCTURE.md) for how it is laid out and [AI-AGENTS](AI-AGENTS.md) for the consumption contract.
+Everything is extracted from Google's official factory and OTA images ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Nothing is hand-written. See [FILE-STRUCTURE](FILE-STRUCTURE.md) for how it is laid out and [AI-AGENTS](AI-AGENTS.md) for the consumption contract.
 
 <!-- doc-footer -->
 

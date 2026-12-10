@@ -58,7 +58,7 @@ Ett JSON-objekt med enhetens kodnamn som nyckel. Varje enhet kopplar kanal (`sta
 }
 ```
 
-Fältnamnen är stabila; nya fält kan läggas till med tiden, men befintliga byter inte namn. Använd alltid `file`-fältet som nyckel för att lokalisera `.prop`, konstruera inte sökvägen för hand.
+Fältnamnen är stabila. Nya fält kan läggas till med tiden, men befintliga byter inte namn. Använd alltid `file`-fältet som nyckel för att lokalisera `.prop`, konstruera inte sökvägen för hand.
 
 ## `.prop`-form
 
@@ -69,13 +69,13 @@ Varje `.prop` är den **fullständiga** uppsättningen egenskaper för det bygge
 1. Hämta `index.json` (raw från förvaret, eller från den senaste release-tillgången).
 2. Välj den enhet och kanal du behöver, läs dess `file`.
 3. Hämta den `.prop` (raw från förvaret, eller den matchande release-tillgången).
-4. Tolka `key=value`-rader; ignorera kommentarsrader.
+4. Tolka `key=value`-rader, ignorera kommentarsrader.
 
-Föredra release-tillgångarna för en fastnålad ögonblicksbild vid en viss tidpunkt; föredra förvarets `raw` för alltid-senaste.
+Föredra release-tillgångarna för en fastnålad ögonblicksbild vid en viss tidpunkt. Föredra förvarets `raw` för alltid-senaste.
 
 ## Bidra som en agent
 
-Agent- och automatiseringsbidrag är välkomna, med samma granskningskrav som för människor. Handredigera inte `.prop` eller `index.json` (de regenereras); föreslå ändringar i verktygskedjan i stället. Se [CONTRIBUTING](../CONTRIBUTING.md).
+Agent- och automatiseringsbidrag är välkomna, med samma granskningskrav som för människor. Handredigera inte `.prop` eller `index.json` (de regenereras). Föreslå ändringar i verktygskedjan i stället. Se [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

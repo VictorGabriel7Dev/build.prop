@@ -41,7 +41,7 @@ I file `.prop` e `index.json` sono **generati** dalle immagini ufficiali di fabb
 
 ## Regole
 
-- **Non modificare a mano i file `.prop` o `index.json`.** Vengono rigenerati; una modifica manuale viene sovrascritta alla successiva ondata. Correggi invece l'estrattore.
+- **Non modificare a mano i file `.prop` o `index.json`.** Vengono rigenerati. Una modifica manuale viene sovrascritta alla successiva ondata. Correggi invece l'estrattore.
 - **Inglese** per codice, commenti e messaggi di commit.
 - Mantieni l'estrazione **a basso consumo di memoria e deterministica** (una partizione alla volta), così come già funzionano gli script.
 - Esegui `./requirements.sh` e poi l'estrazione localmente per verificare una modifica alla toolchain prima di aprire una PR.

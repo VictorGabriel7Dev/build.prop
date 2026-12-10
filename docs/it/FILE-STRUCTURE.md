@@ -63,7 +63,7 @@ Vengono conservati fino agli ultimi 4 build per canale. Vedi [DATA-FORMAT](DATA-
 
 ## La toolchain
 
-Gli script estraggono un `.prop` dalle immagini ufficiali di Google, una partizione del payload alla volta (basso consumo di memoria), gestendo immagini EROFS, ext4, sparse e boot/init_boot. `requirements.sh` installa le dipendenze; `download_latest_ota_build.sh` scarica un'immagine; `extract_images.sh` produce il `.prop`. `gen_index.py` ricostruisce `index.json`. La pipeline gira automaticamente in `.github/workflows/build.yml`.
+Gli script estraggono un `.prop` dalle immagini ufficiali di Google, una partizione del payload alla volta (basso consumo di memoria), gestendo immagini EROFS, ext4, sparse e boot/init_boot. `requirements.sh` installa le dipendenze. `download_latest_ota_build.sh` scarica un'immagine. `extract_images.sh` produce il `.prop`. `gen_index.py` ricostruisce `index.json`. La pipeline gira automaticamente in `.github/workflows/build.yml`.
 
 ## Documentazione
 

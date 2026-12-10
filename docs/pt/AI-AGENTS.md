@@ -58,7 +58,7 @@ Um objeto JSON indexado pelo codename do aparelho. Cada aparelho mapeia o canal 
 }
 ```
 
-Os nomes dos campos são estáveis; novos campos podem ser adicionados ao longo do tempo, mas os existentes não são renomeados. Sempre localize o `.prop` pelo campo `file`, não reconstrua o caminho à mão.
+Os nomes dos campos são estáveis. Novos campos podem ser adicionados ao longo do tempo, mas os existentes não são renomeados. Sempre localize o `.prop` pelo campo `file`, não reconstrua o caminho à mão.
 
 ## Formato do `.prop`
 
@@ -69,13 +69,13 @@ Cada `.prop` é o conjunto **completo** de propriedades daquele build, mesclado 
 1. Baixe o `index.json` (raw do repositório ou do asset da release mais recente).
 2. Escolha o aparelho e o canal que você precisa, leia seu `file`.
 3. Baixe aquele `.prop` (raw do repositório ou o asset de release correspondente).
-4. Faça o parse das linhas `key=value`; ignore as linhas de comentário.
+4. Faça o parse das linhas `key=value`, ignore as linhas de comentário.
 
-Prefira os assets de release para um snapshot fixo e pontual; prefira o `raw` do repositório para o sempre-mais-recente.
+Prefira os assets de release para um snapshot fixo e pontual. Prefira o `raw` do repositório para o sempre-mais-recente.
 
 ## Contribuindo como agente
 
-Contribuidores que sejam agentes ou automações são bem-vindos, submetidos ao mesmo nível de revisão que os humanos. Não edite `.prop` ou `index.json` à mão (eles são regenerados); proponha mudanças na toolchain. Veja [CONTRIBUTING](../CONTRIBUTING.md).
+Contribuidores que sejam agentes ou automações são bem-vindos, submetidos ao mesmo nível de revisão que os humanos. Não edite `.prop` ou `index.json` à mão (eles são regenerados). Proponha mudanças na toolchain. Veja [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

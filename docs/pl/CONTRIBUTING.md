@@ -41,7 +41,7 @@ Pliki `.prop` oraz `index.json` są **generowane** z oficjalnych obrazów factor
 
 ## Zasady
 
-- **Nie edytuj ręcznie plików `.prop` ani `index.json`.** Są one regenerowane; ręczna edycja zostanie nadpisana przy następnej fali. Zamiast tego popraw ekstraktor.
+- **Nie edytuj ręcznie plików `.prop` ani `index.json`.** Są one regenerowane. Ręczna edycja zostanie nadpisana przy następnej fali. Zamiast tego popraw ekstraktor.
 - **Angielski** dla kodu, komentarzy i komunikatów commitów.
 - Utrzymuj ekstrakcję **o niskim zużyciu pamięci i deterministyczną** (po jednej partycji naraz), tak jak skrypty już działają.
 - Uruchom `./requirements.sh`, a następnie ekstrakcję lokalnie, aby zweryfikować zmianę w łańcuchu narzędzi przed otwarciem PR.

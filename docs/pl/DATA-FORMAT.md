@@ -35,7 +35,7 @@ Każdy `<codename>/<codename>[_<channel>]_<incremental>.prop` to **pełny** `bui
 
 - `key=value`, po jednej właściwości na wiersz.
 - Wiersze zaczynające się od `#` to komentarze (tylko baner nagłówka).
-- Właściwości są **scalone ze wszystkich partycji**: system, system_ext, product, vendor, odm oraz obrazów `_dlkm`. Prawdziwe urządzenie składa `build.prop` z nich wszystkich; korpus odtwarza ten złożony widok.
+- Właściwości są **scalone ze wszystkich partycji**: system, system_ext, product, vendor, odm oraz obrazów `_dlkm`. Prawdziwe urządzenie składa `build.prop` z nich wszystkich. Korpus odtwarza ten złożony widok.
 - Hasz verified boot jest dołączony jako **`ro.boot.vbmeta.digest`** (SHA-256 w małych literach hex z `vbmeta` urządzenia), obok właściwości.
 - Liczba to zwykle ~300-390 właściwości na kompilację.
 
@@ -43,7 +43,7 @@ Kanał jest zakodowany w nazwie pliku: brak wrostka = stable, `_beta_` = beta, `
 
 ## `index.json`
 
-Maszynowo czytelny manifest w katalogu głównym repozytorium. Pole najwyższego poziomu `devices` to posortowana lista nazw kodowych; każda nazwa kodowa mapuje kanał na metadane najnowszej kompilacji:
+Maszynowo czytelny manifest w katalogu głównym repozytorium. Pole najwyższego poziomu `devices` to posortowana lista nazw kodowych. Każda nazwa kodowa mapuje kanał na metadane najnowszej kompilacji:
 
 | Pole | Znaczenie |
 |---|---|
@@ -57,7 +57,7 @@ Maszynowo czytelny manifest w katalogu głównym repozytorium. Pole najwyższego
 | `vbmeta_digest` | `ro.boot.vbmeta.digest` dla tej kompilacji. |
 | `file` | Ścieżka względem repozytorium do `.prop`. Użyj jej do zlokalizowania pliku. |
 
-Istniejące nazwy pól są stabilne; mogą pojawić się nowe pola, żadne nie jest zmieniane.
+Istniejące nazwy pól są stabilne. Mogą pojawić się nowe pola, żadne nie jest zmieniane.
 
 ## Wydania
 
@@ -65,7 +65,7 @@ Każda fala danych to wydanie oznaczone tagiem `build-YYYYMMDD`, z każdym `.pro
 
 ## Źródło prawdy
 
-Wszystko jest wyodrębniane z oficjalnych obrazów factory i OTA Google ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Nic nie jest pisane ręcznie; zobacz [FILE-STRUCTURE](FILE-STRUCTURE.md), aby dowiedzieć się, jak to jest ułożone, oraz [AI-AGENTS](AI-AGENTS.md) dla kontraktu korzystania.
+Wszystko jest wyodrębniane z oficjalnych obrazów factory i OTA Google ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Nic nie jest pisane ręcznie. Zobacz [FILE-STRUCTURE](FILE-STRUCTURE.md), aby dowiedzieć się, jak to jest ułożone, oraz [AI-AGENTS](AI-AGENTS.md) dla kontraktu korzystania.
 
 <!-- doc-footer -->
 

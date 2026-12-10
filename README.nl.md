@@ -49,7 +49,7 @@ Elke `.prop` is de volledige, geordende set eigenschappen voor precies dat appar
 ## Wat zit erin
 
 - **Elk recent Pixel-apparaat** (Pixel 6 en nieuwer).
-- **Drie kanalen per apparaat** - stable, beta en canary, de nieuwste builds van elk (afhankelijk van wat Google daadwerkelijk publiceert; sommige gloednieuwe apparaten hebben voorlopig pas een build of twee op canary).
+- **Drie kanalen per apparaat** - stable, beta en canary, de nieuwste builds van elk (afhankelijk van wat Google daadwerkelijk publiceert. Sommige gloednieuwe apparaten hebben voorlopig pas een build of twee op canary).
 - **Volledige `build.prop`** per build (~300-390 eigenschappen), samengevoegd uit alle partities.
 - **`vbmeta.digest`** (de verified boot-hash) opgeslagen naast de eigenschappen.
 

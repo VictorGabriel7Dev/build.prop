@@ -35,7 +35,7 @@ Chaque `<codename>/<codename>[_<channel>]_<incremental>.prop` est le `build.prop
 
 - `key=value`, une propriété par ligne.
 - Les lignes commençant par `#` sont des commentaires (seulement la bannière d'en-tête).
-- Les propriétés sont **fusionnées depuis toutes les partitions** : system, system_ext, product, vendor, odm et les images `_dlkm`. Un vrai appareil compose son `build.prop` à partir de toutes celles-ci ; le corpus reproduit cette vue composée.
+- Les propriétés sont **fusionnées depuis toutes les partitions** : system, system_ext, product, vendor, odm et les images `_dlkm`. Un vrai appareil compose son `build.prop` à partir de toutes celles-ci. Le corpus reproduit cette vue composée.
 - Le hash du verified boot est inclus sous **`ro.boot.vbmeta.digest`** (SHA-256 en hexadécimal minuscule du `vbmeta` de l'appareil), aux côtés des propriétés.
 - Le décompte est typiquement d'environ 300-390 propriétés par build.
 
@@ -43,7 +43,7 @@ Le canal est encodé dans le nom de fichier : pas d'infixe = stable, `_beta_` = 
 
 ## `index.json`
 
-Un manifeste lisible par machine à la racine du dépôt. Le `devices` de premier niveau est la liste triée des codenames ; chaque codename associe le canal aux métadonnées du build le plus récent :
+Un manifeste lisible par machine à la racine du dépôt. Le `devices` de premier niveau est la liste triée des codenames. Chaque codename associe le canal aux métadonnées du build le plus récent :
 
 | Champ | Signification |
 |---|---|
@@ -57,7 +57,7 @@ Un manifeste lisible par machine à la racine du dépôt. Le `devices` de premie
 | `vbmeta_digest` | Le `ro.boot.vbmeta.digest` pour ce build. |
 | `file` | Chemin relatif au dépôt vers le `.prop`. Utilisez-le pour localiser le fichier. |
 
-Les noms de champs existants sont stables ; de nouveaux champs peuvent être ajoutés, aucun n'est renommé.
+Les noms de champs existants sont stables. De nouveaux champs peuvent être ajoutés, aucun n'est renommé.
 
 ## Releases
 
@@ -65,7 +65,7 @@ Chaque vague de données est une release taguée `build-YYYYMMDD`, avec chaque `
 
 ## Source de vérité
 
-Tout est extrait des images officielles d'usine et OTA de Google ([Google Android Images](https://developers.google.com/android/images), [pages OTA Beta](https://developer.android.com/about/versions/17/download-ota)). Rien n'est écrit à la main ; voir [FILE-STRUCTURE](FILE-STRUCTURE.md) pour la façon dont c'est organisé et [AI-AGENTS](AI-AGENTS.md) pour le contrat de consommation.
+Tout est extrait des images officielles d'usine et OTA de Google ([Google Android Images](https://developers.google.com/android/images), [pages OTA Beta](https://developer.android.com/about/versions/17/download-ota)). Rien n'est écrit à la main. Voir [FILE-STRUCTURE](FILE-STRUCTURE.md) pour la façon dont c'est organisé et [AI-AGENTS](AI-AGENTS.md) pour le contrat de consommation.
 
 <!-- doc-footer -->
 

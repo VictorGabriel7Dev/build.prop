@@ -41,7 +41,7 @@ Los archivos `.prop` e `index.json` se **generan** a partir de las imágenes ofi
 
 ## Reglas
 
-- **No edites a mano los archivos `.prop` ni `index.json`.** Se regeneran; una edición manual se sobrescribe en la siguiente oleada. Corrige el extractor en su lugar.
+- **No edites a mano los archivos `.prop` ni `index.json`.** Se regeneran. Una edición manual se sobrescribe en la siguiente oleada. Corrige el extractor en su lugar.
 - **Inglés** para el código, los comentarios y los mensajes de commit.
 - Mantén la extracción **de bajo consumo de memoria y determinista** (una partición a la vez), tal como ya funcionan los scripts.
 - Ejecuta `./requirements.sh` y luego la extracción localmente para verificar un cambio en el toolchain antes de abrir un PR.

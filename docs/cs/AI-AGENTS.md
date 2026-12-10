@@ -58,7 +58,7 @@ Objekt JSON klíčovaný kódovým názvem zařízení. Každé zařízení mapu
 }
 ```
 
-Názvy polí jsou stabilní; časem mohou být přidána nová pole, ale existující nejsou přejmenovávána. K nalezení `.prop` vždy použijte pole `file`, neskládejte cestu ručně.
+Názvy polí jsou stabilní. Časem mohou být přidána nová pole, ale existující nejsou přejmenovávána. K nalezení `.prop` vždy použijte pole `file`, neskládejte cestu ručně.
 
 ## Podoba `.prop`
 
@@ -69,13 +69,13 @@ Každý `.prop` je **kompletní** sada vlastností pro dané sestavení, slouče
 1. Stáhněte `index.json` (raw z repozitáře nebo z přílohy nejnovějšího vydání).
 2. Vyberte zařízení a kanál, který potřebujete, přečtěte jeho `file`.
 3. Stáhněte daný `.prop` (raw z repozitáře nebo odpovídající příloha vydání).
-4. Analyzujte řádky `key=value`; ignorujte řádky s komentáři.
+4. Analyzujte řádky `key=value`, ignorujte řádky s komentáři.
 
-Pro připnutý snímek k danému okamžiku preferujte přílohy vydání; pro vždy nejnovější preferujte `raw` z repozitáře.
+Pro připnutý snímek k danému okamžiku preferujte přílohy vydání. Pro vždy nejnovější preferujte `raw` z repozitáře.
 
 ## Přispívání jako agent
 
-Přispěvatelé z řad agentů a automatizace jsou vítáni, platí pro ně stejná laťka recenze jako pro lidi. Neupravujte `.prop` ani `index.json` ručně (jsou generovány); navrhujte místo toho změny v nástrojích. Viz [CONTRIBUTING](../CONTRIBUTING.md).
+Přispěvatelé z řad agentů a automatizace jsou vítáni, platí pro ně stejná laťka recenze jako pro lidi. Neupravujte `.prop` ani `index.json` ručně (jsou generovány). Navrhujte místo toho změny v nástrojích. Viz [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

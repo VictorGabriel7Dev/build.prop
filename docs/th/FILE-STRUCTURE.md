@@ -63,7 +63,7 @@ build.prop/
 
 ## Toolchain
 
-สคริปต์เหล่านี้แยก `.prop` ออกจากอิมเมจอย่างเป็นทางการของ Google ทีละพาร์ทิชันของ payload (ใช้หน่วยความจำต่ำ) โดยรองรับอิมเมจแบบ EROFS, ext4, sparse และ boot/init_boot `requirements.sh` ติดตั้ง dependency; `download_latest_ota_build.sh` ดึงอิมเมจ; `extract_images.sh` สร้าง `.prop` ขึ้นมา `gen_index.py` สร้าง `index.json` ขึ้นใหม่ ไปป์ไลน์นี้ทำงานโดยอัตโนมัติใน `.github/workflows/build.yml`
+สคริปต์เหล่านี้แยก `.prop` ออกจากอิมเมจอย่างเป็นทางการของ Google ทีละพาร์ทิชันของ payload (ใช้หน่วยความจำต่ำ) โดยรองรับอิมเมจแบบ EROFS, ext4, sparse และ boot/init_boot `requirements.sh` ติดตั้ง dependency `download_latest_ota_build.sh` ดึงอิมเมจ `extract_images.sh` สร้าง `.prop` ขึ้นมา `gen_index.py` สร้าง `index.json` ขึ้นใหม่ ไปป์ไลน์นี้ทำงานโดยอัตโนมัติใน `.github/workflows/build.yml`
 
 ## เอกสาร
 

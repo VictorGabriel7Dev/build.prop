@@ -63,7 +63,7 @@ build.prop/
 
 ## Инструментарий
 
-Скрипты извлекают `.prop` из официальных образов Google, по одному разделу payload за раз (низкое потребление памяти), обрабатывая образы EROFS, ext4, sparse и boot/init_boot. `requirements.sh` устанавливает зависимости; `download_latest_ota_build.sh` загружает образ; `extract_images.sh` создаёт `.prop`. `gen_index.py` перестраивает `index.json`. Конвейер запускается автоматически в `.github/workflows/build.yml`.
+Скрипты извлекают `.prop` из официальных образов Google, по одному разделу payload за раз (низкое потребление памяти), обрабатывая образы EROFS, ext4, sparse и boot/init_boot. `requirements.sh` устанавливает зависимости. `download_latest_ota_build.sh` загружает образ. `extract_images.sh` создаёт `.prop`. `gen_index.py` перестраивает `index.json`. Конвейер запускается автоматически в `.github/workflows/build.yml`.
 
 ## Документация
 

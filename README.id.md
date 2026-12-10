@@ -49,7 +49,7 @@ Setiap `.prop` adalah kumpulan properti yang lengkap dan terorganisir untuk pera
 ## Apa isinya
 
 - **Setiap perangkat Pixel terbaru** (Pixel 6 dan yang lebih baru).
-- **Tiga channel per perangkat** - stable, beta dan canary, build terbaru dari masing-masing (bergantung pada apa yang benar-benar dipublikasikan Google; beberapa perangkat yang sangat baru masih hanya memiliki satu atau dua build di canary).
+- **Tiga channel per perangkat** - stable, beta dan canary, build terbaru dari masing-masing (bergantung pada apa yang benar-benar dipublikasikan Google. Beberapa perangkat yang sangat baru masih hanya memiliki satu atau dua build di canary).
 - **`build.prop` lengkap** per build (~300-390 properti), digabungkan dari semua partisi.
 - **`vbmeta.digest`** (verified boot hash) disimpan bersama properti.
 

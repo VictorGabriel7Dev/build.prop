@@ -58,7 +58,7 @@ Obiekt JSON kluczowany nazwą kodową urządzenia. Każde urządzenie mapuje kan
 }
 ```
 
-Nazwy pól są stabilne; z czasem mogą pojawić się nowe pola, ale istniejące nie są zmieniane. Zawsze kluczuj po polu `file`, aby zlokalizować `.prop`, nie odtwarzaj ścieżki ręcznie.
+Nazwy pól są stabilne. Z czasem mogą pojawić się nowe pola, ale istniejące nie są zmieniane. Zawsze kluczuj po polu `file`, aby zlokalizować `.prop`, nie odtwarzaj ścieżki ręcznie.
 
 ## Kształt `.prop`
 
@@ -69,13 +69,13 @@ Każdy `.prop` to **pełny** zestaw właściwości dla tej kompilacji, scalony z
 1. Pobierz `index.json` (surowy z repozytorium lub z zasobu najnowszego wydania).
 2. Wybierz potrzebne urządzenie i kanał, odczytaj jego `file`.
 3. Pobierz ten `.prop` (surowy z repozytorium lub pasujący zasób wydania).
-4. Parsuj wiersze `key=value`; ignoruj wiersze komentarzy.
+4. Parsuj wiersze `key=value`, ignoruj wiersze komentarzy.
 
-Preferuj zasoby wydania dla przypiętego, punktowego w czasie zrzutu; preferuj `raw` z repozytorium dla zawsze najnowszego.
+Preferuj zasoby wydania dla przypiętego, punktowego w czasie zrzutu. Preferuj `raw` z repozytorium dla zawsze najnowszego.
 
 ## Współtworzenie jako agent
 
-Współtwórcy będący agentami i automatyzacją są mile widziani, obowiązuje ich ten sam próg przeglądu co ludzi. Nie edytuj ręcznie `.prop` ani `index.json` (są one regenerowane); zamiast tego proponuj zmiany w łańcuchu narzędzi. Zobacz [CONTRIBUTING](../CONTRIBUTING.md).
+Współtwórcy będący agentami i automatyzacją są mile widziani, obowiązuje ich ten sam próg przeglądu co ludzi. Nie edytuj ręcznie `.prop` ani `index.json` (są one regenerowane). Zamiast tego proponuj zmiany w łańcuchu narzędzi. Zobacz [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

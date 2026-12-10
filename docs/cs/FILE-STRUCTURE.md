@@ -63,7 +63,7 @@ Uchovávají se až poslední 4 sestavení na kanál. Viz [DATA-FORMAT](DATA-FOR
 
 ## Sada nástrojů
 
-Skripty extrahují `.prop` z oficiálních obrazů Googlu, jeden oddíl payloadu po druhém (nízká spotřeba paměti), a zpracovávají obrazy EROFS, ext4, sparse a boot/init_boot. `requirements.sh` nainstaluje závislosti; `download_latest_ota_build.sh` stáhne obraz; `extract_images.sh` vytvoří `.prop`. `gen_index.py` znovu sestaví `index.json`. Pipeline běží automaticky v `.github/workflows/build.yml`.
+Skripty extrahují `.prop` z oficiálních obrazů Googlu, jeden oddíl payloadu po druhém (nízká spotřeba paměti), a zpracovávají obrazy EROFS, ext4, sparse a boot/init_boot. `requirements.sh` nainstaluje závislosti. `download_latest_ota_build.sh` stáhne obraz. `extract_images.sh` vytvoří `.prop`. `gen_index.py` znovu sestaví `index.json`. Pipeline běží automaticky v `.github/workflows/build.yml`.
 
 ## Dokumentace
 

@@ -63,7 +63,7 @@ build.prop/
 
 ## 工具链
 
-这些脚本从 Google 官方镜像中提取 `.prop`，一次处理一个 payload 分区（低内存占用），处理 EROFS、ext4、sparse 以及 boot/init_boot 镜像。`requirements.sh` 安装依赖；`download_latest_ota_build.sh` 获取镜像；`extract_images.sh` 生成 `.prop`。`gen_index.py` 重建 `index.json`。该流水线在 `.github/workflows/build.yml` 中自动运行。
+这些脚本从 Google 官方镜像中提取 `.prop`，一次处理一个 payload 分区（低内存占用），处理 EROFS、ext4、sparse 以及 boot/init_boot 镜像。`requirements.sh` 安装依赖。`download_latest_ota_build.sh` 获取镜像。`extract_images.sh` 生成 `.prop`。`gen_index.py` 重建 `index.json`。该流水线在 `.github/workflows/build.yml` 中自动运行。
 
 ## 文档
 

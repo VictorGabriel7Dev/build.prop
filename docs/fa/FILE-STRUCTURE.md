@@ -63,7 +63,7 @@ build.prop/
 
 ## زنجیره‌ی ابزار
 
-اسکریپت‌ها یک `.prop` را از ایمیج‌های رسمی گوگل استخراج می‌کنند، هر بار یک پارتیشن payload (مصرف حافظه‌ی کم)، و ایمیج‌های EROFS، ext4، sparse و boot/init_boot را مدیریت می‌کنند. `requirements.sh` وابستگی‌ها را نصب می‌کند؛ `download_latest_ota_build.sh` یک ایمیج را دریافت می‌کند؛ `extract_images.sh` فایل `.prop` را تولید می‌کند. `gen_index.py` فایل `index.json` را بازسازی می‌کند. این خط‌لوله به‌صورت خودکار در `.github/workflows/build.yml` اجرا می‌شود.
+اسکریپت‌ها یک `.prop` را از ایمیج‌های رسمی گوگل استخراج می‌کنند، هر بار یک پارتیشن payload (مصرف حافظه‌ی کم)، و ایمیج‌های EROFS، ext4، sparse و boot/init_boot را مدیریت می‌کنند. `requirements.sh` وابستگی‌ها را نصب می‌کند. `download_latest_ota_build.sh` یک ایمیج را دریافت می‌کند. `extract_images.sh` فایل `.prop` را تولید می‌کند. `gen_index.py` فایل `index.json` را بازسازی می‌کند. این خط‌لوله به‌صورت خودکار در `.github/workflows/build.yml` اجرا می‌شود.
 
 ## مستندات
 

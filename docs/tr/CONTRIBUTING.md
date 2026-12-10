@@ -41,7 +41,7 @@
 
 ## Kurallar
 
-- **`.prop` dosyalarını veya `index.json` dosyasını elle düzenlemeyin.** Bunlar yeniden oluşturulur; elle yapılan bir düzenleme bir sonraki dalgada üzerine yazılır. Bunun yerine çıkarıcıyı düzeltin.
+- **`.prop` dosyalarını veya `index.json` dosyasını elle düzenlemeyin.** Bunlar yeniden oluşturulur. Elle yapılan bir düzenleme bir sonraki dalgada üzerine yazılır. Bunun yerine çıkarıcıyı düzeltin.
 - Kod, yorumlar ve commit mesajları için **İngilizce**.
 - Betiklerin zaten çalıştığı şekilde, çıkarmayı **düşük bellekli ve deterministik** tutun (her seferinde bir bölüm).
 - Bir araç zinciri değişikliğini bir PR açmadan önce doğrulamak için `./requirements.sh` çalıştırın, ardından çıkarmayı yerel olarak yapın.

@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Her yeni Pixel için **her kanalın son 4 derlemesinin** (stable, beta ve canary) sürümlenmiş bir arşivi; doğrudan Google'ın resmi fabrika ve OTA imajlarından çıkarılır. Her girdi, **her bölümden** (system, system_ext, product, vendor, odm ve `_dlkm` imajları) birleştirilmiş **tam** `build.prop` dosyasıdır ve **`ro.boot.vbmeta.digest`** (verified boot hash) değerini taşır. Her şey depoda saklanır, makine tarafından okunabilir bir `index.json` içinde indekslenir ve sürüm varlıkları olarak yayımlanır. Hiçbir araç gerekmez.
+Her yeni Pixel için **her kanalın son 4 derlemesinin** (stable, beta ve canary) sürümlenmiş bir arşivi. Doğrudan Google'ın resmi fabrika ve OTA imajlarından çıkarılır. Her girdi, **her bölümden** (system, system_ext, product, vendor, odm ve `_dlkm` imajları) birleştirilmiş **tam** `build.prop` dosyasıdır ve **`ro.boot.vbmeta.digest`** (verified boot hash) değerini taşır. Her şey depoda saklanır, makine tarafından okunabilir bir `index.json` içinde indekslenir ve sürüm varlıkları olarak yayımlanır. Hiçbir araç gerekmez.
 
 ## Verileri edinin
 
@@ -49,7 +49,7 @@ Her `.prop`, tam olarak o cihaz ve derleme için eksiksiz, düzenlenmiş özelli
 ## İçeriği
 
 - **Her yeni Pixel cihazı** (Pixel 6 ve sonrası).
-- **Cihaz başına üç kanal** - stable, beta ve canary; her birinin en son derlemeleri (Google'ın gerçekte yayımladıklarına bağlıdır; bazı yepyeni cihazlarda canary'de hâlâ yalnızca bir veya iki derleme bulunur).
+- **Cihaz başına üç kanal** - stable, beta ve canary, her birinin en son derlemeleri (Google'ın gerçekte yayımladıklarına bağlıdır. Bazı yepyeni cihazlarda canary'de hâlâ yalnızca bir veya iki derleme bulunur).
 - **Tam `build.prop`** her derleme için (~300-390 özellik), tüm bölümlerden birleştirilmiş.
 - **`vbmeta.digest`** (verified boot hash) özelliklerin yanında saklanır.
 
@@ -68,7 +68,7 @@ Desteklenen cihazlar, [Google Android Images](https://developers.google.com/andr
 
 ## Otomasyon
 
-Arşiv otomatik olarak güncel kalır: Google yeni derlemeler yayımladıkça bunlar çıkarılır (tam, tüm bölümler, `vbmeta.digest` ile), yeni `.prop` dosyaları `<codename>/` altına commit edilir, `index.json` yenilenir ve tarihli bir sürüm (`build-YYYYMMDD`) oluşturulur; böylece izleyiciler her dalgadan haberdar edilir.
+Arşiv otomatik olarak güncel kalır: Google yeni derlemeler yayımladıkça bunlar çıkarılır (tam, tüm bölümler, `vbmeta.digest` ile), yeni `.prop` dosyaları `<codename>/` altına commit edilir, `index.json` yenilenir ve tarihli bir sürüm (`build-YYYYMMDD`) oluşturulur. Böylece izleyiciler her dalgadan haberdar edilir.
 
 Ayrıca, bir cihazın en son `.prop` dosyasını derlemek için manuel bir yedek olarak genel, istek üzerine çalışan bir `.github/workflows/build.yml` de mevcuttur (`workflow_dispatch`).
 

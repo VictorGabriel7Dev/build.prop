@@ -63,7 +63,7 @@ build.prop/
 
 ## Toolchain
 
-स्क्रिप्ट Google की आधिकारिक इमेज से एक `.prop` निकालती हैं, एक बार में एक payload पार्टीशन (कम मेमोरी), EROFS, ext4, sparse और boot/init_boot इमेज को संभालते हुए। `requirements.sh` निर्भरताएँ स्थापित करता है; `download_latest_ota_build.sh` एक इमेज प्राप्त करता है; `extract_images.sh` `.prop` बनाता है। `gen_index.py` `index.json` को फिर से बनाता है। पाइपलाइन `.github/workflows/build.yml` में स्वचालित रूप से चलती है।
+स्क्रिप्ट Google की आधिकारिक इमेज से एक `.prop` निकालती हैं, एक बार में एक payload पार्टीशन (कम मेमोरी), EROFS, ext4, sparse और boot/init_boot इमेज को संभालते हुए। `requirements.sh` निर्भरताएँ स्थापित करता है। `download_latest_ota_build.sh` एक इमेज प्राप्त करता है। `extract_images.sh` `.prop` बनाता है। `gen_index.py` `index.json` को फिर से बनाता है। पाइपलाइन `.github/workflows/build.yml` में स्वचालित रूप से चलती है।
 
 ## दस्तावेज़ीकरण
 

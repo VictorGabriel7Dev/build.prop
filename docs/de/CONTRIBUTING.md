@@ -41,7 +41,7 @@ Die `.prop`-Dateien und `index.json` werden aus Googles offiziellen Factory- und
 
 ## Regeln
 
-- **Bearbeite `.prop`-Dateien oder `index.json` nicht von Hand.** Sie werden neu generiert; eine manuelle Änderung wird bei der nächsten Welle überschrieben. Behebe stattdessen den Extraktor.
+- **Bearbeite `.prop`-Dateien oder `index.json` nicht von Hand.** Sie werden neu generiert. Eine manuelle Änderung wird bei der nächsten Welle überschrieben. Behebe stattdessen den Extraktor.
 - **Englisch** für Code, Kommentare und Commit-Nachrichten.
 - Halte die Extraktion **speicherarm und deterministisch** (eine Partition nach der anderen), so wie die Skripte bereits funktionieren.
 - Führe `./requirements.sh` und dann die Extraktion lokal aus, um eine Änderung an der Toolchain zu verifizieren, bevor du einen PR öffnest.

@@ -41,7 +41,7 @@ De `.prop`-bestanden en `index.json` worden **gegenereerd** uit Googles officië
 
 ## Regels
 
-- **Bewerk `.prop`-bestanden of `index.json` niet met de hand.** Ze worden opnieuw gegenereerd; een handmatige bewerking wordt bij de volgende golf overschreven. Fix in plaats daarvan de extractor.
+- **Bewerk `.prop`-bestanden of `index.json` niet met de hand.** Ze worden opnieuw gegenereerd. Een handmatige bewerking wordt bij de volgende golf overschreven. Fix in plaats daarvan de extractor.
 - **Engels** voor code, commentaren en commit-berichten.
 - Houd de extractie **laag in geheugengebruik en deterministisch** (één partitie per keer), zoals de scripts al werken.
 - Draai `./requirements.sh` en vervolgens de extractie lokaal om een toolchain-wijziging te verifiëren voordat je een PR opent.

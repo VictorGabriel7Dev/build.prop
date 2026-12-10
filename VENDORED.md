@@ -23,7 +23,7 @@
 
 # Vendored tools
 
-The extractor runs on stock runners and on any clone; these helper tools are bundled so no
+The extractor runs on stock runners and on any clone. These helper tools are bundled so no
 out-of-band host is needed. Each is third-party and kept verbatim.
 
 | File | Origin | License | sha256 |

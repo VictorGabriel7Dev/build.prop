@@ -63,7 +63,7 @@ build.prop/
 
 ## سلسلة الأدوات
 
-تستخرج السكربتات ملف `.prop` من صور Google الرسمية، قسم payload واحداً في كل مرة (ذاكرة منخفضة)، وتتعامل مع صور EROFS وext4 وsparse وboot/init_boot. يثبِّت `requirements.sh` التبعيات؛ ويجلب `download_latest_ota_build.sh` صورة؛ وينتج `extract_images.sh` ملف `.prop`. ويُعيد `gen_index.py` بناء `index.json`. يعمل خط الأنابيب تلقائياً في `.github/workflows/build.yml`.
+تستخرج السكربتات ملف `.prop` من صور Google الرسمية، قسم payload واحداً في كل مرة (ذاكرة منخفضة)، وتتعامل مع صور EROFS وext4 وsparse وboot/init_boot. يثبِّت `requirements.sh` التبعيات. ويجلب `download_latest_ota_build.sh` صورة. وينتج `extract_images.sh` ملف `.prop`. ويُعيد `gen_index.py` بناء `index.json`. يعمل خط الأنابيب تلقائياً في `.github/workflows/build.yml`.
 
 ## التوثيق
 

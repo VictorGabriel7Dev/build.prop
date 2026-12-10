@@ -63,7 +63,7 @@ Hingga 4 build terakhir per channel disimpan. Lihat [DATA-FORMAT](DATA-FORMAT.md
 
 ## Toolchain
 
-Skrip mengekstrak sebuah `.prop` dari image resmi Google, satu partisi payload pada satu waktu (memori rendah), menangani image EROFS, ext4, sparse dan boot/init_boot. `requirements.sh` memasang dependensi; `download_latest_ota_build.sh` mengambil sebuah image; `extract_images.sh` menghasilkan `.prop`. `gen_index.py` membangun ulang `index.json`. Pipeline berjalan otomatis di `.github/workflows/build.yml`.
+Skrip mengekstrak sebuah `.prop` dari image resmi Google, satu partisi payload pada satu waktu (memori rendah), menangani image EROFS, ext4, sparse dan boot/init_boot. `requirements.sh` memasang dependensi. `download_latest_ota_build.sh` mengambil sebuah image. `extract_images.sh` menghasilkan `.prop`. `gen_index.py` membangun ulang `index.json`. Pipeline berjalan otomatis di `.github/workflows/build.yml`.
 
 ## Dokumentasi
 

@@ -41,7 +41,7 @@ File `.prop` dan `index.json` **dihasilkan** dari image factory dan OTA resmi Go
 
 ## Aturan
 
-- **Jangan menyunting file `.prop` atau `index.json` secara manual.** Keduanya diregenerasi; suntingan manual ditimpa pada gelombang berikutnya. Perbaiki ekstraktornya.
+- **Jangan menyunting file `.prop` atau `index.json` secara manual.** Keduanya diregenerasi. Suntingan manual ditimpa pada gelombang berikutnya. Perbaiki ekstraktornya.
 - **Bahasa Inggris** untuk kode, komentar dan pesan commit.
 - Jaga agar ekstraksi tetap **hemat memori dan deterministik** (satu partisi pada satu waktu), sebagaimana skrip sudah bekerja.
 - Jalankan `./requirements.sh` lalu ekstraksi secara lokal untuk memverifikasi perubahan toolchain sebelum membuka PR.

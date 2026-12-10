@@ -41,7 +41,7 @@ The `.prop` files and `index.json` are **generated** from Google's official fact
 
 ## Rules
 
-- **Do not hand-edit `.prop` files or `index.json`.** They are regenerated; a manual edit is overwritten on the next wave. Fix the extractor instead.
+- **Do not hand-edit `.prop` files or `index.json`.** They are regenerated. A manual edit is overwritten on the next wave. Fix the extractor instead.
 - **English** for code, comments and commit messages.
 - Keep the extraction **low-memory and deterministic** (one partition at a time), the way the scripts already work.
 - Run `./requirements.sh` then the extraction locally to verify a toolchain change before opening a PR.

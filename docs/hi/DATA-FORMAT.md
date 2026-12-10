@@ -35,7 +35,7 @@
 
 - `key=value`, प्रति पंक्ति एक प्रॉपर्टी।
 - `#` से शुरू होने वाली पंक्तियाँ टिप्पणियाँ हैं (केवल हेडर बैनर)।
-- प्रॉपर्टीज़ **हर पार्टीशन से विलय की जाती हैं**: system, system_ext, product, vendor, odm और `_dlkm` इमेज। एक असली डिवाइस `build.prop` को इन सबसे संयोजित करता है; कॉर्पस उस संयोजित दृश्य को पुनरुत्पादित करता है।
+- प्रॉपर्टीज़ **हर पार्टीशन से विलय की जाती हैं**: system, system_ext, product, vendor, odm और `_dlkm` इमेज। एक असली डिवाइस `build.prop` को इन सबसे संयोजित करता है। कॉर्पस उस संयोजित दृश्य को पुनरुत्पादित करता है।
 - verified-boot hash को **`ro.boot.vbmeta.digest`** के रूप में शामिल किया गया है (डिवाइस के `vbmeta` का लोअरकेस hex SHA-256), प्रॉपर्टीज़ के साथ।
 - गिनती आमतौर पर प्रति build ~300-390 प्रॉपर्टीज़ होती है।
 
@@ -43,7 +43,7 @@ Channel को फ़ाइल नाम में एन्कोड किय�
 
 ## `index.json`
 
-रिपॉज़िटरी रूट पर एक मशीन-पठनीय मेनिफ़ेस्ट। शीर्ष-स्तरीय `devices` codenames की क्रमबद्ध सूची है; प्रत्येक codename channel को नवीनतम build के मेटाडेटा से मैप करता है:
+रिपॉज़िटरी रूट पर एक मशीन-पठनीय मेनिफ़ेस्ट। शीर्ष-स्तरीय `devices` codenames की क्रमबद्ध सूची है। प्रत्येक codename channel को नवीनतम build के मेटाडेटा से मैप करता है:
 
 | फ़ील्ड | अर्थ |
 |---|---|
@@ -57,7 +57,7 @@ Channel को फ़ाइल नाम में एन्कोड किय�
 | `vbmeta_digest` | इस build के लिए `ro.boot.vbmeta.digest`। |
 | `file` | `.prop` का रिपॉज़िटरी-सापेक्ष पथ। फ़ाइल का पता लगाने के लिए इसका उपयोग करें। |
 
-मौजूदा फ़ील्ड नाम स्थिर हैं; नए फ़ील्ड जोड़े जा सकते हैं, किसी का नाम नहीं बदला जाता।
+मौजूदा फ़ील्ड नाम स्थिर हैं। नए फ़ील्ड जोड़े जा सकते हैं, किसी का नाम नहीं बदला जाता।
 
 ## Releases
 
@@ -65,7 +65,7 @@ Channel को फ़ाइल नाम में एन्कोड किय�
 
 ## सत्य का स्रोत
 
-सब कुछ Google की आधिकारिक factory और OTA इमेज से निकाला जाता है ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota))। कुछ भी हाथ से नहीं लिखा जाता; यह कैसे व्यवस्थित है इसके लिए [FILE-STRUCTURE](FILE-STRUCTURE.md) और उपभोग अनुबंध के लिए [AI-AGENTS](AI-AGENTS.md) देखें।
+सब कुछ Google की आधिकारिक factory और OTA इमेज से निकाला जाता है ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota))। कुछ भी हाथ से नहीं लिखा जाता। यह कैसे व्यवस्थित है इसके लिए [FILE-STRUCTURE](FILE-STRUCTURE.md) और उपभोग अनुबंध के लिए [AI-AGENTS](AI-AGENTS.md) देखें।
 
 <!-- doc-footer -->
 

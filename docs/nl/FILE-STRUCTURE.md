@@ -63,7 +63,7 @@ Tot de laatste 4 builds per kanaal worden bewaard. Zie [DATA-FORMAT](DATA-FORMAT
 
 ## De toolchain
 
-De scripts extraheren een `.prop` uit Googles officiële images, één payload-partitie per keer (laag geheugengebruik), waarbij EROFS-, ext4-, sparse- en boot/init_boot-images worden verwerkt. `requirements.sh` installeert de afhankelijkheden; `download_latest_ota_build.sh` haalt een image op; `extract_images.sh` produceert de `.prop`. `gen_index.py` bouwt `index.json` opnieuw op. De pijplijn draait automatisch in `.github/workflows/build.yml`.
+De scripts extraheren een `.prop` uit Googles officiële images, één payload-partitie per keer (laag geheugengebruik), waarbij EROFS-, ext4-, sparse- en boot/init_boot-images worden verwerkt. `requirements.sh` installeert de afhankelijkheden. `download_latest_ota_build.sh` haalt een image op. `extract_images.sh` produceert de `.prop`. `gen_index.py` bouwt `index.json` opnieuw op. De pijplijn draait automatisch in `.github/workflows/build.yml`.
 
 ## Documentatie
 

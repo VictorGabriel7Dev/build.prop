@@ -58,7 +58,7 @@ Objek JSON yang dikunci menurut codename perangkat. Setiap perangkat memetakan c
 }
 ```
 
-Nama field stabil; field baru mungkin ditambahkan seiring waktu tetapi yang sudah ada tidak diganti namanya. Selalu gunakan field `file` sebagai kunci untuk menemukan `.prop`, jangan menyusun ulang path secara manual.
+Nama field stabil. Field baru mungkin ditambahkan seiring waktu tetapi yang sudah ada tidak diganti namanya. Selalu gunakan field `file` sebagai kunci untuk menemukan `.prop`, jangan menyusun ulang path secara manual.
 
 ## Bentuk `.prop`
 
@@ -69,13 +69,13 @@ Setiap `.prop` adalah kumpulan properti **lengkap** untuk build tersebut, digabu
 1. Ambil `index.json` (raw dari repo, atau dari aset rilis terbaru).
 2. Pilih perangkat dan channel yang Anda butuhkan, baca `file`-nya.
 3. Ambil `.prop` tersebut (raw dari repo, atau aset rilis yang sesuai).
-4. Parse baris `key=value`; abaikan baris komentar.
+4. Parse baris `key=value`, abaikan baris komentar.
 
-Gunakan aset rilis untuk snapshot yang tersemat pada satu titik waktu; gunakan `raw` repo untuk yang selalu terbaru.
+Gunakan aset rilis untuk snapshot yang tersemat pada satu titik waktu. Gunakan `raw` repo untuk yang selalu terbaru.
 
 ## Berkontribusi sebagai agen
 
-Kontributor agen dan otomatisasi diterima, dengan standar tinjauan yang sama seperti manusia. Jangan menyunting `.prop` atau `index.json` secara manual (keduanya diregenerasi); ajukan perubahan toolchain sebagai gantinya. Lihat [CONTRIBUTING](../CONTRIBUTING.md).
+Kontributor agen dan otomatisasi diterima, dengan standar tinjauan yang sama seperti manusia. Jangan menyunting `.prop` atau `index.json` secara manual (keduanya diregenerasi). Ajukan perubahan toolchain sebagai gantinya. Lihat [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

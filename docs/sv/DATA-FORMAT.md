@@ -35,7 +35,7 @@ Varje `<codename>/<codename>[_<channel>]_<incremental>.prop` är den **fullstän
 
 - `key=value`, en egenskap per rad.
 - Rader som börjar med `#` är kommentarer (endast rubrikbannern).
-- Egenskaper är **sammanslagna över varje partition**: system, system_ext, product, vendor, odm och `_dlkm`-avbilderna. En riktig enhet sätter samman `build.prop` från alla dessa; korpusen återskapar den sammansatta vyn.
+- Egenskaper är **sammanslagna över varje partition**: system, system_ext, product, vendor, odm och `_dlkm`-avbilderna. En riktig enhet sätter samman `build.prop` från alla dessa. Korpusen återskapar den sammansatta vyn.
 - Verified-boot-hashen inkluderas som **`ro.boot.vbmeta.digest`** (gemen hex-SHA-256 av enhetens `vbmeta`), tillsammans med egenskaperna.
 - Antalet är vanligtvis ~300-390 egenskaper per bygge.
 
@@ -43,7 +43,7 @@ Kanalen är kodad i filnamnet: ingen infix = stable, `_beta_` = beta, `_canary_`
 
 ## `index.json`
 
-Ett maskinläsbart manifest i förvarets rot. `devices` på översta nivån är den sorterade listan över kodnamn; varje kodnamn kopplar kanal till det senaste byggets metadata:
+Ett maskinläsbart manifest i förvarets rot. `devices` på översta nivån är den sorterade listan över kodnamn. Varje kodnamn kopplar kanal till det senaste byggets metadata:
 
 | Fält | Betydelse |
 |---|---|
@@ -57,7 +57,7 @@ Ett maskinläsbart manifest i förvarets rot. `devices` på översta nivån är 
 | `vbmeta_digest` | `ro.boot.vbmeta.digest` för det här bygget. |
 | `file` | Förvarsrelativ sökväg till `.prop`. Använd denna för att lokalisera filen. |
 
-Befintliga fältnamn är stabila; nya fält kan läggas till, inga byter namn.
+Befintliga fältnamn är stabila. Nya fält kan läggas till, inga byter namn.
 
 ## Releaser
 
@@ -65,7 +65,7 @@ Varje datavåg är en release taggad `build-YYYYMMDD`, med varje `.prop` bifogad
 
 ## Sanningskälla
 
-Allt extraheras från Googles officiella factory- och OTA-avbilder ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Inget är handskrivet; se [FILE-STRUCTURE](FILE-STRUCTURE.md) för hur det är upplagt och [AI-AGENTS](AI-AGENTS.md) för konsumtionskontraktet.
+Allt extraheras från Googles officiella factory- och OTA-avbilder ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Inget är handskrivet. Se [FILE-STRUCTURE](FILE-STRUCTURE.md) för hur det är upplagt och [AI-AGENTS](AI-AGENTS.md) för konsumtionskontraktet.
 
 <!-- doc-footer -->
 

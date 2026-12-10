@@ -41,7 +41,7 @@ Soubory `.prop` a `index.json` jsou **generovány** z oficiálních továrních 
 
 ## Pravidla
 
-- **Neupravujte soubory `.prop` ani `index.json` ručně.** Jsou generovány; ruční úprava je při další vlně přepsána. Opravte místo toho extraktor.
+- **Neupravujte soubory `.prop` ani `index.json` ručně.** Jsou generovány. Ruční úprava je při další vlně přepsána. Opravte místo toho extraktor.
 - **Angličtina** pro kód, komentáře a commit zprávy.
 - Udržujte extrakci **nízkopaměťovou a deterministickou** (jeden oddíl po druhém), tak jak skripty již fungují.
 - Před otevřením PR spusťte lokálně `./requirements.sh` a poté extrakci, abyste ověřili změnu v sadě nástrojů.

@@ -41,7 +41,7 @@ Tack för ditt intresse för **Pixel Prop Builder**. Det här förvaret är ett 
 
 ## Regler
 
-- **Handredigera inte `.prop`-filer eller `index.json`.** De regenereras; en manuell ändring skrivs över vid nästa våg. Rätta extraktorn i stället.
+- **Handredigera inte `.prop`-filer eller `index.json`.** De regenereras. En manuell ändring skrivs över vid nästa våg. Rätta extraktorn i stället.
 - **Engelska** för kod, kommentarer och commit-meddelanden.
 - Håll extraktionen **lågminnes och deterministisk** (en partition i taget), så som skripten redan fungerar.
 - Kör `./requirements.sh` och sedan extraktionen lokalt för att verifiera en ändring i verktygskedjan innan du öppnar en PR.

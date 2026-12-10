@@ -49,7 +49,7 @@ Každý `.prop` je kompletní, uspořádaná sada vlastností pro přesně dané
 ## Co je uvnitř
 
 - **Každé současné zařízení Pixel** (Pixel 6 a novější).
-- **Tři kanály na zařízení**, stable, beta a canary, nejnovější sestavení každého z nich (podle toho, co Google skutečně publikuje; některá zcela nová zařízení mají zatím jen jedno nebo dvě sestavení na canary).
+- **Tři kanály na zařízení**, stable, beta a canary, nejnovější sestavení každého z nich (podle toho, co Google skutečně publikuje. Některá zcela nová zařízení mají zatím jen jedno nebo dvě sestavení na canary).
 - **Kompletní `build.prop`** na každé sestavení (~300-390 vlastností), sloučený ze všech oddílů.
 - **`vbmeta.digest`** (hash verified boot) uložený spolu s vlastnostmi.
 

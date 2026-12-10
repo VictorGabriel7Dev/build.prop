@@ -58,7 +58,7 @@ Een JSON-object met de apparaat-codename als sleutel. Elk apparaat koppelt het k
 }
 ```
 
-Veldnamen zijn stabiel; na verloop van tijd kunnen er nieuwe velden worden toegevoegd, maar bestaande worden niet hernoemd. Gebruik altijd het `file`-veld als sleutel om de `.prop` te vinden, bouw het pad niet met de hand na.
+Veldnamen zijn stabiel. Na verloop van tijd kunnen er nieuwe velden worden toegevoegd, maar bestaande worden niet hernoemd. Gebruik altijd het `file`-veld als sleutel om de `.prop` te vinden, bouw het pad niet met de hand na.
 
 ## Vorm van `.prop`
 
@@ -69,13 +69,13 @@ Elke `.prop` is de **volledige** set eigenschappen voor die build, samengevoegd 
 1. Haal `index.json` op (raw uit de repo, of uit het nieuwste release-asset).
 2. Kies het apparaat en kanaal dat je nodig hebt, lees zijn `file`.
 3. Haal die `.prop` op (raw uit de repo, of het bijbehorende release-asset).
-4. Parseer `key=value`-regels; negeer commentaarregels.
+4. Parseer `key=value`-regels, negeer commentaarregels.
 
-Geef de voorkeur aan de release-assets voor een vastgezette momentopname; geef de voorkeur aan de repo-`raw` voor altijd-nieuwste.
+Geef de voorkeur aan de release-assets voor een vastgezette momentopname. Geef de voorkeur aan de repo-`raw` voor altijd-nieuwste.
 
 ## Bijdragen als agent
 
-Bijdragers die agents of automatisering zijn, zijn welkom en worden aan dezelfde reviewlat gehouden als mensen. Bewerk `.prop` of `index.json` niet met de hand (ze worden opnieuw gegenereerd); stel in plaats daarvan wijzigingen aan de toolchain voor. Zie [CONTRIBUTING](../CONTRIBUTING.md).
+Bijdragers die agents of automatisering zijn, zijn welkom en worden aan dezelfde reviewlat gehouden als mensen. Bewerk `.prop` of `index.json` niet met de hand (ze worden opnieuw gegenereerd). Stel in plaats daarvan wijzigingen aan de toolchain voor. Zie [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

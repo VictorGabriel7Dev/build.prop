@@ -35,7 +35,7 @@ Jede `<codename>/<codename>[_<channel>]_<incremental>.prop` ist die **vollständ
 
 - `key=value`, eine Eigenschaft pro Zeile.
 - Zeilen, die mit `#` beginnen, sind Kommentare (nur das Header-Banner).
-- Eigenschaften werden **über alle Partitionen zusammengeführt**: system, system_ext, product, vendor, odm und die `_dlkm`-Images. Ein echtes Gerät setzt `build.prop` aus all diesen zusammen; der Korpus reproduziert diese zusammengesetzte Sicht.
+- Eigenschaften werden **über alle Partitionen zusammengeführt**: system, system_ext, product, vendor, odm und die `_dlkm`-Images. Ein echtes Gerät setzt `build.prop` aus all diesen zusammen. Der Korpus reproduziert diese zusammengesetzte Sicht.
 - Der Verified-Boot-Hash ist als **`ro.boot.vbmeta.digest`** enthalten (Kleinbuchstaben-Hex-SHA-256 des `vbmeta` des Geräts), neben den Eigenschaften.
 - Die Anzahl liegt typischerweise bei ~300-390 Eigenschaften pro Build.
 
@@ -43,7 +43,7 @@ Der Kanal wird im Dateinamen kodiert: kein Infix = stable, `_beta_` = beta, `_ca
 
 ## `index.json`
 
-Ein maschinenlesbares Manifest im Repository-Stammverzeichnis. Das oberste `devices` ist die sortierte Liste der Codenamen; jeder Codename ordnet den Kanal den Metadaten des neuesten Builds zu:
+Ein maschinenlesbares Manifest im Repository-Stammverzeichnis. Das oberste `devices` ist die sortierte Liste der Codenamen. Jeder Codename ordnet den Kanal den Metadaten des neuesten Builds zu:
 
 | Feld | Bedeutung |
 |---|---|
@@ -57,7 +57,7 @@ Ein maschinenlesbares Manifest im Repository-Stammverzeichnis. Das oberste `devi
 | `vbmeta_digest` | Der `ro.boot.vbmeta.digest` für diesen Build. |
 | `file` | Repo-relativer Pfad zur `.prop`. Verwende diesen, um die Datei zu lokalisieren. |
 
-Bestehende Feldnamen sind stabil; neue Felder können hinzukommen, keines wird umbenannt.
+Bestehende Feldnamen sind stabil. Neue Felder können hinzukommen, keines wird umbenannt.
 
 ## Releases
 
@@ -65,7 +65,7 @@ Jede Datenwelle ist ein Release, getaggt mit `build-YYYYMMDD`, mit jeder `.prop`
 
 ## Quelle der Wahrheit
 
-Alles wird aus Googles offiziellen Factory- und OTA-Images extrahiert ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Nichts ist von Hand geschrieben; siehe [FILE-STRUCTURE](FILE-STRUCTURE.md) für den Aufbau und [AI-AGENTS](AI-AGENTS.md) für den Konsum-Vertrag.
+Alles wird aus Googles offiziellen Factory- und OTA-Images extrahiert ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Nichts ist von Hand geschrieben. Siehe [FILE-STRUCTURE](FILE-STRUCTURE.md) für den Aufbau und [AI-AGENTS](AI-AGENTS.md) für den Konsum-Vertrag.
 
 <!-- doc-footer -->
 

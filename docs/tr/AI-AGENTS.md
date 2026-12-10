@@ -31,7 +31,7 @@ Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve
 
 ## Ne elde edersiniz
 
-- Depo kökünde **`index.json`**: her cihazı kanallarına ve her birinin en son derlemesine eşleyen, anahtar parmak izi alanlarıyla makine tarafından okunabilir bir manifesto. Bu, giriş noktasıdır; önce bunu okuyun.
+- Depo kökünde **`index.json`**: her cihazı kanallarına ve her birinin en son derlemesine eşleyen, anahtar parmak izi alanlarıyla makine tarafından okunabilir bir manifesto. Bu, giriş noktasıdır. Önce bunu okuyun.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: tam olarak bir cihaz ve derleme için tam, birleştirilmiş `build.prop`. Düz `key=value` satırları, özellik başına bir satır.
 - `build-YYYYMMDD` etiketli **tarihli sürümler**: her `.prop` ayrı ayrı eklenmiş, artı `index.json`. Her dalgadan haberdar olmak için sürümleri izleyin.
 
@@ -58,7 +58,7 @@ Cihaz kod adına göre anahtarlanmış bir JSON nesnesi. Her cihaz, kanalı (`st
 }
 ```
 
-Alan adları kararlıdır; zaman içinde yeni alanlar eklenebilir, ancak mevcut olanlar yeniden adlandırılmaz. `.prop` dosyasını bulmak için her zaman `file` alanına göre anahtarlayın, yolu elle yeniden oluşturmayın.
+Alan adları kararlıdır. Zaman içinde yeni alanlar eklenebilir, ancak mevcut olanlar yeniden adlandırılmaz. `.prop` dosyasını bulmak için her zaman `file` alanına göre anahtarlayın, yolu elle yeniden oluşturmayın.
 
 ## `.prop` yapısı
 
@@ -69,13 +69,13 @@ Her `.prop`, o derleme için **her bölümden** (system, system_ext, product, ve
 1. `index.json` dosyasını getirin (depodan raw olarak veya en son sürüm varlığından).
 2. İhtiyaç duyduğunuz cihaz ve kanalı seçin, `file` değerini okuyun.
 3. O `.prop` dosyasını getirin (depodan raw olarak veya eşleşen sürüm varlığından).
-4. `key=value` satırlarını ayrıştırın; yorum satırlarını yok sayın.
+4. `key=value` satırlarını ayrıştırın, yorum satırlarını yok sayın.
 
-Sabitlenmiş, belirli bir zamandaki anlık görüntü için sürüm varlıklarını tercih edin; her zaman en güncel için depo `raw` yolunu tercih edin.
+Sabitlenmiş, belirli bir zamandaki anlık görüntü için sürüm varlıklarını tercih edin. Her zaman en güncel için depo `raw` yolunu tercih edin.
 
 ## Ajan olarak katkıda bulunmak
 
-Ajan ve otomasyon katkıcıları, insanlarla aynı inceleme ölçütüne tabi tutularak memnuniyetle karşılanır. `.prop` veya `index.json` dosyalarını elle düzenlemeyin (bunlar yeniden oluşturulur); bunun yerine araç zinciri değişiklikleri önerin. Bkz. [CONTRIBUTING](../CONTRIBUTING.md).
+Ajan ve otomasyon katkıcıları, insanlarla aynı inceleme ölçütüne tabi tutularak memnuniyetle karşılanır. `.prop` veya `index.json` dosyalarını elle düzenlemeyin (bunlar yeniden oluşturulur). Bunun yerine araç zinciri değişiklikleri önerin. Bkz. [CONTRIBUTING](../CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

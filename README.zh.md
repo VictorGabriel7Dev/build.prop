@@ -49,7 +49,7 @@
 ## 内容概览
 
 - **每台近期 Pixel 设备**（Pixel 6 及更新机型）。
-- **每台设备三个渠道** - stable、beta 和 canary，各自的最新构建（取决于 Google 实际发布的内容；部分全新设备在 canary 上仍然只有一两个构建）。
+- **每台设备三个渠道** - stable、beta 和 canary，各自的最新构建（取决于 Google 实际发布的内容。部分全新设备在 canary 上仍然只有一两个构建）。
 - **完整的 `build.prop`**，每个构建约 300-390 个属性，从所有分区合并而来。
 - **`vbmeta.digest`**（verified boot 哈希）与属性一同存储。
 

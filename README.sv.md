@@ -49,7 +49,7 @@ Varje `.prop` är den fullständiga, organiserade uppsättningen egenskaper för
 ## Vad som finns inuti
 
 - **Varje modern Pixel-enhet** (Pixel 6 och nyare).
-- **Tre kanaler per enhet** - stable, beta och canary, de senaste byggena av var och en (beroende på vad Google faktiskt publicerar; vissa helt nya enheter har hittills bara ett bygge eller två på canary).
+- **Tre kanaler per enhet** - stable, beta och canary, de senaste byggena av var och en (beroende på vad Google faktiskt publicerar. Vissa helt nya enheter har hittills bara ett bygge eller två på canary).
 - **Fullständig `build.prop`** per bygge (~300-390 egenskaper), sammanslagen från alla partitioner.
 - **`vbmeta.digest`** (verified boot-hashen) lagrad tillsammans med egenskaperna.
 

@@ -41,7 +41,7 @@ Các tệp `.prop` và `index.json` được **tạo ra** từ các ảnh factor
 
 ## Quy tắc
 
-- **Đừng sửa các tệp `.prop` hay `index.json` bằng tay.** Chúng được tạo lại; một sửa đổi thủ công sẽ bị ghi đè ở đợt tiếp theo. Hãy sửa trình trích xuất thay vào đó.
+- **Đừng sửa các tệp `.prop` hay `index.json` bằng tay.** Chúng được tạo lại. Một sửa đổi thủ công sẽ bị ghi đè ở đợt tiếp theo. Hãy sửa trình trích xuất thay vào đó.
 - **Tiếng Anh** cho mã, chú thích và thông điệp commit.
 - Giữ việc trích xuất **ít bộ nhớ và tất định** (mỗi lần một phân vùng), theo cách các script đã hoạt động.
 - Chạy `./requirements.sh` rồi chạy trích xuất cục bộ để xác minh một thay đổi chuỗi công cụ trước khi mở PR.

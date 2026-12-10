@@ -23,7 +23,7 @@
 
 # Changelog
 
-All notable changes to this project are documented here. Dated data releases are tagged `build-YYYYMMDD` and are cut automatically as Google publishes new builds; this file tracks changes to the project itself (tooling, structure, documentation), not every data wave.
+All notable changes to this project are documented here. Dated data releases are tagged `build-YYYYMMDD` and are cut automatically as Google publishes new builds. This file tracks changes to the project itself (tooling, structure, documentation), not every data wave.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
@@ -40,7 +40,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## Earlier
 
-The corpus has been maintained and auto-updated since 2026. Each data wave is a dated release (`build-YYYYMMDD`) with every `.prop` attached individually plus `index.json`; see the [releases](https://github.com/VictorGabriel7Dev/build.prop/releases) for the full history of data updates.
+The corpus has been maintained and auto-updated since 2026. Each data wave is a dated release (`build-YYYYMMDD`) with every `.prop` attached individually plus `index.json`. See the [releases](https://github.com/VictorGabriel7Dev/build.prop/releases) for the full history of data updates.
 
 <!-- doc-footer -->
 

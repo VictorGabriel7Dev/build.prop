@@ -49,7 +49,7 @@ Mỗi `.prop` là tập hợp đầy đủ và được sắp xếp các thuộc
 ## Bên trong có gì
 
 - **Mọi thiết bị Pixel gần đây** (Pixel 6 trở lên).
-- **Ba kênh cho mỗi thiết bị** - stable, beta và canary, các bản build mới nhất của mỗi kênh (tùy theo những gì Google thực sự phát hành; một số thiết bị hoàn toàn mới vẫn chỉ có một hoặc hai bản build trên canary).
+- **Ba kênh cho mỗi thiết bị** - stable, beta và canary, các bản build mới nhất của mỗi kênh (tùy theo những gì Google thực sự phát hành. Một số thiết bị hoàn toàn mới vẫn chỉ có một hoặc hai bản build trên canary).
 - **`build.prop` đầy đủ** cho mỗi bản build (~300-390 thuộc tính), được gộp từ tất cả phân vùng.
 - **`vbmeta.digest`** (hash verified boot) được lưu cùng với các thuộc tính.
 

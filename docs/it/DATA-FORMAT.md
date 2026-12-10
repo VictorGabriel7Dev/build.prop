@@ -35,7 +35,7 @@ Ogni `<codename>/<codename>[_<channel>]_<incremental>.prop` è il `build.prop` *
 
 - `key=value`, una proprietà per riga.
 - Le righe che iniziano con `#` sono commenti (solo il banner di intestazione).
-- Le proprietà sono **unite da tutte le partizioni**: system, system_ext, product, vendor, odm e le immagini `_dlkm`. Un dispositivo reale compone `build.prop` a partire da tutte queste; il corpus riproduce quella vista composta.
+- Le proprietà sono **unite da tutte le partizioni**: system, system_ext, product, vendor, odm e le immagini `_dlkm`. Un dispositivo reale compone `build.prop` a partire da tutte queste. Il corpus riproduce quella vista composta.
 - L'hash del verified boot è incluso come **`ro.boot.vbmeta.digest`** (SHA-256 esadecimale minuscolo del `vbmeta` del dispositivo), accanto alle proprietà.
 - Il conteggio è tipicamente di ~300-390 proprietà per build.
 
@@ -43,7 +43,7 @@ Il canale è codificato nel nome del file: nessun infisso = stable, `_beta_` = b
 
 ## `index.json`
 
-Un manifest leggibile dalla macchina nella radice del repository. Il `devices` di primo livello è l'elenco ordinato dei codename; ogni codename mappa il canale ai metadati del build più recente:
+Un manifest leggibile dalla macchina nella radice del repository. Il `devices` di primo livello è l'elenco ordinato dei codename. Ogni codename mappa il canale ai metadati del build più recente:
 
 | Campo | Significato |
 |---|---|
@@ -57,7 +57,7 @@ Un manifest leggibile dalla macchina nella radice del repository. Il `devices` d
 | `vbmeta_digest` | Il `ro.boot.vbmeta.digest` per questo build. |
 | `file` | Percorso relativo al repo del `.prop`. Usalo per individuare il file. |
 
-I nomi dei campi esistenti sono stabili; nuovi campi possono essere aggiunti, nessuno viene rinominato.
+I nomi dei campi esistenti sono stabili. Nuovi campi possono essere aggiunti, nessuno viene rinominato.
 
 ## Release
 
@@ -65,7 +65,7 @@ Ogni ondata di dati è una release con il tag `build-YYYYMMDD`, con ogni `.prop`
 
 ## Fonte di verità
 
-Tutto è estratto dalle immagini ufficiali di fabbrica e OTA di Google ([Google Android Images](https://developers.google.com/android/images), [pagine OTA Beta](https://developer.android.com/about/versions/17/download-ota)). Nulla è scritto a mano; vedi [FILE-STRUCTURE](FILE-STRUCTURE.md) per come è organizzato e [AI-AGENTS](AI-AGENTS.md) per il contratto di consumo.
+Tutto è estratto dalle immagini ufficiali di fabbrica e OTA di Google ([Google Android Images](https://developers.google.com/android/images), [pagine OTA Beta](https://developer.android.com/about/versions/17/download-ota)). Nulla è scritto a mano. Vedi [FILE-STRUCTURE](FILE-STRUCTURE.md) per come è organizzato e [AI-AGENTS](AI-AGENTS.md) per il contratto di consumo.
 
 <!-- doc-footer -->
 

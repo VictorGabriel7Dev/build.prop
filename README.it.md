@@ -49,7 +49,7 @@ Ogni `.prop` è l'insieme completo e organizzato delle proprietà per quel preci
 ## Cosa contiene
 
 - **Ogni dispositivo Pixel recente** (Pixel 6 e successivi).
-- **Tre canali per dispositivo** - stable, beta e canary, i build più recenti di ciascuno (soggetto a ciò che Google pubblica effettivamente; alcuni dispositivi appena usciti hanno ancora solo uno o due build su canary).
+- **Tre canali per dispositivo** - stable, beta e canary, i build più recenti di ciascuno (soggetto a ciò che Google pubblica effettivamente. Alcuni dispositivi appena usciti hanno ancora solo uno o due build su canary).
 - **`build.prop` completo** per build (~300-390 proprietà), unito da tutte le partizioni.
 - **`vbmeta.digest`** (l'hash del verified boot) conservato accanto alle proprietà.
 

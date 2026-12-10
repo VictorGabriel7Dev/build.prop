@@ -35,7 +35,7 @@ Elke `<codename>/<codename>[_<channel>]_<incremental>.prop` is de **volledige** 
 
 - `key=value`, één eigenschap per regel.
 - Regels die met `#` beginnen zijn commentaren (alleen de header-banner).
-- Eigenschappen zijn **samengevoegd over elke partitie**: system, system_ext, product, vendor, odm en de `_dlkm`-images. Een echt apparaat stelt zijn `build.prop` uit al deze samen; het corpus reproduceert die samengestelde weergave.
+- Eigenschappen zijn **samengevoegd over elke partitie**: system, system_ext, product, vendor, odm en de `_dlkm`-images. Een echt apparaat stelt zijn `build.prop` uit al deze samen. Het corpus reproduceert die samengestelde weergave.
 - De verified-boot-hash is opgenomen als **`ro.boot.vbmeta.digest`** (SHA-256 van de `vbmeta` van het apparaat in kleine-letter-hex), naast de eigenschappen.
 - Het aantal is doorgaans ~300-390 eigenschappen per build.
 
@@ -43,7 +43,7 @@ Het kanaal is in de bestandsnaam gecodeerd: geen infix = stable, `_beta_` = beta
 
 ## `index.json`
 
-Een machineleesbaar manifest in de root van de repository. Het `devices` op het hoogste niveau is de gesorteerde lijst met codenames; elke codename koppelt het kanaal aan de metadata van de nieuwste build:
+Een machineleesbaar manifest in de root van de repository. Het `devices` op het hoogste niveau is de gesorteerde lijst met codenames. Elke codename koppelt het kanaal aan de metadata van de nieuwste build:
 
 | Veld | Betekenis |
 |---|---|
@@ -57,7 +57,7 @@ Een machineleesbaar manifest in de root van de repository. Het `devices` op het 
 | `vbmeta_digest` | De `ro.boot.vbmeta.digest` voor deze build. |
 | `file` | Pad naar de `.prop` relatief aan de repo. Gebruik dit om het bestand te vinden. |
 
-Bestaande veldnamen zijn stabiel; er kunnen nieuwe velden worden toegevoegd, geen enkele wordt hernoemd.
+Bestaande veldnamen zijn stabiel. Er kunnen nieuwe velden worden toegevoegd, geen enkele wordt hernoemd.
 
 ## Releases
 
@@ -65,7 +65,7 @@ Elke datagolf is een release getagd `build-YYYYMMDD`, met elke `.prop` afzonderl
 
 ## Bron van waarheid
 
-Alles wordt geëxtraheerd uit Googles officiële factory- en OTA-images ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Niets is met de hand geschreven; zie [FILE-STRUCTURE](FILE-STRUCTURE.md) voor hoe het is opgebouwd en [AI-AGENTS](AI-AGENTS.md) voor het verbruikscontract.
+Alles wordt geëxtraheerd uit Googles officiële factory- en OTA-images ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Niets is met de hand geschreven. Zie [FILE-STRUCTURE](FILE-STRUCTURE.md) voor hoe het is opgebouwd en [AI-AGENTS](AI-AGENTS.md) voor het verbruikscontract.
 
 <!-- doc-footer -->
 

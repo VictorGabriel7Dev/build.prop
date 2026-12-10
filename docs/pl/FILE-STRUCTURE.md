@@ -63,7 +63,7 @@ Przechowywane jest do 4 ostatnich kompilacji na kanał. Zobacz [DATA-FORMAT](DAT
 
 ## Łańcuch narzędzi
 
-Skrypty wyodrębniają `.prop` z oficjalnych obrazów Google, po jednej partycji payload naraz (niskie zużycie pamięci), obsługując obrazy EROFS, ext4, sparse oraz boot/init_boot. `requirements.sh` instaluje zależności; `download_latest_ota_build.sh` pobiera obraz; `extract_images.sh` tworzy `.prop`. `gen_index.py` przebudowuje `index.json`. Potok działa automatycznie w `.github/workflows/build.yml`.
+Skrypty wyodrębniają `.prop` z oficjalnych obrazów Google, po jednej partycji payload naraz (niskie zużycie pamięci), obsługując obrazy EROFS, ext4, sparse oraz boot/init_boot. `requirements.sh` instaluje zależności. `download_latest_ota_build.sh` pobiera obraz. `extract_images.sh` tworzy `.prop`. `gen_index.py` przebudowuje `index.json`. Potok działa automatycznie w `.github/workflows/build.yml`.
 
 ## Dokumentacja
 

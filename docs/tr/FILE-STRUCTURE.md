@@ -63,7 +63,7 @@ Kanal başına son 4 derlemeye kadar saklanır. Bir `.prop` dosyasının ne içe
 
 ## Araç zinciri
 
-Betikler, Google'ın resmi imajlarından bir `.prop` dosyasını her seferinde bir payload bölümü olarak çıkarır (düşük bellek); EROFS, ext4, sparse ve boot/init_boot imajlarını işler. `requirements.sh` bağımlılıkları kurar; `download_latest_ota_build.sh` bir imaj getirir; `extract_images.sh` `.prop` dosyasını üretir. `gen_index.py`, `index.json` dosyasını yeniden oluşturur. Ardışık düzen `.github/workflows/build.yml` içinde otomatik olarak çalışır.
+Betikler, Google'ın resmi imajlarından bir `.prop` dosyasını her seferinde bir payload bölümü olarak çıkarır (düşük bellek). EROFS, ext4, sparse ve boot/init_boot imajlarını işler. `requirements.sh` bağımlılıkları kurar. `download_latest_ota_build.sh` bir imaj getirir. `extract_images.sh` `.prop` dosyasını üretir. `gen_index.py`, `index.json` dosyasını yeniden oluşturur. Ardışık düzen `.github/workflows/build.yml` içinde otomatik olarak çalışır.
 
 ## Belgeler
 

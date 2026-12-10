@@ -35,7 +35,7 @@ Cada `<codename>/<codename>[_<channel>]_<incremental>.prop` es el `build.prop` *
 
 - `key=value`, una propiedad por línea.
 - Las líneas que empiezan con `#` son comentarios (solo el banner de cabecera).
-- Las propiedades están **fusionadas desde todas las particiones**: system, system_ext, product, vendor, odm y las imágenes `_dlkm`. Un dispositivo real compone `build.prop` a partir de todas ellas; el corpus reproduce esa vista compuesta.
+- Las propiedades están **fusionadas desde todas las particiones**: system, system_ext, product, vendor, odm y las imágenes `_dlkm`. Un dispositivo real compone `build.prop` a partir de todas ellas. El corpus reproduce esa vista compuesta.
 - El hash de verified boot se incluye como **`ro.boot.vbmeta.digest`** (SHA-256 en hexadecimal minúsculo del `vbmeta` del dispositivo), junto a las propiedades.
 - El recuento suele ser de ~300-390 propiedades por build.
 
@@ -43,7 +43,7 @@ El canal se codifica en el nombre del archivo: sin infijo = stable, `_beta_` = b
 
 ## `index.json`
 
-Un manifiesto legible por máquina en la raíz del repositorio. El `devices` de nivel superior es la lista ordenada de codenames; cada codename mapea el canal a los metadatos del build más reciente:
+Un manifiesto legible por máquina en la raíz del repositorio. El `devices` de nivel superior es la lista ordenada de codenames. Cada codename mapea el canal a los metadatos del build más reciente:
 
 | Campo | Significado |
 |---|---|
@@ -57,7 +57,7 @@ Un manifiesto legible por máquina en la raíz del repositorio. El `devices` de 
 | `vbmeta_digest` | El `ro.boot.vbmeta.digest` de este build. |
 | `file` | Ruta relativa al repo del `.prop`. Úsala para localizar el archivo. |
 
-Los nombres de los campos existentes son estables; pueden añadirse nuevos campos, ninguno se renombra.
+Los nombres de los campos existentes son estables. Pueden añadirse nuevos campos, ninguno se renombra.
 
 ## Releases
 
@@ -65,7 +65,7 @@ Cada oleada de datos es una release etiquetada `build-YYYYMMDD`, con cada `.prop
 
 ## Fuente de verdad
 
-Todo se extrae de las imágenes oficiales de fábrica y OTA de Google ([Google Android Images](https://developers.google.com/android/images), [páginas de OTA Beta](https://developer.android.com/about/versions/17/download-ota)). Nada se escribe a mano; consulta [FILE-STRUCTURE](FILE-STRUCTURE.md) para ver cómo se dispone y [AI-AGENTS](AI-AGENTS.md) para el contrato de consumo.
+Todo se extrae de las imágenes oficiales de fábrica y OTA de Google ([Google Android Images](https://developers.google.com/android/images), [páginas de OTA Beta](https://developer.android.com/about/versions/17/download-ota)). Nada se escribe a mano. Consulta [FILE-STRUCTURE](FILE-STRUCTURE.md) para ver cómo se dispone y [AI-AGENTS](AI-AGENTS.md) para el contrato de consumo.
 
 <!-- doc-footer -->
 

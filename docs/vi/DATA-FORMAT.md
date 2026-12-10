@@ -35,7 +35,7 @@ Mỗi `<codename>/<codename>[_<channel>]_<incremental>.prop` là tệp `build.pr
 
 - `key=value`, mỗi dòng một thuộc tính.
 - Các dòng bắt đầu bằng `#` là chú thích (chỉ banner tiêu đề).
-- Các thuộc tính được **gộp từ mọi phân vùng**: system, system_ext, product, vendor, odm và các ảnh `_dlkm`. Một thiết bị thật tạo `build.prop` từ tất cả các phân vùng này; corpus tái hiện lại chế độ xem đã gộp đó.
+- Các thuộc tính được **gộp từ mọi phân vùng**: system, system_ext, product, vendor, odm và các ảnh `_dlkm`. Một thiết bị thật tạo `build.prop` từ tất cả các phân vùng này. Corpus tái hiện lại chế độ xem đã gộp đó.
 - Hash verified boot được bao gồm dưới dạng **`ro.boot.vbmeta.digest`** (SHA-256 dạng hex chữ thường của `vbmeta` của thiết bị), cùng với các thuộc tính.
 - Số lượng thường là ~300-390 thuộc tính cho mỗi bản build.
 
@@ -43,7 +43,7 @@ Kênh được mã hóa trong tên tệp: không có infix = stable, `_beta_` = 
 
 ## `index.json`
 
-Một manifest mà máy đọc được tại gốc kho. `devices` ở cấp cao nhất là danh sách codename đã được sắp xếp; mỗi codename ánh xạ kênh tới siêu dữ liệu của bản build mới nhất:
+Một manifest mà máy đọc được tại gốc kho. `devices` ở cấp cao nhất là danh sách codename đã được sắp xếp. Mỗi codename ánh xạ kênh tới siêu dữ liệu của bản build mới nhất:
 
 | Trường | Ý nghĩa |
 |---|---|
@@ -57,7 +57,7 @@ Một manifest mà máy đọc được tại gốc kho. `devices` ở cấp cao
 | `vbmeta_digest` | `ro.boot.vbmeta.digest` cho bản build này. |
 | `file` | Đường dẫn tương đối với kho tới `.prop`. Dùng nó để định vị tệp. |
 
-Tên các trường hiện có là ổn định; các trường mới có thể được thêm vào, không có trường nào bị đổi tên.
+Tên các trường hiện có là ổn định. Các trường mới có thể được thêm vào, không có trường nào bị đổi tên.
 
 ## Releases
 
@@ -65,7 +65,7 @@ Mỗi đợt dữ liệu là một release được gắn thẻ `build-YYYYMMDD`
 
 ## Nguồn của sự thật
 
-Mọi thứ được trích xuất từ các ảnh factory và OTA chính thức của Google ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Không có gì được viết bằng tay; xem [FILE-STRUCTURE](FILE-STRUCTURE.md) để biết cách nó được bố trí và [AI-AGENTS](AI-AGENTS.md) để biết hợp đồng tiêu thụ.
+Mọi thứ được trích xuất từ các ảnh factory và OTA chính thức của Google ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Không có gì được viết bằng tay. Xem [FILE-STRUCTURE](FILE-STRUCTURE.md) để biết cách nó được bố trí và [AI-AGENTS](AI-AGENTS.md) để biết hợp đồng tiêu thụ.
 
 <!-- doc-footer -->
 

@@ -49,7 +49,7 @@ Ne bulduğunuzu, nasıl yeniden üretileceğini ve etkisini ekleyin. Bir onay al
 ## Kapsam dışı
 
 - `.prop` verisinin kendi içeriği (bu, herkese açık Google verisidir).
-- Eksik veya güncelliğini yitirmiş cihazlar; bu normal bir issue'dur, güvenlik raporu değil.
+- Eksik veya güncelliğini yitirmiş cihazlar, bu normal bir issue'dur, güvenlik raporu değil.
 
 <!-- doc-footer -->
 

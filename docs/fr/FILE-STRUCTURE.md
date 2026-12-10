@@ -63,7 +63,7 @@ Jusqu'aux 4 derniers builds par canal sont conservés. Voir [DATA-FORMAT](DATA-F
 
 ## La chaîne d'outils
 
-Les scripts extraient un `.prop` des images officielles de Google, une partition de payload à la fois (faible consommation de mémoire), en gérant les images EROFS, ext4, sparse et boot/init_boot. `requirements.sh` installe les dépendances ; `download_latest_ota_build.sh` récupère une image ; `extract_images.sh` produit le `.prop`. `gen_index.py` reconstruit `index.json`. Le pipeline s'exécute automatiquement dans `.github/workflows/build.yml`.
+Les scripts extraient un `.prop` des images officielles de Google, une partition de payload à la fois (faible consommation de mémoire), en gérant les images EROFS, ext4, sparse et boot/init_boot. `requirements.sh` installe les dépendances. `download_latest_ota_build.sh` récupère une image. `extract_images.sh` produit le `.prop`. `gen_index.py` reconstruit `index.json`. Le pipeline s'exécute automatiquement dans `.github/workflows/build.yml`.
 
 ## Documentation
 
