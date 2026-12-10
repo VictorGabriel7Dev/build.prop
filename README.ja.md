@@ -90,7 +90,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 ## 関連情報
 
-- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - 小さな Go CLI から Telegram をオブジェクトストレージとして利用。
+- **[mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: 小さな Go CLI から Telegram をオブジェクトストアとして使えます。
 
 ## 連絡先
 

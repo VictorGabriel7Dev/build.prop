@@ -90,7 +90,7 @@ Bu proje, OTA'dan prop'a çıkarma ardışık düzenine öncülük eden **[@T3SL
 
 ## Ayrıca bakınız
 
-- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - Telegram'ı küçük bir Go CLI'sinden nesne deposu olarak kullanın.
+- **[mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: Telegram'ı küçük bir Go CLI üzerinden nesne deposu olarak kullanın.
 
 ## İletişim
 

@@ -90,7 +90,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 ## Смотрите также
 
-- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - используйте Telegram как объектное хранилище из крошечного CLI на Go.
+- **[mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: используйте Telegram как объектное хранилище из крошечного Go CLI.
 
 ## Контакты
 

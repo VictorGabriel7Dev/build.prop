@@ -90,7 +90,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 ## 另见
 
-- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store)：通过一个小巧的 Go CLI 把 Telegram 当作对象存储。
+- **[mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: 通过一个小巧的 Go CLI 把 Telegram 用作对象存储。
 
 ## 联系方式
 

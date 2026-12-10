@@ -90,7 +90,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 ## انظر أيضاً
 
-- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - استخدم Telegram كمخزن كائنات من خلال أداة CLI صغيرة بلغة Go.
+- **[mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: استخدم Telegram كمخزن كائنات من خلال أداة Go CLI صغيرة.
 
 ## جهات الاتصال
 

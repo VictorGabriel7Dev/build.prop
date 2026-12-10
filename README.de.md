@@ -90,7 +90,7 @@ Dieses Projekt ist ein Fork von **[Pixel-Props/build.prop](https://github.com/Pi
 
 ## Siehe auch
 
-- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store), Telegram als Objektspeicher über eine winzige Go-CLI nutzen.
+- **[mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: Telegram als Objektspeicher nutzen, über ein winziges Go-CLI.
 
 ## Kontakte
 

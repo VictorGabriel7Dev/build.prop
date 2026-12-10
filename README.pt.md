@@ -90,7 +90,7 @@ Este projeto é um fork de **[Pixel-Props/build.prop](https://github.com/Pixel-P
 
 ## Veja também
 
-- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - use o Telegram como armazenamento de objetos a partir de uma pequena CLI em Go.
+- **[mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: use o Telegram como object store a partir de um CLI Go pequeno.
 
 ## Contatos
 

@@ -90,7 +90,7 @@ Tento projekt je fork **[Pixel-Props/build.prop](https://github.com/Pixel-Props/
 
 ## Viz také
 
-- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store), používejte Telegram jako objektové úložiště z malého CLI v Go.
+- **[mtproto-store](https://github.com/VictorGabriel7Dev/mtproto-store)**: použijte Telegram jako úložiště objektů z drobného Go CLI.
 
 ## Kontakty
 
