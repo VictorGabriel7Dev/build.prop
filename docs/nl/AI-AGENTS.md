@@ -1,0 +1,84 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../AI-AGENTS.md) · [العربية](../ar/AI-AGENTS.md) · [Čeština](../cs/AI-AGENTS.md) · [Deutsch](../de/AI-AGENTS.md) · [Español](../es/AI-AGENTS.md) · [فارسی](../fa/AI-AGENTS.md) · [Français](../fr/AI-AGENTS.md) · [हिन्दी](../hi/AI-AGENTS.md) · [Bahasa Indonesia](../id/AI-AGENTS.md) · [Italiano](../it/AI-AGENTS.md) · [日本語](../ja/AI-AGENTS.md) · [한국어](../ko/AI-AGENTS.md) · Nederlands · [Polski](../pl/AI-AGENTS.md) · [Português](../pt/AI-AGENTS.md) · [Русский](../ru/AI-AGENTS.md) · [Svenska](../sv/AI-AGENTS.md) · [ไทย](../th/AI-AGENTS.md) · [Türkçe](../tr/AI-AGENTS.md) · [Українська](../uk/AI-AGENTS.md) · [Tiếng Việt](../vi/AI-AGENTS.md) · [中文](../zh/AI-AGENTS.md)
+
+---
+
+# AI agents
+
+Dit corpus is gebouwd om door programma's en agents verbruikt te worden, niet alleen door mensen gelezen te worden. Deze pagina is het datacontract.
+
+## Wat je krijgt
+
+- **`index.json`** in de root van de repository: een machineleesbaar manifest dat elk apparaat koppelt aan zijn kanalen en de nieuwste build van elk, met de belangrijkste fingerprint-velden. Dit is het startpunt, lees het eerst.
+- **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: de volledige, samengevoegde `build.prop` voor één exact apparaat en build. Eenvoudige `key=value`-regels, één per eigenschap.
+- **Gedateerde releases** getagd `build-YYYYMMDD`: elke `.prop` afzonderlijk bijgevoegd, plus `index.json`. Volg de releases om bij elke golf op de hoogte te worden gebracht.
+
+## Vorm van `index.json`
+
+Een JSON-object met de apparaat-codename als sleutel. Elk apparaat koppelt het kanaal (`stable`/`beta`/`canary`) aan de metadata van de nieuwste build:
+
+```json
+{
+  "devices": ["akita", "husky", "..."],
+  "akita": {
+    "stable": {
+      "model": "Pixel 8a",
+      "soc": "...",
+      "first_api_level": "34",
+      "security_patch": "2026-11-05",
+      "android": "16",
+      "build": "BP31.250610.004",
+      "incremental": "16938170",
+      "vbmeta_digest": "<sha256 hex>",
+      "file": "akita/akita_16938170.prop"
+    }
+  }
+}
+```
+
+Veldnamen zijn stabiel; na verloop van tijd kunnen er nieuwe velden worden toegevoegd, maar bestaande worden niet hernoemd. Gebruik altijd het `file`-veld als sleutel om de `.prop` te vinden, bouw het pad niet met de hand na.
+
+## Vorm van `.prop`
+
+Elke `.prop` is de **volledige** set eigenschappen voor die build, samengevoegd over **elke partitie** (system, system_ext, product, vendor, odm en de `_dlkm`-images), plus de verified-boot-hash `ro.boot.vbmeta.digest`. Het is een eenvoudig eigenschappenbestand: `key=value`, één per regel, commentaren beginnen met `#`. Parseer het als een standaard Android-`build.prop`.
+
+## Hoe te verbruiken
+
+1. Haal `index.json` op (raw uit de repo, of uit het nieuwste release-asset).
+2. Kies het apparaat en kanaal dat je nodig hebt, lees zijn `file`.
+3. Haal die `.prop` op (raw uit de repo, of het bijbehorende release-asset).
+4. Parseer `key=value`-regels; negeer commentaarregels.
+
+Geef de voorkeur aan de release-assets voor een vastgezette momentopname; geef de voorkeur aan de repo-`raw` voor altijd-nieuwste.
+
+## Bijdragen als agent
+
+Bijdragers die agents of automatisering zijn, zijn welkom en worden aan dezelfde reviewlat gehouden als mensen. Bewerk `.prop` of `index.json` niet met de hand (ze worden opnieuw gegenereerd); stel in plaats daarvan wijzigingen aan de toolchain voor. Zie [CONTRIBUTING](../CONTRIBUTING.md).
+
+<!-- doc-footer -->
+
+---
+
+> _Deze documentatie is gegenereerd met Claude (Anthropic) en wordt onderhouden door VictorGabriel7Dev. Correcties en verbeteringen zijn welkom, zie [CONTRIBUTING.md](CONTRIBUTING.md)._

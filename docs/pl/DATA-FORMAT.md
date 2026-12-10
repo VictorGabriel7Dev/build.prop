@@ -1,0 +1,74 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../DATA-FORMAT.md) · [العربية](../ar/DATA-FORMAT.md) · [Čeština](../cs/DATA-FORMAT.md) · [Deutsch](../de/DATA-FORMAT.md) · [Español](../es/DATA-FORMAT.md) · [فارسی](../fa/DATA-FORMAT.md) · [Français](../fr/DATA-FORMAT.md) · [हिन्दी](../hi/DATA-FORMAT.md) · [Bahasa Indonesia](../id/DATA-FORMAT.md) · [Italiano](../it/DATA-FORMAT.md) · [日本語](../ja/DATA-FORMAT.md) · [한국어](../ko/DATA-FORMAT.md) · [Nederlands](../nl/DATA-FORMAT.md) · Polski · [Português](../pt/DATA-FORMAT.md) · [Русский](../ru/DATA-FORMAT.md) · [Svenska](../sv/DATA-FORMAT.md) · [ไทย](../th/DATA-FORMAT.md) · [Türkçe](../tr/DATA-FORMAT.md) · [Українська](../uk/DATA-FORMAT.md) · [Tiếng Việt](../vi/DATA-FORMAT.md) · [中文](../zh/DATA-FORMAT.md)
+
+---
+
+# Format danych
+
+Co oznacza każdy element korpusu.
+
+## Pliki `.prop`
+
+Każdy `<codename>/<codename>[_<channel>]_<incremental>.prop` to **pełny** `build.prop` dla jednego dokładnego urządzenia i kompilacji, w standardowym formacie właściwości Androida:
+
+- `key=value`, po jednej właściwości na wiersz.
+- Wiersze zaczynające się od `#` to komentarze (tylko baner nagłówka).
+- Właściwości są **scalone ze wszystkich partycji**: system, system_ext, product, vendor, odm oraz obrazów `_dlkm`. Prawdziwe urządzenie składa `build.prop` z nich wszystkich; korpus odtwarza ten złożony widok.
+- Hasz verified boot jest dołączony jako **`ro.boot.vbmeta.digest`** (SHA-256 w małych literach hex z `vbmeta` urządzenia), obok właściwości.
+- Liczba to zwykle ~300-390 właściwości na kompilację.
+
+Kanał jest zakodowany w nazwie pliku: brak wrostka = stable, `_beta_` = beta, `_canary_` = canary. `<incremental>` to numer inkrementalny kompilacji Google.
+
+## `index.json`
+
+Maszynowo czytelny manifest w katalogu głównym repozytorium. Pole najwyższego poziomu `devices` to posortowana lista nazw kodowych; każda nazwa kodowa mapuje kanał na metadane najnowszej kompilacji:
+
+| Pole | Znaczenie |
+|---|---|
+| `model` | Nazwa handlowa (np. `Pixel 8a`). |
+| `soc` | System-on-chip. |
+| `first_api_level` | `ro.product.first_api_level` (API, z którym urządzenie zadebiutowało). |
+| `security_patch` | `ro.build.version.security_patch`. |
+| `android` | Wersja Androida. |
+| `build` | Build ID (np. `BP31.250610.004`). |
+| `incremental` | Numer inkrementalny kompilacji. |
+| `vbmeta_digest` | `ro.boot.vbmeta.digest` dla tej kompilacji. |
+| `file` | Ścieżka względem repozytorium do `.prop`. Użyj jej do zlokalizowania pliku. |
+
+Istniejące nazwy pól są stabilne; mogą pojawić się nowe pola, żadne nie jest zmieniane.
+
+## Wydania
+
+Każda fala danych to wydanie oznaczone tagiem `build-YYYYMMDD`, z każdym `.prop` dołączonym osobno plus `index.json`. Użyj wydania dla przypiętego zrzutu lub `raw` z repozytorium dla zawsze najnowszego.
+
+## Źródło prawdy
+
+Wszystko jest wyodrębniane z oficjalnych obrazów factory i OTA Google ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Nic nie jest pisane ręcznie; zobacz [FILE-STRUCTURE](FILE-STRUCTURE.md), aby dowiedzieć się, jak to jest ułożone, oraz [AI-AGENTS](AI-AGENTS.md) dla kontraktu korzystania.
+
+<!-- doc-footer -->
+
+---
+
+> _Ta dokumentacja została wygenerowana za pomocą Claude (Anthropic) i jest utrzymywana przez VictorGabriel7Dev. Poprawki i ulepszenia są mile widziane, zobacz [CONTRIBUTING.md](CONTRIBUTING.md)._

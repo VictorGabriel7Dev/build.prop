@@ -1,4 +1,27 @@
-[English](README.md) | [Português](README.pt.md) | **Español** | [Italiano](README.it.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Русский](README.ru.md) | [Bahasa Indonesia](README.id.md) | [Türkçe](README.tr.md) | [Polski](README.pl.md) | [Nederlands](README.nl.md) | [Svenska](README.sv.md) | [Čeština](README.cs.md) | [Tiếng Việt](README.vi.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [فارسی](README.fa.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [ไทย](README.th.md) | [Українська](README.uk.md)
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  archivo navegable y actualizado automáticamente de datos reales de build.prop de Pixel
+   Directo desde las imágenes oficiales de fábrica y OTA de Google - completo, todas las particiones, con vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](README.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · Español · [فارسی](README.fa.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [ไทย](README.th.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
 
 # Pixel Prop Builder
 
@@ -10,27 +33,27 @@
 
 Un archivo versionado de los **últimos 4 builds de cada canal** (stable, beta y canary) de cada Pixel reciente, extraído directamente de las imágenes oficiales de fábrica y OTA de Google. Cada entrada es el `build.prop` **completo**, fusionado desde **todas las particiones** (system, system_ext, product, vendor, odm y las imágenes `_dlkm`), y lleva el **`ro.boot.vbmeta.digest`** (hash del verified boot). Todo se guarda en el repositorio, se indexa en un `index.json` legible por máquina y se publica como assets de release. No se necesita ninguna herramienta.
 
-## 📥 Consigue los datos
+## Consigue los datos
 
 Tres maneras, sin configuración necesaria:
 
-- **Navega por el repositorio** - abre [`<codename>/`](.) y elige un archivo. Nomenclatura por canal:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - un manifiesto legible por máquina que mapea cada dispositivo → canal → build más reciente, con `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` y `vbmeta_digest`. Ideal para automatización y herramientas.
-- **Releases** - cada `.prop` se adjunta individualmente (más el `index.json`) a la [release](https://github.com/VictorGabriel7Dev/build.prop/releases) más reciente (con la etiqueta `build-YYYYMMDD`).
+- **Navega por el repositorio**, abre [`<codename>/`](.) y elige un archivo. Nomenclatura por canal:
+  - `<codename>_<incremental>.prop`, stable
+  - `<codename>_beta_<incremental>.prop`, beta
+  - `<codename>_canary_<incremental>.prop`, canary
+- **`index.json`**, un manifiesto legible por máquina que mapea cada dispositivo, canal y build más reciente, con `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` y `vbmeta_digest`. Ideal para automatización y herramientas.
+- **Releases**, cada `.prop` se adjunta individualmente (más el `index.json`) a la [release](https://github.com/VictorGabriel7Dev/build.prop/releases) más reciente (con la etiqueta `build-YYYYMMDD`).
 
-Cada `.prop` es el conjunto completo y organizado de propiedades de ese dispositivo y build exactos - todas las particiones, más el `ro.boot.vbmeta.digest`.
+Cada `.prop` es el conjunto completo y organizado de propiedades de ese dispositivo y build exactos, todas las particiones, más el `ro.boot.vbmeta.digest`.
 
-## 🗂️ Qué contiene
+## Qué contiene
 
 - **Todo dispositivo Pixel reciente** (Pixel 6 y posteriores).
-- **Tres canales por dispositivo** - stable, beta y canary, los builds más recientes de cada uno (sujeto a lo que Google publica realmente; algunos dispositivos recién lanzados aún tienen solo uno o dos builds en canary).
+- **Tres canales por dispositivo**, stable, beta y canary, los builds más recientes de cada uno (sujeto a lo que Google publica realmente; algunos dispositivos recién lanzados aún tienen solo uno o dos builds en canary).
 - **`build.prop` completo** por build (~300-390 propiedades), fusionado desde todas las particiones.
 - **`vbmeta.digest`** (el hash del verified boot) guardado junto a las propiedades.
 
-## 🔧 Compílalo tú mismo
+## Compílalo tú mismo
 
 Para extraer un solo `.prop` localmente en vez de descargarlo, necesitas un entorno tipo Unix (Linux o macOS con Bash) además de `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` y Python ≥3.8 con `payload_dumper`. El `requirements.sh` instala las dependencias en la mayoría de los gestores de paquetes (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
 
@@ -43,11 +66,23 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 Los dispositivos compatibles son las imágenes de fábrica y OTA en [Google Android Images](https://developers.google.com/android/images) y en las [páginas de OTA Beta](https://developer.android.com/about/versions/17/download-ota). La extracción lee cada partición del payload de una en una (bajo consumo de memoria) y maneja imágenes EROFS, ext4, sparse y boot/init_boot.
 
-## 🤖 Automatización
+## Automatización
 
 El archivo se mantiene al día de forma automática: a medida que Google publica nuevos builds, se extraen (completos, todas las particiones, con `vbmeta.digest`), los nuevos `.prop` se commitean en `<codename>/`, el `index.json` se actualiza y se crea una release con fecha (`build-YYYYMMDD`) para que los watchers sean notificados en cada oleada.
 
 También hay disponible un `.github/workflows/build.yml` genérico y bajo demanda (`workflow_dispatch`) como alternativa manual para compilar el `.prop` más reciente de un dispositivo.
+
+## Agentes de IA
+
+El corpus está construido para ser consumido por programas y agentes, no solo leído por personas. `index.json` es un contrato legible por máquina (dispositivo, canal, build más reciente, con los campos clave de huella), cada `.prop` es un archivo de clave/valor plano, y las releases con fecha adjuntan cada `.prop` individualmente. Los contribuidores agentes y de automatización son bienvenidos, sujetos al mismo nivel de revisión que las personas. Consulta [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) para el contrato de datos y cómo consumirlo.
+
+## Documentación
+
+La documentación completa vive en la [Wiki](../../wiki), una página por idioma. Cubre el formato de datos, la estructura de archivos del corpus y el contrato de agentes.
+
+- [Agentes de IA](docs/AI-AGENTS.md), el contrato de datos para programas y agentes.
+- [Formato de datos](docs/DATA-FORMAT.md), qué significa cada campo de `.prop` e `index.json`.
+- [Estructura de archivos](docs/FILE-STRUCTURE.md), cómo se disponen el corpus y el repositorio.
 
 ## Agradecimientos
 
@@ -55,10 +90,10 @@ Este proyecto es un fork de **[Pixel-Props/build.prop](https://github.com/Pixel-
 
 ## Véase también
 
-- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - usa Telegram como almacén de objetos desde una pequeña CLI en Go.
-- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot) - bot de moderación anti-spam para grupos de Telegram.
+- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store), usa Telegram como almacén de objetos desde una pequeña CLI en Go.
+- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot), bot de moderación anti-spam para grupos de Telegram.
 
-## Contacto
+## Contactos
 
 - https://victorgabriel.dev
 - **GitHub:** @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
@@ -69,10 +104,14 @@ Este proyecto es un fork de **[Pixel-Props/build.prop](https://github.com/Pixel-
 - **WhatsApp:** @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
 - **E-mail:** contato@victorgabriel.dev
 
+## Marcas comerciales
+
+Android, Pixel y Google son marcas comerciales de Google LLC. Este proyecto es un archivo independiente de datos disponibles públicamente y no está afiliado, respaldado ni patrocinado por Google.
+
 ## Licencia
 
-**GNU GPL-3.0-or-later** - consulta [LICENSE](LICENSE). Copyleft: cualquiera que distribuya una versión modificada debe ofrecer su código fuente bajo los mismos términos.
+**GNU GPL-3.0-or-later**, consulta [LICENSE](LICENSE). Copyleft: cualquiera que distribuya una versión modificada debe ofrecer su código fuente bajo los mismos términos.
 
----
+## Tags
 
-`android` `pixel` `build-prop` `ota` `factory-image` `vbmeta` `system-properties` `build-properties` `automation`
+`android` `pixel` `build-prop` `ota` `factory-image` `vbmeta` `system-properties` `build-properties` `automation` `dataset`

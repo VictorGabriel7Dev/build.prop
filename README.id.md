@@ -1,4 +1,27 @@
-[English](README.md) | [Português](README.pt.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Русский](README.ru.md) | **Bahasa Indonesia** | [Türkçe](README.tr.md) | [Polski](README.pl.md) | [Nederlands](README.nl.md) | [Svenska](README.sv.md) | [Čeština](README.cs.md) | [Tiếng Việt](README.vi.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [فارسی](README.fa.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [ไทย](README.th.md) | [Українська](README.uk.md)
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  arsip data build.prop Pixel asli yang dapat dijelajahi dan diperbarui otomatis
+   Langsung dari image factory dan OTA resmi Google - lengkap, semua partisi, dengan vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](README.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [فارسی](README.fa.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · Bahasa Indonesia · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [ไทย](README.th.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
 
 # Pixel Prop Builder
 
@@ -10,7 +33,7 @@
 
 Arsip berversi dari **4 build terakhir setiap channel** (stable, beta dan canary) untuk setiap Pixel terbaru, diekstrak langsung dari image factory dan OTA resmi Google. Setiap entri adalah `build.prop` **lengkap**, digabungkan dari **setiap partisi** (system, system_ext, product, vendor, odm dan image `_dlkm`), serta memuat **`ro.boot.vbmeta.digest`** (verified boot hash). Semuanya disimpan di repositori, diindeks dalam `index.json` yang dapat dibaca mesin, dan dipublikasikan sebagai aset rilis. Tanpa perlu alat apa pun.
 
-## 📥 Dapatkan data
+## Dapatkan data
 
 Tiga cara, tanpa pengaturan:
 
@@ -23,14 +46,14 @@ Tiga cara, tanpa pengaturan:
 
 Setiap `.prop` adalah kumpulan properti yang lengkap dan terorganisir untuk perangkat dan build persis tersebut - semua partisi, plus `ro.boot.vbmeta.digest`.
 
-## 🗂️ Apa isinya
+## Apa isinya
 
 - **Setiap perangkat Pixel terbaru** (Pixel 6 dan yang lebih baru).
 - **Tiga channel per perangkat** - stable, beta dan canary, build terbaru dari masing-masing (bergantung pada apa yang benar-benar dipublikasikan Google; beberapa perangkat yang sangat baru masih hanya memiliki satu atau dua build di canary).
 - **`build.prop` lengkap** per build (~300-390 properti), digabungkan dari semua partisi.
 - **`vbmeta.digest`** (verified boot hash) disimpan bersama properti.
 
-## 🔧 Bangun sendiri
+## Bangun sendiri
 
 Untuk mengekstrak satu `.prop` secara lokal alih-alih mengunduhnya, Anda memerlukan lingkungan mirip Unix (Linux atau macOS dengan Bash) ditambah `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq`, dan Python ≥3.8 dengan `payload_dumper`. `requirements.sh` memasang dependensi di sebagian besar manajer paket (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
 
@@ -43,11 +66,23 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 Perangkat yang didukung adalah image factory dan OTA di [Google Android Images](https://developers.google.com/android/images) dan [halaman Beta OTA](https://developer.android.com/about/versions/17/download-ota). Ekstraksi membaca setiap partisi payload satu per satu (memori rendah) dan menangani image EROFS, ext4, sparse dan boot/init_boot.
 
-## 🤖 Otomatisasi
+## Otomatisasi
 
 Arsip tetap mutakhir secara otomatis: saat Google mempublikasikan build baru, build tersebut diekstrak (lengkap, semua partisi, dengan `vbmeta.digest`), `.prop` baru di-commit di bawah `<codename>/`, `index.json` diperbarui, dan sebuah rilis bertanggal (`build-YYYYMMDD`) dibuat sehingga para pemantau diberi tahu tentang setiap gelombang.
 
 Sebuah `.github/workflows/build.yml` generik dan sesuai permintaan juga tersedia (`workflow_dispatch`) sebagai cadangan manual untuk membangun `.prop` terbaru sebuah perangkat.
+
+## Agen AI
+
+Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca oleh manusia. `index.json` adalah kontrak yang dapat dibaca mesin (perangkat, channel, build terbaru, dengan field sidik jari utamanya), setiap `.prop` adalah file key/value biasa, dan rilis bertanggal melampirkan setiap `.prop` secara individual. Kontributor agen dan otomatisasi diterima, dengan standar tinjauan yang sama seperti manusia. Lihat [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) untuk kontrak data dan cara mengonsumsinya.
+
+## Dokumentasi
+
+Dokumentasi lengkap tersedia di [Wiki](../../wiki), satu halaman per bahasa. Mencakup format data, struktur file korpus dan kontrak agen.
+
+- [Agen AI](docs/AI-AGENTS.md), kontrak data untuk program dan agen.
+- [Format data](docs/DATA-FORMAT.md), arti setiap field `.prop` dan `index.json`.
+- [Struktur file](docs/FILE-STRUCTURE.md), bagaimana korpus dan repositori ditata.
 
 ## Ucapan Terima Kasih
 
@@ -69,10 +104,14 @@ Proyek ini adalah fork dari **[Pixel-Props/build.prop](https://github.com/Pixel-
 - **WhatsApp:** @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
 - **E-mail:** contato@victorgabriel.dev
 
+## Merek Dagang
+
+Android, Pixel dan Google adalah merek dagang dari Google LLC. Proyek ini adalah arsip independen atas data yang tersedia untuk umum dan tidak berafiliasi dengan, didukung oleh, atau disponsori oleh Google.
+
 ## Lisensi
 
 **GNU GPL-3.0-or-later** - lihat [LICENSE](LICENSE). Copyleft: siapa pun yang mendistribusikan versi yang dimodifikasi harus menawarkan sumbernya dengan ketentuan yang sama.
 
----
+## Tag
 
-`android` `pixel` `build-prop` `ota` `factory-image` `vbmeta` `system-properties` `build-properties` `automation`
+`android` `pixel` `build-prop` `ota` `factory-image` `vbmeta` `system-properties` `build-properties` `automation` `dataset`

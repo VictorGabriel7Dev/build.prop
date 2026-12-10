@@ -1,0 +1,74 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../DATA-FORMAT.md) · [العربية](../ar/DATA-FORMAT.md) · [Čeština](../cs/DATA-FORMAT.md) · [Deutsch](../de/DATA-FORMAT.md) · [Español](../es/DATA-FORMAT.md) · [فارسی](../fa/DATA-FORMAT.md) · [Français](../fr/DATA-FORMAT.md) · [हिन्दी](../hi/DATA-FORMAT.md) · [Bahasa Indonesia](../id/DATA-FORMAT.md) · [Italiano](../it/DATA-FORMAT.md) · [日本語](../ja/DATA-FORMAT.md) · [한국어](../ko/DATA-FORMAT.md) · [Nederlands](../nl/DATA-FORMAT.md) · [Polski](../pl/DATA-FORMAT.md) · [Português](../pt/DATA-FORMAT.md) · [Русский](../ru/DATA-FORMAT.md) · Svenska · [ไทย](../th/DATA-FORMAT.md) · [Türkçe](../tr/DATA-FORMAT.md) · [Українська](../uk/DATA-FORMAT.md) · [Tiếng Việt](../vi/DATA-FORMAT.md) · [中文](../zh/DATA-FORMAT.md)
+
+---
+
+# Dataformat
+
+Vad varje del av korpusen betyder.
+
+## `.prop`-filerna
+
+Varje `<codename>/<codename>[_<channel>]_<incremental>.prop` är den **fullständiga** `build.prop` för exakt en enhet och ett bygge, i Androids standardformat för egenskaper:
+
+- `key=value`, en egenskap per rad.
+- Rader som börjar med `#` är kommentarer (endast rubrikbannern).
+- Egenskaper är **sammanslagna över varje partition**: system, system_ext, product, vendor, odm och `_dlkm`-avbilderna. En riktig enhet sätter samman `build.prop` från alla dessa; korpusen återskapar den sammansatta vyn.
+- Verified-boot-hashen inkluderas som **`ro.boot.vbmeta.digest`** (gemen hex-SHA-256 av enhetens `vbmeta`), tillsammans med egenskaperna.
+- Antalet är vanligtvis ~300-390 egenskaper per bygge.
+
+Kanalen är kodad i filnamnet: ingen infix = stable, `_beta_` = beta, `_canary_` = canary. `<incremental>` är Googles build-incremental-nummer.
+
+## `index.json`
+
+Ett maskinläsbart manifest i förvarets rot. `devices` på översta nivån är den sorterade listan över kodnamn; varje kodnamn kopplar kanal till det senaste byggets metadata:
+
+| Fält | Betydelse |
+|---|---|
+| `model` | Marknadsföringsnamn (t.ex. `Pixel 8a`). |
+| `soc` | System-on-chip. |
+| `first_api_level` | `ro.product.first_api_level` (den API-nivå som enheten lanserades med). |
+| `security_patch` | `ro.build.version.security_patch`. |
+| `android` | Android-version. |
+| `build` | Build-ID (t.ex. `BP31.250610.004`). |
+| `incremental` | Build-incremental-nummer. |
+| `vbmeta_digest` | `ro.boot.vbmeta.digest` för det här bygget. |
+| `file` | Förvarsrelativ sökväg till `.prop`. Använd denna för att lokalisera filen. |
+
+Befintliga fältnamn är stabila; nya fält kan läggas till, inga byter namn.
+
+## Releaser
+
+Varje datavåg är en release taggad `build-YYYYMMDD`, med varje `.prop` bifogad individuellt plus `index.json`. Använd en release för en fastnålad ögonblicksbild, eller förvarets `raw` för alltid-senaste.
+
+## Sanningskälla
+
+Allt extraheras från Googles officiella factory- och OTA-avbilder ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Inget är handskrivet; se [FILE-STRUCTURE](FILE-STRUCTURE.md) för hur det är upplagt och [AI-AGENTS](AI-AGENTS.md) för konsumtionskontraktet.
+
+<!-- doc-footer -->
+
+---
+
+> _Denna dokumentation genererades med Claude (Anthropic) och underhålls av VictorGabriel7Dev. Rättelser och förbättringar välkomnas, se [CONTRIBUTING.md](CONTRIBUTING.md)._

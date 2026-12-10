@@ -1,4 +1,27 @@
-[English](README.md) | [Português](README.pt.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Русский](README.ru.md) | [Bahasa Indonesia](README.id.md) | [Türkçe](README.tr.md) | [Polski](README.pl.md) | **Nederlands** | [Svenska](README.sv.md) | [Čeština](README.cs.md) | [Tiếng Việt](README.vi.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [فارسی](README.fa.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | [ไทย](README.th.md) | [Українська](README.uk.md)
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  doorzoekbaar, automatisch bijgewerkt archief van echte Pixel build.prop-gegevens
+   Rechtstreeks uit Googles officiële factory- en OTA-images - volledig, alle partities, met vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](README.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [فارسی](README.fa.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · Nederlands · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · [ไทย](README.th.md) · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
 
 # Pixel Prop Builder
 
@@ -10,7 +33,7 @@
 
 Een geversioneerd archief van de **laatste 4 builds van elk kanaal** (stable, beta en canary) voor elke recente Pixel, rechtstreeks uit Googles officiële factory- en OTA-images geëxtraheerd. Elk item is de **volledige** `build.prop`, samengevoegd over **elke partitie** (system, system_ext, product, vendor, odm en de `_dlkm`-images), en bevat de **`ro.boot.vbmeta.digest`** (verified boot-hash). Alles wordt in de repository opgeslagen, geïndexeerd in een machineleesbare `index.json` en gepubliceerd als release-assets. Geen gereedschap nodig.
 
-## 📥 Get the data
+## Gegevens ophalen
 
 Drie manieren, geen installatie nodig:
 
@@ -18,19 +41,19 @@ Drie manieren, geen installatie nodig:
   - `<codename>_<incremental>.prop` - stable
   - `<codename>_beta_<incremental>.prop` - beta
   - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - een machineleesbaar manifest dat elk apparaat → kanaal → nieuwste build koppelt, met `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` en `vbmeta_digest`. Ideaal voor automatisering en tooling.
+- **`index.json`** - een machineleesbaar manifest dat elk apparaat, kanaal en nieuwste build koppelt, met `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` en `vbmeta_digest`. Ideaal voor automatisering en tooling.
 - **Releases** - elke `.prop` wordt afzonderlijk bijgevoegd (plus `index.json`) bij de nieuwste [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (getagd met `build-YYYYMMDD`).
 
 Elke `.prop` is de volledige, geordende set eigenschappen voor precies dat apparaat en die build - alle partities, plus `ro.boot.vbmeta.digest`.
 
-## 🗂️ What's inside
+## Wat zit erin
 
 - **Elk recent Pixel-apparaat** (Pixel 6 en nieuwer).
 - **Drie kanalen per apparaat** - stable, beta en canary, de nieuwste builds van elk (afhankelijk van wat Google daadwerkelijk publiceert; sommige gloednieuwe apparaten hebben voorlopig pas een build of twee op canary).
 - **Volledige `build.prop`** per build (~300-390 eigenschappen), samengevoegd uit alle partities.
 - **`vbmeta.digest`** (de verified boot-hash) opgeslagen naast de eigenschappen.
 
-## 🔧 Build one yourself
+## Zelf bouwen
 
 Om één `.prop` lokaal te extraheren in plaats van hem te downloaden, heb je een Unix-achtige omgeving nodig (Linux of macOS met Bash) plus `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` en Python ≥3.8 met `payload_dumper`. `requirements.sh` installeert de afhankelijkheden voor de meeste pakketbeheerders (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
 
@@ -43,13 +66,25 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 Ondersteunde apparaten zijn de factory- en OTA-images op [Google Android Images](https://developers.google.com/android/images) en de [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota). De extractie leest elke payload-partitie één voor één (laag geheugengebruik) en verwerkt EROFS-, ext4-, sparse- en boot/init_boot-images.
 
-## 🤖 Automation
+## Automatisering
 
 Het archief blijft automatisch actueel: zodra Google nieuwe builds publiceert, worden ze geëxtraheerd (volledig, alle partities, met `vbmeta.digest`), de nieuwe `.prop` worden vastgelegd onder `<codename>/`, `index.json` wordt vernieuwd en er wordt een gedateerde release (`build-YYYYMMDD`) uitgebracht, zodat volgers van elke golf op de hoogte worden gebracht.
 
 Er is ook een generieke `.github/workflows/build.yml` op aanvraag beschikbaar (`workflow_dispatch`) als handmatige terugvaloptie om de nieuwste `.prop` van een apparaat te bouwen.
 
-## Acknowledgements
+## AI-agents
+
+Het corpus is gebouwd om door programma's en agents verbruikt te worden, niet alleen door mensen gelezen te worden. `index.json` is een machineleesbaar contract (apparaat, kanaal, nieuwste build, met de belangrijkste fingerprint-velden), elke `.prop` is een eenvoudig key/value-bestand en de gedateerde releases voegen elke `.prop` afzonderlijk bij. Bijdragers die agents of automatisering zijn, zijn welkom en worden aan dezelfde reviewlat gehouden als mensen. Zie [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) voor het datacontract en hoe je het verbruikt.
+
+## Documentatie
+
+De volledige documentatie staat in de [Wiki](../../wiki), één pagina per taal. Die behandelt het dataformaat, de bestandsstructuur van het corpus en het agent-contract.
+
+- [AI-agents](docs/AI-AGENTS.md), het datacontract voor programma's en agents.
+- [Dataformaat](docs/DATA-FORMAT.md), wat elk `.prop`- en `index.json`-veld betekent.
+- [Bestandsstructuur](docs/FILE-STRUCTURE.md), hoe het corpus en de repository zijn opgebouwd.
+
+## Dankbetuigingen
 
 Dit project is een fork van **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** door **[@T3SL4](https://github.com/0x11DFE)**, die de OTA-naar-prop-extractiepijplijn als eerste ontwikkelde. Alle erkenning voor het oorspronkelijke werk gaat naar de auteur ervan.
 
@@ -58,7 +93,7 @@ Dit project is een fork van **[Pixel-Props/build.prop](https://github.com/Pixel-
 - [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - gebruik Telegram als objectopslag vanuit een kleine Go-CLI.
 - [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot) - antispam-moderatiebot voor Telegram-groepen.
 
-## Contact
+## Contactgegevens
 
 - https://victorgabriel.dev
 - **GitHub:** @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
@@ -69,10 +104,14 @@ Dit project is een fork van **[Pixel-Props/build.prop](https://github.com/Pixel-
 - **WhatsApp:** @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
 - **E-mail:** contato@victorgabriel.dev
 
-## License
+## Handelsmerken
+
+Android, Pixel en Google zijn handelsmerken van Google LLC. Dit project is een onafhankelijk archief van publiek beschikbare gegevens en is niet verbonden met, onderschreven door of gesponsord door Google.
+
+## Licentie
 
 **GNU GPL-3.0-or-later** - zie [LICENSE](LICENSE). Copyleft: wie een gewijzigde versie verspreidt, moet de broncode ervan onder dezelfde voorwaarden aanbieden.
 
----
+## Tags
 
-`android` `pixel` `build-prop` `ota` `factory-image` `vbmeta` `system-properties` `build-properties` `automation`
+`android` `pixel` `build-prop` `ota` `factory-image` `vbmeta` `system-properties` `build-properties` `automation` `dataset`

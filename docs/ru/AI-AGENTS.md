@@ -1,0 +1,84 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../AI-AGENTS.md) · [العربية](../ar/AI-AGENTS.md) · [Čeština](../cs/AI-AGENTS.md) · [Deutsch](../de/AI-AGENTS.md) · [Español](../es/AI-AGENTS.md) · [فارسی](../fa/AI-AGENTS.md) · [Français](../fr/AI-AGENTS.md) · [हिन्दी](../hi/AI-AGENTS.md) · [Bahasa Indonesia](../id/AI-AGENTS.md) · [Italiano](../it/AI-AGENTS.md) · [日本語](../ja/AI-AGENTS.md) · [한국어](../ko/AI-AGENTS.md) · [Nederlands](../nl/AI-AGENTS.md) · [Polski](../pl/AI-AGENTS.md) · [Português](../pt/AI-AGENTS.md) · Русский · [Svenska](../sv/AI-AGENTS.md) · [ไทย](../th/AI-AGENTS.md) · [Türkçe](../tr/AI-AGENTS.md) · [Українська](../uk/AI-AGENTS.md) · [Tiếng Việt](../vi/AI-AGENTS.md) · [中文](../zh/AI-AGENTS.md)
+
+---
+
+# ИИ-агенты
+
+Этот корпус создан для потребления программами и агентами, а не только для чтения людьми. Эта страница - контракт данных.
+
+## Что вы получаете
+
+- **`index.json`** в корне репозитория: машиночитаемый манифест, сопоставляющий каждое устройство с его каналами и последней сборкой каждого, с ключевыми полями отпечатка. Это точка входа, читайте его первым.
+- **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: полный, объединённый `build.prop` для одного конкретного устройства и сборки. Обычные строки `key=value`, по одной на свойство.
+- **Датированные релизы** с тегом `build-YYYYMMDD`: каждый `.prop` прикреплён отдельно, плюс `index.json`. Следите за релизами, чтобы получать уведомления о каждой волне.
+
+## Структура `index.json`
+
+JSON-объект, ключами которого являются кодовые имена устройств. Каждое устройство сопоставляет канал (`stable`/`beta`/`canary`) с метаданными последней сборки:
+
+```json
+{
+  "devices": ["akita", "husky", "..."],
+  "akita": {
+    "stable": {
+      "model": "Pixel 8a",
+      "soc": "...",
+      "first_api_level": "34",
+      "security_patch": "2026-11-05",
+      "android": "16",
+      "build": "BP31.250610.004",
+      "incremental": "16938170",
+      "vbmeta_digest": "<sha256 hex>",
+      "file": "akita/akita_16938170.prop"
+    }
+  }
+}
+```
+
+Имена полей стабильны; со временем могут добавляться новые поля, но существующие не переименовываются. Всегда используйте поле `file` для поиска `.prop`, не восстанавливайте путь вручную.
+
+## Структура `.prop`
+
+Каждый `.prop` - это **полный** набор свойств для этой сборки, объединённый по **всем разделам** (system, system_ext, product, vendor, odm и образы `_dlkm`), плюс хеш verified boot `ro.boot.vbmeta.digest`. Это обычный файл свойств: `key=value`, по одному на строку, комментарии начинаются с `#`. Разбирайте его как стандартный Android `build.prop`.
+
+## Как потреблять
+
+1. Получите `index.json` (raw из репозитория или из ресурса последнего релиза).
+2. Выберите нужные устройство и канал, прочитайте его `file`.
+3. Получите этот `.prop` (raw из репозитория или соответствующий ресурс релиза).
+4. Разберите строки `key=value`; игнорируйте строки комментариев.
+
+Предпочитайте ресурсы релиза для закреплённого снимка на определённый момент времени; предпочитайте `raw` из репозитория для всегда актуальной версии.
+
+## Участие в качестве агента
+
+Участники-агенты и авторы автоматизации приветствуются и оцениваются по той же планке проверки, что и люди. Не редактируйте вручную `.prop` или `index.json` (они регенерируются); вместо этого предлагайте изменения в инструментарии. См. [CONTRIBUTING](../CONTRIBUTING.md).
+
+<!-- doc-footer -->
+
+---
+
+> _Эта документация создана с помощью Claude (Anthropic) и поддерживается VictorGabriel7Dev. Исправления и улучшения приветствуются, см. [CONTRIBUTING.md](CONTRIBUTING.md)._

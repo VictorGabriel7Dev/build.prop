@@ -10,3 +10,6 @@ unpack_bootimg.py
 *.img
 *.zip
 output/
+
+# internal working notes, never published
+CLAUDE.md

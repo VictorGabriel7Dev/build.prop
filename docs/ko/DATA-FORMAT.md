@@ -1,0 +1,74 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../DATA-FORMAT.md) · [العربية](../ar/DATA-FORMAT.md) · [Čeština](../cs/DATA-FORMAT.md) · [Deutsch](../de/DATA-FORMAT.md) · [Español](../es/DATA-FORMAT.md) · [فارسی](../fa/DATA-FORMAT.md) · [Français](../fr/DATA-FORMAT.md) · [हिन्दी](../hi/DATA-FORMAT.md) · [Bahasa Indonesia](../id/DATA-FORMAT.md) · [Italiano](../it/DATA-FORMAT.md) · [日本語](../ja/DATA-FORMAT.md) · 한국어 · [Nederlands](../nl/DATA-FORMAT.md) · [Polski](../pl/DATA-FORMAT.md) · [Português](../pt/DATA-FORMAT.md) · [Русский](../ru/DATA-FORMAT.md) · [Svenska](../sv/DATA-FORMAT.md) · [ไทย](../th/DATA-FORMAT.md) · [Türkçe](../tr/DATA-FORMAT.md) · [Українська](../uk/DATA-FORMAT.md) · [Tiếng Việt](../vi/DATA-FORMAT.md) · [中文](../zh/DATA-FORMAT.md)
+
+---
+
+# 데이터 형식
+
+코퍼스의 각 부분이 무엇을 의미하는지.
+
+## `.prop` 파일
+
+각 `<codename>/<codename>[_<channel>]_<incremental>.prop`은 정확히 하나의 기기와 빌드에 대한 **전체** `build.prop`으로, 표준 Android 속성 형식입니다:
+
+- `key=value`, 줄당 하나의 속성.
+- `#`으로 시작하는 줄은 주석입니다(헤더 배너뿐).
+- 속성은 **모든 파티션에 걸쳐 병합**됩니다: system, system_ext, product, vendor, odm 및 `_dlkm` 이미지. 실제 기기는 이 모든 것으로부터 `build.prop`을 구성하며, 코퍼스는 그 합쳐진 모습을 재현합니다.
+- verified-boot 해시는 **`ro.boot.vbmeta.digest`**(기기 `vbmeta`의 소문자 16진수 SHA-256)로 속성과 함께 포함됩니다.
+- 개수는 보통 빌드당 약 300-390개의 속성입니다.
+
+채널은 파일 이름에 인코딩됩니다: 중간 표기 없음 = stable, `_beta_` = beta, `_canary_` = canary. `<incremental>`은 Google의 빌드 incremental 번호입니다.
+
+## `index.json`
+
+저장소 루트에 있는 머신 판독용 매니페스트입니다. 최상위 `devices`는 정렬된 코드네임 목록이고, 각 코드네임은 채널을 최신 빌드의 메타데이터에 매핑합니다:
+
+| 필드 | 의미 |
+|---|---|
+| `model` | 마케팅 이름(예: `Pixel 8a`). |
+| `soc` | System-on-chip. |
+| `first_api_level` | `ro.product.first_api_level`(기기가 처음 출시된 API). |
+| `security_patch` | `ro.build.version.security_patch`. |
+| `android` | Android 버전. |
+| `build` | 빌드 ID(예: `BP31.250610.004`). |
+| `incremental` | 빌드 incremental 번호. |
+| `vbmeta_digest` | 이 빌드의 `ro.boot.vbmeta.digest`. |
+| `file` | `.prop`의 저장소 기준 상대 경로. 파일을 찾을 때 이것을 사용하세요. |
+
+기존 필드 이름은 안정적입니다. 새 필드가 추가될 수 있지만 이름이 바뀌는 것은 없습니다.
+
+## 릴리스
+
+각 데이터 물결은 `build-YYYYMMDD`로 태그된 릴리스이며, 모든 `.prop`이 개별적으로 첨부되고 `index.json`도 포함됩니다. 고정된 스냅샷에는 릴리스를, 항상 최신 상태에는 저장소의 `raw`를 사용하세요.
+
+## 신뢰의 원천
+
+모든 것은 Google 공식 팩토리 및 OTA 이미지([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota))에서 추출됩니다. 손으로 작성한 것은 없습니다. 구성 방식은 [FILE-STRUCTURE](FILE-STRUCTURE.md)를, 소비 계약은 [AI-AGENTS](AI-AGENTS.md)를 참조하세요.
+
+<!-- doc-footer -->
+
+---
+
+> _이 문서는 Claude (Anthropic)로 생성되었으며 VictorGabriel7Dev이 유지 관리합니다. 수정 및 개선을 환영합니다. [CONTRIBUTING.md](CONTRIBUTING.md)를 참조하세요._

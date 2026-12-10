@@ -1,0 +1,74 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../DATA-FORMAT.md) · [العربية](../ar/DATA-FORMAT.md) · [Čeština](../cs/DATA-FORMAT.md) · [Deutsch](../de/DATA-FORMAT.md) · [Español](../es/DATA-FORMAT.md) · [فارسی](../fa/DATA-FORMAT.md) · [Français](../fr/DATA-FORMAT.md) · [हिन्दी](../hi/DATA-FORMAT.md) · [Bahasa Indonesia](../id/DATA-FORMAT.md) · [Italiano](../it/DATA-FORMAT.md) · [日本語](../ja/DATA-FORMAT.md) · [한국어](../ko/DATA-FORMAT.md) · [Nederlands](../nl/DATA-FORMAT.md) · [Polski](../pl/DATA-FORMAT.md) · [Português](../pt/DATA-FORMAT.md) · [Русский](../ru/DATA-FORMAT.md) · [Svenska](../sv/DATA-FORMAT.md) · [ไทย](../th/DATA-FORMAT.md) · [Türkçe](../tr/DATA-FORMAT.md) · [Українська](../uk/DATA-FORMAT.md) · Tiếng Việt · [中文](../zh/DATA-FORMAT.md)
+
+---
+
+# Định dạng dữ liệu
+
+Ý nghĩa của mỗi phần trong corpus.
+
+## Các tệp `.prop`
+
+Mỗi `<codename>/<codename>[_<channel>]_<incremental>.prop` là tệp `build.prop` **đầy đủ** cho đúng một thiết bị và bản build, ở định dạng properties Android tiêu chuẩn:
+
+- `key=value`, mỗi dòng một thuộc tính.
+- Các dòng bắt đầu bằng `#` là chú thích (chỉ banner tiêu đề).
+- Các thuộc tính được **gộp từ mọi phân vùng**: system, system_ext, product, vendor, odm và các ảnh `_dlkm`. Một thiết bị thật tạo `build.prop` từ tất cả các phân vùng này; corpus tái hiện lại chế độ xem đã gộp đó.
+- Hash verified boot được bao gồm dưới dạng **`ro.boot.vbmeta.digest`** (SHA-256 dạng hex chữ thường của `vbmeta` của thiết bị), cùng với các thuộc tính.
+- Số lượng thường là ~300-390 thuộc tính cho mỗi bản build.
+
+Kênh được mã hóa trong tên tệp: không có infix = stable, `_beta_` = beta, `_canary_` = canary. `<incremental>` là số incremental của bản build từ Google.
+
+## `index.json`
+
+Một manifest mà máy đọc được tại gốc kho. `devices` ở cấp cao nhất là danh sách codename đã được sắp xếp; mỗi codename ánh xạ kênh tới siêu dữ liệu của bản build mới nhất:
+
+| Trường | Ý nghĩa |
+|---|---|
+| `model` | Tên tiếp thị (ví dụ `Pixel 8a`). |
+| `soc` | System-on-chip. |
+| `first_api_level` | `ro.product.first_api_level` (API mà thiết bị ra mắt). |
+| `security_patch` | `ro.build.version.security_patch`. |
+| `android` | Phiên bản Android. |
+| `build` | Build ID (ví dụ `BP31.250610.004`). |
+| `incremental` | Số incremental của bản build. |
+| `vbmeta_digest` | `ro.boot.vbmeta.digest` cho bản build này. |
+| `file` | Đường dẫn tương đối với kho tới `.prop`. Dùng nó để định vị tệp. |
+
+Tên các trường hiện có là ổn định; các trường mới có thể được thêm vào, không có trường nào bị đổi tên.
+
+## Releases
+
+Mỗi đợt dữ liệu là một release được gắn thẻ `build-YYYYMMDD`, với mỗi `.prop` được đính kèm riêng lẻ cộng với `index.json`. Dùng một release cho một ảnh chụp được ghim, hoặc `raw` của kho cho bản luôn mới nhất.
+
+## Nguồn của sự thật
+
+Mọi thứ được trích xuất từ các ảnh factory và OTA chính thức của Google ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Không có gì được viết bằng tay; xem [FILE-STRUCTURE](FILE-STRUCTURE.md) để biết cách nó được bố trí và [AI-AGENTS](AI-AGENTS.md) để biết hợp đồng tiêu thụ.
+
+<!-- doc-footer -->
+
+---
+
+> _Tài liệu này được tạo bằng Claude (Anthropic) và được duy trì bởi VictorGabriel7Dev. Chúng tôi hoan nghênh các chỉnh sửa và cải tiến, xem [CONTRIBUTING.md](CONTRIBUTING.md)._

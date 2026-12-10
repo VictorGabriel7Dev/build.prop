@@ -1,0 +1,74 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../DATA-FORMAT.md) · [العربية](../ar/DATA-FORMAT.md) · [Čeština](../cs/DATA-FORMAT.md) · [Deutsch](../de/DATA-FORMAT.md) · [Español](../es/DATA-FORMAT.md) · فارسی · [Français](../fr/DATA-FORMAT.md) · [हिन्दी](../hi/DATA-FORMAT.md) · [Bahasa Indonesia](../id/DATA-FORMAT.md) · [Italiano](../it/DATA-FORMAT.md) · [日本語](../ja/DATA-FORMAT.md) · [한국어](../ko/DATA-FORMAT.md) · [Nederlands](../nl/DATA-FORMAT.md) · [Polski](../pl/DATA-FORMAT.md) · [Português](../pt/DATA-FORMAT.md) · [Русский](../ru/DATA-FORMAT.md) · [Svenska](../sv/DATA-FORMAT.md) · [ไทย](../th/DATA-FORMAT.md) · [Türkçe](../tr/DATA-FORMAT.md) · [Українська](../uk/DATA-FORMAT.md) · [Tiếng Việt](../vi/DATA-FORMAT.md) · [中文](../zh/DATA-FORMAT.md)
+
+---
+
+# قالب داده
+
+معنای هر بخش از مجموعه.
+
+## فایل‌های `.prop`
+
+هر `<codename>/<codename>[_<channel>]_<incremental>.prop` همان `build.prop` **کامل** برای یک دستگاه و build دقیق است، در قالب استاندارد properties اندروید:
+
+- `key=value`، یک ویژگی در هر خط.
+- خطوطی که با `#` شروع می‌شوند کامنت هستند (فقط بنر سرآیند).
+- ویژگی‌ها در **همه‌ی پارتیشن‌ها** ادغام می‌شوند: system، system_ext، product، vendor، odm و ایمیج‌های `_dlkm`. یک دستگاه واقعی `build.prop` را از همه‌ی این‌ها می‌سازد؛ این مجموعه همان نمای ترکیب‌شده را بازتولید می‌کند.
+- هش verified-boot به‌صورت **`ro.boot.vbmeta.digest`** گنجانده شده است (SHA-256 با حروف کوچک هگز از `vbmeta` دستگاه)، در کنار ویژگی‌ها.
+- تعداد معمولاً حدود ۳۰۰-۳۹۰ ویژگی برای هر build است.
+
+کانال در نام فایل کدگذاری شده است: بدون میان‌وند = stable، `_beta_` = beta، `_canary_` = canary. مقدار `<incremental>` شماره‌ی incremental build گوگل است.
+
+## `index.json`
+
+یک مانیفست قابل‌خواندن توسط ماشین در ریشه‌ی مخزن. `devices` در سطح بالا فهرست مرتب‌شده‌ی نام‌رمزها است؛ هر نام‌رمز کانال را به فراداده‌ی آخرین build نگاشت می‌کند:
+
+| فیلد | معنا |
+|---|---|
+| `model` | نام بازاری (مثلاً `Pixel 8a`). |
+| `soc` | سیستم-روی-تراشه. |
+| `first_api_level` | `ro.product.first_api_level` (APIای که دستگاه با آن عرضه شد). |
+| `security_patch` | `ro.build.version.security_patch`. |
+| `android` | نسخه‌ی اندروید. |
+| `build` | شناسه‌ی build (مثلاً `BP31.250610.004`). |
+| `incremental` | شماره‌ی incremental build. |
+| `vbmeta_digest` | مقدار `ro.boot.vbmeta.digest` برای این build. |
+| `file` | مسیر نسبی به مخزن تا `.prop`. از این برای یافتن فایل استفاده کنید. |
+
+نام فیلدهای موجود پایدار است؛ ممکن است فیلدهای جدیدی اضافه شوند، اما هیچ‌کدام تغییر نام نمی‌دهند.
+
+## Release‌ها
+
+هر موج داده یک release با برچسب `build-YYYYMMDD` است، که هر `.prop` به‌صورت جداگانه به‌همراه `index.json` به آن پیوست می‌شود. برای یک عکس‌لحظه‌ای ثابت از یک release استفاده کنید، یا برای همیشه-آخرین از raw مخزن.
+
+## منبع حقیقت
+
+همه‌چیز از ایمیج‌های رسمی factory و OTA گوگل استخراج می‌شود ([Google Android Images](https://developers.google.com/android/images)، [صفحات Beta OTA](https://developer.android.com/about/versions/17/download-ota)). هیچ‌چیز به‌صورت دستی نوشته نمی‌شود؛ برای نحوه‌ی چیدمان [FILE-STRUCTURE](FILE-STRUCTURE.md) و برای قرارداد مصرف [AI-AGENTS](AI-AGENTS.md) را ببینید.
+
+<!-- doc-footer -->
+
+---
+
+> _این مستندات با Claude (Anthropic) تولید شده و توسط VictorGabriel7Dev نگهداری می‌شود. اصلاحات و بهبودها خوش‌آمد است؛ به [CONTRIBUTING.md](CONTRIBUTING.md) مراجعه کنید._

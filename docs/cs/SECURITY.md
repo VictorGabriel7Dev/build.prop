@@ -1,0 +1,58 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../../SECURITY.md) · [العربية](../ar/SECURITY.md) · Čeština · [Deutsch](../de/SECURITY.md) · [Español](../es/SECURITY.md) · [فارسی](../fa/SECURITY.md) · [Français](../fr/SECURITY.md) · [हिन्दी](../hi/SECURITY.md) · [Bahasa Indonesia](../id/SECURITY.md) · [Italiano](../it/SECURITY.md) · [日本語](../ja/SECURITY.md) · [한국어](../ko/SECURITY.md) · [Nederlands](../nl/SECURITY.md) · [Polski](../pl/SECURITY.md) · [Português](../pt/SECURITY.md) · [Русский](../ru/SECURITY.md) · [Svenska](../sv/SECURITY.md) · [ไทย](../th/SECURITY.md) · [Türkçe](../tr/SECURITY.md) · [Українська](../uk/SECURITY.md) · [Tiếng Việt](../vi/SECURITY.md) · [中文](../zh/SECURITY.md)
+
+---
+
+# Bezpečnostní zásady
+
+## Rozsah
+
+**Pixel Prop Builder** je archiv **veřejných** dat, vlastností `build.prop` publikovaných Googlem v jeho oficiálních továrních a OTA obrazech, plus sada nástrojů, která je extrahuje. Repozitář neobsahuje žádná tajemství, přihlašovací údaje ani soukromá data a soubory `.prop` obsahují pouze veřejně dostupné vlastnosti zařízení.
+
+Bezpečnostně relevantní problémy se proto omezují na **sadu nástrojů** (extrakční skripty a workflow), například:
+
+- závislost nebo krok zpracování obrazu, který by mohl během extrakce spustit nedůvěryhodný kód;
+- chybná konfigurace workflow, která by mohla uniknout token nebo publikovat něco nezamýšleného;
+- obava o dodavatelský řetězec v `requirements.sh` nebo v submodulu/submodulech.
+
+## Nahlašování
+
+Nahlaste prosím soukromě, nikoli otevřením veřejného issue:
+
+- **E-mail:** contato@victorgabriel.dev
+- **Telegram:** [@VictorGabriel_Dev](https://t.me/VictorGabriel_Dev)
+
+Uveďte, co jste našli, jak to reprodukovat a jaký to má dopad. Dostanete potvrzení a po vyřešení, pokud si to přejete, uznání v changelogu.
+
+## Mimo rozsah
+
+- Obsah samotných dat `.prop` (jsou to veřejná data Googlu).
+- Chybějící nebo zastaralá zařízení, to je běžné issue, nikoli bezpečnostní hlášení.
+
+<!-- doc-footer -->
+
+---
+
+> _Tato dokumentace byla vytvořena pomocí Claude (Anthropic) a spravuje ji VictorGabriel7Dev. Opravy a vylepšení jsou vítány, viz [CONTRIBUTING.md](CONTRIBUTING.md)._

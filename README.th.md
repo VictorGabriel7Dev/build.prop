@@ -1,4 +1,27 @@
-[English](README.md) | [Português](README.pt.md) | [Español](README.es.md) | [Italiano](README.it.md) | [Deutsch](README.de.md) | [Français](README.fr.md) | [Русский](README.ru.md) | [Bahasa Indonesia](README.id.md) | [Türkçe](README.tr.md) | [Polski](README.pl.md) | [Nederlands](README.nl.md) | [Svenska](README.sv.md) | [Čeština](README.cs.md) | [Tiếng Việt](README.vi.md) | [中文](README.zh.md) | [日本語](README.ja.md) | [한국어](README.ko.md) | [فارسی](README.fa.md) | [हिन्दी](README.hi.md) | [العربية](README.ar.md) | **ไทย** | [Українська](README.uk.md)
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  คลังข้อมูล build.prop จริงของ Pixel ที่เรียกดูได้และอัปเดตอัตโนมัติ
+   ตรงจากอิมเมจ factory และ OTA อย่างเป็นทางการของ Google - ฉบับเต็ม ทุกพาร์ทิชัน พร้อม vbmeta.digest
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](README.md) · [العربية](README.ar.md) · [Čeština](README.cs.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [فارسی](README.fa.md) · [Français](README.fr.md) · [हिन्दी](README.hi.md) · [Bahasa Indonesia](README.id.md) · [Italiano](README.it.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Nederlands](README.nl.md) · [Polski](README.pl.md) · [Português](README.pt.md) · [Русский](README.ru.md) · [Svenska](README.sv.md) · ไทย · [Türkçe](README.tr.md) · [Українська](README.uk.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md)
 
 # Pixel Prop Builder
 
@@ -10,27 +33,27 @@
 
 คลังเก็บแบบมีเวอร์ชันของ **4 build ล่าสุดของแต่ละ channel** (stable, beta และ canary) สำหรับ Pixel รุ่นใหม่ ๆ ทุกเครื่อง ซึ่งดึงมาโดยตรงจากอิมเมจ factory และ OTA อย่างเป็นทางการของ Google แต่ละรายการคือ `build.prop` **ฉบับเต็ม** ที่รวมจาก **ทุกพาร์ทิชัน** (system, system_ext, product, vendor, odm และอิมเมจ `_dlkm`) และมี **`ro.boot.vbmeta.digest`** (hash ของ verified boot) ทุกอย่างถูกเก็บไว้ในที่เก็บโค้ด จัดทำดัชนีไว้ใน `index.json` ที่เครื่องอ่านได้ และเผยแพร่เป็นแอสเซตของ release โดยไม่ต้องใช้เครื่องมือใด ๆ
 
-## 📥 Get the data
+## รับข้อมูล
 
 สามวิธี ไม่ต้องตั้งค่าใด ๆ:
 
-- **เรียกดูที่เก็บโค้ด** - เปิด [`<codename>/`](.) แล้วเลือกไฟล์ การตั้งชื่อตาม channel:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - ไฟล์ manifest ที่เครื่องอ่านได้ ซึ่งจับคู่แต่ละอุปกรณ์ → channel → build ล่าสุด พร้อม `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` และ `vbmeta_digest` เหมาะอย่างยิ่งสำหรับงานอัตโนมัติและเครื่องมือต่าง ๆ
-- **Releases** - แต่ละไฟล์ `.prop` จะถูกแนบแยกต่างหาก (พร้อม `index.json`) กับ [release](https://github.com/VictorGabriel7Dev/build.prop/releases) ล่าสุด (ติดแท็ก `build-YYYYMMDD`)
+- **เรียกดูที่เก็บโค้ด** เปิด [`<codename>/`](.) แล้วเลือกไฟล์ การตั้งชื่อตาม channel:
+  - `<codename>_<incremental>.prop` stable
+  - `<codename>_beta_<incremental>.prop` beta
+  - `<codename>_canary_<incremental>.prop` canary
+- **`index.json`** ไฟล์ manifest ที่เครื่องอ่านได้ ซึ่งจับคู่แต่ละอุปกรณ์ channel และ build ล่าสุด พร้อม `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` และ `vbmeta_digest` เหมาะอย่างยิ่งสำหรับงานอัตโนมัติและเครื่องมือต่าง ๆ
+- **Releases** แต่ละไฟล์ `.prop` จะถูกแนบแยกต่างหาก (พร้อม `index.json`) กับ [release](https://github.com/VictorGabriel7Dev/build.prop/releases) ล่าสุด (ติดแท็ก `build-YYYYMMDD`)
 
-`.prop` แต่ละไฟล์คือชุดคุณสมบัติฉบับเต็มที่จัดระเบียบแล้วสำหรับอุปกรณ์และ build นั้นโดยเฉพาะ - ทุกพาร์ทิชัน พร้อม `ro.boot.vbmeta.digest`
+`.prop` แต่ละไฟล์คือชุดคุณสมบัติฉบับเต็มที่จัดระเบียบแล้วสำหรับอุปกรณ์และ build นั้นโดยเฉพาะ ทุกพาร์ทิชัน พร้อม `ro.boot.vbmeta.digest`
 
-## 🗂️ What's inside
+## มีอะไรอยู่ข้างใน
 
 - **อุปกรณ์ Pixel รุ่นใหม่ทุกเครื่อง** (Pixel 6 ขึ้นไป)
-- **สาม channel ต่ออุปกรณ์** - stable, beta และ canary ซึ่งเป็น build ล่าสุดของแต่ละอัน (ขึ้นอยู่กับสิ่งที่ Google เผยแพร่จริง อุปกรณ์ใหม่เอี่ยมบางเครื่องยังมีเพียงหนึ่งหรือสอง build บน canary)
+- **สาม channel ต่ออุปกรณ์** stable, beta และ canary ซึ่งเป็น build ล่าสุดของแต่ละอัน (ขึ้นอยู่กับสิ่งที่ Google เผยแพร่จริง อุปกรณ์ใหม่เอี่ยมบางเครื่องยังมีเพียงหนึ่งหรือสอง build บน canary)
 - **`build.prop` ฉบับเต็ม** ต่อ build (~300-390 คุณสมบัติ) รวมจากทุกพาร์ทิชัน
 - **`vbmeta.digest`** (hash ของ verified boot) ถูกเก็บไว้ข้างคุณสมบัติ
 
-## 🔧 Build it yourself
+## สร้างเองสักไฟล์
 
 หากต้องการแยกไฟล์ `.prop` ในเครื่องเองแทนการดาวน์โหลด คุณต้องมีสภาพแวดล้อมแบบ Unix (Linux หรือ macOS ที่มี Bash) พร้อมกับ `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` และ Python ≥3.8 พร้อม `payload_dumper` โดย `requirements.sh` จะติดตั้ง dependency เหล่านี้ผ่านตัวจัดการแพ็กเกจส่วนใหญ่ (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux)
 
@@ -43,20 +66,32 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 อุปกรณ์ที่รองรับคืออิมเมจ factory และ OTA ที่อยู่บน [Google Android Images](https://developers.google.com/android/images) และ [หน้า Beta OTA](https://developer.android.com/about/versions/17/download-ota) การแยกไฟล์จะอ่านแต่ละพาร์ทิชันของ payload ทีละรายการ (ใช้หน่วยความจำต่ำ) และรองรับอิมเมจแบบ EROFS, ext4, sparse และ boot/init_boot
 
-## 🤖 Automation
+## ระบบอัตโนมัติ
 
 คลังเก็บจะเป็นปัจจุบันโดยอัตโนมัติ: เมื่อ Google เผยแพร่ build ใหม่ build เหล่านั้นจะถูกแยกออกมา (ฉบับเต็ม ทุกพาร์ทิชัน พร้อม `vbmeta.digest`) ไฟล์ `.prop` ใหม่จะถูก commit ไว้ภายใต้ `<codename>/` `index.json` จะถูกรีเฟรช และมีการสร้าง release ที่ระบุวันที่ (`build-YYYYMMDD`) เพื่อให้ผู้ติดตามได้รับแจ้งทุกระลอก
 
 นอกจากนี้ยังมี `.github/workflows/build.yml` แบบทั่วไปที่เรียกใช้ตามคำสั่ง (`workflow_dispatch`) ให้ใช้เป็นทางสำรองแบบแมนนวลสำหรับการ build `.prop` ล่าสุดของอุปกรณ์หนึ่ง ๆ
 
-## Acknowledgements
+## เอเจนต์ AI
+
+คอร์ปัสนี้ถูกสร้างขึ้นเพื่อให้โปรแกรมและเอเจนต์นำไปใช้ ไม่ใช่เพียงให้คนอ่านเท่านั้น `index.json` คือสัญญาที่เครื่องอ่านได้ (อุปกรณ์, channel, build ล่าสุด พร้อมฟิลด์ลายนิ้วมือสำคัญ ๆ) `.prop` แต่ละไฟล์เป็นไฟล์ key/value ธรรมดา และ release ที่ระบุวันที่จะแนบ `.prop` ทุกไฟล์แยกต่างหาก ยินดีต้อนรับผู้ร่วมสนับสนุนที่เป็นเอเจนต์และระบบอัตโนมัติ โดยยึดเกณฑ์การรีวิวเดียวกันกับมนุษย์ ดู [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) สำหรับสัญญาข้อมูลและวิธีนำไปใช้
+
+## เอกสาร
+
+เอกสารฉบับเต็มอยู่ใน [Wiki](../../wiki) หนึ่งหน้าต่อหนึ่งภาษา ครอบคลุมรูปแบบข้อมูล โครงสร้างไฟล์ของคอร์ปัส และสัญญาของเอเจนต์
+
+- [เอเจนต์ AI](docs/AI-AGENTS.md) สัญญาข้อมูลสำหรับโปรแกรมและเอเจนต์
+- [รูปแบบข้อมูล](docs/DATA-FORMAT.md) ความหมายของแต่ละฟิลด์ใน `.prop` และ `index.json`
+- [โครงสร้างไฟล์](docs/FILE-STRUCTURE.md) การจัดวางของคอร์ปัสและที่เก็บโค้ด
+
+## กิตติกรรมประกาศ
 
 โปรเจกต์นี้เป็น fork ของ **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** โดย **[@T3SL4](https://github.com/0x11DFE)** ผู้บุกเบิกไปป์ไลน์การแยกจาก OTA ไปเป็น prop เครดิตทั้งหมดของงานต้นฉบับเป็นของผู้เขียน
 
 ## ดูเพิ่มเติม
 
-- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) - ใช้ Telegram เป็นที่เก็บออบเจกต์จาก CLI ขนาดเล็กที่เขียนด้วย Go
-- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot) - บอตดูแลและป้องกันสแปมสำหรับกลุ่ม Telegram
+- [**mtproto-store**](https://github.com/VictorGabriel7Dev/mtproto-store) ใช้ Telegram เป็นที่เก็บออบเจกต์จาก CLI ขนาดเล็กที่เขียนด้วย Go
+- [**telegram-antispam-bot**](https://github.com/VictorGabriel7Dev/telegram-antispam-bot) บอตดูแลและป้องกันสแปมสำหรับกลุ่ม Telegram
 
 ## ติดต่อ
 
@@ -69,10 +104,14 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 - **WhatsApp:** @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
 - **E-mail:** contato@victorgabriel.dev
 
-## License
+## เครื่องหมายการค้า
 
-**GNU GPL-3.0-or-later** - ดู [LICENSE](LICENSE) แบบ copyleft: ผู้ใดก็ตามที่แจกจ่ายเวอร์ชันที่ดัดแปลงต้องเสนอซอร์สของมันภายใต้เงื่อนไขเดียวกัน
+Android, Pixel และ Google เป็นเครื่องหมายการค้าของ Google LLC โปรเจกต์นี้เป็นคลังเก็บข้อมูลที่เปิดเผยต่อสาธารณะอย่างเป็นอิสระ และไม่ได้มีความเกี่ยวข้อง ได้รับการรับรอง หรือได้รับการสนับสนุนจาก Google
 
----
+## สัญญาอนุญาต
 
-`android` `pixel` `build-prop` `ota` `factory-image` `vbmeta` `system-properties` `build-properties` `automation`
+**GNU GPL-3.0-or-later** ดู [LICENSE](LICENSE) แบบ copyleft: ผู้ใดก็ตามที่แจกจ่ายเวอร์ชันที่ดัดแปลงต้องเสนอซอร์สของมันภายใต้เงื่อนไขเดียวกัน
+
+## แท็ก
+
+`android` `pixel` `build-prop` `ota` `factory-image` `vbmeta` `system-properties` `build-properties` `automation` `dataset`

@@ -1,0 +1,52 @@
+# ======================================================================
+#  PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+#  Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+#
+#  Copyright (C) 2026  VictorGabriel7Dev
+#  SPDX-License-Identifier: GPL-3.0-or-later
+#
+#  Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+#  version and you MUST offer its source under the same terms.
+#
+#  Site      : https://victorgabriel.dev
+#  Source    : https://github.com/VictorGabriel7Dev/build.prop
+#  GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+#  Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+#  Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+#  LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+#  Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+#  WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+#  E-mail    : contato@victorgabriel.dev
+# ======================================================================
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Shell lint
+        run: |
+          sudo apt-get update && sudo apt-get install -y shellcheck
+          # Dialect inferred per shebang (#!/bin/bash); error severity only.
+          shellcheck -S error *.sh
+          shellcheck -S error .github/scripts/*.sh
+
+      - name: Python syntax
+        run: python3 -m py_compile gen_index.py pixel_factory.py pixel_fullprop.py
+
+      - name: Validate index.json
+        run: python3 -c "import json; json.load(open('index.json')); print('index.json ok')"
+
+      - name: Check translation accents (docs + READMEs)
+        run: sh .github/scripts/i18n-accents.sh .

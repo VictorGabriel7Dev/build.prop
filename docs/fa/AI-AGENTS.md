@@ -1,0 +1,84 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../AI-AGENTS.md) · [العربية](../ar/AI-AGENTS.md) · [Čeština](../cs/AI-AGENTS.md) · [Deutsch](../de/AI-AGENTS.md) · [Español](../es/AI-AGENTS.md) · فارسی · [Français](../fr/AI-AGENTS.md) · [हिन्दी](../hi/AI-AGENTS.md) · [Bahasa Indonesia](../id/AI-AGENTS.md) · [Italiano](../it/AI-AGENTS.md) · [日本語](../ja/AI-AGENTS.md) · [한국어](../ko/AI-AGENTS.md) · [Nederlands](../nl/AI-AGENTS.md) · [Polski](../pl/AI-AGENTS.md) · [Português](../pt/AI-AGENTS.md) · [Русский](../ru/AI-AGENTS.md) · [Svenska](../sv/AI-AGENTS.md) · [ไทย](../th/AI-AGENTS.md) · [Türkçe](../tr/AI-AGENTS.md) · [Українська](../uk/AI-AGENTS.md) · [Tiếng Việt](../vi/AI-AGENTS.md) · [中文](../zh/AI-AGENTS.md)
+
+---
+
+# عامل‌های هوش مصنوعی
+
+این مجموعه برای مصرف توسط برنامه‌ها و عامل‌ها ساخته شده است، نه فقط برای خواندن توسط انسان‌ها. این صفحه قرارداد داده است.
+
+## آنچه دریافت می‌کنید
+
+- **`index.json`** در ریشه‌ی مخزن: یک مانیفست قابل‌خواندن توسط ماشین که هر دستگاه را به کانال‌هایش و آخرین build هر کدام نگاشت می‌کند، به‌همراه فیلدهای کلیدی اثرانگشت. این نقطه‌ی ورود است، ابتدا آن را بخوانید.
+- **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: `build.prop` کامل و ادغام‌شده برای یک دستگاه و build دقیق. خطوط ساده‌ی `key=value`، یکی برای هر ویژگی.
+- **release‌های تاریخ‌دار** با برچسب `build-YYYYMMDD`: هر `.prop` به‌صورت جداگانه پیوست می‌شود، به‌همراه `index.json`. برای مطلع‌شدن از هر موج، release‌ها را دنبال کنید.
+
+## ساختار `index.json`
+
+یک شیء JSON که با نام‌رمز دستگاه کلیدگذاری شده است. هر دستگاه کانال (`stable`/`beta`/`canary`) را به فراداده‌ی آخرین build نگاشت می‌کند:
+
+```json
+{
+  "devices": ["akita", "husky", "..."],
+  "akita": {
+    "stable": {
+      "model": "Pixel 8a",
+      "soc": "...",
+      "first_api_level": "34",
+      "security_patch": "2026-11-05",
+      "android": "16",
+      "build": "BP31.250610.004",
+      "incremental": "16938170",
+      "vbmeta_digest": "<sha256 hex>",
+      "file": "akita/akita_16938170.prop"
+    }
+  }
+}
+```
+
+نام فیلدها پایدار است؛ ممکن است با گذشت زمان فیلدهای جدیدی اضافه شوند اما فیلدهای موجود تغییر نام نمی‌دهند. همیشه برای یافتن `.prop` بر اساس فیلد `file` کلیدگذاری کنید، مسیر را به‌صورت دستی بازسازی نکنید.
+
+## ساختار `.prop`
+
+هر `.prop` مجموعه‌ی **کامل** ویژگی‌ها برای آن build است که در **همه‌ی پارتیشن‌ها** (system، system_ext، product، vendor، odm و ایمیج‌های `_dlkm`) ادغام شده است، به‌علاوه‌ی هش verified-boot یعنی `ro.boot.vbmeta.digest`. این یک فایل ساده‌ی properties است: `key=value`، یکی در هر خط، کامنت‌ها با `#` شروع می‌شوند. آن را مانند یک `build.prop` استاندارد اندروید تجزیه کنید.
+
+## نحوه‌ی مصرف
+
+1. `index.json` را دریافت کنید (به‌صورت raw از مخزن، یا از دارایی آخرین release).
+2. دستگاه و کانال موردنیازتان را انتخاب کنید، فیلد `file` آن را بخوانید.
+3. آن `.prop` را دریافت کنید (به‌صورت raw از مخزن، یا دارایی release متناظر).
+4. خطوط `key=value` را تجزیه کنید؛ خطوط کامنت را نادیده بگیرید.
+
+برای یک عکس‌لحظه‌ای ثابت و مربوط به یک نقطه‌ی زمانی، دارایی‌های release را ترجیح دهید؛ برای همیشه-آخرین، raw مخزن را ترجیح دهید.
+
+## مشارکت به‌عنوان یک عامل
+
+مشارکت‌کنندگان عامل و اتوماسیون پذیرفته می‌شوند و به همان معیار بازبینیِ انسان‌ها پایبندند. `.prop` یا `index.json` را به‌صورت دستی ویرایش نکنید (آن‌ها بازتولید می‌شوند)؛ در عوض تغییرات زنجیره‌ی ابزار را پیشنهاد دهید. [CONTRIBUTING](../CONTRIBUTING.md) را ببینید.
+
+<!-- doc-footer -->
+
+---
+
+> _این مستندات با Claude (Anthropic) تولید شده و توسط VictorGabriel7Dev نگهداری می‌شود. اصلاحات و بهبودها خوش‌آمد است؛ به [CONTRIBUTING.md](CONTRIBUTING.md) مراجعه کنید._

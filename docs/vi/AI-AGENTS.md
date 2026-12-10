@@ -1,0 +1,84 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../AI-AGENTS.md) · [العربية](../ar/AI-AGENTS.md) · [Čeština](../cs/AI-AGENTS.md) · [Deutsch](../de/AI-AGENTS.md) · [Español](../es/AI-AGENTS.md) · [فارسی](../fa/AI-AGENTS.md) · [Français](../fr/AI-AGENTS.md) · [हिन्दी](../hi/AI-AGENTS.md) · [Bahasa Indonesia](../id/AI-AGENTS.md) · [Italiano](../it/AI-AGENTS.md) · [日本語](../ja/AI-AGENTS.md) · [한국어](../ko/AI-AGENTS.md) · [Nederlands](../nl/AI-AGENTS.md) · [Polski](../pl/AI-AGENTS.md) · [Português](../pt/AI-AGENTS.md) · [Русский](../ru/AI-AGENTS.md) · [Svenska](../sv/AI-AGENTS.md) · [ไทย](../th/AI-AGENTS.md) · [Türkçe](../tr/AI-AGENTS.md) · [Українська](../uk/AI-AGENTS.md) · Tiếng Việt · [中文](../zh/AI-AGENTS.md)
+
+---
+
+# Tác nhân AI
+
+Corpus này được xây dựng để được tiêu thụ bởi các chương trình và tác nhân, không chỉ để con người đọc. Trang này là hợp đồng dữ liệu.
+
+## Bạn nhận được gì
+
+- **`index.json`** tại gốc kho: một manifest mà máy đọc được, ánh xạ mỗi thiết bị tới các kênh của nó và bản build mới nhất của mỗi kênh, kèm các trường dấu vân tay quan trọng. Đây là điểm vào, hãy đọc nó trước.
+- **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: tệp `build.prop` đầy đủ, đã được gộp cho đúng một thiết bị và bản build. Các dòng `key=value` thuần, mỗi dòng một thuộc tính.
+- **Các release có ngày tháng** được gắn thẻ `build-YYYYMMDD`: mỗi `.prop` được đính kèm riêng lẻ, kèm `index.json`. Hãy theo dõi các release để được thông báo về mỗi đợt.
+
+## Hình dạng của `index.json`
+
+Một đối tượng JSON được khóa theo codename của thiết bị. Mỗi thiết bị ánh xạ kênh (`stable`/`beta`/`canary`) tới siêu dữ liệu của bản build mới nhất:
+
+```json
+{
+  "devices": ["akita", "husky", "..."],
+  "akita": {
+    "stable": {
+      "model": "Pixel 8a",
+      "soc": "...",
+      "first_api_level": "34",
+      "security_patch": "2026-11-05",
+      "android": "16",
+      "build": "BP31.250610.004",
+      "incremental": "16938170",
+      "vbmeta_digest": "<sha256 hex>",
+      "file": "akita/akita_16938170.prop"
+    }
+  }
+}
+```
+
+Tên các trường là ổn định; các trường mới có thể được thêm vào theo thời gian nhưng các trường hiện có không bị đổi tên. Luôn khóa theo trường `file` để định vị `.prop`, đừng tự dựng lại đường dẫn bằng tay.
+
+## Hình dạng của `.prop`
+
+Mỗi `.prop` là tập hợp thuộc tính **đầy đủ** cho bản build đó, được gộp từ **mọi phân vùng** (system, system_ext, product, vendor, odm và các ảnh `_dlkm`), cộng với hash verified boot `ro.boot.vbmeta.digest`. Nó là một tệp properties thuần: `key=value`, mỗi dòng một thuộc tính, chú thích bắt đầu bằng `#`. Hãy phân tích nó như một `build.prop` Android tiêu chuẩn.
+
+## Cách tiêu thụ
+
+1. Lấy `index.json` (raw từ kho, hoặc từ tài nguyên release mới nhất).
+2. Chọn thiết bị và kênh bạn cần, đọc `file` của nó.
+3. Lấy `.prop` đó (raw từ kho, hoặc tài nguyên release khớp).
+4. Phân tích các dòng `key=value`; bỏ qua các dòng chú thích.
+
+Ưu tiên các tài nguyên release cho một ảnh chụp tại một thời điểm, được ghim; ưu tiên `raw` của kho cho bản luôn mới nhất.
+
+## Đóng góp với tư cách tác nhân
+
+Những người đóng góp là tác nhân và tự động hóa được chào đón, giữ ở cùng mức xét duyệt như con người. Đừng sửa `.prop` hay `index.json` bằng tay (chúng được tạo lại); thay vào đó hãy đề xuất thay đổi cho chuỗi công cụ. Xem [CONTRIBUTING](../CONTRIBUTING.md).
+
+<!-- doc-footer -->
+
+---
+
+> _Tài liệu này được tạo bằng Claude (Anthropic) và được duy trì bởi VictorGabriel7Dev. Chúng tôi hoan nghênh các chỉnh sửa và cải tiến, xem [CONTRIBUTING.md](CONTRIBUTING.md)._

@@ -1,0 +1,74 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../DATA-FORMAT.md) · [العربية](../ar/DATA-FORMAT.md) · [Čeština](../cs/DATA-FORMAT.md) · [Deutsch](../de/DATA-FORMAT.md) · [Español](../es/DATA-FORMAT.md) · [فارسی](../fa/DATA-FORMAT.md) · [Français](../fr/DATA-FORMAT.md) · [हिन्दी](../hi/DATA-FORMAT.md) · [Bahasa Indonesia](../id/DATA-FORMAT.md) · [Italiano](../it/DATA-FORMAT.md) · [日本語](../ja/DATA-FORMAT.md) · [한국어](../ko/DATA-FORMAT.md) · [Nederlands](../nl/DATA-FORMAT.md) · [Polski](../pl/DATA-FORMAT.md) · [Português](../pt/DATA-FORMAT.md) · [Русский](../ru/DATA-FORMAT.md) · [Svenska](../sv/DATA-FORMAT.md) · [ไทย](../th/DATA-FORMAT.md) · [Türkçe](../tr/DATA-FORMAT.md) · [Українська](../uk/DATA-FORMAT.md) · [Tiếng Việt](../vi/DATA-FORMAT.md) · 中文
+
+---
+
+# 数据格式
+
+语料库的每个组成部分的含义。
+
+## `.prop` 文件
+
+每个 `<codename>/<codename>[_<channel>]_<incremental>.prop` 都是某一确切设备和构建的**完整** `build.prop`，采用标准的 Android 属性格式：
+
+- `key=value`，每行一个属性。
+- 以 `#` 开头的行是注释（仅头部横幅）。
+- 属性**跨所有分区合并**：system、system_ext、product、vendor、odm 以及 `_dlkm` 镜像。真实设备会从所有这些分区组合出 `build.prop`；语料库重现了这个组合后的视图。
+- verified boot 哈希以 **`ro.boot.vbmeta.digest`**（设备 `vbmeta` 的小写十六进制 SHA-256）的形式包含在属性旁边。
+- 每个构建的属性数量通常约为 300-390 个。
+
+渠道编码在文件名中：无中缀 = stable，`_beta_` = beta，`_canary_` = canary。`<incremental>` 是 Google 的构建 incremental 编号。
+
+## `index.json`
+
+位于仓库根目录的一份机器可读清单。顶层的 `devices` 是排序后的代号列表；每个代号将渠道映射到最新构建的元数据：
+
+| 字段 | 含义 |
+|---|---|
+| `model` | 营销名称（例如 `Pixel 8a`）。 |
+| `soc` | 片上系统。 |
+| `first_api_level` | `ro.product.first_api_level`（设备出厂时搭载的 API）。 |
+| `security_patch` | `ro.build.version.security_patch`。 |
+| `android` | Android 版本。 |
+| `build` | 构建 ID（例如 `BP31.250610.004`）。 |
+| `incremental` | 构建 incremental 编号。 |
+| `vbmeta_digest` | 此构建的 `ro.boot.vbmeta.digest`。 |
+| `file` | `.prop` 的仓库相对路径。用它来定位文件。 |
+
+现有字段名是稳定的；可能会新增字段，但不会重命名任何字段。
+
+## 发布
+
+每一波数据都是一个标记为 `build-YYYYMMDD` 的发布，单独附上每个 `.prop` 外加 `index.json`。固定快照使用发布，始终最新的内容使用仓库 `raw`。
+
+## 事实来源
+
+所有内容都从 Google 官方工厂镜像和 OTA 镜像中提取（[Google Android Images](https://developers.google.com/android/images) 、[Beta OTA pages](https://developer.android.com/about/versions/17/download-ota) ）。没有任何内容是手写的；布局方式参见 [FILE-STRUCTURE](FILE-STRUCTURE.md) ，使用契约参见 [AI-AGENTS](AI-AGENTS.md) 。
+
+<!-- doc-footer -->
+
+---
+
+> _本文档由 Claude (Anthropic) 生成，并由 VictorGabriel7Dev 维护。欢迎修正和改进；请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。_

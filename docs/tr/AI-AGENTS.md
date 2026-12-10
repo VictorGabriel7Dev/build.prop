@@ -1,0 +1,84 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../AI-AGENTS.md) · [العربية](../ar/AI-AGENTS.md) · [Čeština](../cs/AI-AGENTS.md) · [Deutsch](../de/AI-AGENTS.md) · [Español](../es/AI-AGENTS.md) · [فارسی](../fa/AI-AGENTS.md) · [Français](../fr/AI-AGENTS.md) · [हिन्दी](../hi/AI-AGENTS.md) · [Bahasa Indonesia](../id/AI-AGENTS.md) · [Italiano](../it/AI-AGENTS.md) · [日本語](../ja/AI-AGENTS.md) · [한국어](../ko/AI-AGENTS.md) · [Nederlands](../nl/AI-AGENTS.md) · [Polski](../pl/AI-AGENTS.md) · [Português](../pt/AI-AGENTS.md) · [Русский](../ru/AI-AGENTS.md) · [Svenska](../sv/AI-AGENTS.md) · [ไทย](../th/AI-AGENTS.md) · Türkçe · [Українська](../uk/AI-AGENTS.md) · [Tiếng Việt](../vi/AI-AGENTS.md) · [中文](../zh/AI-AGENTS.md)
+
+---
+
+# Yapay zeka ajanları
+
+Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve ajanlar tarafından tüketilmek üzere oluşturulmuştur. Bu sayfa veri sözleşmesidir.
+
+## Ne elde edersiniz
+
+- Depo kökünde **`index.json`**: her cihazı kanallarına ve her birinin en son derlemesine eşleyen, anahtar parmak izi alanlarıyla makine tarafından okunabilir bir manifesto. Bu, giriş noktasıdır; önce bunu okuyun.
+- **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: tam olarak bir cihaz ve derleme için tam, birleştirilmiş `build.prop`. Düz `key=value` satırları, özellik başına bir satır.
+- `build-YYYYMMDD` etiketli **tarihli sürümler**: her `.prop` ayrı ayrı eklenmiş, artı `index.json`. Her dalgadan haberdar olmak için sürümleri izleyin.
+
+## `index.json` yapısı
+
+Cihaz kod adına göre anahtarlanmış bir JSON nesnesi. Her cihaz, kanalı (`stable`/`beta`/`canary`) en son derlemenin meta verilerine eşler:
+
+```json
+{
+  "devices": ["akita", "husky", "..."],
+  "akita": {
+    "stable": {
+      "model": "Pixel 8a",
+      "soc": "...",
+      "first_api_level": "34",
+      "security_patch": "2026-11-05",
+      "android": "16",
+      "build": "BP31.250610.004",
+      "incremental": "16938170",
+      "vbmeta_digest": "<sha256 hex>",
+      "file": "akita/akita_16938170.prop"
+    }
+  }
+}
+```
+
+Alan adları kararlıdır; zaman içinde yeni alanlar eklenebilir, ancak mevcut olanlar yeniden adlandırılmaz. `.prop` dosyasını bulmak için her zaman `file` alanına göre anahtarlayın, yolu elle yeniden oluşturmayın.
+
+## `.prop` yapısı
+
+Her `.prop`, o derleme için **her bölümden** (system, system_ext, product, vendor, odm ve `_dlkm` imajları) birleştirilmiş **tam** özellik kümesidir, artı verified-boot hash'i `ro.boot.vbmeta.digest`. Düz bir özellikler dosyasıdır: `key=value`, satır başına bir tane, yorumlar `#` ile başlar. Standart bir Android `build.prop` olarak ayrıştırın.
+
+## Nasıl tüketilir
+
+1. `index.json` dosyasını getirin (depodan raw olarak veya en son sürüm varlığından).
+2. İhtiyaç duyduğunuz cihaz ve kanalı seçin, `file` değerini okuyun.
+3. O `.prop` dosyasını getirin (depodan raw olarak veya eşleşen sürüm varlığından).
+4. `key=value` satırlarını ayrıştırın; yorum satırlarını yok sayın.
+
+Sabitlenmiş, belirli bir zamandaki anlık görüntü için sürüm varlıklarını tercih edin; her zaman en güncel için depo `raw` yolunu tercih edin.
+
+## Ajan olarak katkıda bulunmak
+
+Ajan ve otomasyon katkıcıları, insanlarla aynı inceleme ölçütüne tabi tutularak memnuniyetle karşılanır. `.prop` veya `index.json` dosyalarını elle düzenlemeyin (bunlar yeniden oluşturulur); bunun yerine araç zinciri değişiklikleri önerin. Bkz. [CONTRIBUTING](../CONTRIBUTING.md).
+
+<!-- doc-footer -->
+
+---
+
+> _Bu belgeler Claude (Anthropic) ile oluşturulmuş olup VictorGabriel7Dev tarafından yürütülmektedir. Düzeltmeler ve iyileştirmeler memnuniyetle karşılanır, bkz. [CONTRIBUTING.md](CONTRIBUTING.md)._

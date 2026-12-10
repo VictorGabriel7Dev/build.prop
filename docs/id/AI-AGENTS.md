@@ -1,0 +1,84 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../AI-AGENTS.md) · [العربية](../ar/AI-AGENTS.md) · [Čeština](../cs/AI-AGENTS.md) · [Deutsch](../de/AI-AGENTS.md) · [Español](../es/AI-AGENTS.md) · [فارسی](../fa/AI-AGENTS.md) · [Français](../fr/AI-AGENTS.md) · [हिन्दी](../hi/AI-AGENTS.md) · Bahasa Indonesia · [Italiano](../it/AI-AGENTS.md) · [日本語](../ja/AI-AGENTS.md) · [한국어](../ko/AI-AGENTS.md) · [Nederlands](../nl/AI-AGENTS.md) · [Polski](../pl/AI-AGENTS.md) · [Português](../pt/AI-AGENTS.md) · [Русский](../ru/AI-AGENTS.md) · [Svenska](../sv/AI-AGENTS.md) · [ไทย](../th/AI-AGENTS.md) · [Türkçe](../tr/AI-AGENTS.md) · [Українська](../uk/AI-AGENTS.md) · [Tiếng Việt](../vi/AI-AGENTS.md) · [中文](../zh/AI-AGENTS.md)
+
+---
+
+# Agen AI
+
+Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca oleh manusia. Halaman ini adalah kontrak data.
+
+## Apa yang Anda dapatkan
+
+- **`index.json`** di root repositori: manifes yang dapat dibaca mesin yang memetakan setiap perangkat ke channel-nya dan build terbaru dari masing-masing, dengan field sidik jari utamanya. Ini adalah titik masuk, baca ini terlebih dahulu.
+- **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: `build.prop` lengkap dan tergabung untuk satu perangkat dan build yang persis. Baris `key=value` biasa, satu per properti.
+- **Rilis bertanggal** dengan tag `build-YYYYMMDD`: setiap `.prop` dilampirkan secara individual, plus `index.json`. Pantau rilis untuk diberi tahu tentang setiap gelombang.
+
+## Bentuk `index.json`
+
+Objek JSON yang dikunci menurut codename perangkat. Setiap perangkat memetakan channel (`stable`/`beta`/`canary`) ke metadata build terbaru:
+
+```json
+{
+  "devices": ["akita", "husky", "..."],
+  "akita": {
+    "stable": {
+      "model": "Pixel 8a",
+      "soc": "...",
+      "first_api_level": "34",
+      "security_patch": "2026-11-05",
+      "android": "16",
+      "build": "BP31.250610.004",
+      "incremental": "16938170",
+      "vbmeta_digest": "<sha256 hex>",
+      "file": "akita/akita_16938170.prop"
+    }
+  }
+}
+```
+
+Nama field stabil; field baru mungkin ditambahkan seiring waktu tetapi yang sudah ada tidak diganti namanya. Selalu gunakan field `file` sebagai kunci untuk menemukan `.prop`, jangan menyusun ulang path secara manual.
+
+## Bentuk `.prop`
+
+Setiap `.prop` adalah kumpulan properti **lengkap** untuk build tersebut, digabungkan dari **setiap partisi** (system, system_ext, product, vendor, odm dan image `_dlkm`), plus hash verified-boot `ro.boot.vbmeta.digest`. Ini adalah file properti biasa: `key=value`, satu per baris, komentar diawali dengan `#`. Parse sebagai `build.prop` Android standar.
+
+## Cara mengonsumsi
+
+1. Ambil `index.json` (raw dari repo, atau dari aset rilis terbaru).
+2. Pilih perangkat dan channel yang Anda butuhkan, baca `file`-nya.
+3. Ambil `.prop` tersebut (raw dari repo, atau aset rilis yang sesuai).
+4. Parse baris `key=value`; abaikan baris komentar.
+
+Gunakan aset rilis untuk snapshot yang tersemat pada satu titik waktu; gunakan `raw` repo untuk yang selalu terbaru.
+
+## Berkontribusi sebagai agen
+
+Kontributor agen dan otomatisasi diterima, dengan standar tinjauan yang sama seperti manusia. Jangan menyunting `.prop` atau `index.json` secara manual (keduanya diregenerasi); ajukan perubahan toolchain sebagai gantinya. Lihat [CONTRIBUTING](../CONTRIBUTING.md).
+
+<!-- doc-footer -->
+
+---
+
+> _Dokumentasi ini dibuat dengan Claude (Anthropic) dan dikelola oleh VictorGabriel7Dev. Koreksi dan perbaikan dipersilakan, lihat [CONTRIBUTING.md](CONTRIBUTING.md)._

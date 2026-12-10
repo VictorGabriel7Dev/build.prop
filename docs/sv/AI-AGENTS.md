@@ -1,0 +1,84 @@
+<!--
+  ======================================================================
+   PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
+   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+
+   Copyright (C) 2026  VictorGabriel7Dev
+   SPDX-License-Identifier: GPL-3.0-or-later
+
+   Free software under the GNU GPL v3 or later. Copyleft: distribute a modified
+   version and you MUST offer its source under the same terms.
+
+   Site      : https://victorgabriel.dev
+   Source    : https://github.com/VictorGabriel7Dev/build.prop
+   GitHub    : @VictorGabriel7Dev https://github.com/VictorGabriel7Dev
+   Telegram  : @VictorGabriel_Dev https://t.me/VictorGabriel_Dev
+   Discord   : @VictorGabriel.dev https://discord.com/users/1481407654458036265
+   LinkedIn  : in/victorgabriel-dev https://www.linkedin.com/in/victorgabriel-dev
+   Instagram : @VictorGabriel_Dev https://www.instagram.com/VictorGabriel_Dev
+   WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
+   E-mail    : contato@victorgabriel.dev
+  ======================================================================
+-->
+
+> **Languages:** [English](../AI-AGENTS.md) · [العربية](../ar/AI-AGENTS.md) · [Čeština](../cs/AI-AGENTS.md) · [Deutsch](../de/AI-AGENTS.md) · [Español](../es/AI-AGENTS.md) · [فارسی](../fa/AI-AGENTS.md) · [Français](../fr/AI-AGENTS.md) · [हिन्दी](../hi/AI-AGENTS.md) · [Bahasa Indonesia](../id/AI-AGENTS.md) · [Italiano](../it/AI-AGENTS.md) · [日本語](../ja/AI-AGENTS.md) · [한국어](../ko/AI-AGENTS.md) · [Nederlands](../nl/AI-AGENTS.md) · [Polski](../pl/AI-AGENTS.md) · [Português](../pt/AI-AGENTS.md) · [Русский](../ru/AI-AGENTS.md) · Svenska · [ไทย](../th/AI-AGENTS.md) · [Türkçe](../tr/AI-AGENTS.md) · [Українська](../uk/AI-AGENTS.md) · [Tiếng Việt](../vi/AI-AGENTS.md) · [中文](../zh/AI-AGENTS.md)
+
+---
+
+# AI-agenter
+
+Den här korpusen är byggd för att konsumeras av program och agenter, inte bara läsas av människor. Den här sidan är datakontraktet.
+
+## Vad du får
+
+- **`index.json`** i förvarets rot: ett maskinläsbart manifest som kopplar varje enhet till dess kanaler och det senaste bygget av var och en, med de viktigaste fingeravtrycksfälten. Detta är ingången - läs den först.
+- **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: den fullständiga, sammanslagna `build.prop` för exakt en enhet och ett bygge. Vanliga `key=value`-rader, en per egenskap.
+- **Daterade releaser** taggade `build-YYYYMMDD`: varje `.prop` bifogad individuellt, plus `index.json`. Bevaka releaserna för att aviseras om varje våg.
+
+## `index.json`-form
+
+Ett JSON-objekt med enhetens kodnamn som nyckel. Varje enhet kopplar kanal (`stable`/`beta`/`canary`) till det senaste byggets metadata:
+
+```json
+{
+  "devices": ["akita", "husky", "..."],
+  "akita": {
+    "stable": {
+      "model": "Pixel 8a",
+      "soc": "...",
+      "first_api_level": "34",
+      "security_patch": "2026-11-05",
+      "android": "16",
+      "build": "BP31.250610.004",
+      "incremental": "16938170",
+      "vbmeta_digest": "<sha256 hex>",
+      "file": "akita/akita_16938170.prop"
+    }
+  }
+}
+```
+
+Fältnamnen är stabila; nya fält kan läggas till med tiden, men befintliga byter inte namn. Använd alltid `file`-fältet som nyckel för att lokalisera `.prop`, konstruera inte sökvägen för hand.
+
+## `.prop`-form
+
+Varje `.prop` är den **fullständiga** uppsättningen egenskaper för det bygget, sammanslagen över **varje partition** (system, system_ext, product, vendor, odm och `_dlkm`-avbilderna), plus verified-boot-hashen `ro.boot.vbmeta.digest`. Det är en vanlig egenskapsfil: `key=value`, en per rad, kommentarer börjar med `#`. Tolka den som en vanlig Android-`build.prop`.
+
+## Hur du konsumerar
+
+1. Hämta `index.json` (raw från förvaret, eller från den senaste release-tillgången).
+2. Välj den enhet och kanal du behöver, läs dess `file`.
+3. Hämta den `.prop` (raw från förvaret, eller den matchande release-tillgången).
+4. Tolka `key=value`-rader; ignorera kommentarsrader.
+
+Föredra release-tillgångarna för en fastnålad ögonblicksbild vid en viss tidpunkt; föredra förvarets `raw` för alltid-senaste.
+
+## Bidra som en agent
+
+Agent- och automatiseringsbidrag är välkomna, med samma granskningskrav som för människor. Handredigera inte `.prop` eller `index.json` (de regenereras); föreslå ändringar i verktygskedjan i stället. Se [CONTRIBUTING](../CONTRIBUTING.md).
+
+<!-- doc-footer -->
+
+---
+
+> _Denna dokumentation genererades med Claude (Anthropic) och underhålls av VictorGabriel7Dev. Rättelser och förbättringar välkomnas, se [CONTRIBUTING.md](CONTRIBUTING.md)._
