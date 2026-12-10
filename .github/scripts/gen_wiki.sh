@@ -46,9 +46,12 @@ WIKI="${2:?usage: gen_wiki.sh <docs_dir> <wiki_dir>}"
 [ -d "$SRC" ] || { echo "no docs dir: $SRC" >&2; exit 1; }
 mkdir -p "$WIKI"
 ROOT_DIR="$(cd "$SRC/.." && pwd)"
-# Owner from the repo's own README banner (Copyright line) when wiki.conf does not set it, so the
-# script names no account and a vendored copy credits that repository's owner.
-[ -n "$WIKI_OWNER" ] || WIKI_OWNER="$(sed -n 's/.*Copyright ([Cc]) [0-9]\{4\}  *\([^ ][^ ]*\).*/\1/p' "$ROOT_DIR/README.md" 2>/dev/null | head -1)"
+# Owner from the repo's own README banner "GitHub : @<owner>" line (the repo's github account, not the
+# Copyright line which on a fork also credits upstream) when wiki.conf does not set it, so the script
+# names no account and a vendored copy credits that repository's owner.
+if [ -z "$WIKI_OWNER" ] && [ -f "$ROOT_DIR/README.md" ]; then
+	WIKI_OWNER="$(sed -n 's/.*GitHub *: *@\([^ ]*\).*/\1/p' "$ROOT_DIR/README.md" | head -1)"
+fi
 REPO_URL="https://github.com/${WIKI_OWNER}/${WIKI_REPO}"
 : "${WIKI_TITLE:=$WIKI_REPO}"
 
