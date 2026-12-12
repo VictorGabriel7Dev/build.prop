@@ -114,7 +114,11 @@ jobs:
 
       - name: System dependencies
         run: |
-          sudo apt-get update
+          # The runner image ships third-party apt repos (e.g. packages.microsoft.com) that
+          # intermittently 403 and break `apt-get update`; this job only needs Ubuntu base
+          # packages, so drop those lists first, then retry to ride out transient mirrors.
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list
+          n=0; until sudo apt-get update; do n=$((n+1)); [ "$n" -ge 3 ] && exit 1; sleep 5; done
           sudo apt-get install -y p7zip-full e2fsprogs erofs-utils lz4 cpio dos2unix \
             curl xxd jq python3 python3-pip android-sdk-libsparse-utils
           pip3 install ./payload_dumper
