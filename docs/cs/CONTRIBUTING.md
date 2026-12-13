@@ -48,7 +48,7 @@ Soubory `.prop` a `index.json` jsou **generovány** z oficiálních továrních 
 
 ## AI a agenti
 
-Přispěvatelé z řad agentů jsou vítáni, platí pro ně stejná laťka recenze jako pro lidi. `index.json` je strojově čitelný kontrakt a každý `.prop` je prostý soubor klíč/hodnota. Datový kontrakt najdete v [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md).
+Přispěvatelé z řad agentů jsou vítáni, platí pro ně stejná laťka recenze jako pro lidi. `index.json` je strojově čitelný kontrakt a každý `.prop` je prostý soubor klíč/hodnota. Datový kontrakt najdete v [`AI-AGENTS.md`](AI-AGENTS.md).
 
 ## Licence
 

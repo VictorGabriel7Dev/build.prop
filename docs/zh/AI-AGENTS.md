@@ -75,7 +75,7 @@
 
 ## 作为智能体贡献
 
-欢迎智能体和自动化贡献者参与，其审核标准与人类相同。不要手工编辑 `.prop` 或 `index.json`（它们会被重新生成）。请改为提出工具链变更。参见 [CONTRIBUTING](../CONTRIBUTING.md)。
+欢迎智能体和自动化贡献者参与，其审核标准与人类相同。不要手工编辑 `.prop` 或 `index.json`（它们会被重新生成）。请改为提出工具链变更。参见 [CONTRIBUTING](CONTRIBUTING.md)。
 
 <!-- doc-footer -->
 

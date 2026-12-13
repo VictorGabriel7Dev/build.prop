@@ -75,7 +75,7 @@ Preferuj zasoby wydania dla przypiętego, punktowego w czasie zrzutu. Preferuj `
 
 ## Współtworzenie jako agent
 
-Współtwórcy będący agentami i automatyzacją są mile widziani, obowiązuje ich ten sam próg przeglądu co ludzi. Nie edytuj ręcznie `.prop` ani `index.json` (są one regenerowane). Zamiast tego proponuj zmiany w łańcuchu narzędzi. Zobacz [CONTRIBUTING](../CONTRIBUTING.md).
+Współtwórcy będący agentami i automatyzacją są mile widziani, obowiązuje ich ten sam próg przeglądu co ludzi. Nie edytuj ręcznie `.prop` ani `index.json` (są one regenerowane). Zamiast tego proponuj zmiany w łańcuchu narzędzi. Zobacz [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

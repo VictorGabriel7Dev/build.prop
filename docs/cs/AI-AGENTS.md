@@ -75,7 +75,7 @@ Pro připnutý snímek k danému okamžiku preferujte přílohy vydání. Pro v�
 
 ## Přispívání jako agent
 
-Přispěvatelé z řad agentů a automatizace jsou vítáni, platí pro ně stejná laťka recenze jako pro lidi. Neupravujte `.prop` ani `index.json` ručně (jsou generovány). Navrhujte místo toho změny v nástrojích. Viz [CONTRIBUTING](../CONTRIBUTING.md).
+Přispěvatelé z řad agentů a automatizace jsou vítáni, platí pro ně stejná laťka recenze jako pro lidi. Neupravujte `.prop` ani `index.json` ručně (jsou generovány). Navrhujte místo toho změny v nástrojích. Viz [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

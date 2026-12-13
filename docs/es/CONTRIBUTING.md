@@ -48,7 +48,7 @@ Los archivos `.prop` e `index.json` se **generan** a partir de las imágenes ofi
 
 ## IA y agentes
 
-Los contribuidores agentes son bienvenidos, sujetos al mismo nivel de revisión que las personas. `index.json` es un contrato legible por máquina y cada `.prop` es un archivo de clave/valor plano. Consulta [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) para el contrato de datos.
+Los contribuidores agentes son bienvenidos, sujetos al mismo nivel de revisión que las personas. `index.json` es un contrato legible por máquina y cada `.prop` es un archivo de clave/valor plano. Consulta [`AI-AGENTS.md`](AI-AGENTS.md) para el contrato de datos.
 
 ## Licencia
 

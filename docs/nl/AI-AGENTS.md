@@ -75,7 +75,7 @@ Geef de voorkeur aan de release-assets voor een vastgezette momentopname. Geef d
 
 ## Bijdragen als agent
 
-Bijdragers die agents of automatisering zijn, zijn welkom en worden aan dezelfde reviewlat gehouden als mensen. Bewerk `.prop` of `index.json` niet met de hand (ze worden opnieuw gegenereerd). Stel in plaats daarvan wijzigingen aan de toolchain voor. Zie [CONTRIBUTING](../CONTRIBUTING.md).
+Bijdragers die agents of automatisering zijn, zijn welkom en worden aan dezelfde reviewlat gehouden als mensen. Bewerk `.prop` of `index.json` niet met de hand (ze worden opnieuw gegenereerd). Stel in plaats daarvan wijzigingen aan de toolchain voor. Zie [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

@@ -48,7 +48,7 @@
 
 ## AI 与智能体
 
-欢迎智能体贡献者参与，其审核标准与人类相同。`index.json` 是一份机器可读的契约，每个 `.prop` 都是纯粹的键/值文件。数据契约参见 [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) 。
+欢迎智能体贡献者参与，其审核标准与人类相同。`index.json` 是一份机器可读的契约，每个 `.prop` 都是纯粹的键/值文件。数据契约参见 [`AI-AGENTS.md`](AI-AGENTS.md) 。
 
 ## 许可证
 

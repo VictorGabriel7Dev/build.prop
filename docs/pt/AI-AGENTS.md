@@ -75,7 +75,7 @@ Prefira os assets de release para um snapshot fixo e pontual. Prefira o `raw` do
 
 ## Contribuindo como agente
 
-Contribuidores que sejam agentes ou automações são bem-vindos, submetidos ao mesmo nível de revisão que os humanos. Não edite `.prop` ou `index.json` à mão (eles são regenerados). Proponha mudanças na toolchain. Veja [CONTRIBUTING](../CONTRIBUTING.md).
+Contribuidores que sejam agentes ou automações são bem-vindos, submetidos ao mesmo nível de revisão que os humanos. Não edite `.prop` ou `index.json` à mão (eles são regenerados). Proponha mudanças na toolchain. Veja [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

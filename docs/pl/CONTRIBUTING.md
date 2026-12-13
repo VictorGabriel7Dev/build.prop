@@ -48,7 +48,7 @@ Pliki `.prop` oraz `index.json` są **generowane** z oficjalnych obrazów factor
 
 ## AI i agenci
 
-Współtwórcy będący agentami są mile widziani, obowiązuje ich ten sam próg przeglądu co ludzi. `index.json` to maszynowo czytelny kontrakt, a każdy `.prop` to zwykły plik klucz/wartość. Zobacz [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) dla kontraktu danych.
+Współtwórcy będący agentami są mile widziani, obowiązuje ich ten sam próg przeglądu co ludzi. `index.json` to maszynowo czytelny kontrakt, a każdy `.prop` to zwykły plik klucz/wartość. Zobacz [`AI-AGENTS.md`](AI-AGENTS.md) dla kontraktu danych.
 
 ## Licencja
 

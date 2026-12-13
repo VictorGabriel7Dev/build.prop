@@ -48,7 +48,7 @@ Các tệp `.prop` và `index.json` được **tạo ra** từ các ảnh factor
 
 ## AI và tác nhân
 
-Những người đóng góp là tác nhân được chào đón, giữ ở cùng mức xét duyệt như con người. `index.json` là một hợp đồng mà máy đọc được và mỗi `.prop` là một tệp key/value thuần. Xem [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) để biết hợp đồng dữ liệu.
+Những người đóng góp là tác nhân được chào đón, giữ ở cùng mức xét duyệt như con người. `index.json` là một hợp đồng mà máy đọc được và mỗi `.prop` là một tệp key/value thuần. Xem [`AI-AGENTS.md`](AI-AGENTS.md) để biết hợp đồng dữ liệu.
 
 ## Giấy phép
 

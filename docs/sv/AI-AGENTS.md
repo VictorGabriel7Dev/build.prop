@@ -75,7 +75,7 @@ Föredra release-tillgångarna för en fastnålad ögonblicksbild vid en viss ti
 
 ## Bidra som en agent
 
-Agent- och automatiseringsbidrag är välkomna, med samma granskningskrav som för människor. Handredigera inte `.prop` eller `index.json` (de regenereras). Föreslå ändringar i verktygskedjan i stället. Se [CONTRIBUTING](../CONTRIBUTING.md).
+Agent- och automatiseringsbidrag är välkomna, med samma granskningskrav som för människor. Handredigera inte `.prop` eller `index.json` (de regenereras). Föreslå ändringar i verktygskedjan i stället. Se [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

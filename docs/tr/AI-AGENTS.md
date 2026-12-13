@@ -75,7 +75,7 @@ Sabitlenmiş, belirli bir zamandaki anlık görüntü için sürüm varlıkları
 
 ## Ajan olarak katkıda bulunmak
 
-Ajan ve otomasyon katkıcıları, insanlarla aynı inceleme ölçütüne tabi tutularak memnuniyetle karşılanır. `.prop` veya `index.json` dosyalarını elle düzenlemeyin (bunlar yeniden oluşturulur). Bunun yerine araç zinciri değişiklikleri önerin. Bkz. [CONTRIBUTING](../CONTRIBUTING.md).
+Ajan ve otomasyon katkıcıları, insanlarla aynı inceleme ölçütüne tabi tutularak memnuniyetle karşılanır. `.prop` veya `index.json` dosyalarını elle düzenlemeyin (bunlar yeniden oluşturulur). Bunun yerine araç zinciri değişiklikleri önerin. Bkz. [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

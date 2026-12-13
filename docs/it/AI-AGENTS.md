@@ -75,7 +75,7 @@ Preferisci gli asset di release per uno snapshot fissato a un momento preciso. P
 
 ## Contribuire come agente
 
-I contributori agenti e di automazione sono i benvenuti, soggetti allo stesso standard di revisione degli esseri umani. Non modificare a mano `.prop` o `index.json` (vengono rigenerati). Proponi invece modifiche alla toolchain. Vedi [CONTRIBUTING](../CONTRIBUTING.md).
+I contributori agenti e di automazione sono i benvenuti, soggetti allo stesso standard di revisione degli esseri umani. Non modificare a mano `.prop` o `index.json` (vengono rigenerati). Proponi invece modifiche alla toolchain. Vedi [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

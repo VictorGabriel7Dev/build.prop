@@ -75,7 +75,7 @@ Bevorzuge die Release-Assets für einen gepinnten, zeitpunktbezogenen Snapshot. 
 
 ## Als Agent beitragen
 
-Beitragende aus Agenten und Automatisierung sind willkommen, gemessen an derselben Review-Latte wie Menschen. Bearbeite `.prop` oder `index.json` nicht von Hand (sie werden neu generiert). Schlage stattdessen Änderungen an der Toolchain vor. Siehe [CONTRIBUTING](../CONTRIBUTING.md).
+Beitragende aus Agenten und Automatisierung sind willkommen, gemessen an derselben Review-Latte wie Menschen. Bearbeite `.prop` oder `index.json` nicht von Hand (sie werden neu generiert). Schlage stattdessen Änderungen an der Toolchain vor. Siehe [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

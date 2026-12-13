@@ -48,7 +48,7 @@ I file `.prop` e `index.json` sono **generati** dalle immagini ufficiali di fabb
 
 ## AI e agenti
 
-I contributori agenti sono i benvenuti, soggetti allo stesso standard di revisione degli esseri umani. `index.json` è un contratto leggibile dalla macchina e ogni `.prop` è un semplice file chiave/valore. Vedi [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) per il contratto sui dati.
+I contributori agenti sono i benvenuti, soggetti allo stesso standard di revisione degli esseri umani. `index.json` è un contratto leggibile dalla macchina e ogni `.prop` è un semplice file chiave/valore. Vedi [`AI-AGENTS.md`](AI-AGENTS.md) per il contratto sui dati.
 
 ## Licenza
 

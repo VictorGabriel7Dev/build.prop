@@ -75,7 +75,7 @@ Mỗi `.prop` là tập hợp thuộc tính **đầy đủ** cho bản build đ�
 
 ## Đóng góp với tư cách tác nhân
 
-Những người đóng góp là tác nhân và tự động hóa được chào đón, giữ ở cùng mức xét duyệt như con người. Đừng sửa `.prop` hay `index.json` bằng tay (chúng được tạo lại). Thay vào đó hãy đề xuất thay đổi cho chuỗi công cụ. Xem [CONTRIBUTING](../CONTRIBUTING.md).
+Những người đóng góp là tác nhân và tự động hóa được chào đón, giữ ở cùng mức xét duyệt như con người. Đừng sửa `.prop` hay `index.json` bằng tay (chúng được tạo lại). Thay vào đó hãy đề xuất thay đổi cho chuỗi công cụ. Xem [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

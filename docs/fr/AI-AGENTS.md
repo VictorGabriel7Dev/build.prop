@@ -75,7 +75,7 @@ Préférez les assets de release pour un instantané figé à un moment précis.
 
 ## Contribuer en tant qu'agent
 
-Les contributeurs agents et d'automatisation sont les bienvenus, soumis au même niveau d'exigence de revue que les humains. N'éditez pas `.prop` ou `index.json` à la main (ils sont régénérés). Proposez plutôt des modifications de la chaîne d'outils. Voir [CONTRIBUTING](../CONTRIBUTING.md).
+Les contributeurs agents et d'automatisation sont les bienvenus, soumis au même niveau d'exigence de revue que les humains. N'éditez pas `.prop` ou `index.json` à la main (ils sont régénérés). Proposez plutôt des modifications de la chaîne d'outils. Voir [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

@@ -75,7 +75,7 @@ Gunakan aset rilis untuk snapshot yang tersemat pada satu titik waktu. Gunakan `
 
 ## Berkontribusi sebagai agen
 
-Kontributor agen dan otomatisasi diterima, dengan standar tinjauan yang sama seperti manusia. Jangan menyunting `.prop` atau `index.json` secara manual (keduanya diregenerasi). Ajukan perubahan toolchain sebagai gantinya. Lihat [CONTRIBUTING](../CONTRIBUTING.md).
+Kontributor agen dan otomatisasi diterima, dengan standar tinjauan yang sama seperti manusia. Jangan menyunting `.prop` atau `index.json` secara manual (keduanya diregenerasi). Ajukan perubahan toolchain sebagai gantinya. Lihat [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

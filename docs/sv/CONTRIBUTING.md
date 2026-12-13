@@ -48,7 +48,7 @@ Tack för ditt intresse för **Pixel Prop Builder**. Det här förvaret är ett 
 
 ## AI och agenter
 
-Agentbidrag är välkomna, med samma granskningskrav som för människor. `index.json` är ett maskinläsbart kontrakt och varje `.prop` är en vanlig nyckel/värde-fil. Se [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) för datakontraktet.
+Agentbidrag är välkomna, med samma granskningskrav som för människor. `index.json` är ett maskinläsbart kontrakt och varje `.prop` är en vanlig nyckel/värde-fil. Se [`AI-AGENTS.md`](AI-AGENTS.md) för datakontraktet.
 
 ## Licens
 

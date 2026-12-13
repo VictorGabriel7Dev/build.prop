@@ -75,7 +75,7 @@ Prefiere los assets de release para una instantánea fija y puntual. Prefiere el
 
 ## Contribuir como agente
 
-Los contribuidores agentes y de automatización son bienvenidos, sujetos al mismo nivel de revisión que las personas. No edites a mano los `.prop` ni `index.json` (se regeneran). En su lugar, propón cambios en el toolchain. Consulta [CONTRIBUTING](../CONTRIBUTING.md).
+Los contribuidores agentes y de automatización son bienvenidos, sujetos al mismo nivel de revisión que las personas. No edites a mano los `.prop` ni `index.json` (se regeneran). En su lugar, propón cambios en el toolchain. Consulta [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 
