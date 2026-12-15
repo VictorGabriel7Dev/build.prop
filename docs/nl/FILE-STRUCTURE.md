@@ -35,7 +35,7 @@ Hoe het corpus en de repository zijn opgebouwd.
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
 │   └── <codename>[_<channel>]_<incremental>.prop
-├── index.json                  # machine-readable manifest (device -> channel -> latest)
+├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds)
 ├── README.md + README.<lang>.md # 22 languages
 ├── docs/                       # documentation, mirrored to the Wiki
 │   ├── AI-AGENTS.md  DATA-FORMAT.md  FILE-STRUCTURE.md
@@ -59,7 +59,7 @@ Elk apparaat heeft één map, genoemd naar zijn codename (bijv. `akita/`, `husky
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Tot de laatste 4 builds per kanaal worden bewaard. Zie [DATA-FORMAT](DATA-FORMAT.md) voor wat een `.prop` bevat.
+Recente builds van elk kanaal worden bewaard (het archief groeit). Zie [DATA-FORMAT](DATA-FORMAT.md) voor wat een `.prop` bevat.
 
 ## De toolchain
 

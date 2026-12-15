@@ -35,7 +35,7 @@ Jak jsou korpus a repozitář uspořádány.
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
 │   └── <codename>[_<channel>]_<incremental>.prop
-├── index.json                  # machine-readable manifest (device -> channel -> latest)
+├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds)
 ├── README.md + README.<lang>.md # 22 languages
 ├── docs/                       # documentation, mirrored to the Wiki
 │   ├── AI-AGENTS.md  DATA-FORMAT.md  FILE-STRUCTURE.md
@@ -59,7 +59,7 @@ Každé zařízení má jeden adresář pojmenovaný podle svého kódového ná
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Uchovávají se až poslední 4 sestavení na kanál. Viz [DATA-FORMAT](DATA-FORMAT.md) ohledně toho, co `.prop` obsahuje.
+Uchovávají se nedávná sestavení každého kanálu (archiv se hromadí). Viz [DATA-FORMAT](DATA-FORMAT.md) ohledně toho, co `.prop` obsahuje.
 
 ## Sada nástrojů
 

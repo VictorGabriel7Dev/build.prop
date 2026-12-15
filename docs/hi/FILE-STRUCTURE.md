@@ -35,7 +35,7 @@
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
 │   └── <codename>[_<channel>]_<incremental>.prop
-├── index.json                  # machine-readable manifest (device -> channel -> latest)
+├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds)
 ├── README.md + README.<lang>.md # 22 languages
 ├── docs/                       # documentation, mirrored to the Wiki
 │   ├── AI-AGENTS.md  DATA-FORMAT.md  FILE-STRUCTURE.md
@@ -59,7 +59,7 @@ build.prop/
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-प्रति channel अंतिम 4 builds तक रखे जाते हैं। `.prop` में क्या होता है इसके लिए [DATA-FORMAT](DATA-FORMAT.md) देखें।
+प्रत्येक channel के हाल के builds रखे जाते हैं (archive बढ़ता जाता है)। `.prop` में क्या होता है इसके लिए [DATA-FORMAT](DATA-FORMAT.md) देखें।
 
 ## Toolchain
 

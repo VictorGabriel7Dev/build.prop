@@ -35,7 +35,7 @@ Cách corpus và kho được bố trí.
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
 │   └── <codename>[_<channel>]_<incremental>.prop
-├── index.json                  # machine-readable manifest (device -> channel -> latest)
+├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds)
 ├── README.md + README.<lang>.md # 22 languages
 ├── docs/                       # documentation, mirrored to the Wiki
 │   ├── AI-AGENTS.md  DATA-FORMAT.md  FILE-STRUCTURE.md
@@ -59,7 +59,7 @@ Mỗi thiết bị có một thư mục được đặt tên theo codename của
 - `<codename>_beta_<incremental>.prop` - beta
 - `<codename>_canary_<incremental>.prop` - canary
 
-Tối đa 4 bản build gần nhất cho mỗi kênh được giữ lại. Xem [DATA-FORMAT](DATA-FORMAT.md) để biết một `.prop` chứa những gì.
+Các bản build gần đây của mỗi kênh được giữ lại (kho lưu trữ tích lũy dần). Xem [DATA-FORMAT](DATA-FORMAT.md) để biết một `.prop` chứa những gì.
 
 ## Chuỗi công cụ
 

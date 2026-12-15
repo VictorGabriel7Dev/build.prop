@@ -35,7 +35,7 @@ Wie der Korpus und das Repository aufgebaut sind.
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
 │   └── <codename>[_<channel>]_<incremental>.prop
-├── index.json                  # machine-readable manifest (device -> channel -> latest)
+├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds)
 ├── README.md + README.<lang>.md # 22 languages
 ├── docs/                       # documentation, mirrored to the Wiki
 │   ├── AI-AGENTS.md  DATA-FORMAT.md  FILE-STRUCTURE.md
@@ -59,7 +59,7 @@ Jedes Gerät hat ein Verzeichnis, benannt nach seinem Codenamen (z. B. `akita/`,
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Bis zu den letzten 4 Builds pro Kanal werden aufbewahrt. Siehe [DATA-FORMAT](DATA-FORMAT.md) für den Inhalt einer `.prop`.
+Aktuelle Builds jedes Kanals werden aufbewahrt (das Archiv wächst). Siehe [DATA-FORMAT](DATA-FORMAT.md) für den Inhalt einer `.prop`.
 
 ## Die Toolchain
 

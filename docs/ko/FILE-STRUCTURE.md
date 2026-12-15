@@ -35,7 +35,7 @@
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
 │   └── <codename>[_<channel>]_<incremental>.prop
-├── index.json                  # machine-readable manifest (device -> channel -> latest)
+├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds)
 ├── README.md + README.<lang>.md # 22 languages
 ├── docs/                       # documentation, mirrored to the Wiki
 │   ├── AI-AGENTS.md  DATA-FORMAT.md  FILE-STRUCTURE.md
@@ -59,7 +59,7 @@ build.prop/
 - `<codename>_beta_<incremental>.prop` - beta
 - `<codename>_canary_<incremental>.prop` - canary
 
-채널당 최대 최근 4개의 빌드가 보관됩니다. `.prop`에 무엇이 들어 있는지는 [DATA-FORMAT](DATA-FORMAT.md)를 참조하세요.
+각 채널의 최근 빌드가 보관됩니다(아카이브는 누적됩니다). `.prop`에 무엇이 들어 있는지는 [DATA-FORMAT](DATA-FORMAT.md)를 참조하세요.
 
 ## 툴체인
 

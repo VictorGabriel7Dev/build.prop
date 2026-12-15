@@ -35,7 +35,7 @@
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
 │   └── <codename>[_<channel>]_<incremental>.prop
-├── index.json                  # machine-readable manifest (device -> channel -> latest)
+├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds)
 ├── README.md + README.<lang>.md # 22 languages
 ├── docs/                       # documentation, mirrored to the Wiki
 │   ├── AI-AGENTS.md  DATA-FORMAT.md  FILE-STRUCTURE.md
@@ -59,7 +59,7 @@ build.prop/
 - `<codename>_beta_<incremental>.prop` - beta
 - `<codename>_canary_<incremental>.prop` - canary
 
-每个渠道最多保留最近 4 个构建。`.prop` 包含什么内容，参见 [DATA-FORMAT](DATA-FORMAT.md) 。
+保留每个渠道最近的构建（归档会不断累积）。`.prop` 包含什么内容，参见 [DATA-FORMAT](DATA-FORMAT.md) 。
 
 ## 工具链
 
