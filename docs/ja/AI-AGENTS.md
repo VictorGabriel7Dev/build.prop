@@ -31,34 +31,49 @@
 
 ## 得られるもの
 
-- **`index.json`**（リポジトリのルート）：すべてのデバイスを、その各チャンネルと各チャンネルの最新ビルドに対応づける機械可読のマニフェストで、主要なフィンガープリントフィールドを含みます。これがエントリポイントであり、最初に読むべきものです。
+- **`index.json`**（リポジトリのルート）：すべてのデバイスを、その各チャンネルに対応づける機械可読のマニフェストで、各チャンネルには最近のビルド群と最新ビルドのフィンガープリントフィールドが含まれます。これがエントリポイントであり、最初に読むべきものです。
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**：ある正確なデバイスとビルドの、完全でマージ済みの `build.prop`。プレーンな `key=value` 行で、1 プロパティにつき 1 行です。
 - **`build-YYYYMMDD` でタグ付けされた日付入りリリース**：各 `.prop` が個別に添付され、`index.json` も付きます。各更新のたびに通知を受け取るには、リリースをウォッチしてください。
 
 ## `index.json` の構造
 
-デバイスのコードネームをキーとする JSON オブジェクトです。各デバイスは、チャンネル（`stable`/`beta`/`canary`）を、その最新ビルドのメタデータに対応づけます：
+`devices` は、各コードネームをそのハードウェアメタデータ（`model`、`soc`、`first_api_level`）と `channels` マップに対応づけます。各チャンネル（`release`、`beta`、`canary`）は、その最新ビルドのフィールドに加えて、最近のビルドを新しい順に並べた `builds` リストを保持します：
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-フィールド名は安定しています。時間とともに新しいフィールドが追加される可能性はありますが、既存のものはリネームされません。`.prop` を特定するには常に `file` フィールドをキーに使い、パスを手作業で組み立てないでください。
+フィールド名は安定しています。時間とともに新しいフィールドが追加される可能性はありますが、既存のものはリネームされません。`.prop` を特定するには `latest` フィールド（または任意の `builds[].prop`）を使い、パスを手作業で組み立てないでください。
 
 ## `.prop` の構造
 

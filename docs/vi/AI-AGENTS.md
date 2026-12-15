@@ -31,34 +31,49 @@ Corpus này được xây dựng để được tiêu thụ bởi các chương 
 
 ## Bạn nhận được gì
 
-- **`index.json`** tại gốc kho: một manifest mà máy đọc được, ánh xạ mỗi thiết bị tới các kênh của nó và bản build mới nhất của mỗi kênh, kèm các trường dấu vân tay quan trọng. Đây là điểm vào, hãy đọc nó trước.
+- **`index.json`** tại gốc kho: một manifest mà máy đọc được, ánh xạ mỗi thiết bị tới các kênh của nó, mỗi kênh kèm các bản build gần đây và các trường dấu vân tay của bản mới nhất. Đây là điểm vào, hãy đọc nó trước.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: tệp `build.prop` đầy đủ, đã được gộp cho đúng một thiết bị và bản build. Các dòng `key=value` thuần, mỗi dòng một thuộc tính.
 - **Các release có ngày tháng** được gắn thẻ `build-YYYYMMDD`: mỗi `.prop` được đính kèm riêng lẻ, kèm `index.json`. Hãy theo dõi các release để được thông báo về mỗi đợt.
 
 ## Hình dạng của `index.json`
 
-Một đối tượng JSON được khóa theo codename của thiết bị. Mỗi thiết bị ánh xạ kênh (`stable`/`beta`/`canary`) tới siêu dữ liệu của bản build mới nhất:
+`devices` ánh xạ mỗi codename tới siêu dữ liệu phần cứng của nó (`model`, `soc`, `first_api_level`) và một map `channels`. Mỗi kênh (`release`, `beta`, `canary`) mang theo các trường của bản build mới nhất của nó, cộng với một danh sách `builds` gồm các bản build gần đây, mới nhất trước:
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-Tên các trường là ổn định. Các trường mới có thể được thêm vào theo thời gian nhưng các trường hiện có không bị đổi tên. Luôn khóa theo trường `file` để định vị `.prop`, đừng tự dựng lại đường dẫn bằng tay.
+Tên các trường là ổn định. Các trường mới có thể được thêm vào theo thời gian nhưng các trường hiện có không bị đổi tên. Dùng trường `latest` (hoặc bất kỳ `builds[].prop` nào) để định vị một `.prop`, đừng tự dựng lại đường dẫn bằng tay.
 
 ## Hình dạng của `.prop`
 

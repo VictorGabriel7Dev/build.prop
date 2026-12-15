@@ -31,34 +31,49 @@ Questo corpus è costruito per essere consumato da programmi e agenti, non solo 
 
 ## Cosa ottieni
 
-- **`index.json`** nella radice del repository: un manifest leggibile dalla macchina che mappa ogni dispositivo ai suoi canali e al build più recente di ciascuno, con i campi chiave del fingerprint. Questo è il punto di ingresso, leggilo per primo.
+- **`index.json`** nella radice del repository: un manifest leggibile dalla macchina che mappa ogni dispositivo ai suoi canali, ciascuno con i suoi build recenti e i campi del fingerprint del più recente. Questo è il punto di ingresso, leggilo per primo.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: il `build.prop` completo e unito per un dispositivo e build esatti. Semplici righe `key=value`, una per proprietà.
 - **Release datate** con il tag `build-YYYYMMDD`: ogni `.prop` allegato individualmente, più `index.json`. Osserva le release per essere avvisato a ogni ondata.
 
 ## Forma di `index.json`
 
-Un oggetto JSON con chiave il codename del dispositivo. Ogni dispositivo mappa il canale (`stable`/`beta`/`canary`) ai metadati del build più recente:
+`devices` mappa ogni codename ai suoi metadati hardware (`model`, `soc`, `first_api_level`) e a una mappa `channels`. Ogni canale (`release`, `beta`, `canary`) porta i campi del suo build più recente più un elenco `builds` dei build recenti, dal più recente:
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-I nomi dei campi sono stabili. Nuovi campi possono essere aggiunti nel tempo, ma quelli esistenti non vengono rinominati. Individua sempre il `.prop` tramite il campo `file`, non ricostruire il percorso a mano.
+I nomi dei campi sono stabili. Nuovi campi possono essere aggiunti nel tempo, ma quelli esistenti non vengono rinominati. Usa il campo `latest` (o un qualsiasi `builds[].prop`) per individuare un `.prop`, non ricostruire il percorso a mano.
 
 ## Forma di `.prop`
 

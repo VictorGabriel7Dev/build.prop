@@ -31,34 +31,49 @@ Tento korpus je vytvořen tak, aby jej konzumovaly programy a agenti, nejen aby 
 
 ## Co dostanete
 
-- **`index.json`** v kořeni repozitáře: strojově čitelný manifest, který každé zařízení mapuje na jeho kanály a nejnovější sestavení každého z nich, s klíčovými poli otisku. Toto je vstupní bod, přečtěte si jej jako první.
+- **`index.json`** v kořeni repozitáře: strojově čitelný manifest, který každé zařízení mapuje na jeho kanály, každý s jeho nedávnými sestaveními a poli otisku toho nejnovějšího. Toto je vstupní bod, přečtěte si jej jako první.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: kompletní, sloučený `build.prop` pro jedno přesné zařízení a sestavení. Prosté řádky `key=value`, jeden na vlastnost.
 - **Datovaná vydání** se značkou `build-YYYYMMDD`: každý `.prop` přiložen samostatně, plus `index.json`. Sledujte vydání, abyste byli upozorněni na každou vlnu.
 
 ## Podoba `index.json`
 
-Objekt JSON klíčovaný kódovým názvem zařízení. Každé zařízení mapuje kanál (`stable`/`beta`/`canary`) na metadata nejnovějšího sestavení:
+`devices` mapuje každý kódový název na jeho hardwarová metadata (`model`, `soc`, `first_api_level`) a mapu `channels`. Každý kanál (`release`, `beta`, `canary`) nese pole svého nejnovějšího sestavení plus seznam `builds` s nedávnými sestaveními, od nejnovějšího:
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-Názvy polí jsou stabilní. Časem mohou být přidána nová pole, ale existující nejsou přejmenovávána. K nalezení `.prop` vždy použijte pole `file`, neskládejte cestu ručně.
+Názvy polí jsou stabilní. Časem mohou být přidána nová pole, ale existující nejsou přejmenovávána. K nalezení `.prop` použijte pole `latest` (nebo libovolné `builds[].prop`), neskládejte cestu ručně.
 
 ## Podoba `.prop`
 

@@ -31,34 +31,49 @@ Den här korpusen är byggd för att konsumeras av program och agenter, inte bar
 
 ## Vad du får
 
-- **`index.json`** i förvarets rot: ett maskinläsbart manifest som kopplar varje enhet till dess kanaler och det senaste bygget av var och en, med de viktigaste fingeravtrycksfälten. Detta är ingången - läs den först.
+- **`index.json`** i förvarets rot: ett maskinläsbart manifest som kopplar varje enhet till dess kanaler, var och en med sina senaste byggen och fingeravtrycksfälten för det nyaste. Detta är ingången - läs den först.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: den fullständiga, sammanslagna `build.prop` för exakt en enhet och ett bygge. Vanliga `key=value`-rader, en per egenskap.
 - **Daterade releaser** taggade `build-YYYYMMDD`: varje `.prop` bifogad individuellt, plus `index.json`. Bevaka releaserna för att aviseras om varje våg.
 
 ## `index.json`-form
 
-Ett JSON-objekt med enhetens kodnamn som nyckel. Varje enhet kopplar kanal (`stable`/`beta`/`canary`) till det senaste byggets metadata:
+`devices` kopplar varje kodnamn till dess hårdvarumetadata (`model`, `soc`, `first_api_level`) och en `channels`-karta. Varje kanal (`release`, `beta`, `canary`) bär fälten för sitt nyaste bygge plus en `builds`-lista med de senaste byggena, nyast först:
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-Fältnamnen är stabila. Nya fält kan läggas till med tiden, men befintliga byter inte namn. Använd alltid `file`-fältet som nyckel för att lokalisera `.prop`, konstruera inte sökvägen för hand.
+Fältnamnen är stabila. Nya fält kan läggas till med tiden, men befintliga byter inte namn. Använd `latest`-fältet (eller valfri `builds[].prop`) för att lokalisera en `.prop`, konstruera inte sökvägen för hand.
 
 ## `.prop`-form
 

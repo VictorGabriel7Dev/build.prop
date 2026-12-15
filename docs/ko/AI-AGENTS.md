@@ -31,34 +31,49 @@
 
 ## 무엇을 얻게 되나
 
-- **`index.json`**(저장소 루트): 모든 기기를 해당 채널과 각 채널의 최신 빌드에 매핑하는 머신 판독용 매니페스트로, 핵심 지문 필드를 포함합니다. 이것이 진입점이니 먼저 읽으세요.
+- **`index.json`**(저장소 루트): 모든 기기를 해당 채널에 매핑하는 머신 판독용 매니페스트로, 각 채널에는 최근 빌드들과 그중 최신 빌드의 지문 필드가 포함됩니다. 이것이 진입점이니 먼저 읽으세요.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: 정확히 하나의 기기와 빌드에 대한 전체 병합 `build.prop`입니다. 속성당 한 줄씩, 평범한 `key=value` 형식입니다.
 - **날짜가 붙은 릴리스**(`build-YYYYMMDD` 태그): 모든 `.prop`이 개별적으로 첨부되며 `index.json`도 포함됩니다. 릴리스를 watch하면 매 업데이트 물결마다 알림을 받습니다.
 
 ## `index.json` 형태
 
-기기 코드네임을 키로 하는 JSON 객체입니다. 각 기기는 채널(`stable`/`beta`/`canary`)을 최신 빌드의 메타데이터에 매핑합니다:
+`devices`는 각 코드네임을 해당 하드웨어 메타데이터(`model`, `soc`, `first_api_level`)와 `channels` 맵에 매핑합니다. 각 채널(`release`, `beta`, `canary`)은 최신 빌드의 필드와 함께 최근 빌드를 최신순으로 담은 `builds` 목록을 가집니다:
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-필드 이름은 안정적입니다. 시간이 지나면서 새 필드가 추가될 수 있지만 기존 필드의 이름은 바뀌지 않습니다. `.prop`의 위치를 찾을 때는 항상 `file` 필드를 기준으로 하고, 경로를 손으로 재구성하지 마세요.
+필드 이름은 안정적입니다. 시간이 지나면서 새 필드가 추가될 수 있지만 기존 필드의 이름은 바뀌지 않습니다. `.prop`의 위치를 찾을 때는 `latest` 필드(또는 임의의 `builds[].prop`)를 사용하고, 경로를 손으로 재구성하지 마세요.
 
 ## `.prop` 형태
 

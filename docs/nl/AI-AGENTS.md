@@ -31,34 +31,49 @@ Dit corpus is gebouwd om door programma's en agents verbruikt te worden, niet al
 
 ## Wat je krijgt
 
-- **`index.json`** in de root van de repository: een machineleesbaar manifest dat elk apparaat koppelt aan zijn kanalen en de nieuwste build van elk, met de belangrijkste fingerprint-velden. Dit is het startpunt, lees het eerst.
+- **`index.json`** in de root van de repository: een machineleesbaar manifest dat elk apparaat koppelt aan zijn kanalen, elk met zijn recente builds en de fingerprint-velden van de nieuwste. Dit is het startpunt, lees het eerst.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: de volledige, samengevoegde `build.prop` voor één exact apparaat en build. Eenvoudige `key=value`-regels, één per eigenschap.
 - **Gedateerde releases** getagd `build-YYYYMMDD`: elke `.prop` afzonderlijk bijgevoegd, plus `index.json`. Volg de releases om bij elke golf op de hoogte te worden gebracht.
 
 ## Vorm van `index.json`
 
-Een JSON-object met de apparaat-codename als sleutel. Elk apparaat koppelt het kanaal (`stable`/`beta`/`canary`) aan de metadata van de nieuwste build:
+`devices` koppelt elke codename aan zijn hardware-metadata (`model`, `soc`, `first_api_level`) en een `channels`-map. Elk kanaal (`release`, `beta`, `canary`) draagt de velden van zijn nieuwste build plus een `builds`-lijst van de recente builds, nieuwste eerst:
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-Veldnamen zijn stabiel. Na verloop van tijd kunnen er nieuwe velden worden toegevoegd, maar bestaande worden niet hernoemd. Gebruik altijd het `file`-veld als sleutel om de `.prop` te vinden, bouw het pad niet met de hand na.
+Veldnamen zijn stabiel. Na verloop van tijd kunnen er nieuwe velden worden toegevoegd, maar bestaande worden niet hernoemd. Gebruik het `latest`-veld (of een willekeurige `builds[].prop`) om een `.prop` te vinden, bouw het pad niet met de hand na.
 
 ## Vorm van `.prop`
 

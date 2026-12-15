@@ -31,34 +31,49 @@
 
 ## आपको क्या मिलता है
 
-- **`index.json`** रिपॉज़िटरी रूट पर: एक मशीन-पठनीय मेनिफ़ेस्ट जो प्रत्येक डिवाइस को उसके channels और प्रत्येक के नवीनतम build से मैप करता है, मुख्य fingerprint फ़ील्ड के साथ। यह प्रवेश बिंदु है, इसे पहले पढ़ें।
+- **`index.json`** रिपॉज़िटरी रूट पर: एक मशीन-पठनीय मेनिफ़ेस्ट जो प्रत्येक डिवाइस को उसके channels से मैप करता है, प्रत्येक channel अपने हालिया builds और नवीनतम के fingerprint फ़ील्ड के साथ। यह प्रवेश बिंदु है, इसे पहले पढ़ें।
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: एक सटीक डिवाइस और build के लिए पूर्ण, विलय किया गया `build.prop`। सादी `key=value` पंक्तियाँ, प्रति प्रॉपर्टी एक।
 - **दिनांकित releases** जिनका टैग `build-YYYYMMDD` है: प्रत्येक `.prop` अलग-अलग संलग्न, साथ में `index.json`। प्रत्येक लहर की सूचना पाने के लिए releases को वॉच करें।
 
 ## `index.json` का आकार
 
-एक JSON ऑब्जेक्ट जिसकी key डिवाइस codename है। प्रत्येक डिवाइस channel (`stable`/`beta`/`canary`) को नवीनतम build के मेटाडेटा से मैप करता है:
+`devices` प्रत्येक codename को उसके हार्डवेयर मेटाडेटा (`model`, `soc`, `first_api_level`) और एक `channels` मैप से मैप करता है। प्रत्येक channel (`release`, `beta`, `canary`) अपने नवीनतम build के फ़ील्ड रखता है, साथ ही हालिया builds की एक `builds` सूची, नवीनतम पहले:
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-फ़ील्ड नाम स्थिर हैं। समय के साथ नए फ़ील्ड जोड़े जा सकते हैं पर मौजूदा का नाम नहीं बदला जाता। `.prop` का पता लगाने के लिए हमेशा `file` फ़ील्ड को key के रूप में उपयोग करें, पथ को हाथ से पुनर्निर्मित न करें।
+फ़ील्ड नाम स्थिर हैं। समय के साथ नए फ़ील्ड जोड़े जा सकते हैं पर मौजूदा का नाम नहीं बदला जाता। किसी `.prop` का पता लगाने के लिए `latest` फ़ील्ड (या कोई भी `builds[].prop`) का उपयोग करें, पथ को हाथ से पुनर्निर्मित न करें।
 
 ## `.prop` का आकार
 

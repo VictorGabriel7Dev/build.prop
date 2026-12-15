@@ -31,34 +31,49 @@
 
 ## 你会得到什么
 
-- **`index.json`**（位于仓库根目录）：一份机器可读的清单，将每台设备映射到它的各个渠道以及每个渠道的最新构建，并附带关键指纹字段。这是入口点，先读它。
+- **`index.json`**（位于仓库根目录）：一份机器可读的清单，将每台设备映射到它的各个渠道，每个渠道附带其最近的构建以及最新构建的指纹字段。这是入口点，先读它。
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**：某一确切设备和构建的完整、合并后的 `build.prop`。纯 `key=value` 行，每个属性一行。
 - **带日期的发布**（标记为 `build-YYYYMMDD`）：每个 `.prop` 单独附上，外加 `index.json`。关注发布即可在每一波更新时收到通知。
 
 ## `index.json` 结构
 
-一个以设备代号为键的 JSON 对象。每台设备将渠道（`stable`/`beta`/`canary`）映射到最新构建的元数据：
+`devices` 将每个代号映射到它的硬件元数据（`model`、`soc`、`first_api_level`）和一个 `channels` 映射。每个渠道（`release`、`beta`、`canary`）携带其最新构建的字段，外加一个按从新到旧排列、包含最近构建的 `builds` 列表：
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-字段名是稳定的。随时间推移可能会新增字段，但现有字段不会被重命名。请始终用 `file` 字段来定位 `.prop`，不要手工重建路径。
+字段名是稳定的。随时间推移可能会新增字段，但现有字段不会被重命名。请使用 `latest` 字段（或任意 `builds[].prop`）来定位 `.prop`，不要手工重建路径。
 
 ## `.prop` 结构
 

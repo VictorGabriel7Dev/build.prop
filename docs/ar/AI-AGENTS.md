@@ -31,34 +31,49 @@
 
 ## ما الذي تحصل عليه
 
-- **`index.json`** في جذر المستودع: بيان قابل للقراءة آلياً يربط كل جهاز بقنواته وأحدث build من كل منها، مع حقول البصمة الرئيسية. هذه هي نقطة الدخول، اقرأها أولاً.
+- **`index.json`** في جذر المستودع: بيان قابل للقراءة آلياً يربط كل جهاز بقنواته، كل قناة مع آخر builds لها وحقول بصمة أحدثها. هذه هي نقطة الدخول، اقرأها أولاً.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: ملف `build.prop` الكامل والمدموج لجهاز وإصدار واحد بالتحديد. أسطر `key=value` بسيطة، سطر واحد لكل خاصية.
 - **الإصدارات المؤرَّخة** الموسومة بـ `build-YYYYMMDD`: كل ملف `.prop` مُرفَق على حِدة، بالإضافة إلى `index.json`. تابع الإصدارات لتُخطَر بكل موجة.
 
 ## بنية `index.json`
 
-كائن JSON مُفهرَس باسم الجهاز الرمزي (codename). كل جهاز يربط القناة (`stable`/`beta`/`canary`) ببيانات أحدث build الوصفية:
+يربط `devices` كل اسم رمزي (codename) ببياناته الوصفية العتادية (`model` و`soc` و`first_api_level`) وبخريطة `channels`. تحمل كل قناة (`release` و`beta` و`canary`) حقول أحدث build لها بالإضافة إلى قائمة `builds` بآخر الإصدارات، الأحدث أولاً:
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-أسماء الحقول ثابتة. قد تُضاف حقول جديدة مع مرور الوقت، لكن الموجودة منها لا يُعاد تسميتها. اعتمد دائماً على حقل `file` لتحديد موقع ملف `.prop`، ولا تُعِد بناء المسار يدوياً.
+أسماء الحقول ثابتة. قد تُضاف حقول جديدة مع مرور الوقت، لكن الموجودة منها لا يُعاد تسميتها. استخدم حقل `latest` (أو أي `builds[].prop`) لتحديد موقع ملف `.prop`، ولا تُعِد بناء المسار يدوياً.
 
 ## بنية `.prop`
 

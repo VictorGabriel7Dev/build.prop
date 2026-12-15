@@ -31,34 +31,49 @@ Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca o
 
 ## Apa yang Anda dapatkan
 
-- **`index.json`** di root repositori: manifes yang dapat dibaca mesin yang memetakan setiap perangkat ke channel-nya dan build terbaru dari masing-masing, dengan field sidik jari utamanya. Ini adalah titik masuk, baca ini terlebih dahulu.
+- **`index.json`** di root repositori: manifes yang dapat dibaca mesin yang memetakan setiap perangkat ke channel-nya, masing-masing dengan build terbarunya dan field sidik jari dari yang terbaru. Ini adalah titik masuk, baca ini terlebih dahulu.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: `build.prop` lengkap dan tergabung untuk satu perangkat dan build yang persis. Baris `key=value` biasa, satu per properti.
 - **Rilis bertanggal** dengan tag `build-YYYYMMDD`: setiap `.prop` dilampirkan secara individual, plus `index.json`. Pantau rilis untuk diberi tahu tentang setiap gelombang.
 
 ## Bentuk `index.json`
 
-Objek JSON yang dikunci menurut codename perangkat. Setiap perangkat memetakan channel (`stable`/`beta`/`canary`) ke metadata build terbaru:
+`devices` memetakan setiap codename ke metadata perangkat kerasnya (`model`, `soc`, `first_api_level`) dan sebuah peta `channels`. Setiap channel (`release`, `beta`, `canary`) membawa field build terbarunya plus daftar `builds` berisi build terkini, yang terbaru lebih dulu:
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-Nama field stabil. Field baru mungkin ditambahkan seiring waktu tetapi yang sudah ada tidak diganti namanya. Selalu gunakan field `file` sebagai kunci untuk menemukan `.prop`, jangan menyusun ulang path secara manual.
+Nama field stabil. Field baru mungkin ditambahkan seiring waktu tetapi yang sudah ada tidak diganti namanya. Gunakan field `latest` (atau `builds[].prop` mana pun) untuk menemukan sebuah `.prop`, jangan menyusun ulang path secara manual.
 
 ## Bentuk `.prop`
 

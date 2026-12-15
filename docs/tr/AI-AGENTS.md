@@ -31,34 +31,49 @@ Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve
 
 ## Ne elde edersiniz
 
-- Depo kökünde **`index.json`**: her cihazı kanallarına ve her birinin en son derlemesine eşleyen, anahtar parmak izi alanlarıyla makine tarafından okunabilir bir manifesto. Bu, giriş noktasıdır. Önce bunu okuyun.
+- Depo kökünde **`index.json`**: her cihazı kanallarına eşleyen, her kanalın son derlemeleri ve en yenisinin parmak izi alanlarıyla birlikte makine tarafından okunabilir bir manifesto. Bu, giriş noktasıdır. Önce bunu okuyun.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: tam olarak bir cihaz ve derleme için tam, birleştirilmiş `build.prop`. Düz `key=value` satırları, özellik başına bir satır.
 - `build-YYYYMMDD` etiketli **tarihli sürümler**: her `.prop` ayrı ayrı eklenmiş, artı `index.json`. Her dalgadan haberdar olmak için sürümleri izleyin.
 
 ## `index.json` yapısı
 
-Cihaz kod adına göre anahtarlanmış bir JSON nesnesi. Her cihaz, kanalı (`stable`/`beta`/`canary`) en son derlemenin meta verilerine eşler:
+`devices`, her kod adını donanım meta verilerine (`model`, `soc`, `first_api_level`) ve bir `channels` eşlemesine eşler. Her kanal (`release`, `beta`, `canary`), en yeni derlemesinin alanlarını ve son derlemeleri en yeniden başlayarak içeren bir `builds` listesini taşır:
 
 ```json
 {
-  "devices": ["akita", "husky", "..."],
-  "akita": {
-    "stable": {
+  "generated": "2026-12-15T05:59:47Z",
+  "devices": {
+    "akita": {
       "model": "Pixel 8a",
-      "soc": "...",
-      "first_api_level": "34",
-      "security_patch": "2026-11-05",
-      "android": "16",
-      "build": "BP31.250610.004",
-      "incremental": "16938170",
-      "vbmeta_digest": "<sha256 hex>",
-      "file": "akita/akita_16938170.prop"
+      "soc": "Google Tensor G3",
+      "first_api_level": 34,
+      "channels": {
+        "release": {
+          "latest": "akita/akita_16937301.prop",
+          "build": "CP4A.261205.008.B2",
+          "incremental": "16937301",
+          "security_patch": "2026-12-05",
+          "android": "17",
+          "vbmeta_digest": "<sha256 hex>",
+          "source": "ci",
+          "builds": [
+            {
+              "prop": "akita/akita_16937301.prop",
+              "build": "CP4A.261205.008.B2",
+              "incremental": "16937301",
+              "security_patch": "2026-12-05",
+              "android": "17",
+              "vbmeta_digest": "<sha256 hex>"
+            }
+          ]
+        }
+      }
     }
   }
 }
 ```
 
-Alan adları kararlıdır. Zaman içinde yeni alanlar eklenebilir, ancak mevcut olanlar yeniden adlandırılmaz. `.prop` dosyasını bulmak için her zaman `file` alanına göre anahtarlayın, yolu elle yeniden oluşturmayın.
+Alan adları kararlıdır. Zaman içinde yeni alanlar eklenebilir, ancak mevcut olanlar yeniden adlandırılmaz. Bir `.prop` dosyasını bulmak için `latest` alanını (veya herhangi bir `builds[].prop`) kullanın, yolu elle yeniden oluşturmayın.
 
 ## `.prop` yapısı
 
