@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Un archivo versionado de los **últimos 4 builds de cada canal** (stable, beta y canary) de cada Pixel reciente, extraído directamente de las imágenes oficiales de fábrica y OTA de Google. Cada entrada es el `build.prop` **completo**, fusionado desde **todas las particiones** (system, system_ext, product, vendor, odm y las imágenes `_dlkm`), y lleva el **`ro.boot.vbmeta.digest`** (hash del verified boot). Todo se guarda en el repositorio, se indexa en un `index.json` legible por máquina y se publica como assets de release. No se necesita ninguna herramienta.
+Un archivo versionado de los **builds recientes de cada canal** (stable, beta y canary) de cada Pixel reciente, extraído directamente de las imágenes oficiales de fábrica y OTA de Google. Cada entrada es el `build.prop` **completo**, fusionado desde **todas las particiones** (system, system_ext, product, vendor, odm y las imágenes `_dlkm`), y lleva el **`ro.boot.vbmeta.digest`** (hash del verified boot). Todo se guarda en el repositorio, se indexa en un `index.json` legible por máquina y se publica como assets de release. No se necesita ninguna herramienta.
 
 ## Consigue los datos
 

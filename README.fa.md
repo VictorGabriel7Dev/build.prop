@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-یک آرشیو نسخه‌بندی‌شده از **۴ build آخر هر کانال** (stable، beta و canary) برای هر Pixel اخیر، که مستقیماً از ایمیج‌های رسمی factory و OTA گوگل استخراج شده است. هر مدخل، `build.prop` **کامل** است که در **همه‌ی پارتیشن‌ها** (system، system_ext، product، vendor، odm و ایمیج‌های `_dlkm`) ادغام شده و **`ro.boot.vbmeta.digest`** (هش verified boot) را به همراه دارد. همه‌چیز در مخزن ذخیره می‌شود، در یک `index.json` قابل‌خواندن توسط ماشین نمایه می‌گردد و به‌عنوان دارایی‌های release منتشر می‌شود. به هیچ ابزاری نیاز نیست.
+یک آرشیو نسخه‌بندی‌شده از **build‌های اخیر هر کانال** (stable، beta و canary) برای هر Pixel اخیر، که مستقیماً از ایمیج‌های رسمی factory و OTA گوگل استخراج شده است. هر مدخل، `build.prop` **کامل** است که در **همه‌ی پارتیشن‌ها** (system، system_ext، product، vendor، odm و ایمیج‌های `_dlkm`) ادغام شده و **`ro.boot.vbmeta.digest`** (هش verified boot) را به همراه دارد. همه‌چیز در مخزن ذخیره می‌شود، در یک `index.json` قابل‌خواندن توسط ماشین نمایه می‌گردد و به‌عنوان دارایی‌های release منتشر می‌شود. به هیچ ابزاری نیاز نیست.
 
 ## دریافت داده‌ها
 

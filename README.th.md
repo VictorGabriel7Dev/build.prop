@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-คลังเก็บแบบมีเวอร์ชันของ **4 build ล่าสุดของแต่ละ channel** (stable, beta และ canary) สำหรับ Pixel รุ่นใหม่ ๆ ทุกเครื่อง ซึ่งดึงมาโดยตรงจากอิมเมจ factory และ OTA อย่างเป็นทางการของ Google แต่ละรายการคือ `build.prop` **ฉบับเต็ม** ที่รวมจาก **ทุกพาร์ทิชัน** (system, system_ext, product, vendor, odm และอิมเมจ `_dlkm`) และมี **`ro.boot.vbmeta.digest`** (hash ของ verified boot) ทุกอย่างถูกเก็บไว้ในที่เก็บโค้ด จัดทำดัชนีไว้ใน `index.json` ที่เครื่องอ่านได้ และเผยแพร่เป็นแอสเซตของ release โดยไม่ต้องใช้เครื่องมือใด ๆ
+คลังเก็บแบบมีเวอร์ชันของ **build ล่าสุดของแต่ละ channel** (stable, beta และ canary) สำหรับ Pixel รุ่นใหม่ ๆ ทุกเครื่อง ซึ่งดึงมาโดยตรงจากอิมเมจ factory และ OTA อย่างเป็นทางการของ Google แต่ละรายการคือ `build.prop` **ฉบับเต็ม** ที่รวมจาก **ทุกพาร์ทิชัน** (system, system_ext, product, vendor, odm และอิมเมจ `_dlkm`) และมี **`ro.boot.vbmeta.digest`** (hash ของ verified boot) ทุกอย่างถูกเก็บไว้ในที่เก็บโค้ด จัดทำดัชนีไว้ใน `index.json` ที่เครื่องอ่านได้ และเผยแพร่เป็นแอสเซตของ release โดยไม่ต้องใช้เครื่องมือใด ๆ
 
 ## รับข้อมูล
 

@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Arsip berversi dari **4 build terakhir setiap channel** (stable, beta dan canary) untuk setiap Pixel terbaru, diekstrak langsung dari image factory dan OTA resmi Google. Setiap entri adalah `build.prop` **lengkap**, digabungkan dari **setiap partisi** (system, system_ext, product, vendor, odm dan image `_dlkm`), serta memuat **`ro.boot.vbmeta.digest`** (verified boot hash). Semuanya disimpan di repositori, diindeks dalam `index.json` yang dapat dibaca mesin, dan dipublikasikan sebagai aset rilis. Tanpa perlu alat apa pun.
+Arsip berversi dari **build terbaru setiap channel** (stable, beta dan canary) untuk setiap Pixel terbaru, diekstrak langsung dari image factory dan OTA resmi Google. Setiap entri adalah `build.prop` **lengkap**, digabungkan dari **setiap partisi** (system, system_ext, product, vendor, odm dan image `_dlkm`), serta memuat **`ro.boot.vbmeta.digest`** (verified boot hash). Semuanya disimpan di repositori, diindeks dalam `index.json` yang dapat dibaca mesin, dan dipublikasikan sebagai aset rilis. Tanpa perlu alat apa pun.
 
 ## Dapatkan data
 

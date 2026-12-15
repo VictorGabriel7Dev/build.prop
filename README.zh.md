@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-一个按版本归档的仓库，收录每台近期 Pixel **每个渠道的最近 4 个版本**（stable、beta 和 canary），直接从 Google 官方工厂镜像和 OTA 镜像中提取。每条记录都是**完整的** `build.prop`，跨**所有分区**（system、system_ext、product、vendor、odm 以及 `_dlkm` 镜像）合并而成，并带有 **`ro.boot.vbmeta.digest`**（verified boot 哈希）。所有内容都存储在仓库中，索引在机器可读的 `index.json` 里，并作为发布资源发布。无需任何工具。
+一个按版本归档的仓库，收录每台近期 Pixel **每个渠道的最近版本**（stable、beta 和 canary），直接从 Google 官方工厂镜像和 OTA 镜像中提取。每条记录都是**完整的** `build.prop`，跨**所有分区**（system、system_ext、product、vendor、odm 以及 `_dlkm` 镜像）合并而成，并带有 **`ro.boot.vbmeta.digest`**（verified boot 哈希）。所有内容都存储在仓库中，索引在机器可读的 `index.json` 里，并作为发布资源发布。无需任何工具。
 
 ## 获取数据
 

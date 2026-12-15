@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Версионированный архив **последних 4 сборок каждого канала** (stable, beta и canary) для каждого современного Pixel, извлечённый напрямую из официальных заводских и OTA-образов Google. Каждая запись - это **полный** `build.prop`, объединённый по **всем разделам** (system, system_ext, product, vendor, odm и образы `_dlkm`), и содержит **`ro.boot.vbmeta.digest`** (хеш verified boot). Всё хранится в репозитории, индексируется в машиночитаемом `index.json` и публикуется как ресурсы релиза. Инструменты не требуются.
+Версионированный архив **последних сборок каждого канала** (stable, beta и canary) для каждого современного Pixel, извлечённый напрямую из официальных заводских и OTA-образов Google. Каждая запись - это **полный** `build.prop`, объединённый по **всем разделам** (system, system_ext, product, vendor, odm и образы `_dlkm`), и содержит **`ro.boot.vbmeta.digest`** (хеш verified boot). Всё хранится в репозитории, индексируется в машиночитаемом `index.json` и публикуется как ресурсы релиза. Инструменты не требуются.
 
 ## Получить данные
 

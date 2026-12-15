@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Wersjonowane archiwum **ostatnich 4 kompilacji z każdego kanału** (stable, beta i canary) dla każdego współczesnego Pixela, wyodrębnione bezpośrednio z oficjalnych obrazów factory i OTA Google. Każdy wpis to **pełny** `build.prop`, scalony ze **wszystkich partycji** (system, system_ext, product, vendor, odm oraz obrazów `_dlkm`), i zawiera **`ro.boot.vbmeta.digest`** (hasz verified boot). Wszystko jest przechowywane w repozytorium, zindeksowane w maszynowo czytelnym `index.json` i publikowane jako zasoby wydania. Nie są wymagane żadne narzędzia.
+Wersjonowane archiwum **najnowszych kompilacji z każdego kanału** (stable, beta i canary) dla każdego współczesnego Pixela, wyodrębnione bezpośrednio z oficjalnych obrazów factory i OTA Google. Każdy wpis to **pełny** `build.prop`, scalony ze **wszystkich partycji** (system, system_ext, product, vendor, odm oraz obrazów `_dlkm`), i zawiera **`ro.boot.vbmeta.digest`** (hasz verified boot). Wszystko jest przechowywane w repozytorium, zindeksowane w maszynowo czytelnym `index.json` i publikowane jako zasoby wydania. Nie są wymagane żadne narzędzia.
 
 ## Pobierz dane
 

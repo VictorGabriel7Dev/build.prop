@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-最近の各 Pixel について **各チャンネルの直近 4 ビルド**（stable、beta、canary）をバージョン管理してアーカイブしたリポジトリで、Google 公式のファクトリーイメージと OTA イメージから直接抽出しています。各エントリは**完全な** `build.prop` であり、**すべてのパーティション**（system、system_ext、product、vendor、odm、および `_dlkm` イメージ）を横断してマージされ、**`ro.boot.vbmeta.digest`**（verified boot ハッシュ）を含みます。すべてがリポジトリに保存され、機械可読の `index.json` にインデックスされ、リリースアセットとして公開されます。ツールは不要です。
+最近の各 Pixel について **各チャンネルの最近のビルド**（stable、beta、canary）をバージョン管理してアーカイブしたリポジトリで、Google 公式のファクトリーイメージと OTA イメージから直接抽出しています。各エントリは**完全な** `build.prop` であり、**すべてのパーティション**（system、system_ext、product、vendor、odm、および `_dlkm` イメージ）を横断してマージされ、**`ro.boot.vbmeta.digest`**（verified boot ハッシュ）を含みます。すべてがリポジトリに保存され、機械可読の `index.json` にインデックスされ、リリースアセットとして公開されます。ツールは不要です。
 
 ## データを取得する
 

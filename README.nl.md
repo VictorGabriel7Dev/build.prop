@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Een geversioneerd archief van de **laatste 4 builds van elk kanaal** (stable, beta en canary) voor elke recente Pixel, rechtstreeks uit Googles officiële factory- en OTA-images geëxtraheerd. Elk item is de **volledige** `build.prop`, samengevoegd over **elke partitie** (system, system_ext, product, vendor, odm en de `_dlkm`-images), en bevat de **`ro.boot.vbmeta.digest`** (verified boot-hash). Alles wordt in de repository opgeslagen, geïndexeerd in een machineleesbare `index.json` en gepubliceerd als release-assets. Geen gereedschap nodig.
+Een geversioneerd archief van de **recente builds van elk kanaal** (stable, beta en canary) voor elke recente Pixel, rechtstreeks uit Googles officiële factory- en OTA-images geëxtraheerd. Elk item is de **volledige** `build.prop`, samengevoegd over **elke partitie** (system, system_ext, product, vendor, odm en de `_dlkm`-images), en bevat de **`ro.boot.vbmeta.digest`** (verified boot-hash). Alles wordt in de repository opgeslagen, geïndexeerd in een machineleesbare `index.json` en gepubliceerd als release-assets. Geen gereedschap nodig.
 
 ## Gegevens ophalen
 

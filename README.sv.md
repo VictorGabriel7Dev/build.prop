@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Ett versionshanterat arkiv med **de senaste 4 byggena i varje kanal** (stable, beta och canary) för varje modern Pixel, extraherat direkt från Googles officiella factory- och OTA-avbilder. Varje post är den **fullständiga** `build.prop`, sammanslagen över **varje partition** (system, system_ext, product, vendor, odm och `_dlkm`-avbilderna), och innehåller **`ro.boot.vbmeta.digest`** (verified boot-hash). Allt lagras i förvaret, indexeras i en maskinläsbar `index.json` och publiceras som release-tillgångar. Inga verktyg krävs.
+Ett versionshanterat arkiv med **de senaste byggena i varje kanal** (stable, beta och canary) för varje modern Pixel, extraherat direkt från Googles officiella factory- och OTA-avbilder. Varje post är den **fullständiga** `build.prop`, sammanslagen över **varje partition** (system, system_ext, product, vendor, odm och `_dlkm`-avbilderna), och innehåller **`ro.boot.vbmeta.digest`** (verified boot-hash). Allt lagras i förvaret, indexeras i en maskinläsbar `index.json` och publiceras som release-tillgångar. Inga verktyg krävs.
 
 ## Hämta data
 

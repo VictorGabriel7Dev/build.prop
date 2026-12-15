@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Một kho lưu trữ theo phiên bản gồm **4 bản build gần nhất của mỗi kênh** (stable, beta và canary) cho mọi máy Pixel gần đây, được trích xuất trực tiếp từ các ảnh factory và OTA chính thức của Google. Mỗi mục là tệp `build.prop` **đầy đủ**, được gộp từ **mọi phân vùng** (system, system_ext, product, vendor, odm và các ảnh `_dlkm`), và mang theo **`ro.boot.vbmeta.digest`** (hash verified boot). Mọi thứ được lưu trong kho, được lập chỉ mục trong một `index.json` mà máy đọc được, và được phát hành dưới dạng tài nguyên release. Không cần công cụ nào.
+Một kho lưu trữ theo phiên bản gồm **các bản build gần đây của mỗi kênh** (stable, beta và canary) cho mọi máy Pixel gần đây, được trích xuất trực tiếp từ các ảnh factory và OTA chính thức của Google. Mỗi mục là tệp `build.prop` **đầy đủ**, được gộp từ **mọi phân vùng** (system, system_ext, product, vendor, odm và các ảnh `_dlkm`), và mang theo **`ro.boot.vbmeta.digest`** (hash verified boot). Mọi thứ được lưu trong kho, được lập chỉ mục trong một `index.json` mà máy đọc được, và được phát hành dưới dạng tài nguyên release. Không cần công cụ nào.
 
 ## Lấy dữ liệu
 
