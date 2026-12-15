@@ -43,19 +43,21 @@ Channel is encoded in the filename: no infix = stable, `_beta_` = beta, `_canary
 
 ## `index.json`
 
-A machine-readable manifest at the repository root. Top-level `devices` is the sorted list of codenames. Each codename maps channel to the latest build's metadata:
+A machine-readable manifest at the repository root. Top-level `devices` is the sorted list of codenames. Each codename carries hardware metadata (`model`, `soc`, `first_api_level`) and a `channels` map; each channel (`release`, `beta`, `canary`) describes its newest build and lists the recent ones:
 
 | Field | Meaning |
 |---|---|
-| `model` | Marketing name (e.g. `Pixel 8a`). |
-| `soc` | System-on-chip. |
-| `first_api_level` | `ro.product.first_api_level` (the API the device launched on). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Android version. |
-| `build` | Build ID (e.g. `BP31.250610.004`). |
-| `incremental` | Build incremental number. |
-| `vbmeta_digest` | The `ro.boot.vbmeta.digest` for this build. |
-| `file` | Repo-relative path to the `.prop`. Use this to locate the file. |
+| `model` | Marketing name (e.g. `Pixel 8a`). Device level. |
+| `soc` | System-on-chip. Device level. |
+| `first_api_level` | `ro.product.first_api_level` (the API the device launched on). Device level. |
+| `latest` | Repo-relative path to the newest `.prop` of the channel. Equals `builds[0].prop`. |
+| `build` | Build ID of the newest build (e.g. `BP31.250610.004`). |
+| `incremental` | Build incremental number of the newest build. |
+| `security_patch` | `ro.build.version.security_patch` of the newest build. |
+| `android` | Android version of the newest build. |
+| `vbmeta_digest` | The `ro.boot.vbmeta.digest` of the newest build. |
+| `source` | Pipeline that produced the committed corpus (`ci` or `seed`). |
+| `builds` | Recent builds of the channel, newest first (up to 8). Each entry: `prop` (repo-relative `.prop` path), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 Existing field names are stable. New fields may be added, none are renamed.
 

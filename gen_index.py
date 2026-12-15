@@ -20,18 +20,24 @@
 #  WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
 #  E-mail    : contato@victorgabriel.dev
 # ======================================================================
-"""Emit index.json: one small manifest of every device, its channels and the latest .prop per
-channel, so a consumer fetches a single file instead of listing and sorting the tree.
+"""Emit index.json: one small manifest of every device, its channels and, per channel, the latest
+.prop plus a short list of recent builds, so a consumer fetches a single file instead of listing
+and sorting the tree.
 
 All values come straight from the build.prop files (Google's OTA data). Channel is read from the
 file name: <codename>_<inc>.prop = release, <codename>_beta_<inc> = beta, <codename>_canary_<inc> =
-canary; "latest" per channel is the highest incremental. Each channel entry also carries `source`,
-the pipeline that produced the committed corpus (additive; consumers ignore it if unknown).
+canary. Per channel, `builds` lists the most recent entries (newest first, capped at
+KEEP_PER_CHANNEL) and `latest` points at builds[0]; each channel entry also carries `source`, the
+pipeline that produced the committed corpus (additive; consumers ignore it if unknown).
 
 This is THE single index generator. Run standalone (`python3 gen_index.py . [--source seed|ci]`)
 or import `build_index()` so other tooling never keeps a second copy of this logic.
 """
 import json, re, sys, pathlib, datetime
+
+# How many recent builds to advertise per channel. The corpus keeps more on disk; this caps only
+# what the manifest lists, so index.json stays small while still exposing earlier profiles.
+KEEP_PER_CHANNEL = 8
 
 
 def prop(txt, *keys):
@@ -71,18 +77,14 @@ def build_index(root=".", source="seed"):
         fa = prop(txt, "ro.product.first_api_level", "ro.board.first_api_level")
         if fa and d["first_api_level"] is None and fa.isdigit():
             d["first_api_level"] = int(fa)
-        cur = d["channels"].get(ch)
-        if cur and cur["_incn"] >= incn:
-            continue
-        d["channels"][ch] = {
-            "_incn": incn, "latest": f"{cn}/{f.name}",
+        d["channels"].setdefault(ch, []).append({
+            "_incn": incn, "prop": f"{cn}/{f.name}",
             "build": prop(txt, "ro.build.id", "ro.build.display.id"),
             "incremental": prop(txt, "ro.build.version.incremental") or inc,
             "security_patch": prop(txt, "ro.build.version.security_patch", "ro.vendor.build.security_patch"),
             "android": prop(txt, "ro.build.version.release"),
             "vbmeta_digest": prop(txt, "ro.boot.vbmeta.digest"),
-            "source": source,
-        }
+        })
 
     out = {"generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "devices": {}}
@@ -90,8 +92,18 @@ def build_index(root=".", source="seed"):
         d = devices[cn]
         chans = {}
         for ch in ("release", "beta", "canary"):
-            if ch in d["channels"]:
-                chans[ch] = {k: v for k, v in d["channels"][ch].items() if k != "_incn" and v is not None}
+            entries = d["channels"].get(ch)
+            if not entries:
+                continue
+            entries.sort(key=lambda e: e["_incn"], reverse=True)
+            builds = [{k: v for k, v in e.items() if k != "_incn" and v is not None}
+                      for e in entries[:KEEP_PER_CHANNEL]]
+            top = builds[0]
+            entry = {"latest": top["prop"], "build": top.get("build"),
+                     "incremental": top.get("incremental"), "security_patch": top.get("security_patch"),
+                     "android": top.get("android"), "vbmeta_digest": top.get("vbmeta_digest"),
+                     "source": source, "builds": builds}
+            chans[ch] = {k: v for k, v in entry.items() if v is not None}
         out["devices"][cn] = {"model": d["model"], "soc": d["soc"],
                               "first_api_level": d["first_api_level"], "channels": chans}
     (root / "index.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
