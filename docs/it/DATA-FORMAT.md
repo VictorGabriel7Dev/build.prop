@@ -43,19 +43,21 @@ Il canale è codificato nel nome del file: nessun infisso = stable, `_beta_` = b
 
 ## `index.json`
 
-Un manifest leggibile dalla macchina nella radice del repository. Il `devices` di primo livello è l'elenco ordinato dei codename. Ogni codename mappa il canale ai metadati del build più recente:
+Un manifest leggibile dalla macchina nella radice del repository. Il `devices` di primo livello è l'elenco ordinato dei codename. Ogni codename porta metadati hardware (`model`, `soc`, `first_api_level`) e una mappa `channels`; ogni canale (`release`, `beta`, `canary`) descrive il suo build più recente ed elenca quelli recenti:
 
 | Campo | Significato |
 |---|---|
-| `model` | Nome commerciale (es. `Pixel 8a`). |
-| `soc` | System-on-chip. |
-| `first_api_level` | `ro.product.first_api_level` (l'API con cui il dispositivo è stato lanciato). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Versione di Android. |
-| `build` | Build ID (es. `BP31.250610.004`). |
-| `incremental` | Numero incrementale di build. |
-| `vbmeta_digest` | Il `ro.boot.vbmeta.digest` per questo build. |
-| `file` | Percorso relativo al repo del `.prop`. Usalo per individuare il file. |
+| `model` | Nome commerciale (es. `Pixel 8a`). Livello dispositivo. |
+| `soc` | System-on-chip. Livello dispositivo. |
+| `first_api_level` | `ro.product.first_api_level` (l'API con cui il dispositivo è stato lanciato). Livello dispositivo. |
+| `latest` | Percorso relativo al repo del `.prop` più recente del canale. Equivale a `builds[0].prop`. |
+| `build` | Build ID del build più recente (es. `BP31.250610.004`). |
+| `incremental` | Numero incrementale del build più recente. |
+| `security_patch` | `ro.build.version.security_patch` del build più recente. |
+| `android` | Versione di Android del build più recente. |
+| `vbmeta_digest` | Il `ro.boot.vbmeta.digest` del build più recente. |
+| `source` | Pipeline che ha prodotto il corpus committato (`ci` o `seed`). |
+| `builds` | Build recenti del canale, il più recente per primo (fino a 8). Ogni voce: `prop` (percorso `.prop` relativo al repo), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 I nomi dei campi esistenti sono stabili. Nuovi campi possono essere aggiunti, nessuno viene rinominato.
 

@@ -43,19 +43,21 @@ Der Kanal wird im Dateinamen kodiert: kein Infix = stable, `_beta_` = beta, `_ca
 
 ## `index.json`
 
-Ein maschinenlesbares Manifest im Repository-Stammverzeichnis. Das oberste `devices` ist die sortierte Liste der Codenamen. Jeder Codename ordnet den Kanal den Metadaten des neuesten Builds zu:
+Ein maschinenlesbares Manifest im Repository-Stammverzeichnis. Das oberste `devices` ist die sortierte Liste der Codenamen. Jeder Codename trägt Hardware-Metadaten (`model`, `soc`, `first_api_level`) und eine `channels`-Zuordnung; jeder Kanal (`release`, `beta`, `canary`) beschreibt seinen neuesten Build und listet die jüngsten auf:
 
 | Feld | Bedeutung |
 |---|---|
-| `model` | Marketingname (z. B. `Pixel 8a`). |
-| `soc` | System-on-Chip. |
-| `first_api_level` | `ro.product.first_api_level` (das API-Level, mit dem das Gerät eingeführt wurde). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Android-Version. |
-| `build` | Build-ID (z. B. `BP31.250610.004`). |
-| `incremental` | Build-Incremental-Nummer. |
-| `vbmeta_digest` | Der `ro.boot.vbmeta.digest` für diesen Build. |
-| `file` | Repo-relativer Pfad zur `.prop`. Verwende diesen, um die Datei zu lokalisieren. |
+| `model` | Marketingname (z. B. `Pixel 8a`). Geräteebene. |
+| `soc` | System-on-Chip. Geräteebene. |
+| `first_api_level` | `ro.product.first_api_level` (das API-Level, mit dem das Gerät eingeführt wurde). Geräteebene. |
+| `latest` | Repo-relativer Pfad zur neuesten `.prop` des Kanals. Entspricht `builds[0].prop`. |
+| `build` | Build-ID des neuesten Builds (z. B. `BP31.250610.004`). |
+| `incremental` | Build-Incremental-Nummer des neuesten Builds. |
+| `security_patch` | `ro.build.version.security_patch` des neuesten Builds. |
+| `android` | Android-Version des neuesten Builds. |
+| `vbmeta_digest` | Der `ro.boot.vbmeta.digest` des neuesten Builds. |
+| `source` | Pipeline, die den committeten Korpus erzeugt hat (`ci` oder `seed`). |
+| `builds` | Jüngste Builds des Kanals, neueste zuerst (bis zu 8). Jeder Eintrag: `prop` (Repo-relativer `.prop`-Pfad), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 Bestehende Feldnamen sind stabil. Neue Felder können hinzukommen, keines wird umbenannt.
 

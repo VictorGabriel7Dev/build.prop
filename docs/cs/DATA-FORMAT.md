@@ -43,19 +43,21 @@ Kanál je zakódován v názvu souboru: žádný infix = stable, `_beta_` = beta
 
 ## `index.json`
 
-Strojově čitelný manifest v kořeni repozitáře. Nejvyšší úroveň `devices` je seřazený seznam kódových názvů. Každý kódový název mapuje kanál na metadata nejnovějšího sestavení:
+Strojově čitelný manifest v kořeni repozitáře. Nejvyšší úroveň `devices` je seřazený seznam kódových názvů. Každý kódový název nese metadata hardwaru (`model`, `soc`, `first_api_level`) a mapu `channels`; každý kanál (`release`, `beta`, `canary`) popisuje své nejnovější sestavení a uvádí ta nedávná:
 
 | Pole | Význam |
 |---|---|
-| `model` | Marketingový název (např. `Pixel 8a`). |
-| `soc` | System-on-chip. |
-| `first_api_level` | `ro.product.first_api_level` (API, se kterým zařízení vyšlo). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Verze Androidu. |
-| `build` | ID sestavení (např. `BP31.250610.004`). |
-| `incremental` | Inkrementální číslo sestavení. |
-| `vbmeta_digest` | `ro.boot.vbmeta.digest` pro toto sestavení. |
-| `file` | Cesta k `.prop` relativní k repozitáři. Použijte ji k nalezení souboru. |
+| `model` | Marketingový název (např. `Pixel 8a`). Na úrovni zařízení. |
+| `soc` | System-on-chip. Na úrovni zařízení. |
+| `first_api_level` | `ro.product.first_api_level` (API, se kterým zařízení vyšlo). Na úrovni zařízení. |
+| `latest` | Cesta k nejnovějšímu `.prop` kanálu relativní k repozitáři. Rovná se `builds[0].prop`. |
+| `build` | ID nejnovějšího sestavení (např. `BP31.250610.004`). |
+| `incremental` | Inkrementální číslo nejnovějšího sestavení. |
+| `security_patch` | `ro.build.version.security_patch` nejnovějšího sestavení. |
+| `android` | Verze Androidu nejnovějšího sestavení. |
+| `vbmeta_digest` | `ro.boot.vbmeta.digest` nejnovějšího sestavení. |
+| `source` | Pipeline, která vytvořila odevzdaný korpus (`ci` nebo `seed`). |
+| `builds` | Nedávná sestavení kanálu, nejnovější první (až 8). Každá položka: `prop` (cesta k `.prop` relativní k repozitáři), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 Existující názvy polí jsou stabilní. Nová pole mohou být přidána, žádné nejsou přejmenovávány.
 

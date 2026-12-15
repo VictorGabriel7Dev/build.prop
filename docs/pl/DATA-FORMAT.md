@@ -43,19 +43,21 @@ Kanał jest zakodowany w nazwie pliku: brak wrostka = stable, `_beta_` = beta, `
 
 ## `index.json`
 
-Maszynowo czytelny manifest w katalogu głównym repozytorium. Pole najwyższego poziomu `devices` to posortowana lista nazw kodowych. Każda nazwa kodowa mapuje kanał na metadane najnowszej kompilacji:
+Maszynowo czytelny manifest w katalogu głównym repozytorium. Pole najwyższego poziomu `devices` to posortowana lista nazw kodowych. Każda nazwa kodowa niesie metadane sprzętu (`model`, `soc`, `first_api_level`) oraz mapę `channels`; każdy kanał (`release`, `beta`, `canary`) opisuje swoją najnowszą kompilację i wymienia niedawne:
 
 | Pole | Znaczenie |
 |---|---|
-| `model` | Nazwa handlowa (np. `Pixel 8a`). |
-| `soc` | System-on-chip. |
-| `first_api_level` | `ro.product.first_api_level` (API, z którym urządzenie zadebiutowało). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Wersja Androida. |
-| `build` | Build ID (np. `BP31.250610.004`). |
-| `incremental` | Numer inkrementalny kompilacji. |
-| `vbmeta_digest` | `ro.boot.vbmeta.digest` dla tej kompilacji. |
-| `file` | Ścieżka względem repozytorium do `.prop`. Użyj jej do zlokalizowania pliku. |
+| `model` | Nazwa handlowa (np. `Pixel 8a`). Poziom urządzenia. |
+| `soc` | System-on-chip. Poziom urządzenia. |
+| `first_api_level` | `ro.product.first_api_level` (API, z którym urządzenie zadebiutowało). Poziom urządzenia. |
+| `latest` | Ścieżka względem repozytorium do najnowszego `.prop` kanału. Równa się `builds[0].prop`. |
+| `build` | Build ID najnowszej kompilacji (np. `BP31.250610.004`). |
+| `incremental` | Numer inkrementalny najnowszej kompilacji. |
+| `security_patch` | `ro.build.version.security_patch` najnowszej kompilacji. |
+| `android` | Wersja Androida najnowszej kompilacji. |
+| `vbmeta_digest` | `ro.boot.vbmeta.digest` najnowszej kompilacji. |
+| `source` | Pipeline, który wyprodukował zatwierdzony korpus (`ci` lub `seed`). |
+| `builds` | Niedawne kompilacje kanału, od najnowszej (do 8). Każdy wpis: `prop` (ścieżka do `.prop` względem repozytorium), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 Istniejące nazwy pól są stabilne. Mogą pojawić się nowe pola, żadne nie jest zmieniane.
 

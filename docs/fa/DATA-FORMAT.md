@@ -43,19 +43,21 @@
 
 ## `index.json`
 
-یک مانیفست قابل‌خواندن توسط ماشین در ریشه‌ی مخزن. `devices` در سطح بالا فهرست مرتب‌شده‌ی نام‌رمزها است. هر نام‌رمز کانال را به فراداده‌ی آخرین build نگاشت می‌کند:
+یک مانیفست قابل‌خواندن توسط ماشین در ریشه‌ی مخزن. `devices` در سطح بالا فهرست مرتب‌شده‌ی نام‌رمزها است. هر نام‌رمز فرادادهٔ سخت‌افزاری (`model` و `soc` و `first_api_level`) و یک نگاشت `channels` را حمل می‌کند؛ هر کانال (`release` و `beta` و `canary`) جدیدترین build خود را توصیف می‌کند و buildهای اخیر را فهرست می‌کند:
 
 | فیلد | معنا |
 |---|---|
-| `model` | نام بازاری (مثلاً `Pixel 8a`). |
-| `soc` | سیستم-روی-تراشه. |
-| `first_api_level` | `ro.product.first_api_level` (APIای که دستگاه با آن عرضه شد). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | نسخه‌ی اندروید. |
-| `build` | شناسه‌ی build (مثلاً `BP31.250610.004`). |
-| `incremental` | شماره‌ی incremental build. |
-| `vbmeta_digest` | مقدار `ro.boot.vbmeta.digest` برای این build. |
-| `file` | مسیر نسبی به مخزن تا `.prop`. از این برای یافتن فایل استفاده کنید. |
+| `model` | نام بازاری (مثلاً `Pixel 8a`). در سطح دستگاه. |
+| `soc` | سیستم-روی-تراشه. در سطح دستگاه. |
+| `first_api_level` | `ro.product.first_api_level` (APIای که دستگاه با آن عرضه شد). در سطح دستگاه. |
+| `latest` | مسیر نسبی به مخزن تا جدیدترین `.prop` کانال. برابر با `builds[0].prop`. |
+| `build` | شناسه‌ی جدیدترین build (مثلاً `BP31.250610.004`). |
+| `incremental` | شماره‌ی incremental جدیدترین build. |
+| `security_patch` | `ro.build.version.security_patch` جدیدترین build. |
+| `android` | نسخه‌ی اندروید جدیدترین build. |
+| `vbmeta_digest` | مقدار `ro.boot.vbmeta.digest` جدیدترین build. |
+| `source` | خط‌لوله‌ای که مجموعه‌ی کامیت‌شده را تولید کرد (`ci` یا `seed`). |
+| `builds` | buildهای اخیر کانال، جدیدترین اول (تا ۸). هر مدخل: `prop` (مسیر نسبی به مخزن تا `.prop`)، `build`، `incremental`، `security_patch`، `android`، `vbmeta_digest`. |
 
 نام فیلدهای موجود پایدار است. ممکن است فیلدهای جدیدی اضافه شوند، اما هیچ‌کدام تغییر نام نمی‌دهند.
 

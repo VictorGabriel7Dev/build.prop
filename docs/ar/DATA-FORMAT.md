@@ -43,19 +43,21 @@
 
 ## `index.json`
 
-بيان قابل للقراءة آلياً في جذر المستودع. الحقل الأعلى `devices` هو القائمة المرتَّبة للأسماء الرمزية. وكل اسم رمزي يربط القناة ببيانات أحدث build الوصفية:
+بيان قابل للقراءة آلياً في جذر المستودع. الحقل الأعلى `devices` هو القائمة المرتَّبة للأسماء الرمزية. وكل اسم رمزي يحمل بياناتٍ وصفية للعتاد (`model` و`soc` و`first_api_level`) وخريطة `channels`؛ وكل قناة (`release` و`beta` و`canary`) تصف أحدث build لديها وتسرد البناءات الأخيرة:
 
 | الحقل | المعنى |
 |---|---|
-| `model` | الاسم التسويقي (مثل `Pixel 8a`). |
-| `soc` | نظام على شريحة (System-on-chip). |
-| `first_api_level` | `ro.product.first_api_level` (مستوى الـ API الذي أُطلِق به الجهاز). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | إصدار Android. |
-| `build` | مُعرِّف الـ build (مثل `BP31.250610.004`). |
-| `incremental` | رقم الـ incremental للبناء. |
-| `vbmeta_digest` | قيمة `ro.boot.vbmeta.digest` لهذا الإصدار. |
-| `file` | المسار النسبي لملف `.prop` داخل المستودع. استخدمه لتحديد موقع الملف. |
+| `model` | الاسم التسويقي (مثل `Pixel 8a`). على مستوى الجهاز. |
+| `soc` | نظام على شريحة (System-on-chip). على مستوى الجهاز. |
+| `first_api_level` | `ro.product.first_api_level` (مستوى الـ API الذي أُطلِق به الجهاز). على مستوى الجهاز. |
+| `latest` | المسار النسبي داخل المستودع لأحدث ملف `.prop` في القناة. يساوي `builds[0].prop`. |
+| `build` | مُعرِّف الـ build لأحدث بناء (مثل `BP31.250610.004`). |
+| `incremental` | رقم الـ incremental لأحدث بناء. |
+| `security_patch` | `ro.build.version.security_patch` لأحدث بناء. |
+| `android` | إصدار Android لأحدث بناء. |
+| `vbmeta_digest` | قيمة `ro.boot.vbmeta.digest` لأحدث بناء. |
+| `source` | خط الإنتاج الذي أنتج المجموعة المودعة (`ci` أو `seed`). |
+| `builds` | آخر بناءات القناة، الأحدث أولاً (حتى 8). كل مُدخَل: `prop` (المسار النسبي لملف `.prop` داخل المستودع)، `build`، `incremental`، `security_patch`، `android`، `vbmeta_digest`. |
 
 أسماء الحقول الموجودة ثابتة. قد تُضاف حقول جديدة، ولا يُعاد تسمية أي منها.
 

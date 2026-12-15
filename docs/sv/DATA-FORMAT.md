@@ -43,19 +43,21 @@ Kanalen är kodad i filnamnet: ingen infix = stable, `_beta_` = beta, `_canary_`
 
 ## `index.json`
 
-Ett maskinläsbart manifest i förvarets rot. `devices` på översta nivån är den sorterade listan över kodnamn. Varje kodnamn kopplar kanal till det senaste byggets metadata:
+Ett maskinläsbart manifest i förvarets rot. `devices` på översta nivån är den sorterade listan över kodnamn. Varje kodnamn bär hårdvarumetadata (`model`, `soc`, `first_api_level`) och en `channels`-karta; varje kanal (`release`, `beta`, `canary`) beskriver sitt senaste bygge och listar de senaste:
 
 | Fält | Betydelse |
 |---|---|
-| `model` | Marknadsföringsnamn (t.ex. `Pixel 8a`). |
-| `soc` | System-on-chip. |
-| `first_api_level` | `ro.product.first_api_level` (den API-nivå som enheten lanserades med). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Android-version. |
-| `build` | Build-ID (t.ex. `BP31.250610.004`). |
-| `incremental` | Build-incremental-nummer. |
-| `vbmeta_digest` | `ro.boot.vbmeta.digest` för det här bygget. |
-| `file` | Förvarsrelativ sökväg till `.prop`. Använd denna för att lokalisera filen. |
+| `model` | Marknadsföringsnamn (t.ex. `Pixel 8a`). Enhetsnivå. |
+| `soc` | System-on-chip. Enhetsnivå. |
+| `first_api_level` | `ro.product.first_api_level` (den API-nivå som enheten lanserades med). Enhetsnivå. |
+| `latest` | Förvarsrelativ sökväg till kanalens senaste `.prop`. Lika med `builds[0].prop`. |
+| `build` | Build-ID för det senaste bygget (t.ex. `BP31.250610.004`). |
+| `incremental` | Build-incremental-nummer för det senaste bygget. |
+| `security_patch` | `ro.build.version.security_patch` för det senaste bygget. |
+| `android` | Android-version för det senaste bygget. |
+| `vbmeta_digest` | `ro.boot.vbmeta.digest` för det senaste bygget. |
+| `source` | Pipeline som producerade det committade korpuset (`ci` eller `seed`). |
+| `builds` | Senaste byggena för kanalen, senaste först (upp till 8). Varje post: `prop` (förvarsrelativ `.prop`-sökväg), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 Befintliga fältnamn är stabila. Nya fält kan läggas till, inga byter namn.
 

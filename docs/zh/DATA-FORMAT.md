@@ -43,19 +43,21 @@
 
 ## `index.json`
 
-位于仓库根目录的一份机器可读清单。顶层的 `devices` 是排序后的代号列表。每个代号将渠道映射到最新构建的元数据：
+位于仓库根目录的一份机器可读清单。顶层的 `devices` 是排序后的代号列表。每个代号携带硬件元数据（`model`、`soc`、`first_api_level`）以及一个 `channels` 映射；每个渠道（`release`、`beta`、`canary`）描述其最新构建并列出近期的构建：
 
 | 字段 | 含义 |
 |---|---|
-| `model` | 营销名称（例如 `Pixel 8a`）。 |
-| `soc` | 片上系统。 |
-| `first_api_level` | `ro.product.first_api_level`（设备出厂时搭载的 API）。 |
-| `security_patch` | `ro.build.version.security_patch`。 |
-| `android` | Android 版本。 |
-| `build` | 构建 ID（例如 `BP31.250610.004`）。 |
-| `incremental` | 构建 incremental 编号。 |
-| `vbmeta_digest` | 此构建的 `ro.boot.vbmeta.digest`。 |
-| `file` | `.prop` 的仓库相对路径。用它来定位文件。 |
+| `model` | 营销名称（例如 `Pixel 8a`）。设备级。 |
+| `soc` | 片上系统。设备级。 |
+| `first_api_level` | `ro.product.first_api_level`（设备出厂时搭载的 API）。设备级。 |
+| `latest` | 渠道最新 `.prop` 的仓库相对路径。等于 `builds[0].prop`。 |
+| `build` | 最新构建的构建 ID（例如 `BP31.250610.004`）。 |
+| `incremental` | 最新构建的构建 incremental 编号。 |
+| `security_patch` | 最新构建的 `ro.build.version.security_patch`。 |
+| `android` | 最新构建的 Android 版本。 |
+| `vbmeta_digest` | 最新构建的 `ro.boot.vbmeta.digest`。 |
+| `source` | 生成已提交语料的流水线（`ci` 或 `seed`）。 |
+| `builds` | 渠道的近期构建，最新在前（最多 8 个）。每个条目：`prop`（`.prop` 的仓库相对路径）、`build`、`incremental`、`security_patch`、`android`、`vbmeta_digest`。 |
 
 现有字段名是稳定的。可能会新增字段，但不会重命名任何字段。
 

@@ -43,19 +43,21 @@ Kanal dosya adında kodlanmıştır: ek yok = stable, `_beta_` = beta, `_canary_
 
 ## `index.json`
 
-Depo kökünde makine tarafından okunabilir bir manifesto. Üst düzey `devices`, kod adlarının sıralanmış listesidir. Her kod adı, kanalı en son derlemenin meta verilerine eşler:
+Depo kökünde makine tarafından okunabilir bir manifesto. Üst düzey `devices`, kod adlarının sıralanmış listesidir. Her kod adı donanım meta verilerini (`model`, `soc`, `first_api_level`) ve bir `channels` haritası taşır; her kanal (`release`, `beta`, `canary`) en yeni derlemesini tanımlar ve son derlemeleri listeler:
 
 | Alan | Anlamı |
 |---|---|
-| `model` | Pazarlama adı (ör. `Pixel 8a`). |
-| `soc` | Yonga üzerinde sistem. |
-| `first_api_level` | `ro.product.first_api_level` (cihazın piyasaya çıktığı API). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Android sürümü. |
-| `build` | Derleme kimliği (ör. `BP31.250610.004`). |
-| `incremental` | Derleme incremental numarası. |
-| `vbmeta_digest` | Bu derleme için `ro.boot.vbmeta.digest`. |
-| `file` | `.prop` dosyasına depoya göreli yol. Dosyayı bulmak için bunu kullanın. |
+| `model` | Pazarlama adı (ör. `Pixel 8a`). Cihaz düzeyi. |
+| `soc` | Yonga üzerinde sistem. Cihaz düzeyi. |
+| `first_api_level` | `ro.product.first_api_level` (cihazın piyasaya çıktığı API). Cihaz düzeyi. |
+| `latest` | Kanalın en yeni `.prop` dosyasına depoya göreli yol. `builds[0].prop` ile aynıdır. |
+| `build` | En yeni derlemenin derleme kimliği (ör. `BP31.250610.004`). |
+| `incremental` | En yeni derlemenin incremental numarası. |
+| `security_patch` | En yeni derlemenin `ro.build.version.security_patch` değeri. |
+| `android` | En yeni derlemenin Android sürümü. |
+| `vbmeta_digest` | En yeni derlemenin `ro.boot.vbmeta.digest` değeri. |
+| `source` | İşlenen corpus'u üreten pipeline (`ci` veya `seed`). |
+| `builds` | Kanalın son derlemeleri, en yenisi önce (en fazla 8). Her giriş: `prop` (depoya göreli `.prop` yolu), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 Mevcut alan adları kararlıdır. Yeni alanlar eklenebilir, hiçbiri yeniden adlandırılmaz.
 

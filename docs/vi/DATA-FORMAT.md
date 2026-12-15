@@ -43,19 +43,21 @@ Kênh được mã hóa trong tên tệp: không có infix = stable, `_beta_` = 
 
 ## `index.json`
 
-Một manifest mà máy đọc được tại gốc kho. `devices` ở cấp cao nhất là danh sách codename đã được sắp xếp. Mỗi codename ánh xạ kênh tới siêu dữ liệu của bản build mới nhất:
+Một manifest mà máy đọc được tại gốc kho. `devices` ở cấp cao nhất là danh sách codename đã được sắp xếp. Mỗi codename mang siêu dữ liệu phần cứng (`model`, `soc`, `first_api_level`) và một map `channels`; mỗi kênh (`release`, `beta`, `canary`) mô tả bản build mới nhất của nó và liệt kê các bản gần đây:
 
 | Trường | Ý nghĩa |
 |---|---|
-| `model` | Tên tiếp thị (ví dụ `Pixel 8a`). |
-| `soc` | System-on-chip. |
-| `first_api_level` | `ro.product.first_api_level` (API mà thiết bị ra mắt). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Phiên bản Android. |
-| `build` | Build ID (ví dụ `BP31.250610.004`). |
-| `incremental` | Số incremental của bản build. |
-| `vbmeta_digest` | `ro.boot.vbmeta.digest` cho bản build này. |
-| `file` | Đường dẫn tương đối với kho tới `.prop`. Dùng nó để định vị tệp. |
+| `model` | Tên tiếp thị (ví dụ `Pixel 8a`). Cấp thiết bị. |
+| `soc` | System-on-chip. Cấp thiết bị. |
+| `first_api_level` | `ro.product.first_api_level` (API mà thiết bị ra mắt). Cấp thiết bị. |
+| `latest` | Đường dẫn tương đối với kho tới `.prop` mới nhất của kênh. Bằng `builds[0].prop`. |
+| `build` | Build ID của bản build mới nhất (ví dụ `BP31.250610.004`). |
+| `incremental` | Số incremental của bản build mới nhất. |
+| `security_patch` | `ro.build.version.security_patch` của bản build mới nhất. |
+| `android` | Phiên bản Android của bản build mới nhất. |
+| `vbmeta_digest` | `ro.boot.vbmeta.digest` của bản build mới nhất. |
+| `source` | Pipeline đã tạo ra corpus được commit (`ci` hoặc `seed`). |
+| `builds` | Các bản build gần đây của kênh, mới nhất trước (tối đa 8). Mỗi mục: `prop` (đường dẫn `.prop` tương đối với kho), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 Tên các trường hiện có là ổn định. Các trường mới có thể được thêm vào, không có trường nào bị đổi tên.
 

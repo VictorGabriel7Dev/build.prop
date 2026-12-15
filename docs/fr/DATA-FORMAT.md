@@ -43,19 +43,21 @@ Le canal est encodé dans le nom de fichier : pas d'infixe = stable, `_beta_` = 
 
 ## `index.json`
 
-Un manifeste lisible par machine à la racine du dépôt. Le `devices` de premier niveau est la liste triée des codenames. Chaque codename associe le canal aux métadonnées du build le plus récent :
+Un manifeste lisible par machine à la racine du dépôt. Le `devices` de premier niveau est la liste triée des codenames. Chaque codename porte des métadonnées matérielles (`model`, `soc`, `first_api_level`) et une map `channels` ; chaque canal (`release`, `beta`, `canary`) décrit son build le plus récent et liste les récents :
 
 | Champ | Signification |
 |---|---|
-| `model` | Nom commercial (p. ex. `Pixel 8a`). |
-| `soc` | System-on-chip. |
-| `first_api_level` | `ro.product.first_api_level` (l'API avec laquelle l'appareil a été lancé). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Version d'Android. |
-| `build` | ID de build (p. ex. `BP31.250610.004`). |
-| `incremental` | Numéro de build incrémental. |
-| `vbmeta_digest` | Le `ro.boot.vbmeta.digest` pour ce build. |
-| `file` | Chemin relatif au dépôt vers le `.prop`. Utilisez-le pour localiser le fichier. |
+| `model` | Nom commercial (p. ex. `Pixel 8a`). Niveau appareil. |
+| `soc` | System-on-chip. Niveau appareil. |
+| `first_api_level` | `ro.product.first_api_level` (l'API avec laquelle l'appareil a été lancé). Niveau appareil. |
+| `latest` | Chemin relatif au dépôt vers le `.prop` le plus récent du canal. Équivaut à `builds[0].prop`. |
+| `build` | ID du build le plus récent (p. ex. `BP31.250610.004`). |
+| `incremental` | Numéro de build incrémental du build le plus récent. |
+| `security_patch` | `ro.build.version.security_patch` du build le plus récent. |
+| `android` | Version d'Android du build le plus récent. |
+| `vbmeta_digest` | Le `ro.boot.vbmeta.digest` du build le plus récent. |
+| `source` | Pipeline qui a produit le corpus validé (`ci` ou `seed`). |
+| `builds` | Builds récents du canal, le plus récent d'abord (jusqu'à 8). Chaque entrée : `prop` (chemin `.prop` relatif au dépôt), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 Les noms de champs existants sont stables. De nouveaux champs peuvent être ajoutés, aucun n'est renommé.
 

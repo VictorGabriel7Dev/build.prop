@@ -43,19 +43,21 @@ Channel को फ़ाइल नाम में एन्कोड किय�
 
 ## `index.json`
 
-रिपॉज़िटरी रूट पर एक मशीन-पठनीय मेनिफ़ेस्ट। शीर्ष-स्तरीय `devices` codenames की क्रमबद्ध सूची है। प्रत्येक codename channel को नवीनतम build के मेटाडेटा से मैप करता है:
+रिपॉज़िटरी रूट पर एक मशीन-पठनीय मेनिफ़ेस्ट। शीर्ष-स्तरीय `devices` codenames की क्रमबद्ध सूची है। प्रत्येक codename हार्डवेयर मेटाडेटा (`model`, `soc`, `first_api_level`) और एक `channels` मैप रखता है; प्रत्येक channel (`release`, `beta`, `canary`) अपने नवीनतम build का वर्णन करता है और हाल के builds को सूचीबद्ध करता है:
 
 | फ़ील्ड | अर्थ |
 |---|---|
-| `model` | मार्केटिंग नाम (जैसे `Pixel 8a`)। |
-| `soc` | System-on-chip। |
-| `first_api_level` | `ro.product.first_api_level` (वह API जिस पर डिवाइस लॉन्च हुआ)। |
-| `security_patch` | `ro.build.version.security_patch`। |
-| `android` | Android संस्करण। |
-| `build` | Build ID (जैसे `BP31.250610.004`)। |
-| `incremental` | Build incremental नंबर। |
-| `vbmeta_digest` | इस build के लिए `ro.boot.vbmeta.digest`। |
-| `file` | `.prop` का रिपॉज़िटरी-सापेक्ष पथ। फ़ाइल का पता लगाने के लिए इसका उपयोग करें। |
+| `model` | मार्केटिंग नाम (जैसे `Pixel 8a`)। डिवाइस स्तर। |
+| `soc` | System-on-chip। डिवाइस स्तर। |
+| `first_api_level` | `ro.product.first_api_level` (वह API जिस पर डिवाइस लॉन्च हुआ)। डिवाइस स्तर। |
+| `latest` | channel के नवीनतम `.prop` का रिपॉज़िटरी-सापेक्ष पथ। `builds[0].prop` के बराबर। |
+| `build` | नवीनतम build की Build ID (जैसे `BP31.250610.004`)। |
+| `incremental` | नवीनतम build का Build incremental नंबर। |
+| `security_patch` | नवीनतम build का `ro.build.version.security_patch`। |
+| `android` | नवीनतम build का Android संस्करण। |
+| `vbmeta_digest` | नवीनतम build का `ro.boot.vbmeta.digest`। |
+| `source` | वह pipeline जिसने कमिट किए गए corpus को बनाया (`ci` या `seed`)। |
+| `builds` | channel के हाल के builds, नवीनतम पहले (अधिकतम 8)। प्रत्येक प्रविष्टि: `prop` (रिपॉज़िटरी-सापेक्ष `.prop` पथ), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`। |
 
 मौजूदा फ़ील्ड नाम स्थिर हैं। नए फ़ील्ड जोड़े जा सकते हैं, किसी का नाम नहीं बदला जाता।
 

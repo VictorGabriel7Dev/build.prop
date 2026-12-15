@@ -43,19 +43,21 @@
 
 ## `index.json`
 
-リポジトリのルートにある機械可読のマニフェストです。トップレベルの `devices` はコードネームをソートしたリストで、各コードネームはチャンネルをその最新ビルドのメタデータに対応づけます：
+リポジトリのルートにある機械可読のマニフェストです。トップレベルの `devices` はコードネームをソートしたリストです。各コードネームはハードウェアのメタデータ（`model`、`soc`、`first_api_level`）と `channels` マップを保持し、各チャンネル（`release`、`beta`、`canary`）はその最新ビルドを記述し、最近のビルドを列挙します：
 
 | フィールド | 意味 |
 |---|---|
-| `model` | マーケティング名（例：`Pixel 8a`）。 |
-| `soc` | System-on-chip。 |
-| `first_api_level` | `ro.product.first_api_level`（デバイスが発売時に採用した API）。 |
-| `security_patch` | `ro.build.version.security_patch`。 |
-| `android` | Android バージョン。 |
-| `build` | ビルド ID（例：`BP31.250610.004`）。 |
-| `incremental` | ビルドインクリメンタル番号。 |
-| `vbmeta_digest` | このビルドの `ro.boot.vbmeta.digest`。 |
-| `file` | `.prop` へのリポジトリ相対パス。ファイルの特定にこれを使います。 |
+| `model` | マーケティング名（例：`Pixel 8a`）。デバイスレベル。 |
+| `soc` | System-on-chip。デバイスレベル。 |
+| `first_api_level` | `ro.product.first_api_level`（デバイスが発売時に採用した API）。デバイスレベル。 |
+| `latest` | チャンネルの最新 `.prop` へのリポジトリ相対パス。`builds[0].prop` に等しい。 |
+| `build` | 最新ビルドのビルド ID（例：`BP31.250610.004`）。 |
+| `incremental` | 最新ビルドのビルドインクリメンタル番号。 |
+| `security_patch` | 最新ビルドの `ro.build.version.security_patch`。 |
+| `android` | 最新ビルドの Android バージョン。 |
+| `vbmeta_digest` | 最新ビルドの `ro.boot.vbmeta.digest`。 |
+| `source` | コミットされたコーパスを生成したパイプライン（`ci` または `seed`）。 |
+| `builds` | チャンネルの最近のビルド。最新が先頭（最大 8 件）。各エントリ：`prop`（`.prop` のリポジトリ相対パス）、`build`、`incremental`、`security_patch`、`android`、`vbmeta_digest`。 |
 
 既存のフィールド名は安定しています。新しいフィールドが追加される可能性はありますが、リネームされるものはありません。
 

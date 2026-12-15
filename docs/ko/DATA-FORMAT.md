@@ -43,19 +43,21 @@
 
 ## `index.json`
 
-저장소 루트에 있는 머신 판독용 매니페스트입니다. 최상위 `devices`는 정렬된 코드네임 목록이고, 각 코드네임은 채널을 최신 빌드의 메타데이터에 매핑합니다:
+저장소 루트에 있는 머신 판독용 매니페스트입니다. 최상위 `devices`는 정렬된 코드네임 목록입니다. 각 코드네임은 하드웨어 메타데이터(`model`, `soc`, `first_api_level`)와 `channels` 맵을 가지며, 각 채널(`release`, `beta`, `canary`)은 자신의 최신 빌드를 설명하고 최근 빌드들을 나열합니다:
 
 | 필드 | 의미 |
 |---|---|
-| `model` | 마케팅 이름(예: `Pixel 8a`). |
-| `soc` | System-on-chip. |
-| `first_api_level` | `ro.product.first_api_level`(기기가 처음 출시된 API). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Android 버전. |
-| `build` | 빌드 ID(예: `BP31.250610.004`). |
-| `incremental` | 빌드 incremental 번호. |
-| `vbmeta_digest` | 이 빌드의 `ro.boot.vbmeta.digest`. |
-| `file` | `.prop`의 저장소 기준 상대 경로. 파일을 찾을 때 이것을 사용하세요. |
+| `model` | 마케팅 이름(예: `Pixel 8a`). 기기 레벨. |
+| `soc` | System-on-chip. 기기 레벨. |
+| `first_api_level` | `ro.product.first_api_level`(기기가 처음 출시된 API). 기기 레벨. |
+| `latest` | 채널의 최신 `.prop`에 대한 저장소 기준 상대 경로. `builds[0].prop`와 같음. |
+| `build` | 최신 빌드의 빌드 ID(예: `BP31.250610.004`). |
+| `incremental` | 최신 빌드의 빌드 incremental 번호. |
+| `security_patch` | 최신 빌드의 `ro.build.version.security_patch`. |
+| `android` | 최신 빌드의 Android 버전. |
+| `vbmeta_digest` | 최신 빌드의 `ro.boot.vbmeta.digest`. |
+| `source` | 커밋된 코퍼스를 생성한 파이프라인(`ci` 또는 `seed`). |
+| `builds` | 채널의 최근 빌드, 최신 순(최대 8개). 각 항목: `prop`(`.prop`의 저장소 기준 상대 경로), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 기존 필드 이름은 안정적입니다. 새 필드가 추가될 수 있지만 이름이 바뀌는 것은 없습니다.
 

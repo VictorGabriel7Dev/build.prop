@@ -43,19 +43,21 @@ Channel dikodekan dalam nama file: tanpa infix = stable, `_beta_` = beta, `_cana
 
 ## `index.json`
 
-Manifes yang dapat dibaca mesin di root repositori. `devices` tingkat atas adalah daftar codename yang terurut. Setiap codename memetakan channel ke metadata build terbaru:
+Manifes yang dapat dibaca mesin di root repositori. `devices` tingkat atas adalah daftar codename yang terurut. Setiap codename membawa metadata perangkat keras (`model`, `soc`, `first_api_level`) dan sebuah map `channels`; setiap channel (`release`, `beta`, `canary`) mendeskripsikan build terbarunya dan mencantumkan build-build terbaru:
 
 | Field | Arti |
 |---|---|
-| `model` | Nama pemasaran (mis. `Pixel 8a`). |
-| `soc` | System-on-chip. |
-| `first_api_level` | `ro.product.first_api_level` (API saat perangkat diluncurkan). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Versi Android. |
-| `build` | Build ID (mis. `BP31.250610.004`). |
-| `incremental` | Nomor build incremental. |
-| `vbmeta_digest` | `ro.boot.vbmeta.digest` untuk build ini. |
-| `file` | Path relatif-repo ke `.prop`. Gunakan ini untuk menemukan file. |
+| `model` | Nama pemasaran (mis. `Pixel 8a`). Tingkat perangkat. |
+| `soc` | System-on-chip. Tingkat perangkat. |
+| `first_api_level` | `ro.product.first_api_level` (API saat perangkat diluncurkan). Tingkat perangkat. |
+| `latest` | Path relatif-repo ke `.prop` terbaru dari channel. Sama dengan `builds[0].prop`. |
+| `build` | Build ID dari build terbaru (mis. `BP31.250610.004`). |
+| `incremental` | Nomor build incremental dari build terbaru. |
+| `security_patch` | `ro.build.version.security_patch` dari build terbaru. |
+| `android` | Versi Android dari build terbaru. |
+| `vbmeta_digest` | `ro.boot.vbmeta.digest` dari build terbaru. |
+| `source` | Pipeline yang menghasilkan corpus yang di-commit (`ci` atau `seed`). |
+| `builds` | Build terbaru dari channel, terbaru lebih dulu (hingga 8). Setiap entri: `prop` (path `.prop` relatif-repo), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 Nama field yang ada stabil. Field baru mungkin ditambahkan, tidak ada yang diganti namanya.
 

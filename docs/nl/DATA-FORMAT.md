@@ -43,19 +43,21 @@ Het kanaal is in de bestandsnaam gecodeerd: geen infix = stable, `_beta_` = beta
 
 ## `index.json`
 
-Een machineleesbaar manifest in de root van de repository. Het `devices` op het hoogste niveau is de gesorteerde lijst met codenames. Elke codename koppelt het kanaal aan de metadata van de nieuwste build:
+Een machineleesbaar manifest in de root van de repository. Het `devices` op het hoogste niveau is de gesorteerde lijst met codenames. Elke codename draagt hardware-metadata (`model`, `soc`, `first_api_level`) en een `channels`-map; elk kanaal (`release`, `beta`, `canary`) beschrijft zijn nieuwste build en somt de recente op:
 
 | Veld | Betekenis |
 |---|---|
-| `model` | Marketingnaam (bijv. `Pixel 8a`). |
-| `soc` | System-on-chip. |
-| `first_api_level` | `ro.product.first_api_level` (de API waarop het apparaat is gelanceerd). |
-| `security_patch` | `ro.build.version.security_patch`. |
-| `android` | Android-versie. |
-| `build` | Build-ID (bijv. `BP31.250610.004`). |
-| `incremental` | Build-incrementnummer. |
-| `vbmeta_digest` | De `ro.boot.vbmeta.digest` voor deze build. |
-| `file` | Pad naar de `.prop` relatief aan de repo. Gebruik dit om het bestand te vinden. |
+| `model` | Marketingnaam (bijv. `Pixel 8a`). Apparaatniveau. |
+| `soc` | System-on-chip. Apparaatniveau. |
+| `first_api_level` | `ro.product.first_api_level` (de API waarop het apparaat is gelanceerd). Apparaatniveau. |
+| `latest` | Pad naar de nieuwste `.prop` van het kanaal, relatief aan de repo. Gelijk aan `builds[0].prop`. |
+| `build` | Build-ID van de nieuwste build (bijv. `BP31.250610.004`). |
+| `incremental` | Build-incrementnummer van de nieuwste build. |
+| `security_patch` | `ro.build.version.security_patch` van de nieuwste build. |
+| `android` | Android-versie van de nieuwste build. |
+| `vbmeta_digest` | De `ro.boot.vbmeta.digest` van de nieuwste build. |
+| `source` | Pipeline die de vastgelegde corpus heeft geproduceerd (`ci` of `seed`). |
+| `builds` | Recente builds van het kanaal, nieuwste eerst (tot 8). Elke invoer: `prop` (pad naar `.prop` relatief aan de repo), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
 Bestaande veldnamen zijn stabiel. Er kunnen nieuwe velden worden toegevoegd, geen enkele wordt hernoemd.
 

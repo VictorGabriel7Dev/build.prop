@@ -43,19 +43,21 @@ Channel ถูกเข้ารหัสไว้ในชื่อไฟล์
 
 ## `index.json`
 
-ไฟล์ manifest ที่เครื่องอ่านได้ที่รากของที่เก็บโค้ด `devices` ระดับบนสุดคือรายการ codename ที่เรียงลำดับแล้ว แต่ละ codename จับคู่ channel เข้ากับเมตาดาตาของ build ล่าสุด:
+ไฟล์ manifest ที่เครื่องอ่านได้ที่รากของที่เก็บโค้ด `devices` ระดับบนสุดคือรายการ codename ที่เรียงลำดับแล้ว แต่ละ codename มีเมตาดาตาฮาร์ดแวร์ (`model`, `soc`, `first_api_level`) และ map `channels` แต่ละ channel (`release`, `beta`, `canary`) อธิบาย build ล่าสุดของตนและแสดงรายการ build ล่าสุด:
 
 | ฟิลด์ | ความหมาย |
 |---|---|
-| `model` | ชื่อทางการตลาด (เช่น `Pixel 8a`) |
-| `soc` | System-on-chip |
-| `first_api_level` | `ro.product.first_api_level` (API ที่อุปกรณ์เปิดตัวมาด้วย) |
-| `security_patch` | `ro.build.version.security_patch` |
-| `android` | เวอร์ชัน Android |
-| `build` | Build ID (เช่น `BP31.250610.004`) |
-| `incremental` | หมายเลข incremental ของ build |
-| `vbmeta_digest` | ค่า `ro.boot.vbmeta.digest` สำหรับ build นี้ |
-| `file` | พาธสัมพัทธ์กับที่เก็บโค้ดไปยัง `.prop` ใช้ค่านี้เพื่อหาตำแหน่งไฟล์ |
+| `model` | ชื่อทางการตลาด (เช่น `Pixel 8a`) ระดับอุปกรณ์ |
+| `soc` | System-on-chip ระดับอุปกรณ์ |
+| `first_api_level` | `ro.product.first_api_level` (API ที่อุปกรณ์เปิดตัวมาด้วย) ระดับอุปกรณ์ |
+| `latest` | พาธสัมพัทธ์กับที่เก็บโค้ดไปยัง `.prop` ล่าสุดของ channel เท่ากับ `builds[0].prop` |
+| `build` | Build ID ของ build ล่าสุด (เช่น `BP31.250610.004`) |
+| `incremental` | หมายเลข incremental ของ build ล่าสุด |
+| `security_patch` | `ro.build.version.security_patch` ของ build ล่าสุด |
+| `android` | เวอร์ชัน Android ของ build ล่าสุด |
+| `vbmeta_digest` | ค่า `ro.boot.vbmeta.digest` ของ build ล่าสุด |
+| `source` | ไปป์ไลน์ที่สร้าง corpus ที่คอมมิต (`ci` หรือ `seed`) |
+| `builds` | build ล่าสุดของ channel เรียงใหม่สุดก่อน (สูงสุด 8) แต่ละรายการ: `prop` (พาธ `.prop` สัมพัทธ์กับที่เก็บโค้ด), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest` |
 
 ชื่อฟิลด์ที่มีอยู่มีความคงที่ อาจมีการเพิ่มฟิลด์ใหม่ แต่จะไม่มีการเปลี่ยนชื่อฟิลด์ใด
 
