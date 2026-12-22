@@ -65,6 +65,10 @@
 
 每一波数据都是一个标记为 `build-YYYYMMDD` 的发布，单独附上每个 `.prop` 外加 `index.json`。固定快照使用发布，始终最新的内容使用仓库 `raw`。
 
+## 签名
+
+每个 `.prop` 和 `index.json` 旁边都有一个位于 `<path>.sig` 的分离签名：一行，`fp-victorgabriel7dev-buildprop-v1:<base64>`，其中 base64 是对该文件字节的小写 hex SHA-256 的 Ed25519 签名。公钥以原始形式（32 字节）发布在 `keyring/fp-victorgabriel7dev-buildprop-v1.pub`，因此 feed 可以自行验证：重新计算文件的 SHA-256 hex，将 `.sig` 从 base64 解码，并用任意 Ed25519 验证器对照该密钥进行校验。强制校验签名的消费方会在每个文件旁获取 `<path>.sig`，并在不匹配或缺少签名时拒绝。
+
 ## 事实来源
 
 所有内容都从 Google 官方工厂镜像和 OTA 镜像中提取（[Google Android Images](https://developers.google.com/android/images) 、[Beta OTA pages](https://developer.android.com/about/versions/17/download-ota) ）。没有任何内容是手写的。布局方式参见 [FILE-STRUCTURE](FILE-STRUCTURE.md) ，使用契约参见 [AI-AGENTS](AI-AGENTS.md) 。

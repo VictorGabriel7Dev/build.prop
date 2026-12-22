@@ -65,6 +65,10 @@ Existující názvy polí jsou stabilní. Nová pole mohou být přidána, žád
 
 Každá datová vlna je vydání se značkou `build-YYYYMMDD`, s každým `.prop` přiloženým samostatně plus `index.json`. Pro připnutý snímek použijte vydání, nebo `raw` z repozitáře pro vždy nejnovější.
 
+## Podpisy
+
+Každý `.prop` a `index.json` má vedle sebe oddělený podpis v `<path>.sig`: jeden řádek, `fp-victorgabriel7dev-buildprop-v1:<base64>`, kde base64 je podpis Ed25519 nad SHA-256 v hex malými písmeny z bajtů souboru. Veřejný klíč je publikován v surové podobě (32 bajtů) v `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, takže se feed ověří sám: znovu vypočítejte hex SHA-256 souboru, dekódujte `.sig` z base64 a ověřte jej proti tomuto klíči libovolným ověřovačem Ed25519. Konzument, který podpisy vynucuje, stáhne `<path>.sig` vedle každého souboru a odmítne jej při neshodě nebo chybějícím podpisu.
+
 ## Zdroj pravdy
 
 Vše je extrahováno z oficiálních továrních a OTA obrazů Googlu ([Google Android Images](https://developers.google.com/android/images), [stránky Beta OTA](https://developer.android.com/about/versions/17/download-ota)). Nic není psáno ručně. Viz [FILE-STRUCTURE](FILE-STRUCTURE.md) ohledně uspořádání a [AI-AGENTS](AI-AGENTS.md) ohledně kontraktu pro konzumaci.

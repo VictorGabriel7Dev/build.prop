@@ -65,6 +65,10 @@
 
 各データ更新は `build-YYYYMMDD` でタグ付けされたリリースであり、各 `.prop` が個別に添付され、`index.json` も付きます。ピン留めされたスナップショットにはリリースを、常に最新にはリポジトリの `raw` を使ってください。
 
+## 署名
+
+各 `.prop` と `index.json` には、その隣の `<path>.sig` に分離署名があります。1 行で `fp-victorgabriel7dev-buildprop-v1:<base64>` となっており、この base64 はファイルのバイト列の小文字 hex の SHA-256 に対する Ed25519 署名です。公開鍵は raw（32 バイト）で `keyring/fp-victorgabriel7dev-buildprop-v1.pub` に公開されているため、feed はそれ自身で検証できます。ファイルの SHA-256 hex を再計算し、`.sig` を base64 からデコードし、任意の Ed25519 検証器でその鍵に対して照合します。署名を強制するコンシューマーは各ファイルの隣の `<path>.sig` を取得し、不一致または署名の欠落があれば拒否します。
+
 ## 真実の出所
 
 すべては Google 公式のファクトリーイメージと OTA イメージ（[Google Android Images](https://developers.google.com/android/images)、[Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)）から抽出されています。手書きのものは一切ありません。レイアウトについては [FILE-STRUCTURE](FILE-STRUCTURE.md) を、利用コントラクトについては [AI-AGENTS](AI-AGENTS.md) を参照してください。

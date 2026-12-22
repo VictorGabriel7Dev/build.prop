@@ -65,6 +65,10 @@ Mevcut alan adları kararlıdır. Yeni alanlar eklenebilir, hiçbiri yeniden adl
 
 Her veri dalgası, `build-YYYYMMDD` etiketli bir sürümdür. Her `.prop` ayrı ayrı eklenir, artı `index.json`. Sabitlenmiş bir anlık görüntü için bir sürümü, her zaman en güncel için depo `raw` yolunu kullanın.
 
+## İmzalar
+
+Her `.prop` ve `index.json` dosyasının yanında `<path>.sig` konumunda ayrık bir imza bulunur: tek satır, `fp-victorgabriel7dev-buildprop-v1:<base64>`; buradaki base64, dosyanın baytları üzerindeki küçük harfli hex SHA-256 değerine ait bir Ed25519 imzasıdır. Genel anahtar ham olarak (32 bayt) `keyring/fp-victorgabriel7dev-buildprop-v1.pub` konumunda yayımlanır, böylece feed kendi kendini doğrular: dosyanın SHA-256 hex değerini yeniden hesaplayın, `.sig` değerini base64'ten çözün ve herhangi bir Ed25519 doğrulayıcısıyla o anahtara karşı denetleyin. İmzaları zorunlu kılan bir tüketici, her dosyanın yanındaki `<path>.sig` dosyasını alır ve bir uyumsuzlukta veya eksik imzada reddeder.
+
 ## Doğruluk kaynağı
 
 Her şey Google'ın resmi fabrika ve OTA imajlarından çıkarılır ([Google Android Images](https://developers.google.com/android/images), [Beta OTA sayfaları](https://developer.android.com/about/versions/17/download-ota)). Hiçbir şey elle yazılmaz. Nasıl düzenlendiği için [FILE-STRUCTURE](FILE-STRUCTURE.md) ve tüketim sözleşmesi için [AI-AGENTS](AI-AGENTS.md) dosyalarına bakın.

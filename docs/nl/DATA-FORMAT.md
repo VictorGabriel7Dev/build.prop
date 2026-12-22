@@ -65,6 +65,10 @@ Bestaande veldnamen zijn stabiel. Er kunnen nieuwe velden worden toegevoegd, gee
 
 Elke datagolf is een release getagd `build-YYYYMMDD`, met elke `.prop` afzonderlijk bijgevoegd plus `index.json`. Gebruik een release voor een vastgezette momentopname, of de repo-`raw` voor altijd-nieuwste.
 
+## Handtekeningen
+
+Elke `.prop` en `index.json` heeft ernaast een losstaande handtekening in `<path>.sig`: één regel, `fp-victorgabriel7dev-buildprop-v1:<base64>`, waarbij de base64 een Ed25519-handtekening is over de lowercase-hex SHA-256 van de bytes van het bestand. De publieke sleutel wordt rauw (32 bytes) gepubliceerd in `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, zodat de feed zichzelf verifieert: herbereken de SHA-256 hex van het bestand, decodeer de `.sig` vanuit base64 en controleer die tegen die sleutel met een willekeurige Ed25519-verifier. Een consument die handtekeningen afdwingt haalt `<path>.sig` naast elk bestand op en wijst af bij een mismatch of een ontbrekende handtekening.
+
 ## Bron van waarheid
 
 Alles wordt geëxtraheerd uit Googles officiële factory- en OTA-images ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Niets is met de hand geschreven. Zie [FILE-STRUCTURE](FILE-STRUCTURE.md) voor hoe het is opgebouwd en [AI-AGENTS](AI-AGENTS.md) voor het verbruikscontract.

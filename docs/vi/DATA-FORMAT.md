@@ -65,6 +65,10 @@ Tên các trường hiện có là ổn định. Các trường mới có thể 
 
 Mỗi đợt dữ liệu là một release được gắn thẻ `build-YYYYMMDD`, với mỗi `.prop` được đính kèm riêng lẻ cộng với `index.json`. Dùng một release cho một ảnh chụp được ghim, hoặc `raw` của kho cho bản luôn mới nhất.
 
+## Chữ ký
+
+Mỗi `.prop` và `index.json` có một chữ ký tách rời nằm cạnh nó tại `<path>.sig`: một dòng, `fp-victorgabriel7dev-buildprop-v1:<base64>`, trong đó base64 là chữ ký Ed25519 trên SHA-256 dạng hex chữ thường của các byte của tệp. Khóa công khai được công bố ở dạng thô (32 byte) tại `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, nên feed tự xác minh chính nó: tính lại SHA-256 hex của tệp, giải mã `.sig` từ base64, và kiểm tra nó với khóa đó bằng bất kỳ trình xác minh Ed25519 nào. Một bên tiêu thụ thực thi chữ ký sẽ lấy `<path>.sig` cạnh mỗi tệp và từ chối khi có sự không khớp hoặc thiếu chữ ký.
+
 ## Nguồn của sự thật
 
 Mọi thứ được trích xuất từ các ảnh factory và OTA chính thức của Google ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Không có gì được viết bằng tay. Xem [FILE-STRUCTURE](FILE-STRUCTURE.md) để biết cách nó được bố trí và [AI-AGENTS](AI-AGENTS.md) để biết hợp đồng tiêu thụ.

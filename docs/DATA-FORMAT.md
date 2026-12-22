@@ -65,6 +65,10 @@ Existing field names are stable. New fields may be added, none are renamed.
 
 Each data wave is a release tagged `build-YYYYMMDD`, with every `.prop` attached individually plus `index.json`. Use a release for a pinned snapshot, or the repo `raw` for always-latest.
 
+## Signatures
+
+Every `.prop` and `index.json` has a detached signature beside it at `<path>.sig`: one line, `fp-victorgabriel7dev-buildprop-v1:<base64>`, where the base64 is an Ed25519 signature over the lowercase-hex SHA-256 of the file's bytes. The public key is published raw (32 bytes) at `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, so the feed verifies on its own: recompute the file's SHA-256 hex, base64-decode the `.sig`, and check it against that key with any Ed25519 verifier. A consumer that enforces signatures fetches `<path>.sig` next to each file and rejects on a mismatch or a missing signature.
+
 ## Source of truth
 
 Everything is extracted from Google's official factory and OTA images ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Nothing is hand-written. See [FILE-STRUCTURE](FILE-STRUCTURE.md) for how it is laid out and [AI-AGENTS](AI-AGENTS.md) for the consumption contract.

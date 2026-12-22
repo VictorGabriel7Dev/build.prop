@@ -65,6 +65,10 @@ Befintliga fältnamn är stabila. Nya fält kan läggas till, inga byter namn.
 
 Varje datavåg är en release taggad `build-YYYYMMDD`, med varje `.prop` bifogad individuellt plus `index.json`. Använd en release för en fastnålad ögonblicksbild, eller förvarets `raw` för alltid-senaste.
 
+## Signaturer
+
+Varje `.prop` och `index.json` har bredvid sig en fristående signatur i `<path>.sig`: en rad, `fp-victorgabriel7dev-buildprop-v1:<base64>`, där base64 är en Ed25519-signatur över filbytenas SHA-256 i gemen hex. Den publika nyckeln publiceras rå (32 byte) i `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, så att feeden verifierar sig själv: räkna om filens SHA-256 i hex, avkoda `.sig` från base64 och kontrollera den mot den nyckeln med valfri Ed25519-verifierare. En konsument som framtvingar signaturer hämtar `<path>.sig` bredvid varje fil och avvisar den vid en avvikelse eller en saknad signatur.
+
 ## Sanningskälla
 
 Allt extraheras från Googles officiella factory- och OTA-avbilder ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Inget är handskrivet. Se [FILE-STRUCTURE](FILE-STRUCTURE.md) för hur det är upplagt och [AI-AGENTS](AI-AGENTS.md) för konsumtionskontraktet.

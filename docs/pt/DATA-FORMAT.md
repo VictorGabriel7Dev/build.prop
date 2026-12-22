@@ -65,6 +65,10 @@ Os nomes de campos existentes são estáveis. Novos campos podem ser adicionados
 
 Cada leva de dados é uma release com a tag `build-YYYYMMDD`, com cada `.prop` anexado individualmente mais o `index.json`. Use uma release para um snapshot fixo, ou o `raw` do repositório para o sempre-mais-recente.
 
+## Assinaturas
+
+Cada `.prop` e `index.json` tem ao lado uma assinatura separada em `<path>.sig`: uma linha, `fp-victorgabriel7dev-buildprop-v1:<base64>`, em que o base64 é uma assinatura Ed25519 sobre o SHA-256 em hex minúsculo dos bytes do arquivo. A chave pública é publicada em formato bruto (32 bytes) em `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, então o feed se verifica sozinho: recalcule o SHA-256 em hex do arquivo, decodifique o `.sig` a partir de base64 e confira-o contra essa chave com qualquer verificador Ed25519. Um consumidor que impõe assinaturas busca `<path>.sig` ao lado de cada arquivo e rejeita em caso de divergência ou de assinatura ausente.
+
 ## Fonte da verdade
 
 Tudo é extraído das imagens oficiais de fábrica e OTA do Google ([Google Android Images](https://developers.google.com/android/images), [páginas de OTA Beta](https://developer.android.com/about/versions/17/download-ota)). Nada é escrito à mão. Veja [FILE-STRUCTURE](FILE-STRUCTURE.md) para saber como é organizado e [AI-AGENTS](AI-AGENTS.md) para o contrato de consumo.

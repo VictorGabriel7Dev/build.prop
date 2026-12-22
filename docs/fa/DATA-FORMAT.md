@@ -65,6 +65,10 @@
 
 هر موج داده یک release با برچسب `build-YYYYMMDD` است، که هر `.prop` به‌صورت جداگانه به‌همراه `index.json` به آن پیوست می‌شود. برای یک عکس‌لحظه‌ای ثابت از یک release استفاده کنید، یا برای همیشه-آخرین از raw مخزن.
 
+## امضاها
+
+هر `.prop` و `index.json` کنار خود یک امضای جدا در `<path>.sig` دارد: یک خط، `fp-victorgabriel7dev-buildprop-v1:<base64>`، که در آن base64 یک امضای Ed25519 روی SHA-256 به‌صورت hex با حروف کوچک از بایت‌های فایل است. کلید عمومی به‌صورت خام (32 بایت) در `keyring/fp-victorgabriel7dev-buildprop-v1.pub` منتشر می‌شود، بنابراین feed خودش را تأیید می‌کند: SHA-256 فایل را به‌صورت hex دوباره محاسبه کنید، `.sig` را از base64 رمزگشایی کنید و آن را با هر تأییدکننده‌ی Ed25519 در برابر آن کلید بررسی کنید. مصرف‌کننده‌ای که امضاها را الزامی می‌کند `<path>.sig` را کنار هر فایل دریافت می‌کند و در صورت عدم تطابق یا نبودِ امضا آن را رد می‌کند.
+
 ## منبع حقیقت
 
 همه‌چیز از ایمیج‌های رسمی factory و OTA گوگل استخراج می‌شود ([Google Android Images](https://developers.google.com/android/images)، [صفحات Beta OTA](https://developer.android.com/about/versions/17/download-ota)). هیچ‌چیز به‌صورت دستی نوشته نمی‌شود. برای نحوه‌ی چیدمان [FILE-STRUCTURE](FILE-STRUCTURE.md) و برای قرارداد مصرف [AI-AGENTS](AI-AGENTS.md) را ببینید.

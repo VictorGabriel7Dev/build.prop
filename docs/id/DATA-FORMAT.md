@@ -65,6 +65,10 @@ Nama field yang ada stabil. Field baru mungkin ditambahkan, tidak ada yang digan
 
 Setiap gelombang data adalah rilis dengan tag `build-YYYYMMDD`, dengan setiap `.prop` dilampirkan secara individual plus `index.json`. Gunakan rilis untuk snapshot yang tersemat, atau `raw` repo untuk yang selalu terbaru.
 
+## Tanda tangan
+
+Setiap `.prop` dan `index.json` memiliki tanda tangan terpisah di sampingnya pada `<path>.sig`: satu baris, `fp-victorgabriel7dev-buildprop-v1:<base64>`, di mana base64 adalah tanda tangan Ed25519 atas SHA-256 hex huruf kecil dari byte file. Kunci publik dipublikasikan mentah (32 byte) di `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, sehingga feed memverifikasi dirinya sendiri: hitung ulang SHA-256 hex file, dekode `.sig` dari base64, dan periksa terhadap kunci tersebut dengan verifier Ed25519 apa pun. Konsumen yang menegakkan tanda tangan mengambil `<path>.sig` di samping setiap file dan menolaknya saat terjadi ketidakcocokan atau tanda tangan yang hilang.
+
 ## Sumber kebenaran
 
 Semuanya diekstrak dari image factory dan OTA resmi Google ([Google Android Images](https://developers.google.com/android/images), [halaman Beta OTA](https://developer.android.com/about/versions/17/download-ota)). Tidak ada yang ditulis tangan. Lihat [FILE-STRUCTURE](FILE-STRUCTURE.md) untuk cara penataannya dan [AI-AGENTS](AI-AGENTS.md) untuk kontrak konsumsinya.

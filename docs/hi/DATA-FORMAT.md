@@ -65,6 +65,10 @@ Channel को फ़ाइल नाम में एन्कोड किय�
 
 प्रत्येक डेटा लहर एक release है जिसका टैग `build-YYYYMMDD` है, जिसमें प्रत्येक `.prop` अलग-अलग संलग्न होता है साथ में `index.json`। पिन किए गए स्नैपशॉट के लिए एक release का उपयोग करें, या हमेशा-नवीनतम के लिए रिपॉज़िटरी `raw` का।
 
+## हस्ताक्षर
+
+प्रत्येक `.prop` और `index.json` के बगल में `<path>.sig` पर एक अलग हस्ताक्षर होता है: एक पंक्ति, `fp-victorgabriel7dev-buildprop-v1:<base64>`, जहाँ base64 फ़ाइल के बाइट्स के lowercase-hex SHA-256 पर एक Ed25519 हस्ताक्षर है। सार्वजनिक कुंजी raw (32 बाइट) रूप में `keyring/fp-victorgabriel7dev-buildprop-v1.pub` पर प्रकाशित है, इसलिए feed स्वयं को सत्यापित कर लेता है: फ़ाइल का SHA-256 hex फिर से गणना करें, `.sig` को base64 से डिकोड करें, और किसी भी Ed25519 सत्यापक से उसे उस कुंजी के विरुद्ध जाँचें। हस्ताक्षर लागू करने वाला उपभोक्ता प्रत्येक फ़ाइल के बगल में `<path>.sig` प्राप्त करता है और बेमेल या अनुपस्थित हस्ताक्षर पर अस्वीकार कर देता है।
+
 ## सत्य का स्रोत
 
 सब कुछ Google की आधिकारिक factory और OTA इमेज से निकाला जाता है ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota))। कुछ भी हाथ से नहीं लिखा जाता। यह कैसे व्यवस्थित है इसके लिए [FILE-STRUCTURE](FILE-STRUCTURE.md) और उपभोग अनुबंध के लिए [AI-AGENTS](AI-AGENTS.md) देखें।

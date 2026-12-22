@@ -65,6 +65,10 @@ Los nombres de los campos existentes son estables. Pueden añadirse nuevos campo
 
 Cada oleada de datos es una release etiquetada `build-YYYYMMDD`, con cada `.prop` adjunto individualmente más `index.json`. Usa una release para una instantánea fija, o el `raw` del repo para siempre lo más reciente.
 
+## Firmas
+
+Cada `.prop` e `index.json` tiene junto a él una firma separada en `<path>.sig`: una línea, `fp-victorgabriel7dev-buildprop-v1:<base64>`, donde el base64 es una firma Ed25519 sobre el SHA-256 en hex en minúsculas de los bytes del archivo. La clave pública se publica en bruto (32 bytes) en `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, de modo que el feed se verifica por sí solo: recalcula el SHA-256 en hex del archivo, decodifica el `.sig` desde base64 y compruébalo contra esa clave con cualquier verificador Ed25519. Un consumidor que exige firmas obtiene `<path>.sig` junto a cada archivo y lo rechaza ante una discrepancia o una firma ausente.
+
 ## Fuente de verdad
 
 Todo se extrae de las imágenes oficiales de fábrica y OTA de Google ([Google Android Images](https://developers.google.com/android/images), [páginas de OTA Beta](https://developer.android.com/about/versions/17/download-ota)). Nada se escribe a mano. Consulta [FILE-STRUCTURE](FILE-STRUCTURE.md) para ver cómo se dispone y [AI-AGENTS](AI-AGENTS.md) para el contrato de consumo.

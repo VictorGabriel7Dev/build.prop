@@ -65,6 +65,10 @@ Bestehende Feldnamen sind stabil. Neue Felder können hinzukommen, keines wird u
 
 Jede Datenwelle ist ein Release, getaggt mit `build-YYYYMMDD`, mit jeder `.prop` einzeln angehängt plus `index.json`. Verwende ein Release für einen gepinnten Snapshot oder das Repo-`raw` für den jeweils aktuellsten Stand.
 
+## Signaturen
+
+Jede `.prop` und `index.json` hat daneben eine abgetrennte Signatur unter `<path>.sig`: eine Zeile, `fp-victorgabriel7dev-buildprop-v1:<base64>`, wobei das base64 eine Ed25519-Signatur über das kleingeschriebene Hex-SHA-256 der Dateibytes ist. Der öffentliche Schlüssel wird roh (32 Bytes) unter `keyring/fp-victorgabriel7dev-buildprop-v1.pub` veröffentlicht, sodass sich der Feed selbst verifiziert: Berechne das Hex-SHA-256 der Datei neu, dekodiere die `.sig` aus base64 und prüfe sie mit einem beliebigen Ed25519-Verifizierer gegen diesen Schlüssel. Ein Consumer, der Signaturen erzwingt, holt `<path>.sig` neben jeder Datei und lehnt sie bei einer Abweichung oder einer fehlenden Signatur ab.
+
 ## Quelle der Wahrheit
 
 Alles wird aus Googles offiziellen Factory- und OTA-Images extrahiert ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Nichts ist von Hand geschrieben. Siehe [FILE-STRUCTURE](FILE-STRUCTURE.md) für den Aufbau und [AI-AGENTS](AI-AGENTS.md) für den Konsum-Vertrag.

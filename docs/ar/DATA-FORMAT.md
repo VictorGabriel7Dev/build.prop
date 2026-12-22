@@ -65,6 +65,10 @@
 
 كل موجة بيانات هي release موسوم بـ `build-YYYYMMDD`، مع كل ملف `.prop` مُرفَق على حِدة بالإضافة إلى `index.json`. استخدم release للحصول على لقطة مثبَّتة، أو مسار `raw` في المستودع للحصول على الأحدث دائماً.
 
+## التوقيعات
+
+كل ملف `.prop` و`index.json` له توقيع منفصل بجانبه في `<path>.sig`: سطر واحد، `fp-victorgabriel7dev-buildprop-v1:<base64>`، حيث يكون base64 توقيع Ed25519 على SHA-256 بصيغة hex بأحرف صغيرة لبايتات الملف. يُنشَر المفتاح العام خاماً (32 بايت) في `keyring/fp-victorgabriel7dev-buildprop-v1.pub`، لذا يتحقق الـ feed من نفسه بنفسه: أعد حساب SHA-256 بصيغة hex للملف، وفك ترميز base64 للـ `.sig`، وتحقق منه مقابل ذلك المفتاح بأي أداة تحقق Ed25519. المستهلك الذي يفرض التوقيعات يجلب `<path>.sig` بجانب كل ملف ويرفضه عند عدم التطابق أو عند غياب التوقيع.
+
 ## مصدر الحقيقة
 
 كل شيء مُستخرَج من صور factory وOTA الرسمية من Google ([Google Android Images](https://developers.google.com/android/images) و[صفحات Beta OTA](https://developer.android.com/about/versions/17/download-ota)). لا شيء مكتوب يدوياً. راجع [FILE-STRUCTURE](FILE-STRUCTURE.md) لمعرفة كيفية تنظيمه و[AI-AGENTS](AI-AGENTS.md) لمعرفة عقد الاستهلاك.

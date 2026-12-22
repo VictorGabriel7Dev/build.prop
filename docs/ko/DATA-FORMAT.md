@@ -65,6 +65,10 @@
 
 각 데이터 물결은 `build-YYYYMMDD`로 태그된 릴리스이며, 모든 `.prop`이 개별적으로 첨부되고 `index.json`도 포함됩니다. 고정된 스냅샷에는 릴리스를, 항상 최신 상태에는 저장소의 `raw`를 사용하세요.
 
+## 서명
+
+모든 `.prop`과 `index.json`에는 그 옆 `<path>.sig`에 분리된 서명이 있습니다. 한 줄로 `fp-victorgabriel7dev-buildprop-v1:<base64>` 형식이며, 여기서 base64는 파일 바이트의 소문자 hex SHA-256에 대한 Ed25519 서명입니다. 공개 키는 raw(32바이트)로 `keyring/fp-victorgabriel7dev-buildprop-v1.pub`에 게시되므로 feed는 스스로 검증됩니다. 파일의 SHA-256 hex를 다시 계산하고, `.sig`를 base64에서 디코딩한 뒤, 임의의 Ed25519 검증기로 그 키에 대해 확인하세요. 서명을 강제하는 소비자는 각 파일 옆의 `<path>.sig`를 가져오고, 불일치하거나 서명이 없으면 거부합니다.
+
 ## 신뢰의 원천
 
 모든 것은 Google 공식 팩토리 및 OTA 이미지([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota))에서 추출됩니다. 손으로 작성한 것은 없습니다. 구성 방식은 [FILE-STRUCTURE](FILE-STRUCTURE.md)를, 소비 계약은 [AI-AGENTS](AI-AGENTS.md)를 참조하세요.

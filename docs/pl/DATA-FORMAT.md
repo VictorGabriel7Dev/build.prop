@@ -65,6 +65,10 @@ Istniejące nazwy pól są stabilne. Mogą pojawić się nowe pola, żadne nie j
 
 Każda fala danych to wydanie oznaczone tagiem `build-YYYYMMDD`, z każdym `.prop` dołączonym osobno plus `index.json`. Użyj wydania dla przypiętego zrzutu lub `raw` z repozytorium dla zawsze najnowszego.
 
+## Podpisy
+
+Każdy `.prop` i `index.json` ma obok siebie oddzielony podpis w `<path>.sig`: jedna linia, `fp-victorgabriel7dev-buildprop-v1:<base64>`, gdzie base64 to podpis Ed25519 nad SHA-256 w hex małymi literami z bajtów pliku. Klucz publiczny jest publikowany w surowej postaci (32 bajty) w `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, więc feed weryfikuje się sam: ponownie oblicz SHA-256 w hex pliku, zdekoduj `.sig` z base64 i sprawdź go względem tego klucza dowolnym weryfikatorem Ed25519. Konsument, który wymusza podpisy, pobiera `<path>.sig` obok każdego pliku i odrzuca go przy niezgodności lub braku podpisu.
+
 ## Źródło prawdy
 
 Wszystko jest wyodrębniane z oficjalnych obrazów factory i OTA Google ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)). Nic nie jest pisane ręcznie. Zobacz [FILE-STRUCTURE](FILE-STRUCTURE.md), aby dowiedzieć się, jak to jest ułożone, oraz [AI-AGENTS](AI-AGENTS.md) dla kontraktu korzystania.

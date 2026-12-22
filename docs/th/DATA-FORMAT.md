@@ -65,6 +65,10 @@ Channel ถูกเข้ารหัสไว้ในชื่อไฟล์
 
 ข้อมูลแต่ละระลอกคือ release ที่ติดแท็ก `build-YYYYMMDD` โดยมี `.prop` ทุกไฟล์แนบแยกต่างหากพร้อม `index.json` ใช้ release สำหรับสแนปช็อตที่ตรึงไว้ หรือใช้ `raw` จากที่เก็บโค้ดสำหรับความเป็นปัจจุบันตลอดเวลา
 
+## ลายเซ็น
+
+ทุก `.prop` และ `index.json` มีลายเซ็นแบบแยกอยู่ข้าง ๆ ที่ `<path>.sig`: หนึ่งบรรทัด `fp-victorgabriel7dev-buildprop-v1:<base64>` โดยที่ base64 คือลายเซ็น Ed25519 บน SHA-256 แบบ hex ตัวพิมพ์เล็กของไบต์ในไฟล์ กุญแจสาธารณะเผยแพร่แบบ raw (32 ไบต์) ที่ `keyring/fp-victorgabriel7dev-buildprop-v1.pub` ดังนั้น feed จึงตรวจสอบตัวเองได้: คำนวณ SHA-256 hex ของไฟล์ใหม่ ถอดรหัส `.sig` จาก base64 แล้วตรวจกับกุญแจนั้นด้วยตัวตรวจสอบ Ed25519 ใด ๆ ผู้บริโภคที่บังคับใช้ลายเซ็นจะดึง `<path>.sig` ข้างแต่ละไฟล์และปฏิเสธเมื่อไม่ตรงกันหรือไม่มีลายเซ็น
+
 ## แหล่งความจริง
 
 ทุกอย่างถูกแยกออกมาจากอิมเมจ factory และ OTA อย่างเป็นทางการของ Google ([Google Android Images](https://developers.google.com/android/images), [หน้า Beta OTA](https://developer.android.com/about/versions/17/download-ota)) ไม่มีสิ่งใดถูกเขียนด้วยมือ ดู [FILE-STRUCTURE](FILE-STRUCTURE.md) สำหรับการจัดวาง และ [AI-AGENTS](AI-AGENTS.md) สำหรับสัญญาการนำไปใช้
