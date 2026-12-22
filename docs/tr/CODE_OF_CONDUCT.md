@@ -29,7 +29,7 @@
 
 ## Taahhüdümüz
 
-Üyeler, katkıcılar ve liderler olarak bizler; yaş, beden ölçüsü, görünür veya görünmez engellilik, etnik köken, cinsiyet özellikleri, cinsiyet kimliği ve ifadesi, deneyim düzeyi, eğitim, sosyo-ekonomik durum, uyruk, kişisel görünüm, ırk, din veya cinsel kimlik ve yönelimden bağımsız olarak topluluğumuza katılımı herkes için tacizden uzak bir deneyim hâline getirmeyi taahhüt ediyoruz.
+Üyeler, katkıcılar ve liderler olarak, yaş, beden ölçüsü, görünür veya görünmez engellilik, etnik köken, cinsiyet özellikleri, cinsiyet kimliği ve ifadesi, deneyim düzeyi, eğitim, sosyo-ekonomik durum, uyruk, kişisel görünüm, ırk, din veya cinsel kimlik ve yönelimden bağımsız olarak topluluğumuza katılımı herkes için tacizden uzak bir deneyim hâline getirmeyi taahhüt ediyoruz.
 
 Açık, misafirperver, çeşitli, kapsayıcı ve sağlıklı bir topluluğa katkıda bulunacak şekilde davranmayı ve etkileşim kurmayı taahhüt ediyoruz.
 
