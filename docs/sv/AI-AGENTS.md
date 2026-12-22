@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -31,7 +31,7 @@ Den här korpusen är byggd för att konsumeras av program och agenter, inte bar
 
 ## Vad du får
 
-- **`index.json`** i förvarets rot: ett maskinläsbart manifest som kopplar varje enhet till dess kanaler, var och en med sina senaste byggen och fingeravtrycksfälten för det nyaste. Detta är ingången - läs den först.
+- **`index.json`** i förvarets rot: ett maskinläsbart manifest som kopplar varje enhet till dess kanaler, var och en med sina senaste byggen och fingeravtrycksfälten för det nyaste. Detta är ingången, läs den först.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: den fullständiga, sammanslagna `build.prop` för exakt en enhet och ett bygge. Vanliga `key=value`-rader, en per egenskap.
 - **Daterade releaser** taggade `build-YYYYMMDD`: varje `.prop` bifogad individuellt, plus `index.json`. Bevaka releaserna för att aviseras om varje våg.
 

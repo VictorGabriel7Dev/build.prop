@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -29,7 +29,7 @@
 
 ## Omfattning
 
-**Pixel Prop Builder** är ett arkiv med **offentliga** data - `build.prop`-egenskaperna som Google publicerar i sina officiella factory- och OTA-avbilder, plus verktygskedjan som extraherar dem. Förvaret innehåller inga hemligheter, autentiseringsuppgifter eller privata data, och `.prop`-filerna innehåller endast offentligt tillgängliga enhetsegenskaper.
+**Pixel Prop Builder** är ett arkiv med **offentliga** data, `build.prop`-egenskaperna som Google publicerar i sina officiella factory- och OTA-avbilder, plus verktygskedjan som extraherar dem. Förvaret innehåller inga hemligheter, autentiseringsuppgifter eller privata data, och `.prop`-filerna innehåller endast offentligt tillgängliga enhetsegenskaper.
 
 Säkerhetsrelevanta problem är därför begränsade till **verktygskedjan** (extraktionsskripten och arbetsflödet), till exempel:
 
@@ -49,7 +49,7 @@ Inkludera vad du hittade, hur det kan reproduceras och vilken påverkan det har.
 ## Inte inom omfattningen
 
 - Innehållet i själva `.prop`-datan (det är offentliga Google-data).
-- Enheter som saknas eller är inaktuella - det är ett vanligt issue, inte en säkerhetsrapport.
+- Enheter som saknas eller är inaktuella, det är ett vanligt issue, inte en säkerhetsrapport.
 
 <!-- doc-footer -->
 

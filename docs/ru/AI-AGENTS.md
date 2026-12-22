@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -27,7 +27,7 @@
 
 # ИИ-агенты
 
-Этот корпус создан для потребления программами и агентами, а не только для чтения людьми. Эта страница - контракт данных.
+Этот корпус создан для потребления программами и агентами, а не только для чтения людьми. Эта страница представляет собой контракт данных.
 
 ## Что вы получаете
 
@@ -77,7 +77,7 @@
 
 ## Структура `.prop`
 
-Каждый `.prop` - это **полный** набор свойств для этой сборки, объединённый по **всем разделам** (system, system_ext, product, vendor, odm и образы `_dlkm`), плюс хеш verified boot `ro.boot.vbmeta.digest`. Это обычный файл свойств: `key=value`, по одному на строку, комментарии начинаются с `#`. Разбирайте его как стандартный Android `build.prop`.
+Каждый `.prop` представляет собой **полный** набор свойств для этой сборки, объединённый по **всем разделам** (system, system_ext, product, vendor, odm и образы `_dlkm`), плюс хеш verified boot `ro.boot.vbmeta.digest`. Это обычный файл свойств: `key=value`, по одному на строку, комментарии начинаются с `#`. Разбирайте его как стандартный Android `build.prop`.
 
 ## Как потреблять
 

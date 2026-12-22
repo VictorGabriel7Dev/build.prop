@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -29,7 +29,7 @@
 
 ## Обсяг
 
-**Pixel Prop Builder** - це архів **публічних** даних, властивостей `build.prop`, опублікованих Google у його офіційних заводських та OTA образах, плюс інструментарій, що їх витягує. Репозиторій не містить секретів, облікових даних чи приватних даних, а файли `.prop` містять лише загальнодоступні властивості пристроїв.
+**Pixel Prop Builder** є архівом **публічних** даних, властивостей `build.prop`, опублікованих Google у його офіційних заводських та OTA образах, плюс інструментарій, що їх витягує. Репозиторій не містить секретів, облікових даних чи приватних даних, а файли `.prop` містять лише загальнодоступні властивості пристроїв.
 
 Тому проблеми, пов'язані з безпекою, обмежуються **інструментарієм** (скрипти витягування та воркфлоу), наприклад:
 

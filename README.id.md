@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  arsip data build.prop Pixel asli yang dapat dijelajahi dan diperbarui otomatis
-   Langsung dari image factory dan OTA resmi Google - lengkap, semua partisi, dengan vbmeta.digest.
+   Langsung dari image factory dan OTA resmi Google: lengkap, semua partisi, dengan vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -37,19 +37,19 @@ Arsip berversi dari **build terbaru setiap channel** (stable, beta dan canary) u
 
 Tiga cara, tanpa pengaturan:
 
-- **Jelajahi repositori** - buka [`<codename>/`](.) dan pilih sebuah file. Penamaan menurut channel:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - manifes yang dapat dibaca mesin yang memetakan setiap perangkat → channel → build terbaru, dengan `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` dan `vbmeta_digest`. Ideal untuk otomatisasi dan perkakas.
-- **Releases** - setiap `.prop` dilampirkan secara individual (plus `index.json`) ke [rilis](https://github.com/VictorGabriel7Dev/build.prop/releases) terbaru (dengan tag `build-YYYYMMDD`).
+- **Jelajahi repositori**, buka [`<codename>/`](.) dan pilih sebuah file. Penamaan menurut channel:
+  - `<codename>_<incremental>.prop`, stable
+  - `<codename>_beta_<incremental>.prop`, beta
+  - `<codename>_canary_<incremental>.prop`, canary
+- **`index.json`**, manifes yang dapat dibaca mesin yang memetakan setiap perangkat → channel → build terbaru, dengan `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` dan `vbmeta_digest`. Ideal untuk otomatisasi dan perkakas.
+- **Releases**, setiap `.prop` dilampirkan secara individual (plus `index.json`) ke [rilis](https://github.com/VictorGabriel7Dev/build.prop/releases) terbaru (dengan tag `build-YYYYMMDD`).
 
-Setiap `.prop` adalah kumpulan properti yang lengkap dan terorganisir untuk perangkat dan build persis tersebut - semua partisi, plus `ro.boot.vbmeta.digest`.
+Setiap `.prop` adalah kumpulan properti yang lengkap dan terorganisir untuk perangkat dan build persis tersebut, semua partisi, plus `ro.boot.vbmeta.digest`.
 
 ## Apa isinya
 
 - **Setiap perangkat Pixel terbaru** (Pixel 6 dan yang lebih baru).
-- **Tiga channel per perangkat** - stable, beta dan canary, build terbaru dari masing-masing (bergantung pada apa yang benar-benar dipublikasikan Google. Beberapa perangkat yang sangat baru masih hanya memiliki satu atau dua build di canary).
+- **Tiga channel per perangkat**, stable, beta dan canary, build terbaru dari masing-masing (bergantung pada apa yang benar-benar dipublikasikan Google. Beberapa perangkat yang sangat baru masih hanya memiliki satu atau dua build di canary).
 - **`build.prop` lengkap** per build (~300-390 properti), digabungkan dari semua partisi.
 - **`vbmeta.digest`** (verified boot hash) disimpan bersama properti.
 
@@ -109,7 +109,7 @@ Android, Pixel dan Google adalah merek dagang dari Google LLC. Proyek ini adalah
 
 ## Lisensi
 
-**GNU GPL-3.0-or-later** - lihat [LICENSE](LICENSE). Copyleft: siapa pun yang mendistribusikan versi yang dimodifikasi harus menawarkan sumbernya dengan ketentuan yang sama.
+**GNU GPL-3.0-or-later**, lihat [LICENSE](LICENSE). Copyleft: siapa pun yang mendistribusikan versi yang dimodifikasi harus menawarkan sumbernya dengan ketentuan yang sama.
 
 ## Tag
 

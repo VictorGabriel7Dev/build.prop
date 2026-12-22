@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -43,7 +43,7 @@
 
 ## `index.json`
 
-位于仓库根目录的一份机器可读清单。顶层的 `devices` 是排序后的代号列表。每个代号携带硬件元数据（`model`、`soc`、`first_api_level`）以及一个 `channels` 映射；每个渠道（`release`、`beta`、`canary`）描述其最新构建并列出近期的构建：
+位于仓库根目录的一份机器可读清单。顶层的 `devices` 是排序后的代号列表。每个代号携带硬件元数据（`model`、`soc`、`first_api_level`）以及一个 `channels` 映射。每个渠道（`release`、`beta`、`canary`）描述其最新构建并列出近期的构建：
 
 | 字段 | 含义 |
 |---|---|

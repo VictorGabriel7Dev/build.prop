@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  असली Pixel build.prop डेटा का ब्राउज़ करने योग्य, स्वतः-अपडेट होने वाला संग्रह
-   सीधे Google की आधिकारिक factory और OTA इमेज से - पूर्ण, सभी पार्टीशन, vbmeta.digest के साथ।
+   सीधे Google की आधिकारिक factory और OTA इमेज से: पूर्ण, सभी पार्टीशन, vbmeta.digest के साथ।
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -37,19 +37,19 @@
 
 तीन तरीके, किसी सेटअप की आवश्यकता नहीं:
 
-- **रिपॉज़िटरी ब्राउज़ करें** - [`<codename>/`](.) खोलें और एक फ़ाइल चुनें। channel के अनुसार नामकरण:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - एक मशीन-पठनीय मेनिफ़ेस्ट जो प्रत्येक डिवाइस → channel → नवीनतम build को मैप करता है, जिसमें `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` और `vbmeta_digest` होते हैं। स्वचालन और टूलिंग के लिए आदर्श।
-- **Releases** - प्रत्येक `.prop` अलग-अलग संलग्न किया जाता है (साथ में `index.json`) नवीनतम [release](https://github.com/VictorGabriel7Dev/build.prop/releases) में (टैग `build-YYYYMMDD`)।
+- **रिपॉज़िटरी ब्राउज़ करें**, [`<codename>/`](.) खोलें और एक फ़ाइल चुनें। channel के अनुसार नामकरण:
+  - `<codename>_<incremental>.prop`, stable
+  - `<codename>_beta_<incremental>.prop`, beta
+  - `<codename>_canary_<incremental>.prop`, canary
+- **`index.json`**, एक मशीन-पठनीय मेनिफ़ेस्ट जो प्रत्येक डिवाइस → channel → नवीनतम build को मैप करता है, जिसमें `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` और `vbmeta_digest` होते हैं। स्वचालन और टूलिंग के लिए आदर्श।
+- **Releases**, प्रत्येक `.prop` अलग-अलग संलग्न किया जाता है (साथ में `index.json`) नवीनतम [release](https://github.com/VictorGabriel7Dev/build.prop/releases) में (टैग `build-YYYYMMDD`)।
 
-प्रत्येक `.prop` उस सटीक डिवाइस और build के लिए प्रॉपर्टीज़ का पूर्ण, व्यवस्थित सेट है - सभी पार्टीशन, साथ में `ro.boot.vbmeta.digest`।
+प्रत्येक `.prop` उस सटीक डिवाइस और build के लिए प्रॉपर्टीज़ का पूर्ण, व्यवस्थित सेट है, सभी पार्टीशन, साथ में `ro.boot.vbmeta.digest`।
 
 ## इसमें क्या है
 
 - **हर हाल का Pixel डिवाइस** (Pixel 6 और नया)।
-- **प्रति डिवाइस तीन channel** - stable, beta और canary, प्रत्येक के नवीनतम builds (यह इस पर निर्भर करता है कि Google वास्तव में क्या प्रकाशित करता है। कुछ बिल्कुल नए डिवाइस के पास canary पर अभी भी केवल एक या दो build होते हैं)।
+- **प्रति डिवाइस तीन channel**, stable, beta और canary, प्रत्येक के नवीनतम builds (यह इस पर निर्भर करता है कि Google वास्तव में क्या प्रकाशित करता है। कुछ बिल्कुल नए डिवाइस के पास canary पर अभी भी केवल एक या दो build होते हैं)।
 - **पूर्ण `build.prop`** प्रति build (~300-390 प्रॉपर्टीज़), सभी पार्टीशन से विलय किया गया।
 - **`vbmeta.digest`** (verified boot hash) प्रॉपर्टीज़ के साथ संग्रहीत।
 
@@ -109,7 +109,7 @@ Android, Pixel और Google, Google LLC के ट्रेडमार्क �
 
 ## लाइसेंस
 
-**GNU GPL-3.0-or-later** - [LICENSE](LICENSE) देखें। कॉपीलेफ्ट: जो कोई भी संशोधित संस्करण वितरित करता है, उसे उसका स्रोत समान शर्तों के तहत उपलब्ध कराना होगा।
+**GNU GPL-3.0-or-later**, [LICENSE](LICENSE) देखें। कॉपीलेफ्ट: जो कोई भी संशोधित संस्करण वितरित करता है, उसे उसका स्रोत समान शर्तों के तहत उपलब्ध कराना होगा।
 
 ## टैग
 

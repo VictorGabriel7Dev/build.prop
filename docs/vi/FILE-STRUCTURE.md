@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -55,9 +55,9 @@ build.prop/
 
 Mỗi thiết bị có một thư mục được đặt tên theo codename của nó (ví dụ `akita/`, `husky/`). Bên trong là các tệp `.prop` cho các bản build gần nhất của mỗi kênh:
 
-- `<codename>_<incremental>.prop` - stable
-- `<codename>_beta_<incremental>.prop` - beta
-- `<codename>_canary_<incremental>.prop` - canary
+- `<codename>_<incremental>.prop`, stable
+- `<codename>_beta_<incremental>.prop`, beta
+- `<codename>_canary_<incremental>.prop`, canary
 
 Các bản build gần đây của mỗi kênh được giữ lại (kho lưu trữ tích lũy dần). Xem [DATA-FORMAT](DATA-FORMAT.md) để biết một `.prop` chứa những gì.
 

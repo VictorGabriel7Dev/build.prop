@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  archivio navigabile e aggiornato automaticamente di dati reali di Pixel build.prop
-   Direttamente dalle immagini ufficiali di fabbrica e OTA di Google - completo, tutte le partizioni, con vbmeta.digest.
+   Direttamente dalle immagini ufficiali di fabbrica e OTA di Google: completo, tutte le partizioni, con vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -37,19 +37,19 @@ Un archivio versionato degli **build recenti di ogni canale** (stable, beta e ca
 
 Tre modi, senza alcuna configurazione:
 
-- **Sfoglia il repository** - apri [`<codename>/`](.) e scegli un file. Nomenclatura per canale:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - un manifest leggibile dalla macchina che mappa ogni dispositivo, canale e build più recente, con `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` e `vbmeta_digest`. Ideale per automazione e strumenti.
-- **Releases** - ogni `.prop` è allegato individualmente (più l'`index.json`) all'ultima [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (con il tag `build-YYYYMMDD`).
+- **Sfoglia il repository**, apri [`<codename>/`](.) e scegli un file. Nomenclatura per canale:
+  - `<codename>_<incremental>.prop`, stable
+  - `<codename>_beta_<incremental>.prop`, beta
+  - `<codename>_canary_<incremental>.prop`, canary
+- **`index.json`**, un manifest leggibile dalla macchina che mappa ogni dispositivo, canale e build più recente, con `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` e `vbmeta_digest`. Ideale per automazione e strumenti.
+- **Releases**, ogni `.prop` è allegato individualmente (più l'`index.json`) all'ultima [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (con il tag `build-YYYYMMDD`).
 
-Ogni `.prop` è l'insieme completo e organizzato delle proprietà per quel preciso dispositivo e build - tutte le partizioni, più il `ro.boot.vbmeta.digest`.
+Ogni `.prop` è l'insieme completo e organizzato delle proprietà per quel preciso dispositivo e build, tutte le partizioni, più il `ro.boot.vbmeta.digest`.
 
 ## Cosa contiene
 
 - **Ogni dispositivo Pixel recente** (Pixel 6 e successivi).
-- **Tre canali per dispositivo** - stable, beta e canary, i build più recenti di ciascuno (soggetto a ciò che Google pubblica effettivamente. Alcuni dispositivi appena usciti hanno ancora solo uno o due build su canary).
+- **Tre canali per dispositivo**, stable, beta e canary, i build più recenti di ciascuno (soggetto a ciò che Google pubblica effettivamente. Alcuni dispositivi appena usciti hanno ancora solo uno o due build su canary).
 - **`build.prop` completo** per build (~300-390 proprietà), unito da tutte le partizioni.
 - **`vbmeta.digest`** (l'hash del verified boot) conservato accanto alle proprietà.
 
@@ -80,9 +80,9 @@ Il corpus è costruito per essere consumato da programmi e agenti, non solo lett
 
 La documentazione completa risiede nella [Wiki](../../wiki), una pagina per lingua. Copre il formato dei dati, la struttura dei file del corpus e il contratto per gli agenti.
 
-- [Agenti AI](docs/AI-AGENTS.md) - il contratto sui dati per programmi e agenti.
-- [Formato dei dati](docs/DATA-FORMAT.md) - cosa significa ogni campo di `.prop` e `index.json`.
-- [Struttura dei file](docs/FILE-STRUCTURE.md) - come sono organizzati il corpus e il repository.
+- [Agenti AI](docs/AI-AGENTS.md), il contratto sui dati per programmi e agenti.
+- [Formato dei dati](docs/DATA-FORMAT.md), cosa significa ogni campo di `.prop` e `index.json`.
+- [Struttura dei file](docs/FILE-STRUCTURE.md), come sono organizzati il corpus e il repository.
 
 ## Ringraziamenti
 
@@ -109,7 +109,7 @@ Android, Pixel e Google sono marchi di Google LLC. Questo progetto è un archivi
 
 ## Licenza
 
-**GNU GPL-3.0-or-later** - vedi [LICENSE](LICENSE). Copyleft: chiunque distribuisca una versione modificata deve offrirne il codice sorgente agli stessi termini.
+**GNU GPL-3.0-or-later**, vedi [LICENSE](LICENSE). Copyleft: chiunque distribuisca una versione modificata deve offrirne il codice sorgente agli stessi termini.
 
 ## Tag
 

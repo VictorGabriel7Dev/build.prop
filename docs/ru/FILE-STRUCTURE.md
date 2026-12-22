@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -55,9 +55,9 @@ build.prop/
 
 У каждого устройства есть один каталог, названный по его кодовому имени (напр. `akita/`, `husky/`). Внутри находятся файлы `.prop` для последних сборок каждого канала:
 
-- `<codename>_<incremental>.prop` - stable
-- `<codename>_beta_<incremental>.prop` - beta
-- `<codename>_canary_<incremental>.prop` - canary
+- `<codename>_<incremental>.prop`, stable
+- `<codename>_beta_<incremental>.prop`, beta
+- `<codename>_canary_<incremental>.prop`, canary
 
 Сохраняются последние сборки каждого канала (архив накапливается). См. [DATA-FORMAT](DATA-FORMAT.md) для того, что содержит `.prop`.
 
@@ -67,7 +67,7 @@ build.prop/
 
 ## Документация
 
-`docs/` - это источник истины для Wiki: английские страницы находятся в `docs/*.md`, их переводы в `docs/<lang>/`, а навигационный заголовок плюс нижний колонтитул с атрибуцией генерируются `.github/scripts/gen-doc-nav.py`. Wiki создаётся из `docs/` с помощью `.github/scripts/gen_wiki.sh` и поддерживается в синхронизации `.github/workflows/wiki-sync.yml`.
+`docs/` представляет собой источник истины для Wiki: английские страницы находятся в `docs/*.md`, их переводы в `docs/<lang>/`, а навигационный заголовок плюс нижний колонтитул с атрибуцией генерируются `.github/scripts/gen-doc-nav.py`. Wiki создаётся из `docs/` с помощью `.github/scripts/gen_wiki.sh` и поддерживается в синхронизации `.github/workflows/wiki-sync.yml`.
 
 <!-- doc-footer -->
 

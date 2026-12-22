@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  archivo navegable y actualizado automáticamente de datos reales de build.prop de Pixel
-   Directo desde las imágenes oficiales de fábrica y OTA de Google - completo, todas las particiones, con vbmeta.digest.
+   Directo desde las imágenes oficiales de fábrica y OTA de Google: completo, todas las particiones, con vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later

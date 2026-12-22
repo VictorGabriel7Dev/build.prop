@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  doorzoekbaar, automatisch bijgewerkt archief van echte Pixel build.prop-gegevens
-   Rechtstreeks uit Googles officiële factory- en OTA-images - volledig, alle partities, met vbmeta.digest.
+   Rechtstreeks uit Googles officiële factory- en OTA-images: volledig, alle partities, met vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -37,19 +37,19 @@ Een geversioneerd archief van de **recente builds van elk kanaal** (stable, beta
 
 Drie manieren, geen installatie nodig:
 
-- **Doorzoek de repository** - open [`<codename>/`](.) en kies een bestand. Naamgeving per kanaal:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - een machineleesbaar manifest dat elk apparaat, kanaal en nieuwste build koppelt, met `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` en `vbmeta_digest`. Ideaal voor automatisering en tooling.
-- **Releases** - elke `.prop` wordt afzonderlijk bijgevoegd (plus `index.json`) bij de nieuwste [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (getagd met `build-YYYYMMDD`).
+- **Doorzoek de repository**, open [`<codename>/`](.) en kies een bestand. Naamgeving per kanaal:
+  - `<codename>_<incremental>.prop`, stable
+  - `<codename>_beta_<incremental>.prop`, beta
+  - `<codename>_canary_<incremental>.prop`, canary
+- **`index.json`**, een machineleesbaar manifest dat elk apparaat, kanaal en nieuwste build koppelt, met `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` en `vbmeta_digest`. Ideaal voor automatisering en tooling.
+- **Releases**, elke `.prop` wordt afzonderlijk bijgevoegd (plus `index.json`) bij de nieuwste [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (getagd met `build-YYYYMMDD`).
 
-Elke `.prop` is de volledige, geordende set eigenschappen voor precies dat apparaat en die build - alle partities, plus `ro.boot.vbmeta.digest`.
+Elke `.prop` is de volledige, geordende set eigenschappen voor precies dat apparaat en die build, alle partities, plus `ro.boot.vbmeta.digest`.
 
 ## Wat zit erin
 
 - **Elk recent Pixel-apparaat** (Pixel 6 en nieuwer).
-- **Drie kanalen per apparaat** - stable, beta en canary, de nieuwste builds van elk (afhankelijk van wat Google daadwerkelijk publiceert. Sommige gloednieuwe apparaten hebben voorlopig pas een build of twee op canary).
+- **Drie kanalen per apparaat**, stable, beta en canary, de nieuwste builds van elk (afhankelijk van wat Google daadwerkelijk publiceert. Sommige gloednieuwe apparaten hebben voorlopig pas een build of twee op canary).
 - **Volledige `build.prop`** per build (~300-390 eigenschappen), samengevoegd uit alle partities.
 - **`vbmeta.digest`** (de verified boot-hash) opgeslagen naast de eigenschappen.
 
@@ -109,7 +109,7 @@ Android, Pixel en Google zijn handelsmerken van Google LLC. Dit project is een o
 
 ## Licentie
 
-**GNU GPL-3.0-or-later** - zie [LICENSE](LICENSE). Copyleft: wie een gewijzigde versie verspreidt, moet de broncode ervan onder dezelfde voorwaarden aanbieden.
+**GNU GPL-3.0-or-later**, zie [LICENSE](LICENSE). Copyleft: wie een gewijzigde versie verspreidt, moet de broncode ervan onder dezelfde voorwaarden aanbieden.
 
 ## Tags
 

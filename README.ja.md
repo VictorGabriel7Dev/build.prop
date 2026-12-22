@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  閲覧可能で自動更新される、本物の Pixel build.prop データのアーカイブ
-   Google 公式のファクトリーイメージと OTA イメージから直接 - 完全版、全パーティション、vbmeta.digest 付き。
+   Google 公式のファクトリーイメージと OTA イメージから直接：完全版、全パーティション、vbmeta.digest 付き。
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -38,18 +38,18 @@
 セットアップ不要の 3 つの方法：
 
 - **リポジトリを閲覧する**：[`<codename>/`](.) を開いてファイルを選びます。チャンネルごとの命名：
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
+  - `<codename>_<incremental>.prop`：stable
+  - `<codename>_beta_<incremental>.prop`：beta
+  - `<codename>_canary_<incremental>.prop`：canary
 - **`index.json`**：各デバイス → チャンネル → 最新ビルドを対応づける機械可読のマニフェストで、`model`、`soc`、`first_api_level`、`security_patch`、`android`、`build`、`incremental`、`vbmeta_digest` を含みます。自動化やツール連携に最適です。
 - **Releases**：各 `.prop` は最新の[リリース](https://github.com/VictorGabriel7Dev/build.prop/releases)（`build-YYYYMMDD` でタグ付け）に個別に添付されます（`index.json` も添付）。
 
-各 `.prop` は、その正確なデバイスとビルドに対応するプロパティの完全で整理された一式です - すべてのパーティションに加え、`ro.boot.vbmeta.digest` も含みます。
+各 `.prop` は、その正確なデバイスとビルドに対応するプロパティの完全で整理された一式です。すべてのパーティションに加え、`ro.boot.vbmeta.digest` も含みます。
 
 ## 内容
 
 - **最近の各 Pixel デバイス**（Pixel 6 以降）。
-- **デバイスごとに 3 チャンネル** - stable、beta、canary、それぞれの最新ビルド（Google が実際に公開している内容に依存します。発売直後のデバイスでは canary にまだ 1～2 ビルドしかない場合もあります）。
+- **デバイスごとに 3 チャンネル**：stable、beta、canary、それぞれの最新ビルド（Google が実際に公開している内容に依存します。発売直後のデバイスでは canary にまだ 1～2 ビルドしかない場合もあります）。
 - **完全な `build.prop`**、ビルドごとに約 300-390 個のプロパティで、すべてのパーティションからマージされています。
 - **`vbmeta.digest`**（verified boot ハッシュ）がプロパティと並んで保存されます。
 
@@ -80,9 +80,9 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 完全なドキュメントは [Wiki](../../wiki) にあり、言語ごとに 1 ページ用意されています。データ形式、コーパスのファイル構造、エージェントコントラクトを扱います。
 
-- [AI エージェント](docs/AI-AGENTS.md) - プログラムとエージェントのためのデータコントラクト。
-- [データ形式](docs/DATA-FORMAT.md) - 各 `.prop` と `index.json` のフィールドが意味するもの。
-- [ファイル構造](docs/FILE-STRUCTURE.md) - コーパスとリポジトリの構成。
+- [AI エージェント](docs/AI-AGENTS.md)：プログラムとエージェントのためのデータコントラクト。
+- [データ形式](docs/DATA-FORMAT.md)：各 `.prop` と `index.json` のフィールドが意味するもの。
+- [ファイル構造](docs/FILE-STRUCTURE.md)：コーパスとリポジトリの構成。
 
 ## 謝辞
 
@@ -109,7 +109,7 @@ Android、Pixel、Google は Google LLC の商標です。本プロジェクト�
 
 ## ライセンス
 
-**GNU GPL-3.0-or-later** - [LICENSE](LICENSE) を参照してください。コピーレフト：修正版を配布する者は誰でも、同じ条件の下でそのソースを提供しなければなりません。
+**GNU GPL-3.0-or-later**、[LICENSE](LICENSE) を参照してください。コピーレフト：修正版を配布する者は誰でも、同じ条件の下でそのソースを提供しなければなりません。
 
 ## タグ
 

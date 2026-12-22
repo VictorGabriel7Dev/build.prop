@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -43,7 +43,7 @@ Kanál je zakódován v názvu souboru: žádný infix = stable, `_beta_` = beta
 
 ## `index.json`
 
-Strojově čitelný manifest v kořeni repozitáře. Nejvyšší úroveň `devices` je seřazený seznam kódových názvů. Každý kódový název nese metadata hardwaru (`model`, `soc`, `first_api_level`) a mapu `channels`; každý kanál (`release`, `beta`, `canary`) popisuje své nejnovější sestavení a uvádí ta nedávná:
+Strojově čitelný manifest v kořeni repozitáře. Nejvyšší úroveň `devices` je seřazený seznam kódových názvů. Každý kódový název nese metadata hardwaru (`model`, `soc`, `first_api_level`) a mapu `channels`. Každý kanál (`release`, `beta`, `canary`) popisuje své nejnovější sestavení a uvádí ta nedávná:
 
 | Pole | Význam |
 |---|---|

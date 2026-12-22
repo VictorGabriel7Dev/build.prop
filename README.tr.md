@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  gerçek Pixel build.prop verilerinin göz atılabilir, otomatik güncellenen arşivi
-   Doğrudan Google'ın resmi fabrika ve OTA imajlarından - tam, tüm bölümler, vbmeta.digest ile.
+   Doğrudan Google'ın resmi fabrika ve OTA imajlarından: tam, tüm bölümler, vbmeta.digest ile.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -37,19 +37,19 @@ Her yeni Pixel için **her kanalın son derlemelerinin** (stable, beta ve canary
 
 Üç yol, kuruluma gerek yok:
 
-- **Depoya göz atın** - [`<codename>/`](.) dizinini açın ve bir dosya seçin. Kanala göre adlandırma:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - her cihazı, kanalı ve en son derlemeyi eşleyen, makine tarafından okunabilir bir manifesto; `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` ve `vbmeta_digest` ile. Otomasyon ve araçlar için idealdir.
-- **Releases** - her `.prop` en son [sürüme](https://github.com/VictorGabriel7Dev/build.prop/releases) ayrı ayrı eklenir (artı `index.json`) (`build-YYYYMMDD` etiketli).
+- **Depoya göz atın**, [`<codename>/`](.) dizinini açın ve bir dosya seçin. Kanala göre adlandırma:
+  - `<codename>_<incremental>.prop`, stable
+  - `<codename>_beta_<incremental>.prop`, beta
+  - `<codename>_canary_<incremental>.prop`, canary
+- **`index.json`**, her cihazı, kanalı ve en son derlemeyi eşleyen, makine tarafından okunabilir bir manifesto, `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` ve `vbmeta_digest` ile. Otomasyon ve araçlar için idealdir.
+- **Releases**, her `.prop` en son [sürüme](https://github.com/VictorGabriel7Dev/build.prop/releases) ayrı ayrı eklenir (artı `index.json`) (`build-YYYYMMDD` etiketli).
 
-Her `.prop`, tam olarak o cihaz ve derleme için eksiksiz, düzenlenmiş özellikler kümesidir - tüm bölümler, artı `ro.boot.vbmeta.digest`.
+Her `.prop`, tam olarak o cihaz ve derleme için eksiksiz, düzenlenmiş özellikler kümesidir, tüm bölümler, artı `ro.boot.vbmeta.digest`.
 
 ## İçeriği
 
 - **Her yeni Pixel cihazı** (Pixel 6 ve sonrası).
-- **Cihaz başına üç kanal** - stable, beta ve canary, her birinin en son derlemeleri (Google'ın gerçekte yayımladıklarına bağlıdır. Bazı yepyeni cihazlarda canary'de hâlâ yalnızca bir veya iki derleme bulunur).
+- **Cihaz başına üç kanal**, stable, beta ve canary, her birinin en son derlemeleri (Google'ın gerçekte yayımladıklarına bağlıdır. Bazı yepyeni cihazlarda canary'de hâlâ yalnızca bir veya iki derleme bulunur).
 - **Tam `build.prop`** her derleme için (~300-390 özellik), tüm bölümlerden birleştirilmiş.
 - **`vbmeta.digest`** (verified boot hash) özelliklerin yanında saklanır.
 
@@ -80,9 +80,9 @@ Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve
 
 Tüm belgeler, her dil için bir sayfa olmak üzere [Wiki](../../wiki) içinde yer alır. Veri biçimini, külliyatın dosya yapısını ve ajan sözleşmesini kapsar.
 
-- [Yapay zeka ajanları](docs/AI-AGENTS.md) - programlar ve ajanlar için veri sözleşmesi.
-- [Veri biçimi](docs/DATA-FORMAT.md) - her `.prop` ve `index.json` alanının ne anlama geldiği.
-- [Dosya yapısı](docs/FILE-STRUCTURE.md) - külliyatın ve deponun nasıl düzenlendiği.
+- [Yapay zeka ajanları](docs/AI-AGENTS.md), programlar ve ajanlar için veri sözleşmesi.
+- [Veri biçimi](docs/DATA-FORMAT.md), her `.prop` ve `index.json` alanının ne anlama geldiği.
+- [Dosya yapısı](docs/FILE-STRUCTURE.md), külliyatın ve deponun nasıl düzenlendiği.
 
 ## Teşekkürler
 
@@ -109,7 +109,7 @@ Android, Pixel ve Google, Google LLC'nin ticari markalarıdır. Bu proje, herkes
 
 ## Lisans
 
-**GNU GPL-3.0-or-later** - bkz. [LICENSE](LICENSE). Copyleft: değiştirilmiş bir sürümü dağıtan herkes, kaynağını aynı koşullar altında sunmak zorundadır.
+**GNU GPL-3.0-or-later**, bkz. [LICENSE](LICENSE). Copyleft: değiştirilmiş bir sürümü dağıtan herkes, kaynağını aynı koşullar altında sunmak zorundadır.
 
 ## Etiketler
 

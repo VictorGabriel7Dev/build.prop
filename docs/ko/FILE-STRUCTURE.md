@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -55,9 +55,9 @@ build.prop/
 
 각 기기는 코드네임으로 이름 붙은 하나의 디렉터리를 가집니다(예: `akita/`, `husky/`). 그 안에는 각 채널의 최근 빌드에 대한 `.prop` 파일이 들어 있습니다:
 
-- `<codename>_<incremental>.prop` - stable
-- `<codename>_beta_<incremental>.prop` - beta
-- `<codename>_canary_<incremental>.prop` - canary
+- `<codename>_<incremental>.prop`, stable
+- `<codename>_beta_<incremental>.prop`, beta
+- `<codename>_canary_<incremental>.prop`, canary
 
 각 채널의 최근 빌드가 보관됩니다(아카이브는 누적됩니다). `.prop`에 무엇이 들어 있는지는 [DATA-FORMAT](DATA-FORMAT.md)를 참조하세요.
 

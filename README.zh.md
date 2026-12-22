@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  可浏览、自动更新的真实 Pixel build.prop 数据归档
-   直接来自 Google 官方工厂镜像和 OTA 镜像 - 完整、涵盖所有分区、带 vbmeta.digest。
+   直接来自 Google 官方工厂镜像和 OTA 镜像：完整、涵盖所有分区、带 vbmeta.digest。
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -38,18 +38,18 @@
 三种方式，无需任何设置：
 
 - **浏览仓库**：打开 [`<codename>/`](.) 并选择一个文件。按渠道命名：
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
+  - `<codename>_<incremental>.prop`，stable
+  - `<codename>_beta_<incremental>.prop`，beta
+  - `<codename>_canary_<incremental>.prop`，canary
 - **`index.json`**：一份机器可读的清单，将每台设备、渠道和最新版本映射起来，包含 `model`、`soc`、`first_api_level`、`security_patch`、`android`、`build`、`incremental` 和 `vbmeta_digest`。非常适合自动化和工具链。
 - **Releases**：每个 `.prop` 都作为单独的附件（外加 `index.json`）附加到最新的[发布](https://github.com/VictorGabriel7Dev/build.prop/releases)（标记为 `build-YYYYMMDD`）。
 
-每个 `.prop` 都是该确切设备和构建的完整、有序的属性集合 - 包含所有分区，外加 `ro.boot.vbmeta.digest`。
+每个 `.prop` 都是该确切设备和构建的完整、有序的属性集合，包含所有分区，外加 `ro.boot.vbmeta.digest`。
 
 ## 内容概览
 
 - **每台近期 Pixel 设备**（Pixel 6 及更新机型）。
-- **每台设备三个渠道** - stable、beta 和 canary，各自的最新构建（取决于 Google 实际发布的内容。部分全新设备在 canary 上仍然只有一两个构建）。
+- **每台设备三个渠道**，stable、beta 和 canary，各自的最新构建（取决于 Google 实际发布的内容。部分全新设备在 canary 上仍然只有一两个构建）。
 - **完整的 `build.prop`**，每个构建约 300-390 个属性，从所有分区合并而来。
 - **`vbmeta.digest`**（verified boot 哈希）与属性一同存储。
 
@@ -109,7 +109,7 @@ Android、Pixel 和 Google 是 Google LLC 的商标。本项目是一个独立�
 
 ## 许可证
 
-**GNU GPL-3.0-or-later** - 参见 [LICENSE](LICENSE)。Copyleft：任何分发修改版本的人都必须在相同条款下提供其源代码。
+**GNU GPL-3.0-or-later**，参见 [LICENSE](LICENSE)。Copyleft：任何分发修改版本的人都必须在相同条款下提供其源代码。
 
 ## 标签
 

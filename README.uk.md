@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  зручний для перегляду, автоматично оновлюваний архів реальних даних build.prop пристроїв Pixel
-   Напряму з офіційних заводських (factory) та OTA образів Google - повний, усі розділи, з vbmeta.digest.
+   Напряму з офіційних заводських (factory) та OTA образів Google: повний, усі розділи, з vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -31,25 +31,25 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Версійований архів **останніх складань кожного каналу** (stable, beta та canary) для кожного сучасного Pixel, витягнутих напряму з офіційних заводських (factory) та OTA образів Google. Кожен запис - це **повний** `build.prop`, об'єднаний з **усіх розділів** (system, system_ext, product, vendor, odm та образів `_dlkm`), і містить **`ro.boot.vbmeta.digest`** (хеш перевіреного завантаження). Усе зберігається в репозиторії, індексується у машиночитаному `index.json` і публікується як ресурси релізів. Жодних інструментів не потрібно.
+Версійований архів **останніх складань кожного каналу** (stable, beta та canary) для кожного сучасного Pixel, витягнутих напряму з офіційних заводських (factory) та OTA образів Google. Кожен запис є **повним** `build.prop`, об'єднаним з **усіх розділів** (system, system_ext, product, vendor, odm та образів `_dlkm`), і містить **`ro.boot.vbmeta.digest`** (хеш перевіреного завантаження). Усе зберігається в репозиторії, індексується у машиночитаному `index.json` і публікується як ресурси релізів. Жодних інструментів не потрібно.
 
 ## Отримати дані
 
 Три способи, без жодного налаштування:
 
-- **Перегляд репозиторію** - відкрийте [`<codename>/`](.) і виберіть файл. Іменування за каналом:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - машиночитаний маніфест, що зіставляє кожен пристрій, канал та останнє складання, з полями `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` та `vbmeta_digest`. Ідеально для автоматизації та інструментів.
-- **Релізи** - кожен `.prop` додається окремо (разом з `index.json`) до останнього [релізу](https://github.com/VictorGabriel7Dev/build.prop/releases) (з тегом `build-YYYYMMDD`).
+- **Перегляд репозиторію**, відкрийте [`<codename>/`](.) і виберіть файл. Іменування за каналом:
+  - `<codename>_<incremental>.prop`, stable
+  - `<codename>_beta_<incremental>.prop`, beta
+  - `<codename>_canary_<incremental>.prop`, canary
+- **`index.json`**, машиночитаний маніфест, що зіставляє кожен пристрій, канал та останнє складання, з полями `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` та `vbmeta_digest`. Ідеально для автоматизації та інструментів.
+- **Релізи**, кожен `.prop` додається окремо (разом з `index.json`) до останнього [релізу](https://github.com/VictorGabriel7Dev/build.prop/releases) (з тегом `build-YYYYMMDD`).
 
-Кожен `.prop` - це повний, упорядкований набір властивостей для цього конкретного пристрою та складання - усі розділи, плюс `ro.boot.vbmeta.digest`.
+Кожен `.prop` є повним, упорядкованим набором властивостей для цього конкретного пристрою та складання, усі розділи, плюс `ro.boot.vbmeta.digest`.
 
 ## Що всередині
 
 - **Кожен сучасний пристрій Pixel** (Pixel 6 і новіші).
-- **Три канали на пристрій** - stable, beta та canary, останні складання кожного (залежно від того, що Google фактично публікує. Деякі зовсім нові пристрої мають лише одне-два складання на canary).
+- **Три канали на пристрій**, stable, beta та canary, останні складання кожного (залежно від того, що Google фактично публікує. Деякі зовсім нові пристрої мають лише одне-два складання на canary).
 - **Повний `build.prop`** на складання (~300-390 властивостей), об'єднаний з усіх розділів.
 - **`vbmeta.digest`** (хеш перевіреного завантаження) зберігається поряд із властивостями.
 
@@ -64,7 +64,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 ./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
 ```
 
-Підтримувані пристрої - це заводські та OTA образи на [Google Android Images](https://developers.google.com/android/images) та [сторінках Beta OTA](https://developer.android.com/about/versions/17/download-ota). Витягування читає кожен розділ payload по черзі (низьке споживання пам'яті) та обробляє образи EROFS, ext4, sparse і boot/init_boot.
+Підтримувані пристрої є заводськими та OTA образами на [Google Android Images](https://developers.google.com/android/images) та [сторінках Beta OTA](https://developer.android.com/about/versions/17/download-ota). Витягування читає кожен розділ payload по черзі (низьке споживання пам'яті) та обробляє образи EROFS, ext4, sparse і boot/init_boot.
 
 ## Автоматизація
 
@@ -74,15 +74,15 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 ## AI агенти
 
-Корпус створено для споживання програмами та агентами, а не лише для читання людьми. `index.json` - це машиночитаний контракт (пристрій, канал, останнє складання, з ключовими полями відбитка), кожен `.prop` - це звичайний файл ключ/значення, а датовані релізи додають кожен `.prop` окремо. Контриб'ютори-агенти та автоматизація вітаються і тримаються того самого рівня перевірки, що й люди. Див. [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) щодо контракту даних і способу його споживання.
+Корпус створено для споживання програмами та агентами, а не лише для читання людьми. `index.json` є машиночитаним контрактом (пристрій, канал, останнє складання, з ключовими полями відбитка), кожен `.prop` є звичайним файлом ключ/значення, а датовані релізи додають кожен `.prop` окремо. Контриб'ютори-агенти та автоматизація вітаються і тримаються того самого рівня перевірки, що й люди. Див. [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) щодо контракту даних і способу його споживання.
 
 ## Документація
 
 Повна документація знаходиться у [Wiki](../../wiki), по одній сторінці на мову. Вона охоплює формат даних, файлову структуру корпусу та контракт агента.
 
-- [AI агенти](docs/AI-AGENTS.md) - контракт даних для програм та агентів.
-- [Формат даних](docs/DATA-FORMAT.md) - що означає кожне поле `.prop` та `index.json`.
-- [Файлова структура](docs/FILE-STRUCTURE.md) - як організовано корпус і репозиторій.
+- [AI агенти](docs/AI-AGENTS.md), контракт даних для програм та агентів.
+- [Формат даних](docs/DATA-FORMAT.md), що означає кожне поле `.prop` та `index.json`.
+- [Файлова структура](docs/FILE-STRUCTURE.md), як організовано корпус і репозиторій.
 
 ## Подяки
 
@@ -109,7 +109,7 @@ Android, Pixel та Google є торговими марками Google LLC. Це
 
 ## Ліцензія
 
-**GNU GPL-3.0-or-later** - див. [LICENSE](LICENSE). Copyleft: кожен, хто розповсюджує змінену версію, повинен надати її вихідний код на тих самих умовах.
+**GNU GPL-3.0-or-later**, див. [LICENSE](LICENSE). Copyleft: кожен, хто розповсюджує змінену версію, повинен надати її вихідний код на тих самих умовах.
 
 ## Теги
 

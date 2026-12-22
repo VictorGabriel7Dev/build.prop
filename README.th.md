@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  คลังข้อมูล build.prop จริงของ Pixel ที่เรียกดูได้และอัปเดตอัตโนมัติ
-   ตรงจากอิมเมจ factory และ OTA อย่างเป็นทางการของ Google - ฉบับเต็ม ทุกพาร์ทิชัน พร้อม vbmeta.digest
+   ตรงจากอิมเมจ factory และ OTA อย่างเป็นทางการของ Google: ฉบับเต็ม ทุกพาร์ทิชัน พร้อม vbmeta.digest
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later

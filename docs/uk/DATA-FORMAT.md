@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -31,7 +31,7 @@
 
 ## Файли `.prop`
 
-Кожен `<codename>/<codename>[_<channel>]_<incremental>.prop` - це **повний** `build.prop` для одного конкретного пристрою та складання, у стандартному форматі властивостей Android:
+Кожен `<codename>/<codename>[_<channel>]_<incremental>.prop` є **повним** `build.prop` для одного конкретного пристрою та складання, у стандартному форматі властивостей Android:
 
 - `key=value`, по одній властивості на рядок.
 - Рядки, що починаються з `#`, є коментарями (лише банер заголовка).
@@ -39,11 +39,11 @@
 - Хеш перевіреного завантаження включено як **`ro.boot.vbmeta.digest`** (SHA-256 у нижньому регістрі hex від `vbmeta` пристрою), поряд із властивостями.
 - Кількість зазвичай ~300-390 властивостей на складання.
 
-Канал закодовано в імені файлу: без інфікса = stable, `_beta_` = beta, `_canary_` = canary. `<incremental>` - це інкрементний номер складання Google.
+Канал закодовано в імені файлу: без інфікса = stable, `_beta_` = beta, `_canary_` = canary. `<incremental>` є інкрементним номером складання Google.
 
 ## `index.json`
 
-Машиночитаний маніфест у корені репозиторію. Верхньорівневий `devices` - це відсортований список кодових імен. Кожне кодове ім'я несе апаратні метадані (`model`, `soc`, `first_api_level`) і карту `channels`; кожен канал (`release`, `beta`, `canary`) описує своє найновіше складання та перелічує недавні:
+Машиночитаний маніфест у корені репозиторію. Верхньорівневий `devices` є відсортованим списком кодових імен. Кожне кодове ім'я несе апаратні метадані (`model`, `soc`, `first_api_level`) і карту `channels`. Кожен канал (`release`, `beta`, `canary`) описує своє найновіше складання та перелічує недавні:
 
 | Поле | Значення |
 |---|---|
@@ -63,7 +63,7 @@
 
 ## Релізи
 
-Кожна хвиля даних - це реліз із тегом `build-YYYYMMDD`, де кожен `.prop` додано окремо плюс `index.json`. Використовуйте реліз для закріпленого знімка або `raw` репозиторію для завжди-останнього.
+Кожна хвиля даних є релізом із тегом `build-YYYYMMDD`, де кожен `.prop` додано окремо плюс `index.json`. Використовуйте реліз для закріпленого знімка або `raw` репозиторію для завжди-останнього.
 
 ## Джерело істини
 

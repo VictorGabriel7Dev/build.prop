@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  procházitelný, automaticky aktualizovaný archiv skutečných dat build.prop pro Pixel
-   Přímo z oficiálních továrních a OTA obrazů Googlu - kompletní, všechny oddíly, s vbmeta.digest.
+   Přímo z oficiálních továrních a OTA obrazů Googlu: kompletní, všechny oddíly, s vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later

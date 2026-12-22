@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -43,7 +43,7 @@ Der Kanal wird im Dateinamen kodiert: kein Infix = stable, `_beta_` = beta, `_ca
 
 ## `index.json`
 
-Ein maschinenlesbares Manifest im Repository-Stammverzeichnis. Das oberste `devices` ist die sortierte Liste der Codenamen. Jeder Codename trägt Hardware-Metadaten (`model`, `soc`, `first_api_level`) und eine `channels`-Zuordnung; jeder Kanal (`release`, `beta`, `canary`) beschreibt seinen neuesten Build und listet die jüngsten auf:
+Ein maschinenlesbares Manifest im Repository-Stammverzeichnis. Das oberste `devices` ist die sortierte Liste der Codenamen. Jeder Codename trägt Hardware-Metadaten (`model`, `soc`, `first_api_level`) und eine `channels`-Zuordnung. Jeder Kanal (`release`, `beta`, `canary`) beschreibt seinen neuesten Build und listet die jüngsten auf:
 
 | Feld | Bedeutung |
 |---|---|

@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -55,9 +55,9 @@ build.prop/
 
 Cada aparelho tem um diretório com o nome do seu codename (ex.: `akita/`, `husky/`). Dentro estão os arquivos `.prop` dos últimos builds de cada canal:
 
-- `<codename>_<incremental>.prop` - stable
-- `<codename>_beta_<incremental>.prop` - beta
-- `<codename>_canary_<incremental>.prop` - canary
+- `<codename>_<incremental>.prop`, stable
+- `<codename>_beta_<incremental>.prop`, beta
+- `<codename>_canary_<incremental>.prop`, canary
 
 Os builds recentes de cada canal são mantidos (o arquivo se acumula). Veja [DATA-FORMAT](DATA-FORMAT.md) para saber o que um `.prop` contém.
 

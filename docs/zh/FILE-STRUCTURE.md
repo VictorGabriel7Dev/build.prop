@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -55,9 +55,9 @@ build.prop/
 
 每台设备有一个以其代号命名的目录（例如 `akita/`、`husky/`）。里面是每个渠道最近几个构建的 `.prop` 文件：
 
-- `<codename>_<incremental>.prop` - stable
-- `<codename>_beta_<incremental>.prop` - beta
-- `<codename>_canary_<incremental>.prop` - canary
+- `<codename>_<incremental>.prop`，stable
+- `<codename>_beta_<incremental>.prop`，beta
+- `<codename>_canary_<incremental>.prop`，canary
 
 保留每个渠道最近的构建（归档会不断累积）。`.prop` 包含什么内容，参见 [DATA-FORMAT](DATA-FORMAT.md) 。
 

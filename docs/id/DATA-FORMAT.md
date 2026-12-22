@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -43,7 +43,7 @@ Channel dikodekan dalam nama file: tanpa infix = stable, `_beta_` = beta, `_cana
 
 ## `index.json`
 
-Manifes yang dapat dibaca mesin di root repositori. `devices` tingkat atas adalah daftar codename yang terurut. Setiap codename membawa metadata perangkat keras (`model`, `soc`, `first_api_level`) dan sebuah map `channels`; setiap channel (`release`, `beta`, `canary`) mendeskripsikan build terbarunya dan mencantumkan build-build terbaru:
+Manifes yang dapat dibaca mesin di root repositori. `devices` tingkat atas adalah daftar codename yang terurut. Setiap codename membawa metadata perangkat keras (`model`, `soc`, `first_api_level`) dan sebuah map `channels`. Setiap channel (`release`, `beta`, `canary`) mendeskripsikan build terbarunya dan mencantumkan build-build terbaru:
 
 | Field | Arti |
 |---|---|

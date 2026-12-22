@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  kho lưu trữ có thể duyệt, tự động cập nhật dữ liệu build.prop Pixel thật
-   Lấy thẳng từ các ảnh factory và OTA chính thức của Google - đầy đủ, mọi phân vùng, kèm vbmeta.digest.
+   Lấy thẳng từ các ảnh factory và OTA chính thức của Google: đầy đủ, mọi phân vùng, kèm vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -37,19 +37,19 @@ Một kho lưu trữ theo phiên bản gồm **các bản build gần đây củ
 
 Ba cách, không cần thiết lập gì:
 
-- **Duyệt kho** - mở [`<codename>/`](.) và chọn một tệp. Đặt tên theo kênh:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - một manifest mà máy đọc được, ánh xạ mỗi thiết bị, kênh và bản build mới nhất, với `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` và `vbmeta_digest`. Lý tưởng cho tự động hóa và công cụ.
-- **Releases** - mỗi tệp `.prop` được đính kèm riêng lẻ (kèm `index.json`) vào [release](https://github.com/VictorGabriel7Dev/build.prop/releases) mới nhất (được gắn thẻ `build-YYYYMMDD`).
+- **Duyệt kho**, mở [`<codename>/`](.) và chọn một tệp. Đặt tên theo kênh:
+  - `<codename>_<incremental>.prop`, stable
+  - `<codename>_beta_<incremental>.prop`, beta
+  - `<codename>_canary_<incremental>.prop`, canary
+- **`index.json`**, một manifest mà máy đọc được, ánh xạ mỗi thiết bị, kênh và bản build mới nhất, với `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` và `vbmeta_digest`. Lý tưởng cho tự động hóa và công cụ.
+- **Releases**, mỗi tệp `.prop` được đính kèm riêng lẻ (kèm `index.json`) vào [release](https://github.com/VictorGabriel7Dev/build.prop/releases) mới nhất (được gắn thẻ `build-YYYYMMDD`).
 
-Mỗi `.prop` là tập hợp đầy đủ và được sắp xếp các thuộc tính cho đúng thiết bị và bản build đó - tất cả phân vùng, cộng với `ro.boot.vbmeta.digest`.
+Mỗi `.prop` là tập hợp đầy đủ và được sắp xếp các thuộc tính cho đúng thiết bị và bản build đó, tất cả phân vùng, cộng với `ro.boot.vbmeta.digest`.
 
 ## Bên trong có gì
 
 - **Mọi thiết bị Pixel gần đây** (Pixel 6 trở lên).
-- **Ba kênh cho mỗi thiết bị** - stable, beta và canary, các bản build mới nhất của mỗi kênh (tùy theo những gì Google thực sự phát hành. Một số thiết bị hoàn toàn mới vẫn chỉ có một hoặc hai bản build trên canary).
+- **Ba kênh cho mỗi thiết bị**, stable, beta và canary, các bản build mới nhất của mỗi kênh (tùy theo những gì Google thực sự phát hành. Một số thiết bị hoàn toàn mới vẫn chỉ có một hoặc hai bản build trên canary).
 - **`build.prop` đầy đủ** cho mỗi bản build (~300-390 thuộc tính), được gộp từ tất cả phân vùng.
 - **`vbmeta.digest`** (hash verified boot) được lưu cùng với các thuộc tính.
 
@@ -80,9 +80,9 @@ Corpus được xây dựng để được tiêu thụ bởi các chương trìn
 
 Tài liệu đầy đủ nằm trong [Wiki](../../wiki), một trang cho mỗi ngôn ngữ. Nó bao gồm định dạng dữ liệu, cấu trúc tệp của corpus và hợp đồng tác nhân.
 
-- [Tác nhân AI](docs/AI-AGENTS.md) - hợp đồng dữ liệu cho các chương trình và tác nhân.
-- [Định dạng dữ liệu](docs/DATA-FORMAT.md) - ý nghĩa của mỗi trường trong `.prop` và `index.json`.
-- [Cấu trúc tệp](docs/FILE-STRUCTURE.md) - cách corpus và kho được bố trí.
+- [Tác nhân AI](docs/AI-AGENTS.md), hợp đồng dữ liệu cho các chương trình và tác nhân.
+- [Định dạng dữ liệu](docs/DATA-FORMAT.md), ý nghĩa của mỗi trường trong `.prop` và `index.json`.
+- [Cấu trúc tệp](docs/FILE-STRUCTURE.md), cách corpus và kho được bố trí.
 
 ## Ghi nhận
 
@@ -109,7 +109,7 @@ Android, Pixel và Google là các thương hiệu của Google LLC. Dự án n�
 
 ## Giấy phép
 
-**GNU GPL-3.0-or-later** - xem [LICENSE](LICENSE). Copyleft: bất kỳ ai phân phối một phiên bản đã sửa đổi đều phải cung cấp mã nguồn của nó theo cùng các điều khoản.
+**GNU GPL-3.0-or-later**, xem [LICENSE](LICENSE). Copyleft: bất kỳ ai phân phối một phiên bản đã sửa đổi đều phải cung cấp mã nguồn của nó theo cùng các điều khoản.
 
 ## Thẻ
 

@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  آرشیو قابل مرور و به‌روزرسانی‌شونده‌ی خودکار از داده‌های واقعی build.prop دستگاه‌های Pixel
-   مستقیماً از ایمیج‌های رسمی factory و OTA گوگل - کامل، همه‌ی پارتیشن‌ها، با vbmeta.digest.
+   مستقیماً از ایمیج‌های رسمی factory و OTA گوگل: کامل، همه‌ی پارتیشن‌ها، با vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -38,18 +38,18 @@
 سه راه، بدون نیاز به هیچ راه‌اندازی:
 
 - **مرور مخزن**: [`<codename>/`](.) را باز کنید و یک فایل انتخاب کنید. نام‌گذاری بر اساس کانال:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
+  - `<codename>_<incremental>.prop`، stable
+  - `<codename>_beta_<incremental>.prop`، beta
+  - `<codename>_canary_<incremental>.prop`، canary
 - **`index.json`**: یک مانیفست قابل‌خواندن توسط ماشین که هر دستگاه → کانال → آخرین build را نگاشت می‌کند و شامل `model`، `soc`، `first_api_level`، `security_patch`، `android`، `build`، `incremental` و `vbmeta_digest` است. برای اتوماسیون و ابزارسازی ایده‌آل است.
 - **Releases**: هر `.prop` به‌صورت جداگانه (به‌همراه `index.json`) به آخرین [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (با برچسب `build-YYYYMMDD`) پیوست می‌شود.
 
-هر `.prop` مجموعه‌ی کامل و سازمان‌یافته‌ی ویژگی‌ها برای همان دستگاه و build دقیق است - همه‌ی پارتیشن‌ها، به‌علاوه‌ی `ro.boot.vbmeta.digest`.
+هر `.prop` مجموعه‌ی کامل و سازمان‌یافته‌ی ویژگی‌ها برای همان دستگاه و build دقیق است، همه‌ی پارتیشن‌ها، به‌علاوه‌ی `ro.boot.vbmeta.digest`.
 
 ## محتویات آن
 
 - **هر دستگاه Pixel اخیر** (Pixel 6 و جدیدتر).
-- **سه کانال برای هر دستگاه** - stable، beta و canary، آخرین build هر کدام (بسته به آنچه گوگل واقعاً منتشر می‌کند. برخی دستگاه‌های کاملاً جدید هنوز فقط یکی دو build روی canary دارند).
+- **سه کانال برای هر دستگاه**، stable، beta و canary، آخرین build هر کدام (بسته به آنچه گوگل واقعاً منتشر می‌کند. برخی دستگاه‌های کاملاً جدید هنوز فقط یکی دو build روی canary دارند).
 - **`build.prop` کامل** برای هر build (حدود ۳۰۰-۳۹۰ ویژگی)، ادغام‌شده از همه‌ی پارتیشن‌ها.
 - **`vbmeta.digest`** (هش verified boot) در کنار ویژگی‌ها ذخیره می‌شود.
 
@@ -109,7 +109,7 @@ Android، Pixel و Google علائم تجاری Google LLC هستند. این پ
 
 ## مجوز
 
-**GNU GPL-3.0-or-later** - به [LICENSE](LICENSE) مراجعه کنید. کپی‌لفت: هر کسی که نسخه‌ای تغییریافته را توزیع می‌کند باید سورس آن را تحت همان شرایط ارائه دهد.
+**GNU GPL-3.0-or-later**، به [LICENSE](LICENSE) مراجعه کنید. کپی‌لفت: هر کسی که نسخه‌ای تغییریافته را توزیع می‌کند باید سورس آن را تحت همان شرایط ارائه دهد.
 
 ## برچسب‌ها
 

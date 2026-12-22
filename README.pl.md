@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  przeglądalne, automatycznie aktualizowane archiwum prawdziwych danych build.prop Pixela
-   Prosto z oficjalnych obrazów factory i OTA Google - pełne, wszystkie partycje, z vbmeta.digest.
+   Prosto z oficjalnych obrazów factory i OTA Google: pełne, wszystkie partycje, z vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -37,19 +37,19 @@ Wersjonowane archiwum **najnowszych kompilacji z każdego kanału** (stable, bet
 
 Trzy sposoby, bez konfiguracji:
 
-- **Przeglądaj repozytorium** - otwórz [`<codename>/`](.) i wybierz plik. Nazewnictwo według kanału:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - maszynowo czytelny manifest mapujący każde urządzenie → kanał → najnowszą kompilację, z `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` i `vbmeta_digest`. Idealny do automatyzacji i narzędzi.
-- **Releases** - każdy plik `.prop` jest dołączany osobno (plus `index.json`) do najnowszego [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (oznaczonego tagiem `build-YYYYMMDD`).
+- **Przeglądaj repozytorium**, otwórz [`<codename>/`](.) i wybierz plik. Nazewnictwo według kanału:
+  - `<codename>_<incremental>.prop`, stable
+  - `<codename>_beta_<incremental>.prop`, beta
+  - `<codename>_canary_<incremental>.prop`, canary
+- **`index.json`**, maszynowo czytelny manifest mapujący każde urządzenie → kanał → najnowszą kompilację, z `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` i `vbmeta_digest`. Idealny do automatyzacji i narzędzi.
+- **Releases**, każdy plik `.prop` jest dołączany osobno (plus `index.json`) do najnowszego [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (oznaczonego tagiem `build-YYYYMMDD`).
 
-Każdy `.prop` to pełny, uporządkowany zestaw właściwości dla dokładnie tego urządzenia i tej kompilacji - wszystkie partycje, plus `ro.boot.vbmeta.digest`.
+Każdy `.prop` to pełny, uporządkowany zestaw właściwości dla dokładnie tego urządzenia i tej kompilacji, wszystkie partycje, plus `ro.boot.vbmeta.digest`.
 
 ## Co zawiera
 
 - **Każde współczesne urządzenie Pixel** (Pixel 6 i nowsze).
-- **Trzy kanały na urządzenie** - stable, beta i canary, najnowsze kompilacje każdego z nich (zależnie od tego, co Google faktycznie publikuje. Niektóre zupełnie nowe urządzenia mają na razie tylko jedną lub dwie kompilacje na canary).
+- **Trzy kanały na urządzenie**, stable, beta i canary, najnowsze kompilacje każdego z nich (zależnie od tego, co Google faktycznie publikuje. Niektóre zupełnie nowe urządzenia mają na razie tylko jedną lub dwie kompilacje na canary).
 - **Pełny `build.prop`** na każdą kompilację (~300-390 właściwości), scalony ze wszystkich partycji.
 - **`vbmeta.digest`** (hasz verified boot) przechowywany obok właściwości.
 
@@ -80,9 +80,9 @@ Korpus jest zbudowany tak, aby mogły z niego korzystać programy i agenci, a ni
 
 Pełna dokumentacja znajduje się w [Wiki](../../wiki), po jednej stronie na język. Obejmuje format danych, strukturę plików korpusu oraz kontrakt dla agentów.
 
-- [Agenci AI](docs/AI-AGENTS.md) - kontrakt danych dla programów i agentów.
-- [Format danych](docs/DATA-FORMAT.md) - co oznacza każde pole `.prop` i `index.json`.
-- [Struktura plików](docs/FILE-STRUCTURE.md) - jak ułożony jest korpus i repozytorium.
+- [Agenci AI](docs/AI-AGENTS.md), kontrakt danych dla programów i agentów.
+- [Format danych](docs/DATA-FORMAT.md), co oznacza każde pole `.prop` i `index.json`.
+- [Struktura plików](docs/FILE-STRUCTURE.md), jak ułożony jest korpus i repozytorium.
 
 ## Podziękowania
 
@@ -109,7 +109,7 @@ Android, Pixel i Google są znakami towarowymi Google LLC. Ten projekt jest niez
 
 ## Licencja
 
-**GNU GPL-3.0-or-later** - zobacz [LICENSE](LICENSE). Copyleft: każdy, kto rozpowszechnia zmodyfikowaną wersję, musi udostępnić jej kod źródłowy na tych samych warunkach.
+**GNU GPL-3.0-or-later**, zobacz [LICENSE](LICENSE). Copyleft: każdy, kto rozpowszechnia zmodyfikowaną wersję, musi udostępnić jej kod źródłowy na tych samych warunkach.
 
 ## Tagi
 

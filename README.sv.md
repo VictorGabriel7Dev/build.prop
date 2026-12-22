@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  bläddringsbart, automatiskt uppdaterat arkiv med riktiga Pixel-build.prop-data
-   Direkt från Googles officiella factory- och OTA-avbilder - fullständigt, alla partitioner, med vbmeta.digest.
+   Direkt från Googles officiella factory- och OTA-avbilder: fullständigt, alla partitioner, med vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -37,19 +37,19 @@ Ett versionshanterat arkiv med **de senaste byggena i varje kanal** (stable, bet
 
 Tre sätt, ingen konfiguration behövs:
 
-- **Bläddra i förvaret** - öppna [`<codename>/`](.) och välj en fil. Namngivning per kanal:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
-- **`index.json`** - ett maskinläsbart manifest som kopplar varje enhet, kanal och senaste bygge, med `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` och `vbmeta_digest`. Perfekt för automatisering och verktyg.
-- **Releases** - varje `.prop` bifogas individuellt (plus `index.json`) till den senaste [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (taggad `build-YYYYMMDD`).
+- **Bläddra i förvaret**, öppna [`<codename>/`](.) och välj en fil. Namngivning per kanal:
+  - `<codename>_<incremental>.prop`, stable
+  - `<codename>_beta_<incremental>.prop`, beta
+  - `<codename>_canary_<incremental>.prop`, canary
+- **`index.json`**, ett maskinläsbart manifest som kopplar varje enhet, kanal och senaste bygge, med `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` och `vbmeta_digest`. Perfekt för automatisering och verktyg.
+- **Releases**, varje `.prop` bifogas individuellt (plus `index.json`) till den senaste [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (taggad `build-YYYYMMDD`).
 
-Varje `.prop` är den fullständiga, organiserade uppsättningen egenskaper för exakt den enheten och det bygget - alla partitioner, plus `ro.boot.vbmeta.digest`.
+Varje `.prop` är den fullständiga, organiserade uppsättningen egenskaper för exakt den enheten och det bygget, alla partitioner, plus `ro.boot.vbmeta.digest`.
 
 ## Vad som finns inuti
 
 - **Varje modern Pixel-enhet** (Pixel 6 och nyare).
-- **Tre kanaler per enhet** - stable, beta och canary, de senaste byggena av var och en (beroende på vad Google faktiskt publicerar. Vissa helt nya enheter har hittills bara ett bygge eller två på canary).
+- **Tre kanaler per enhet**, stable, beta och canary, de senaste byggena av var och en (beroende på vad Google faktiskt publicerar. Vissa helt nya enheter har hittills bara ett bygge eller två på canary).
 - **Fullständig `build.prop`** per bygge (~300-390 egenskaper), sammanslagen från alla partitioner.
 - **`vbmeta.digest`** (verified boot-hashen) lagrad tillsammans med egenskaperna.
 
@@ -80,9 +80,9 @@ Korpusen är byggd för att konsumeras av program och agenter, inte bara läsas 
 
 Fullständig dokumentation finns i [Wikin](../../wiki), en sida per språk. Den täcker dataformatet, korpusens filstruktur och agentkontraktet.
 
-- [AI-agenter](docs/AI-AGENTS.md) - datakontraktet för program och agenter.
-- [Dataformat](docs/DATA-FORMAT.md) - vad varje `.prop`- och `index.json`-fält betyder.
-- [Filstruktur](docs/FILE-STRUCTURE.md) - hur korpusen och förvaret är upplagda.
+- [AI-agenter](docs/AI-AGENTS.md), datakontraktet för program och agenter.
+- [Dataformat](docs/DATA-FORMAT.md), vad varje `.prop`- och `index.json`-fält betyder.
+- [Filstruktur](docs/FILE-STRUCTURE.md), hur korpusen och förvaret är upplagda.
 
 ## Tack
 
@@ -109,7 +109,7 @@ Android, Pixel och Google är varumärken som tillhör Google LLC. Det här proj
 
 ## Licens
 
-**GNU GPL-3.0-or-later** - se [LICENSE](LICENSE). Copyleft: den som distribuerar en modifierad version måste erbjuda dess källkod under samma villkor.
+**GNU GPL-3.0-or-later**, se [LICENSE](LICENSE). Copyleft: den som distribuerar en modifierad version måste erbjuda dess källkod under samma villkor.
 
 ## Taggar
 

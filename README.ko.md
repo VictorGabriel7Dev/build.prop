@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  실제 Pixel build.prop 데이터를 탐색할 수 있고 자동 업데이트되는 아카이브
-   Google 공식 팩토리 및 OTA 이미지에서 직접 추출 - 전체, 모든 파티션, vbmeta.digest 포함.
+   Google 공식 팩토리 및 OTA 이미지에서 직접 추출: 전체, 모든 파티션, vbmeta.digest 포함.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -38,18 +38,18 @@
 설정이 필요 없는 세 가지 방법:
 
 - **저장소 탐색하기**: [`<codename>/`](.)를 열고 파일을 선택하세요. 채널별 명명 규칙:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
+  - `<codename>_<incremental>.prop`, stable
+  - `<codename>_beta_<incremental>.prop`, beta
+  - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**: 각 기기 → 채널 → 최신 빌드를 매핑하는 머신 판독용 매니페스트로, `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental`, `vbmeta_digest`를 포함합니다. 자동화와 도구 연동에 이상적입니다.
 - **Releases**: 각 `.prop`가 최신 [릴리스](https://github.com/VictorGabriel7Dev/build.prop/releases)(`build-YYYYMMDD`로 태그됨)에 개별적으로 첨부됩니다(`index.json` 포함).
 
-각 `.prop`은 해당 기기와 빌드에 정확히 대응하는, 완전하고 정리된 속성 집합입니다 - 모든 파티션과 함께 `ro.boot.vbmeta.digest`도 포함합니다.
+각 `.prop`은 해당 기기와 빌드에 정확히 대응하는, 완전하고 정리된 속성 집합입니다. 모든 파티션과 함께 `ro.boot.vbmeta.digest`도 포함합니다.
 
 ## 무엇이 들어 있나
 
 - **최근의 모든 Pixel 기기**(Pixel 6 및 이후 기종).
-- **기기당 세 개의 채널** - stable, beta, canary, 각각의 최신 빌드(Google이 실제로 게시하는 내용에 따라 다름. 일부 신규 기기는 canary에 아직 빌드가 한두 개뿐일 수 있습니다).
+- **기기당 세 개의 채널**: stable, beta, canary, 각각의 최신 빌드(Google이 실제로 게시하는 내용에 따라 다름. 일부 신규 기기는 canary에 아직 빌드가 한두 개뿐일 수 있습니다).
 - **전체 `build.prop`**, 빌드당 약 300-390개의 속성으로, 모든 파티션에서 병합됩니다.
 - **`vbmeta.digest`**(verified boot 해시)가 속성과 함께 저장됩니다.
 
@@ -80,9 +80,9 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 전체 문서는 [Wiki](../../wiki)에 언어별로 한 페이지씩 있습니다. 데이터 형식, 코퍼스의 파일 구조, 에이전트 계약을 다룹니다.
 
-- [AI 에이전트](docs/AI-AGENTS.md) - 프로그램과 에이전트를 위한 데이터 계약.
-- [데이터 형식](docs/DATA-FORMAT.md) - 각 `.prop`과 `index.json` 필드의 의미.
-- [파일 구조](docs/FILE-STRUCTURE.md) - 코퍼스와 저장소의 구성 방식.
+- [AI 에이전트](docs/AI-AGENTS.md): 프로그램과 에이전트를 위한 데이터 계약.
+- [데이터 형식](docs/DATA-FORMAT.md): 각 `.prop`과 `index.json` 필드의 의미.
+- [파일 구조](docs/FILE-STRUCTURE.md): 코퍼스와 저장소의 구성 방식.
 
 ## 감사의 말
 
@@ -109,7 +109,7 @@ Android, Pixel, Google은 Google LLC의 상표입니다. 이 프로젝트는 공
 
 ## 라이선스
 
-**GNU GPL-3.0-or-later** - [LICENSE](LICENSE)를 참조하세요. 카피레프트: 수정된 버전을 배포하는 사람은 누구나 동일한 조건으로 그 소스를 제공해야 합니다.
+**GNU GPL-3.0-or-later**: [LICENSE](LICENSE)를 참조하세요. 카피레프트: 수정된 버전을 배포하는 사람은 누구나 동일한 조건으로 그 소스를 제공해야 합니다.
 
 ## 태그
 

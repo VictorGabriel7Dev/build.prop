@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -43,7 +43,7 @@
 
 ## `index.json`
 
-یک مانیفست قابل‌خواندن توسط ماشین در ریشه‌ی مخزن. `devices` در سطح بالا فهرست مرتب‌شده‌ی نام‌رمزها است. هر نام‌رمز فرادادهٔ سخت‌افزاری (`model` و `soc` و `first_api_level`) و یک نگاشت `channels` را حمل می‌کند؛ هر کانال (`release` و `beta` و `canary`) جدیدترین build خود را توصیف می‌کند و buildهای اخیر را فهرست می‌کند:
+یک مانیفست قابل‌خواندن توسط ماشین در ریشه‌ی مخزن. `devices` در سطح بالا فهرست مرتب‌شده‌ی نام‌رمزها است. هر نام‌رمز فرادادهٔ سخت‌افزاری (`model` و `soc` و `first_api_level`) و یک نگاشت `channels` را حمل می‌کند. هر کانال (`release` و `beta` و `canary`) جدیدترین build خود را توصیف می‌کند و buildهای اخیر را فهرست می‌کند:
 
 | فیلد | معنا |
 |---|---|

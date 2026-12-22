@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -27,7 +27,7 @@
 
 # Внесок
 
-Дякуємо за інтерес до **Pixel Prop Builder**. Цей репозиторій - це автоматично оновлюваний архів реальних даних `build.prop` пристроїв Pixel плюс невеликий інструментарій, що їх витягує. Внески вітаються, як від людей, так і від агентів.
+Дякуємо за інтерес до **Pixel Prop Builder**. Цей репозиторій є автоматично оновлюваним архівом реальних даних `build.prop` пристроїв Pixel плюс невеликий інструментарій, що їх витягує. Внески вітаються, як від людей, так і від агентів.
 
 ## Чим є цей проєкт
 
@@ -48,7 +48,7 @@
 
 ## AI та агенти
 
-Контриб'ютори-агенти вітаються і тримаються того самого рівня перевірки, що й люди. `index.json` - це машиночитаний контракт, а кожен `.prop` - це звичайний файл ключ/значення. Див. [`AI-AGENTS.md`](AI-AGENTS.md) щодо контракту даних.
+Контриб'ютори-агенти вітаються і тримаються того самого рівня перевірки, що й люди. `index.json` є машиночитаним контрактом, а кожен `.prop` є звичайним файлом ключ/значення. Див. [`AI-AGENTS.md`](AI-AGENTS.md) щодо контракту даних.
 
 ## Ліцензія
 

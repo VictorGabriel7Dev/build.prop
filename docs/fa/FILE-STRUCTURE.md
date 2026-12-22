@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -55,9 +55,9 @@ build.prop/
 
 هر دستگاه یک دایرکتوری دارد که با نام‌رمز آن نام‌گذاری شده است (مثلاً `akita/`، `husky/`). درون آن، فایل‌های `.prop` برای آخرین build‌های هر کانال قرار دارند:
 
-- `<codename>_<incremental>.prop` - stable
-- `<codename>_beta_<incremental>.prop` - beta
-- `<codename>_canary_<incremental>.prop` - canary
+- `<codename>_<incremental>.prop`، stable
+- `<codename>_beta_<incremental>.prop`، beta
+- `<codename>_canary_<incremental>.prop`، canary
 
 build‌های اخیر هر کانال نگه‌داری می‌شوند (آرشیو انباشته می‌شود). برای اینکه یک `.prop` شامل چه چیزی است [DATA-FORMAT](DATA-FORMAT.md) را ببینید.
 

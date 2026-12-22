@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -53,11 +53,11 @@ build.prop/
 
 ## Каталоги даних
 
-Кожен пристрій має один каталог, названий за його кодовим ім'ям (напр. `akita/`, `husky/`). Усередині - файли `.prop` для останніх складань кожного каналу:
+Кожен пристрій має один каталог, названий за його кодовим ім'ям (напр. `akita/`, `husky/`). Усередині містяться файли `.prop` для останніх складань кожного каналу:
 
-- `<codename>_<incremental>.prop` - stable
-- `<codename>_beta_<incremental>.prop` - beta
-- `<codename>_canary_<incremental>.prop` - canary
+- `<codename>_<incremental>.prop`, stable
+- `<codename>_beta_<incremental>.prop`, beta
+- `<codename>_canary_<incremental>.prop`, canary
 
 Зберігаються останні складання кожного каналу (архів накопичується). Див. [DATA-FORMAT](DATA-FORMAT.md) щодо того, що містить `.prop`.
 

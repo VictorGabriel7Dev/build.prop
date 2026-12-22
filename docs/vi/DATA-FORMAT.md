@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -43,7 +43,7 @@ Kênh được mã hóa trong tên tệp: không có infix = stable, `_beta_` = 
 
 ## `index.json`
 
-Một manifest mà máy đọc được tại gốc kho. `devices` ở cấp cao nhất là danh sách codename đã được sắp xếp. Mỗi codename mang siêu dữ liệu phần cứng (`model`, `soc`, `first_api_level`) và một map `channels`; mỗi kênh (`release`, `beta`, `canary`) mô tả bản build mới nhất của nó và liệt kê các bản gần đây:
+Một manifest mà máy đọc được tại gốc kho. `devices` ở cấp cao nhất là danh sách codename đã được sắp xếp. Mỗi codename mang siêu dữ liệu phần cứng (`model`, `soc`, `first_api_level`) và một map `channels`. Mỗi kênh (`release`, `beta`, `canary`) mô tả bản build mới nhất của nó và liệt kê các bản gần đây:
 
 | Trường | Ý nghĩa |
 |---|---|

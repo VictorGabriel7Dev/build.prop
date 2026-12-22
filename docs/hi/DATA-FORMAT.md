@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -43,7 +43,7 @@ Channel को फ़ाइल नाम में एन्कोड किय�
 
 ## `index.json`
 
-रिपॉज़िटरी रूट पर एक मशीन-पठनीय मेनिफ़ेस्ट। शीर्ष-स्तरीय `devices` codenames की क्रमबद्ध सूची है। प्रत्येक codename हार्डवेयर मेटाडेटा (`model`, `soc`, `first_api_level`) और एक `channels` मैप रखता है; प्रत्येक channel (`release`, `beta`, `canary`) अपने नवीनतम build का वर्णन करता है और हाल के builds को सूचीबद्ध करता है:
+रिपॉज़िटरी रूट पर एक मशीन-पठनीय मेनिफ़ेस्ट। शीर्ष-स्तरीय `devices` codenames की क्रमबद्ध सूची है। प्रत्येक codename हार्डवेयर मेटाडेटा (`model`, `soc`, `first_api_level`) और एक `channels` मैप रखता है। प्रत्येक channel (`release`, `beta`, `canary`) अपने नवीनतम build का वर्णन करता है और हाल के builds को सूचीबद्ध करता है:
 
 | फ़ील्ड | अर्थ |
 |---|---|

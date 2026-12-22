@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  أرشيف قابل للتصفح ويُحدَّث تلقائياً لبيانات build.prop الحقيقية لأجهزة Pixel
-   مأخوذة مباشرة من صور factory وOTA الرسمية من Google - كاملة، كل الأقسام، مع vbmeta.digest.
+   مأخوذة مباشرة من صور factory وOTA الرسمية من Google: كاملة، كل الأقسام، مع vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -38,18 +38,18 @@
 ثلاث طرق، دون الحاجة إلى أي إعداد:
 
 - **تصفَّح المستودع**: افتح [`<codename>/`](.) واختر ملفاً. التسمية بحسب القناة:
-  - `<codename>_<incremental>.prop` - stable
-  - `<codename>_beta_<incremental>.prop` - beta
-  - `<codename>_canary_<incremental>.prop` - canary
+  - `<codename>_<incremental>.prop`، stable
+  - `<codename>_beta_<incremental>.prop`، beta
+  - `<codename>_canary_<incremental>.prop`، canary
 - **`index.json`**: بيان قابل للقراءة آلياً يربط كل جهاز → قناة → أحدث build، مع `model` و`soc` و`first_api_level` و`security_patch` و`android` و`build` و`incremental` و`vbmeta_digest`. مثالي للأتمتة والأدوات.
 - **Releases**: يُرفَق كل `.prop` على حِدة (بالإضافة إلى `index.json`) بأحدث [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (الموسوم بـ `build-YYYYMMDD`).
 
-كل ملف `.prop` هو المجموعة الكاملة والمنظَّمة من الخصائص لذلك الجهاز وذلك الإصدار بالتحديد - كل الأقسام، بالإضافة إلى `ro.boot.vbmeta.digest`.
+كل ملف `.prop` هو المجموعة الكاملة والمنظَّمة من الخصائص لذلك الجهاز وذلك الإصدار بالتحديد، كل الأقسام، بالإضافة إلى `ro.boot.vbmeta.digest`.
 
 ## ما الذي يحتويه
 
 - **كل جهاز Pixel حديث** (Pixel 6 وما بعده).
-- **ثلاث قنوات لكل جهاز** - stable وbeta وcanary، أحدث إصدار من كل منها (رهناً بما تنشره Google فعلياً. بعض الأجهزة الجديدة تماماً لا تزال تحتوي على إصدار أو اثنين فقط على canary).
+- **ثلاث قنوات لكل جهاز**، stable وbeta وcanary، أحدث إصدار من كل منها (رهناً بما تنشره Google فعلياً. بعض الأجهزة الجديدة تماماً لا تزال تحتوي على إصدار أو اثنين فقط على canary).
 - **`build.prop` الكامل** لكل build (نحو 300-390 خاصية)، مدموج من كل الأقسام.
 - **`vbmeta.digest`** (قيمة تجزئة verified boot) مُخزَّن جنباً إلى جنب مع الخصائص.
 
@@ -109,7 +109,7 @@ Android وPixel وGoogle علامات تجارية لشركة Google LLC. هذا
 
 ## الترخيص
 
-**GNU GPL-3.0-or-later** - راجع [LICENSE](LICENSE). كوبي‌لفت: على كل من يوزّع نسخة معدَّلة أن يُتيح شفرتها المصدرية وفق الشروط ذاتها.
+**GNU GPL-3.0-or-later**، راجع [LICENSE](LICENSE). كوبي‌لفت: على كل من يوزّع نسخة معدَّلة أن يُتيح شفرتها المصدرية وفق الشروط ذاتها.
 
 ## الوسوم
 

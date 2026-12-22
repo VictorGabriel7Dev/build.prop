@@ -1,7 +1,7 @@
 <!--
   ======================================================================
    PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-   Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+   Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 
    Copyright (C) 2026  VictorGabriel7Dev
    SPDX-License-Identifier: GPL-3.0-or-later
@@ -43,7 +43,7 @@
 
 ## `index.json`
 
-بيان قابل للقراءة آلياً في جذر المستودع. الحقل الأعلى `devices` هو القائمة المرتَّبة للأسماء الرمزية. وكل اسم رمزي يحمل بياناتٍ وصفية للعتاد (`model` و`soc` و`first_api_level`) وخريطة `channels`؛ وكل قناة (`release` و`beta` و`canary`) تصف أحدث build لديها وتسرد البناءات الأخيرة:
+بيان قابل للقراءة آلياً في جذر المستودع. الحقل الأعلى `devices` هو القائمة المرتَّبة للأسماء الرمزية. وكل اسم رمزي يحمل بياناتٍ وصفية للعتاد (`model` و`soc` و`first_api_level`) وخريطة `channels`. كل قناة (`release` و`beta` و`canary`) تصف أحدث build لديها وتسرد البناءات الأخيرة:
 
 | الحقل | المعنى |
 |---|---|
