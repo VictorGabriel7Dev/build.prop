@@ -82,8 +82,10 @@ jobs:
       devices: ${{ steps.set.outputs.devices }}
     steps:
       - id: set
+        env:
+          DEVICES: ${{ github.event.inputs.devices }}
         run: |
-          if [ "${{ github.event.inputs.devices }}" = "all" ] || [ -z "${{ github.event.inputs.devices }}" ]; then
+          if [ "$DEVICES" = "all" ] || [ -z "$DEVICES" ]; then
             JSON='[
               "oriole","raven","bluejay",
               "panther","cheetah","lynx",
@@ -95,7 +97,7 @@ jobs:
             ]'
           else
             # drop empty entries so a stray space in the device list can't spawn a phantom job
-            JSON=$(echo '${{ github.event.inputs.devices }}' | tr ' ' '\n' | jq -R . | jq -s 'map(select(length>0))')
+            JSON=$(printf '%s' "$DEVICES" | tr ' ' '\n' | jq -R . | jq -s 'map(select(length>0))')
           fi
           { echo "devices<<EOF"; echo "$JSON"; echo "EOF"; } >> "$GITHUB_OUTPUT"
 
@@ -108,7 +110,7 @@ jobs:
       matrix:
         device: ${{ fromJson(needs.prepare.outputs.devices) }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           submodules: recursive   # payload_dumper
 
@@ -125,15 +127,19 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Extract ${{ matrix.device }}
+        env:
+          DEVICE: ${{ matrix.device }}
+          TRACKS: ${{ github.event.inputs.tracks || 'stable,beta,canary' }}
+          PER_TRACK: ${{ github.event.inputs.per_track || '4' }}
         run: |
           # /mnt is the runner's big ephemeral disk (~70 GB) vs ~14 GB on /; a full factory
           # extraction (all partition images) needs it, and the full vbmeta chain must be present
           # for avbtool to compute ro.boot.vbmeta.digest (so no --lowdisk).
           sudo mkdir -p /mnt/bp && sudo chown "$(id -u):$(id -g)" /mnt/bp
           python3 pixel_fullprop.py \
-            --only "${{ matrix.device }}" \
-            --tracks "${{ github.event.inputs.tracks || 'stable,beta,canary' }}" \
-            --per-track "${{ github.event.inputs.per_track || '4' }}" \
+            --only "$DEVICE" \
+            --tracks "$TRACKS" \
+            --per-track "$PER_TRACK" \
             --fork . --acervo /mnt/bp/acervo --tmp /mnt/bp/work \
             --workers 1
 
@@ -163,7 +169,7 @@ jobs:
     if: ${{ always() && github.event.inputs.renotes == '' }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Gather new .prop from all devices
         uses: actions/download-artifact@v4
@@ -191,6 +197,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VGD_SIGNING_KEY: ${{ secrets.VGD_SIGNING_KEY }}
+          PER_TRACK: ${{ github.event.inputs.per_track || '4' }}
         run: |
           git config user.name  "VictorGabriel7Dev"
           git config user.email "contato@victorgabriel.dev"
@@ -207,7 +214,7 @@ jobs:
           git add -A -- $(ls -d */ | grep -vE '^(\.github|payload_dumper|output|incoming)') index.json
           mapfile -t NEWPROPS < <(git diff --cached --name-only | grep -E '\.prop$')
           TAG="build-$(date +%Y%m%d)"
-          PT="${{ github.event.inputs.per_track || '4' }}"
+          PT="${PER_TRACK:-4}"
           git commit $SIGN -m "props: ${#NEWPROPS[@]} new/updated .prop (${TAG})" \
                      -m "Built in GitHub Actions (last ${PT} per channel, full partitions + ro.boot.vbmeta.digest)."
           git push

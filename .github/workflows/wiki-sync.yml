@@ -35,6 +35,7 @@ on:
       - 'CODE_OF_CONDUCT.md'
       - 'SECURITY.md'
       - 'README.md'
+      - 'README.*.md'
       - '.github/workflows/wiki-sync.yml'
       - '.github/scripts/gen_wiki.sh'
   workflow_dispatch: {}

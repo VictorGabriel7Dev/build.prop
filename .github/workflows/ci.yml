@@ -43,7 +43,7 @@ jobs:
           shellcheck -S error .github/scripts/*.sh
 
       - name: Python syntax
-        run: python3 -m py_compile gen_index.py pixel_factory.py pixel_fullprop.py
+        run: python3 -m py_compile gen_index.py pixel_factory.py pixel_fullprop.py lpunpack.py .github/scripts/gen-doc-nav.py
 
       - name: Validate index.json
         run: python3 -c "import json; json.load(open('index.json')); print('index.json ok')"

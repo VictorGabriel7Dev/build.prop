@@ -85,6 +85,7 @@ done
 # Check if the URL list has at least one item
 [ ${#BUILD_URL_LIST[@]} -lt 1 ] && print_message "No download were found for the specified model or version." error
 
-# Download the build using aria2
-aria2c -Z -m0 -x16 -s16 -j16 --file-allocation=none --enable-rpc=false --optimize-concurrent-downloads=true --disable-ipv6=true --allow-overwrite=true --remove-control-file=true --always-resume=true --download-result=full --summary-interval=0 -d ./dl "${BUILD_URL_LIST[@]}"
+# Download the build using aria2. Single connection/segment (-x1 -s1 -j1): parallel segments
+# corrupt the zip tail ("data after end of archive"), the pattern abandoned in pixel_fullprop.py.
+aria2c -Z -m0 -x1 -s1 -j1 --file-allocation=none --enable-rpc=false --optimize-concurrent-downloads=true --disable-ipv6=true --allow-overwrite=true --remove-control-file=true --always-resume=true --download-result=full --summary-interval=0 -d ./dl "${BUILD_URL_LIST[@]}"
 print_message "Download complete" info
