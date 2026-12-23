@@ -33,10 +33,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Full project documentation set under `docs/` (AI agents data contract, data format, file structure), one page per language, mirrored to the Wiki.
 - Governance: `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`.
 - README banner, `AI agents`, `Documentation`, `Trademarks` and `Tags` sections.
+- Detached Ed25519 signatures beside every `.prop` and `index.json` (`<path>.sig`), verifiable against the public key published under `keyring/`, so the feed can be checked without any external key.
+- `index.json` now lists the recent builds of each channel (`builds`, newest first) alongside the latest, so a consumer can pick an earlier build.
 
 ### Changed
 - README `Contact` section renamed to `Contacts`.
 - Prose clause separators normalized.
+
+### Security
+- Hardened the extraction workflow against shell injection by passing dispatch inputs through the environment instead of inline interpolation, and pinned the checkout action to a fixed major version.
 
 ## Earlier
 

@@ -82,7 +82,7 @@ Mỗi `.prop` là tập hợp thuộc tính **đầy đủ** cho bản build đ�
 ## Cách tiêu thụ
 
 1. Lấy `index.json` (raw từ kho, hoặc từ tài nguyên release mới nhất).
-2. Chọn thiết bị và kênh bạn cần, đọc `file` của nó.
+2. Chọn thiết bị và kênh bạn cần, đọc `latest` (hoặc bất kỳ `builds[].prop` nào) của nó.
 3. Lấy `.prop` đó (raw từ kho, hoặc tài nguyên release khớp).
 4. Phân tích các dòng `key=value`, bỏ qua các dòng chú thích.
 

@@ -43,7 +43,7 @@ Channel को फ़ाइल नाम में एन्कोड किय�
 
 ## `index.json`
 
-रिपॉज़िटरी रूट पर एक मशीन-पठनीय मेनिफ़ेस्ट। शीर्ष-स्तरीय `devices` codenames की क्रमबद्ध सूची है। प्रत्येक codename हार्डवेयर मेटाडेटा (`model`, `soc`, `first_api_level`) और एक `channels` मैप रखता है। प्रत्येक channel (`release`, `beta`, `canary`) अपने नवीनतम build का वर्णन करता है और हाल के builds को सूचीबद्ध करता है:
+रिपॉज़िटरी रूट पर एक मशीन-पठनीय मेनिफ़ेस्ट। दो शीर्ष-स्तरीय फ़ील्ड: `generated`, वह UTC टाइमस्टैम्प जिस पर मेनिफ़ेस्ट बनाया गया (`YYYY-MM-DDTHH:MM:SSZ`), और `devices`, codename द्वारा कुंजीबद्ध एक ऑब्जेक्ट (codenames क्रमबद्ध)। प्रत्येक codename हार्डवेयर मेटाडेटा (`model`, `soc`, `first_api_level`) और एक `channels` मैप रखता है। प्रत्येक channel (`release`, `beta`, `canary`) अपने नवीनतम build का वर्णन करता है और हाल के builds को सूचीबद्ध करता है:
 
 | फ़ील्ड | अर्थ |
 |---|---|

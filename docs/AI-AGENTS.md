@@ -82,7 +82,7 @@ Each `.prop` is the **full** property set for that build, merged across **every 
 ## How to consume
 
 1. Fetch `index.json` (raw from the repo, or from the latest release asset).
-2. Pick the device and channel you need, read its `file`.
+2. Pick the device and channel you need, read its `latest` (or any `builds[].prop`).
 3. Fetch that `.prop` (raw from the repo, or the matching release asset).
 4. Parse `key=value` lines, ignore comment lines.
 

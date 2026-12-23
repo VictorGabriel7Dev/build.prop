@@ -43,7 +43,7 @@ Kanalen är kodad i filnamnet: ingen infix = stable, `_beta_` = beta, `_canary_`
 
 ## `index.json`
 
-Ett maskinläsbart manifest i förvarets rot. `devices` på översta nivån är den sorterade listan över kodnamn. Varje kodnamn bär hårdvarumetadata (`model`, `soc`, `first_api_level`) och en `channels`-karta. Varje kanal (`release`, `beta`, `canary`) beskriver sitt senaste bygge och listar de senaste:
+Ett maskinläsbart manifest i förvarets rot. Två fält på översta nivån: `generated`, UTC-tidsstämpeln då manifestet byggdes (`YYYY-MM-DDTHH:MM:SSZ`), och `devices`, ett objekt med kodnamn som nyckel (kodnamn sorterade). Varje kodnamn bär hårdvarumetadata (`model`, `soc`, `first_api_level`) och en `channels`-karta. Varje kanal (`release`, `beta`, `canary`) beskriver sitt senaste bygge och listar de senaste:
 
 | Fält | Betydelse |
 |---|---|

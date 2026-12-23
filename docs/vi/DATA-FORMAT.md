@@ -43,7 +43,7 @@ Kênh được mã hóa trong tên tệp: không có infix = stable, `_beta_` = 
 
 ## `index.json`
 
-Một manifest mà máy đọc được tại gốc kho. `devices` ở cấp cao nhất là danh sách codename đã được sắp xếp. Mỗi codename mang siêu dữ liệu phần cứng (`model`, `soc`, `first_api_level`) và một map `channels`. Mỗi kênh (`release`, `beta`, `canary`) mô tả bản build mới nhất của nó và liệt kê các bản gần đây:
+Một manifest mà máy đọc được tại gốc kho. Hai trường ở cấp cao nhất: `generated`, dấu thời gian UTC khi manifest được tạo (`YYYY-MM-DDTHH:MM:SSZ`), và `devices`, một đối tượng được khóa theo codename (codename đã được sắp xếp). Mỗi codename mang siêu dữ liệu phần cứng (`model`, `soc`, `first_api_level`) và một map `channels`. Mỗi kênh (`release`, `beta`, `canary`) mô tả bản build mới nhất của nó và liệt kê các bản gần đây:
 
 | Trường | Ý nghĩa |
 |---|---|

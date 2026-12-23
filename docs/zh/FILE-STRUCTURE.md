@@ -46,10 +46,10 @@ build.prop/
 ├── download_latest_ota_build.sh
 ├── extract_images.sh
 ├── build_props.sh  collect_prop.sh  util_functions.sh
-├── pixel_fullprop.py  pixel_factory.py  gen_index.py
+├── pixel_fullprop.py  pixel_factory.py  gen_index.py  lpunpack.py
 └── .github/
     ├── workflows/              # build.yml (extract+release), ci.yml, wiki-sync.yml
-    └── scripts/                # gen-doc-nav.py, gen_wiki.sh, wiki.conf
+    └── scripts/                # gen-doc-nav.py, gen_wiki.sh, i18n-accents.sh, wiki.conf
 ```
 
 ## 数据目录

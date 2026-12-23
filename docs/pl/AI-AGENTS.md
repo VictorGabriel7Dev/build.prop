@@ -82,7 +82,7 @@ Każdy `.prop` to **pełny** zestaw właściwości dla tej kompilacji, scalony z
 ## Jak korzystać
 
 1. Pobierz `index.json` (surowy z repozytorium lub z zasobu najnowszego wydania).
-2. Wybierz potrzebne urządzenie i kanał, odczytaj jego `file`.
+2. Wybierz potrzebne urządzenie i kanał, odczytaj jego `latest` (lub dowolnego `builds[].prop`).
 3. Pobierz ten `.prop` (surowy z repozytorium lub pasujący zasób wydania).
 4. Parsuj wiersze `key=value`, ignoruj wiersze komentarzy.
 

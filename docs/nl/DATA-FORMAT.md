@@ -43,7 +43,7 @@ Het kanaal is in de bestandsnaam gecodeerd: geen infix = stable, `_beta_` = beta
 
 ## `index.json`
 
-Een machineleesbaar manifest in de root van de repository. Het `devices` op het hoogste niveau is de gesorteerde lijst met codenames. Elke codename draagt hardware-metadata (`model`, `soc`, `first_api_level`) en een `channels`-map. Elk kanaal (`release`, `beta`, `canary`) beschrijft zijn nieuwste build en somt de recente op:
+Een machineleesbaar manifest in de root van de repository. Twee velden op het hoogste niveau: `generated`, de UTC-tijdstempel waarop het manifest is gebouwd (`YYYY-MM-DDTHH:MM:SSZ`), en `devices`, een object met de codename als sleutel (codenames gesorteerd). Elke codename draagt hardware-metadata (`model`, `soc`, `first_api_level`) en een `channels`-map. Elk kanaal (`release`, `beta`, `canary`) beschrijft zijn nieuwste build en somt de recente op:
 
 | Veld | Betekenis |
 |---|---|

@@ -82,7 +82,7 @@ Elke `.prop` is de **volledige** set eigenschappen voor die build, samengevoegd 
 ## Hoe te verbruiken
 
 1. Haal `index.json` op (raw uit de repo, of uit het nieuwste release-asset).
-2. Kies het apparaat en kanaal dat je nodig hebt, lees zijn `file`.
+2. Kies het apparaat en kanaal dat je nodig hebt, lees zijn `latest` (of een willekeurige `builds[].prop`).
 3. Haal die `.prop` op (raw uit de repo, of het bijbehorende release-asset).
 4. Parseer `key=value`-regels, negeer commentaarregels.
 

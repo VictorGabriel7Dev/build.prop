@@ -82,7 +82,7 @@ Ogni `.prop` è l'insieme di proprietà **completo** per quel build, unito da **
 ## Come consumarlo
 
 1. Scarica `index.json` (raw dal repo, o come asset dell'ultima release).
-2. Scegli il dispositivo e il canale che ti servono, leggi il suo `file`.
+2. Scegli il dispositivo e il canale che ti servono, leggi il suo `latest` (o un qualsiasi `builds[].prop`).
 3. Scarica quel `.prop` (raw dal repo, o l'asset di release corrispondente).
 4. Analizza le righe `key=value`, ignora le righe di commento.
 

@@ -43,7 +43,7 @@ Kanál je zakódován v názvu souboru: žádný infix = stable, `_beta_` = beta
 
 ## `index.json`
 
-Strojově čitelný manifest v kořeni repozitáře. Nejvyšší úroveň `devices` je seřazený seznam kódových názvů. Každý kódový název nese metadata hardwaru (`model`, `soc`, `first_api_level`) a mapu `channels`. Každý kanál (`release`, `beta`, `canary`) popisuje své nejnovější sestavení a uvádí ta nedávná:
+Strojově čitelný manifest v kořeni repozitáře. Dvě pole nejvyšší úrovně: `generated`, časové razítko v UTC, kdy byl manifest sestaven (`YYYY-MM-DDTHH:MM:SSZ`), a `devices`, objekt klíčovaný kódovým názvem (kódové názvy seřazené). Každý kódový název nese metadata hardwaru (`model`, `soc`, `first_api_level`) a mapu `channels`. Každý kanál (`release`, `beta`, `canary`) popisuje své nejnovější sestavení a uvádí ta nedávná:
 
 | Pole | Význam |
 |---|---|

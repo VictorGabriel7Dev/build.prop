@@ -43,7 +43,7 @@ Channel is encoded in the filename: no infix = stable, `_beta_` = beta, `_canary
 
 ## `index.json`
 
-A machine-readable manifest at the repository root. Top-level `devices` is the sorted list of codenames. Each codename carries hardware metadata (`model`, `soc`, `first_api_level`) and a `channels` map. Each channel (`release`, `beta`, `canary`) describes its newest build and lists the recent ones:
+A machine-readable manifest at the repository root. Two top-level fields: `generated`, the UTC timestamp the manifest was built (`YYYY-MM-DDTHH:MM:SSZ`), and `devices`, an object keyed by codename (codenames sorted). Each codename carries hardware metadata (`model`, `soc`, `first_api_level`) and a `channels` map. Each channel (`release`, `beta`, `canary`) describes its newest build and lists the recent ones:
 
 | Field | Meaning |
 |---|---|

@@ -43,7 +43,7 @@ Kanal dosya adında kodlanmıştır: ek yok = stable, `_beta_` = beta, `_canary_
 
 ## `index.json`
 
-Depo kökünde makine tarafından okunabilir bir manifesto. Üst düzey `devices`, kod adlarının sıralanmış listesidir. Her kod adı donanım meta verilerini (`model`, `soc`, `first_api_level`) ve bir `channels` haritası taşır. Her kanal (`release`, `beta`, `canary`) en yeni derlemesini tanımlar ve son derlemeleri listeler:
+Depo kökünde makine tarafından okunabilir bir manifesto. İki üst düzey alan: `generated`, manifestonun oluşturulduğu UTC zaman damgası (`YYYY-MM-DDTHH:MM:SSZ`) ve `devices`, kod adına göre anahtarlanan bir nesne (kod adları sıralı). Her kod adı donanım meta verilerini (`model`, `soc`, `first_api_level`) ve bir `channels` haritası taşır. Her kanal (`release`, `beta`, `canary`) en yeni derlemesini tanımlar ve son derlemeleri listeler:
 
 | Alan | Anlamı |
 |---|---|

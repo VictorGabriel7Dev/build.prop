@@ -82,7 +82,7 @@ Varje `.prop` är den **fullständiga** uppsättningen egenskaper för det bygge
 ## Hur du konsumerar
 
 1. Hämta `index.json` (raw från förvaret, eller från den senaste release-tillgången).
-2. Välj den enhet och kanal du behöver, läs dess `file`.
+2. Välj den enhet och kanal du behöver, läs dess `latest` (eller valfri `builds[].prop`).
 3. Hämta den `.prop` (raw från förvaret, eller den matchande release-tillgången).
 4. Tolka `key=value`-rader, ignorera kommentarsrader.
 

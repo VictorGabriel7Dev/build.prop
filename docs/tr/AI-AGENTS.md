@@ -82,7 +82,7 @@ Her `.prop`, o derleme için **her bölümden** (system, system_ext, product, ve
 ## Nasıl tüketilir
 
 1. `index.json` dosyasını getirin (depodan raw olarak veya en son sürüm varlığından).
-2. İhtiyaç duyduğunuz cihaz ve kanalı seçin, `file` değerini okuyun.
+2. İhtiyaç duyduğunuz cihaz ve kanalı seçin, `latest` (veya herhangi bir `builds[].prop`) değerini okuyun.
 3. O `.prop` dosyasını getirin (depodan raw olarak veya eşleşen sürüm varlığından).
 4. `key=value` satırlarını ayrıştırın, yorum satırlarını yok sayın.
 

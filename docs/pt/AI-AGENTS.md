@@ -82,7 +82,7 @@ Cada `.prop` é o conjunto **completo** de propriedades daquele build, mesclado 
 ## Como consumir
 
 1. Baixe o `index.json` (raw do repositório ou do asset da release mais recente).
-2. Escolha o aparelho e o canal que você precisa, leia seu `file`.
+2. Escolha o aparelho e o canal que você precisa, leia seu `latest` (ou qualquer `builds[].prop`).
 3. Baixe aquele `.prop` (raw do repositório ou o asset de release correspondente).
 4. Faça o parse das linhas `key=value`, ignore as linhas de comentário.
 

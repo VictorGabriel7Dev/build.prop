@@ -43,7 +43,7 @@ Channel ถูกเข้ารหัสไว้ในชื่อไฟล์
 
 ## `index.json`
 
-ไฟล์ manifest ที่เครื่องอ่านได้ที่รากของที่เก็บโค้ด `devices` ระดับบนสุดคือรายการ codename ที่เรียงลำดับแล้ว แต่ละ codename มีเมตาดาตาฮาร์ดแวร์ (`model`, `soc`, `first_api_level`) และ map `channels` แต่ละ channel (`release`, `beta`, `canary`) อธิบาย build ล่าสุดของตนและแสดงรายการ build ล่าสุด:
+ไฟล์ manifest ที่เครื่องอ่านได้ที่รากของที่เก็บโค้ด ฟิลด์ระดับบนสุดมีสองฟิลด์: `generated` คือ UTC timestamp ที่สร้าง manifest ขึ้น (`YYYY-MM-DDTHH:MM:SSZ`) และ `devices` คืออ็อบเจกต์ที่ใช้ codename เป็นคีย์ (codename เรียงลำดับแล้ว) แต่ละ codename มีเมตาดาตาฮาร์ดแวร์ (`model`, `soc`, `first_api_level`) และ map `channels` แต่ละ channel (`release`, `beta`, `canary`) อธิบาย build ล่าสุดของตนและแสดงรายการ build ล่าสุด:
 
 | ฟิลด์ | ความหมาย |
 |---|---|

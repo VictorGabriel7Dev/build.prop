@@ -43,7 +43,7 @@ Channel dikodekan dalam nama file: tanpa infix = stable, `_beta_` = beta, `_cana
 
 ## `index.json`
 
-Manifes yang dapat dibaca mesin di root repositori. `devices` tingkat atas adalah daftar codename yang terurut. Setiap codename membawa metadata perangkat keras (`model`, `soc`, `first_api_level`) dan sebuah map `channels`. Setiap channel (`release`, `beta`, `canary`) mendeskripsikan build terbarunya dan mencantumkan build-build terbaru:
+Manifes yang dapat dibaca mesin di root repositori. Dua field tingkat atas: `generated`, stempel waktu UTC saat manifes dibuat (`YYYY-MM-DDTHH:MM:SSZ`), dan `devices`, sebuah objek yang dikunci berdasarkan codename (codename terurut). Setiap codename membawa metadata perangkat keras (`model`, `soc`, `first_api_level`) dan sebuah map `channels`. Setiap channel (`release`, `beta`, `canary`) mendeskripsikan build terbarunya dan mencantumkan build-build terbaru:
 
 | Field | Arti |
 |---|---|

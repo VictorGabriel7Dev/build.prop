@@ -82,7 +82,7 @@ Každý `.prop` je **kompletní** sada vlastností pro dané sestavení, slouče
 ## Jak jej konzumovat
 
 1. Stáhněte `index.json` (raw z repozitáře nebo z přílohy nejnovějšího vydání).
-2. Vyberte zařízení a kanál, který potřebujete, přečtěte jeho `file`.
+2. Vyberte zařízení a kanál, který potřebujete, přečtěte jeho `latest` (nebo libovolné `builds[].prop`).
 3. Stáhněte daný `.prop` (raw z repozitáře nebo odpovídající příloha vydání).
 4. Analyzujte řádky `key=value`, ignorujte řádky s komentáři.
 

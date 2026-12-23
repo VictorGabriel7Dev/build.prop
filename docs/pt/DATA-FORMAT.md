@@ -43,7 +43,7 @@ O canal é codificado no nome do arquivo: sem infixo = stable, `_beta_` = beta, 
 
 ## `index.json`
 
-Um manifesto legível por máquina na raiz do repositório. O `devices` de nível superior é a lista ordenada de codenames. Cada codename carrega metadados de hardware (`model`, `soc`, `first_api_level`) e um mapa `channels`. Cada canal (`release`, `beta`, `canary`) descreve o seu build mais recente e lista os recentes:
+Um manifesto legível por máquina na raiz do repositório. Dois campos de nível superior: `generated`, o carimbo de data e hora UTC em que o manifesto foi gerado (`YYYY-MM-DDTHH:MM:SSZ`), e `devices`, um objeto indexado por codename (codenames ordenados). Cada codename carrega metadados de hardware (`model`, `soc`, `first_api_level`) e um mapa `channels`. Cada canal (`release`, `beta`, `canary`) descreve o seu build mais recente e lista os recentes:
 
 | Campo | Significado |
 |---|---|

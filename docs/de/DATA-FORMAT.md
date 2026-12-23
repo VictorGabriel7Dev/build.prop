@@ -43,7 +43,7 @@ Der Kanal wird im Dateinamen kodiert: kein Infix = stable, `_beta_` = beta, `_ca
 
 ## `index.json`
 
-Ein maschinenlesbares Manifest im Repository-Stammverzeichnis. Das oberste `devices` ist die sortierte Liste der Codenamen. Jeder Codename trägt Hardware-Metadaten (`model`, `soc`, `first_api_level`) und eine `channels`-Zuordnung. Jeder Kanal (`release`, `beta`, `canary`) beschreibt seinen neuesten Build und listet die jüngsten auf:
+Ein maschinenlesbares Manifest im Repository-Stammverzeichnis. Zwei Felder der obersten Ebene: `generated`, der UTC-Zeitstempel, zu dem das Manifest erstellt wurde (`YYYY-MM-DDTHH:MM:SSZ`), und `devices`, ein Objekt mit dem Codenamen als Schlüssel (Codenamen sortiert). Jeder Codename trägt Hardware-Metadaten (`model`, `soc`, `first_api_level`) und eine `channels`-Zuordnung. Jeder Kanal (`release`, `beta`, `canary`) beschreibt seinen neuesten Build und listet die jüngsten auf:
 
 | Feld | Bedeutung |
 |---|---|

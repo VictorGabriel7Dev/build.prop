@@ -82,7 +82,7 @@ Setiap `.prop` adalah kumpulan properti **lengkap** untuk build tersebut, digabu
 ## Cara mengonsumsi
 
 1. Ambil `index.json` (raw dari repo, atau dari aset rilis terbaru).
-2. Pilih perangkat dan channel yang Anda butuhkan, baca `file`-nya.
+2. Pilih perangkat dan channel yang Anda butuhkan, baca `latest`-nya (atau `builds[].prop` mana pun).
 3. Ambil `.prop` tersebut (raw dari repo, atau aset rilis yang sesuai).
 4. Parse baris `key=value`, abaikan baris komentar.
 
