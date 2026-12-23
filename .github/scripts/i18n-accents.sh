@@ -62,6 +62,21 @@ lang_code_of() {
 	esac
 }
 
+if [ "${1:-}" = "--self-test" ]; then
+	# A substantial pt translation that lost its diacritics (accent-stripped "clean fold") must FAIL;
+	# the same file WITH its accents must pass. Travels with the vendored copy into module CI.
+	st=$(mktemp -d); mkdir -p "$st/ok" "$st/bad"
+	i=1; { echo '{'; while [ "$i" -le 20 ]; do printf '  "k%d": "configuração não removível, você está na pré-ação número %d",\n' "$i" "$i"; i=$((i+1)); done; echo '  "z": "fim"'; echo '}'; } > "$st/ok/pt.json"
+	i=1; { echo '{'; while [ "$i" -le 20 ]; do printf '  "k%d": "configuracao nao removivel, voce esta na pre-acao numero %d",\n' "$i" "$i"; i=$((i+1)); done; echo '  "z": "fim"'; echo '}'; } > "$st/bad/pt.json"
+	"$0" "$st/ok"  >/dev/null 2>&1 && _ok=0 || _ok=$?
+	"$0" "$st/bad" >/dev/null 2>&1 && _bad=0 || _bad=$?
+	rm -rf "$st"
+	if [ "${_ok:-9}" = 0 ] && [ "${_bad:-9}" = 1 ]; then
+		echo "SELF-TEST OK: accented pt passes, accent-stripped pt FAILs"; exit 0
+	fi
+	echo "SELF-TEST FAIL: accented=$_ok (want 0), stripped=$_bad (want 1)"; exit 1
+fi
+
 [ "$#" -gt 0 ] || { echo "usage: i18n-accents.sh <dir> [<dir>...]" >&2; exit 2; }
 for d; do [ -d "$d" ] || { echo "i18n-accents: not a directory: $d" >&2; exit 2; }; done
 
