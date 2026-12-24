@@ -33,9 +33,9 @@
 
 Oleh karena itu, masalah yang relevan dengan keamanan terbatas pada **toolchain** (skrip ekstraksi dan workflow), misalnya:
 
-- sebuah dependensi atau langkah penanganan image yang dapat menjalankan kode tidak tepercaya selama ekstraksi;
-- kesalahan konfigurasi workflow yang dapat membocorkan token atau mempublikasikan sesuatu yang tidak diinginkan;
-- kekhawatiran supply-chain pada `requirements.sh` atau submodule.
+- sebuah dependensi atau langkah penanganan image yang dapat menjalankan kode tidak tepercaya selama ekstraksi
+- kesalahan konfigurasi workflow yang dapat membocorkan token atau mempublikasikan sesuatu yang tidak diinginkan
+- kekhawatiran supply-chain pada `requirements.sh` atau submodule
 
 ## Pelaporan
 

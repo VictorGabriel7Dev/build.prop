@@ -33,9 +33,9 @@
 
 Les problèmes de sécurité pertinents se limitent donc à la **chaîne d'outils** (les scripts d'extraction et le workflow), par exemple :
 
-- une dépendance ou une étape de gestion d'image qui pourrait exécuter du code non fiable pendant l'extraction ;
-- une mauvaise configuration du workflow qui pourrait divulguer un token ou publier quelque chose d'involontaire ;
-- une préoccupation de chaîne d'approvisionnement dans `requirements.sh` ou le(s) sous-module(s).
+- une dépendance ou une étape de gestion d'image qui pourrait exécuter du code non fiable pendant l'extraction 
+- une mauvaise configuration du workflow qui pourrait divulguer un token ou publier quelque chose d'involontaire 
+- une préoccupation de chaîne d'approvisionnement dans `requirements.sh` ou le(s) sous-module(s)
 
 ## Signalement
 

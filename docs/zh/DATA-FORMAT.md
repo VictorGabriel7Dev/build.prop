@@ -36,7 +36,7 @@
 - `key=value`，每行一个属性。
 - 以 `#` 开头的行是注释（仅头部横幅）。
 - 属性**跨所有分区合并**：system、system_ext、product、vendor、odm 以及 `_dlkm` 镜像。真实设备会从所有这些分区组合出 `build.prop`。语料库重现了这个组合后的视图。
-- verified boot 哈希以 **`ro.boot.vbmeta.digest`**（设备 `vbmeta` 的小写十六进制 SHA-256）的形式包含在属性旁边。
+- verified boot 哈希以 **`ro.boot.vbmeta.digest`**（设备 `vbmeta` 的小写十六进制 SHA-256）的形式包含在属性旁边。部分较旧的构建没有该值。
 - 每个构建的属性数量通常约为 300-390 个。
 
 渠道编码在文件名中：无中缀 = stable，`_beta_` = beta，`_canary_` = canary。`<incremental>` 是 Google 的构建 incremental 编号。
@@ -59,7 +59,7 @@
 | `source` | 生成已提交语料的流水线（`ci` 或 `seed`）。 |
 | `builds` | 渠道的近期构建，最新在前（最多 8 个）。每个条目：`prop`（`.prop` 的仓库相对路径）、`build`、`incremental`、`security_patch`、`android`、`vbmeta_digest`。 |
 
-现有字段名是稳定的。可能会新增字段，但不会重命名任何字段。
+现有字段名是稳定的。可能会新增字段，但不会重命名任何字段。源构建中没有值的字段会被省略，因此除 `prop` 和 `incremental` 外，构建的所有字段都应视为可选。
 
 ## 发布
 
@@ -67,7 +67,7 @@
 
 ## 签名
 
-每个 `.prop` 和 `index.json` 旁边都有一个位于 `<path>.sig` 的分离签名：一行，`fp-victorgabriel7dev-buildprop-v1:<base64>`，其中 base64 是对该文件字节的小写 hex SHA-256 的 Ed25519 签名。公钥以原始形式（32 字节）发布在 `keyring/fp-victorgabriel7dev-buildprop-v1.pub`，因此 feed 可以自行验证：重新计算文件的 SHA-256 hex，将 `.sig` 从 base64 解码，并用任意 Ed25519 验证器对照该密钥进行校验。强制校验签名的消费方会在每个文件旁获取 `<path>.sig`，并在不匹配或缺少签名时拒绝。
+`index.json` 及其列出的每个 `.prop` 旁边都有一个位于 `<path>.sig` 的分离签名：一行，`fp-victorgabriel7dev-buildprop-v1:<base64>`，其中 base64 是对该文件字节的小写 hex SHA-256 的 Ed25519 签名。公钥以原始形式（32 字节）发布在 `keyring/fp-victorgabriel7dev-buildprop-v1.pub`，因此 feed 可以自行验证：重新计算文件的 SHA-256 hex，将 `.sig` 从 base64 解码，并用任意 Ed25519 验证器对照该密钥进行校验。强制校验签名的消费方会在每个文件旁获取 `<path>.sig`，并在不匹配或缺少签名时拒绝。未列入 `index.json` 的较旧存档构建可能没有签名，发布版中的文件也不附带 `.sig`。每次数据更新后，新签名会稍后发布，因此遇到过期签名时，请稍后重试，不要在未验证的情况下接受文件。
 
 ## 事实来源
 

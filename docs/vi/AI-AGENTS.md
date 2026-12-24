@@ -73,7 +73,7 @@ Corpus này được xây dựng để được tiêu thụ bởi các chương 
 }
 ```
 
-Tên các trường là ổn định. Các trường mới có thể được thêm vào theo thời gian nhưng các trường hiện có không bị đổi tên. Dùng trường `latest` (hoặc bất kỳ `builds[].prop` nào) để định vị một `.prop`, đừng tự dựng lại đường dẫn bằng tay.
+Tên các trường là ổn định. Các trường mới có thể được thêm vào theo thời gian nhưng các trường hiện có không bị đổi tên. Dùng trường `latest` (hoặc bất kỳ `builds[].prop` nào) để định vị một `.prop`, đừng tự dựng lại đường dẫn bằng tay. Các trường không có giá trị sẽ bị lược bỏ.
 
 ## Hình dạng của `.prop`
 

@@ -36,7 +36,7 @@ Elke `<codename>/<codename>[_<channel>]_<incremental>.prop` is de **volledige** 
 - `key=value`, één eigenschap per regel.
 - Regels die met `#` beginnen zijn commentaren (alleen de header-banner).
 - Eigenschappen zijn **samengevoegd over elke partitie**: system, system_ext, product, vendor, odm en de `_dlkm`-images. Een echt apparaat stelt zijn `build.prop` uit al deze samen. Het corpus reproduceert die samengestelde weergave.
-- De verified-boot-hash is opgenomen als **`ro.boot.vbmeta.digest`** (SHA-256 van de `vbmeta` van het apparaat in kleine-letter-hex), naast de eigenschappen.
+- De verified-boot-hash is opgenomen als **`ro.boot.vbmeta.digest`** (SHA-256 van de `vbmeta` van het apparaat in kleine-letter-hex), naast de eigenschappen. Bij sommige oudere builds ontbreekt deze.
 - Het aantal is doorgaans ~300-390 eigenschappen per build.
 
 Het kanaal is in de bestandsnaam gecodeerd: geen infix = stable, `_beta_` = beta, `_canary_` = canary. De `<incremental>` is Googles build-incrementnummer.
@@ -59,7 +59,7 @@ Een machineleesbaar manifest in de root van de repository. Twee velden op het ho
 | `source` | Pipeline die de vastgelegde corpus heeft geproduceerd (`ci` of `seed`). |
 | `builds` | Recente builds van het kanaal, nieuwste eerst (tot 8). Elke invoer: `prop` (pad naar `.prop` relatief aan de repo), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
-Bestaande veldnamen zijn stabiel. Er kunnen nieuwe velden worden toegevoegd, geen enkele wordt hernoemd.
+Bestaande veldnamen zijn stabiel. Er kunnen nieuwe velden worden toegevoegd, geen enkele wordt hernoemd. Een veld zonder waarde in de bronbuild wordt weggelaten, dus beschouw alle velden van een build behalve `prop` en `incremental` als optioneel.
 
 ## Releases
 
@@ -67,7 +67,7 @@ Elke datagolf is een release getagd `build-YYYYMMDD`, met elke `.prop` afzonderl
 
 ## Handtekeningen
 
-Elke `.prop` en `index.json` heeft ernaast een losstaande handtekening in `<path>.sig`: één regel, `fp-victorgabriel7dev-buildprop-v1:<base64>`, waarbij de base64 een Ed25519-handtekening is over de lowercase-hex SHA-256 van de bytes van het bestand. De publieke sleutel wordt rauw (32 bytes) gepubliceerd in `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, zodat de feed zichzelf verifieert: herbereken de SHA-256 hex van het bestand, decodeer de `.sig` vanuit base64 en controleer die tegen die sleutel met een willekeurige Ed25519-verifier. Een consument die handtekeningen afdwingt haalt `<path>.sig` naast elk bestand op en wijst af bij een mismatch of een ontbrekende handtekening.
+`index.json` en elke `.prop` die erin staat hebben ernaast een losstaande handtekening in `<path>.sig`: één regel, `fp-victorgabriel7dev-buildprop-v1:<base64>`, waarbij de base64 een Ed25519-handtekening is over de lowercase-hex SHA-256 van de bytes van het bestand. De publieke sleutel wordt rauw (32 bytes) gepubliceerd in `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, zodat de feed zichzelf verifieert: herbereken de SHA-256 hex van het bestand, decodeer de `.sig` vanuit base64 en controleer die tegen die sleutel met een willekeurige Ed25519-verifier. Een consument die handtekeningen afdwingt haalt `<path>.sig` naast elk bestand op en wijst af bij een mismatch of een ontbrekende handtekening. Oudere gearchiveerde builds buiten `index.json` hebben mogelijk geen handtekening, en bij de releasebestanden zitten geen `.sig`-bestanden. Na elke datagolf volgen de nieuwe handtekeningen kort daarna, dus probeer het bij een verouderde handtekening later opnieuw in plaats van het bestand ongecontroleerd te accepteren.
 
 ## Bron van waarheid
 

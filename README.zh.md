@@ -43,7 +43,7 @@
   - `<codename>_canary_<incremental>.prop`，canary
 - **`index.json`**：一份机器可读的清单，将每台设备、渠道和最新版本映射起来，包含 `model`、`soc`、`first_api_level`、`security_patch`、`android`、`build`、`incremental` 和 `vbmeta_digest`。非常适合自动化和工具链。
 - **Releases**：每个 `.prop` 都作为单独的附件（外加 `index.json`）附加到最新的[发布](https://github.com/VictorGabriel7Dev/build.prop/releases)（标记为 `build-YYYYMMDD`）。
-- **验证**：每个 `.prop` 和 `index.json` 都附带独立的 Ed25519 签名（`<path>.sig`），可对照 `keyring/` 中的公钥进行校验，因此数据能自行验证。
+- **验证**：`index.json` 及其列出的每个 `.prop` 都附带独立的 Ed25519 签名（`<path>.sig`），可对照 `keyring/` 中的公钥进行校验，因此数据能自行验证。
 
 每个 `.prop` 都是该确切设备和构建的完整、有序的属性集合，包含所有分区，外加 `ro.boot.vbmeta.digest`。
 
@@ -61,8 +61,8 @@
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 支持的设备是 [Google Android Images](https://developers.google.com/android/images) 以及 [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota) 上的工厂镜像和 OTA 镜像。提取过程逐个读取每个 payload 分区（低内存占用），并处理 EROFS、ext4、sparse 以及 boot/init_boot 镜像。
@@ -71,7 +71,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 归档会自动保持最新：当 Google 发布新构建时，它们会被提取（完整、所有分区、带 `vbmeta.digest`），新的 `.prop` 会被提交到 `<codename>/` 下，`index.json` 会被刷新，并切出一个带日期的发布（`build-YYYYMMDD`），以便关注者在每一波更新时都收到通知。
 
-还提供一个通用的、按需触发的 `.github/workflows/build.yml`（`workflow_dispatch`），作为手动构建某台设备最新 `.prop` 的后备方案。
+整个流水线就是 `.github/workflows/build.yml`。也可以按需（`workflow_dispatch`）针对所选设备和渠道运行。
 
 ## AI 智能体
 

@@ -33,9 +33,9 @@
 
 Bu nedenle güvenlikle ilgili sorunlar **araç zinciri** (çıkarma betikleri ve iş akışı) ile sınırlıdır, örneğin:
 
-- çıkarma sırasında güvenilmeyen kod çalıştırabilecek bir bağımlılık veya imaj işleme adımı;
-- bir token sızdırabilecek veya istenmeyen bir şey yayımlayabilecek bir iş akışı yanlış yapılandırması;
-- `requirements.sh` veya alt modül(ler)deki bir tedarik zinciri endişesi.
+- çıkarma sırasında güvenilmeyen kod çalıştırabilecek bir bağımlılık veya imaj işleme adımı
+- bir token sızdırabilecek veya istenmeyen bir şey yayımlayabilecek bir iş akışı yanlış yapılandırması
+- `requirements.sh` veya alt modül(ler)deki bir tedarik zinciri endişesi
 
 ## Bildirme
 

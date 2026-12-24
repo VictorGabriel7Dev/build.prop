@@ -36,7 +36,7 @@ Cada `<codename>/<codename>[_<channel>]_<incremental>.prop` es el `build.prop` *
 - `key=value`, una propiedad por línea.
 - Las líneas que empiezan con `#` son comentarios (solo el banner de cabecera).
 - Las propiedades están **fusionadas desde todas las particiones**: system, system_ext, product, vendor, odm y las imágenes `_dlkm`. Un dispositivo real compone `build.prop` a partir de todas ellas. El corpus reproduce esa vista compuesta.
-- El hash de verified boot se incluye como **`ro.boot.vbmeta.digest`** (SHA-256 en hexadecimal minúsculo del `vbmeta` del dispositivo), junto a las propiedades.
+- El hash de verified boot se incluye como **`ro.boot.vbmeta.digest`** (SHA-256 en hexadecimal minúsculo del `vbmeta` del dispositivo), junto a las propiedades. Algunas builds antiguas no lo incluyen.
 - El recuento suele ser de ~300-390 propiedades por build.
 
 El canal se codifica en el nombre del archivo: sin infijo = stable, `_beta_` = beta, `_canary_` = canary. El `<incremental>` es el número incremental de build de Google.
@@ -59,7 +59,7 @@ Un manifiesto legible por máquina en la raíz del repositorio. Dos campos de ni
 | `source` | Pipeline que produjo el corpus confirmado (`ci` o `seed`). |
 | `builds` | Builds recientes del canal, el más reciente primero (hasta 8). Cada entrada: `prop` (ruta relativa al repo del `.prop`), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
-Los nombres de los campos existentes son estables. Pueden añadirse nuevos campos, ninguno se renombra.
+Los nombres de los campos existentes son estables. Pueden añadirse nuevos campos, ninguno se renombra. Un campo sin valor en la build de origen se omite, así que considera opcionales todos los campos de una build excepto `prop` e `incremental`.
 
 ## Releases
 
@@ -67,7 +67,7 @@ Cada oleada de datos es una release etiquetada `build-YYYYMMDD`, con cada `.prop
 
 ## Firmas
 
-Cada `.prop` e `index.json` tiene junto a él una firma separada en `<path>.sig`: una línea, `fp-victorgabriel7dev-buildprop-v1:<base64>`, donde el base64 es una firma Ed25519 sobre el SHA-256 en hex en minúsculas de los bytes del archivo. La clave pública se publica en bruto (32 bytes) en `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, de modo que el feed se verifica por sí solo: recalcula el SHA-256 en hex del archivo, decodifica el `.sig` desde base64 y compruébalo contra esa clave con cualquier verificador Ed25519. Un consumidor que exige firmas obtiene `<path>.sig` junto a cada archivo y lo rechaza ante una discrepancia o una firma ausente.
+`index.json` y cada `.prop` que enumera tienen al lado una firma separada en `<path>.sig`: una línea, `fp-victorgabriel7dev-buildprop-v1:<base64>`, donde el base64 es una firma Ed25519 sobre el SHA-256 en hex en minúsculas de los bytes del archivo. La clave pública se publica en bruto (32 bytes) en `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, de modo que el feed se verifica por sí solo: recalcula el SHA-256 en hex del archivo, decodifica el `.sig` desde base64 y compruébalo contra esa clave con cualquier verificador Ed25519. Un consumidor que exige firmas obtiene `<path>.sig` junto a cada archivo y lo rechaza ante una discrepancia o una firma ausente. Las builds archivadas más antiguas que no figuran en `index.json` pueden no tener firma, y los archivos de los releases no incluyen `.sig`. Tras cada oleada de datos, las nuevas firmas llegan poco después, así que ante una firma desactualizada vuelve a intentarlo más tarde en lugar de aceptar el archivo sin verificar.
 
 ## Fuente de verdad
 

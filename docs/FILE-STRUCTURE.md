@@ -34,7 +34,7 @@ How the corpus and the repository are laid out.
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   └── <codename>[_<channel>]_<incremental>.prop  (each with a .prop.sig beside it)
+│   └── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds); index.json.sig signs it
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
 ├── README.md + README.<lang>.md # 22 languages

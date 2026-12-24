@@ -43,7 +43,7 @@
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, машиночитаемый манифест, сопоставляющий каждое устройство, канал и последнюю сборку, с `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` и `vbmeta_digest`. Идеально для автоматизации и инструментов.
 - **Релизы**, каждый `.prop` прикрепляется отдельно (плюс `index.json`) к последнему [релизу](https://github.com/VictorGabriel7Dev/build.prop/releases) (с тегом `build-YYYYMMDD`).
-- **Проверка**, каждый `.prop` и `index.json` поставляется с отсоединённой подписью Ed25519 (`<path>.sig`), которую можно проверить по открытому ключу в `keyring/`, так что данные проверяются сами по себе.
+- **Проверка**, `index.json` и каждый указанный в нём `.prop` поставляется с отсоединённой подписью Ed25519 (`<path>.sig`), которую можно проверить по открытому ключу в `keyring/`, так что данные проверяются сами по себе.
 
 Каждый `.prop` представляет собой полный, организованный набор свойств для этого конкретного устройства и сборки, все разделы, плюс `ro.boot.vbmeta.digest`.
 
@@ -61,8 +61,8 @@
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 Поддерживаемые устройства представляют собой заводские и OTA-образы на [Google Android Images](https://developers.google.com/android/images) и [страницах Beta OTA](https://developer.android.com/about/versions/17/download-ota). Извлечение читает каждый раздел payload по одному (низкое потребление памяти) и обрабатывает образы EROFS, ext4, sparse и boot/init_boot.
@@ -71,7 +71,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 Архив автоматически поддерживается в актуальном состоянии: по мере публикации Google новых сборок они извлекаются (полностью, все разделы, с `vbmeta.digest`), новые `.prop` коммитятся в `<codename>/`, `index.json` обновляется, и выпускается датированный релиз (`build-YYYYMMDD`), чтобы наблюдатели получали уведомление о каждой волне.
 
-Также доступен универсальный `.github/workflows/build.yml` по требованию (`workflow_dispatch`) как ручной резервный вариант для сборки последнего `.prop` устройства.
+Весь конвейер находится в `.github/workflows/build.yml`. Его можно запустить и по требованию (`workflow_dispatch`) для выбранных устройств и каналов.
 
 ## ИИ-агенты
 

@@ -43,7 +43,7 @@ Her yeni Pixel için **her kanalın son derlemelerinin** (stable, beta ve canary
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, her cihazı, kanalı ve en son derlemeyi eşleyen, makine tarafından okunabilir bir manifesto, `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` ve `vbmeta_digest` ile. Otomasyon ve araçlar için idealdir.
 - **Releases**, her `.prop` en son [sürüme](https://github.com/VictorGabriel7Dev/build.prop/releases) ayrı ayrı eklenir (artı `index.json`) (`build-YYYYMMDD` etiketli).
-- **Doğrulayın**, her `.prop` ve `index.json` ayrı bir Ed25519 imzasıyla (`<path>.sig`) birlikte gelir, `keyring/` içindeki açık anahtara karşı doğrulanabilir, böylece veriler kendi kendini doğrular.
+- **Doğrulayın**, `index.json` ve listelediği her `.prop` ayrı bir Ed25519 imzasıyla (`<path>.sig`) birlikte gelir, `keyring/` içindeki açık anahtara karşı doğrulanabilir, böylece veriler kendi kendini doğrular.
 
 Her `.prop`, tam olarak o cihaz ve derleme için eksiksiz, düzenlenmiş özellikler kümesidir, tüm bölümler, artı `ro.boot.vbmeta.digest`.
 
@@ -61,8 +61,8 @@ Bir `.prop` dosyasını indirmek yerine yerel olarak çıkarmak için, Unix benz
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 Desteklenen cihazlar, [Google Android Images](https://developers.google.com/android/images) ve [Beta OTA sayfalarındaki](https://developer.android.com/about/versions/17/download-ota) fabrika ve OTA imajlarıdır. Çıkarma işlemi her payload bölümünü teker teker okur (düşük bellek) ve EROFS, ext4, sparse ve boot/init_boot imajlarını işler.
@@ -71,7 +71,7 @@ Desteklenen cihazlar, [Google Android Images](https://developers.google.com/andr
 
 Arşiv otomatik olarak güncel kalır: Google yeni derlemeler yayımladıkça bunlar çıkarılır (tam, tüm bölümler, `vbmeta.digest` ile), yeni `.prop` dosyaları `<codename>/` altına commit edilir, `index.json` yenilenir ve tarihli bir sürüm (`build-YYYYMMDD`) oluşturulur. Böylece izleyiciler her dalgadan haberdar edilir.
 
-Ayrıca, bir cihazın en son `.prop` dosyasını derlemek için manuel bir yedek olarak genel, istek üzerine çalışan bir `.github/workflows/build.yml` de mevcuttur (`workflow_dispatch`).
+İşlem hattı `.github/workflows/build.yml` dosyasıdır. Seçilen cihazlar ve kanallar için istek üzerine de (`workflow_dispatch`) çalıştırılabilir.
 
 ## Yapay zeka ajanları
 

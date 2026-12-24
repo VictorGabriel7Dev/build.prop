@@ -73,7 +73,7 @@ Dieser Korpus ist dafür gebaut, von Programmen und Agenten konsumiert und nicht
 }
 ```
 
-Feldnamen sind stabil. Neue Felder können mit der Zeit hinzukommen, bestehende werden aber nicht umbenannt. Verwende das Feld `latest` (oder ein beliebiges `builds[].prop`), um eine `.prop` zu lokalisieren, konstruiere den Pfad nicht von Hand.
+Feldnamen sind stabil. Neue Felder können mit der Zeit hinzukommen, bestehende werden aber nicht umbenannt. Verwende das Feld `latest` (oder ein beliebiges `builds[].prop`), um eine `.prop` zu lokalisieren, konstruiere den Pfad nicht von Hand. Felder ohne Wert werden weggelassen.
 
 ## Form von `.prop`
 

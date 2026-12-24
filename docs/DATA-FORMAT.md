@@ -36,7 +36,7 @@ Each `<codename>/<codename>[_<channel>]_<incremental>.prop` is the **full** `bui
 - `key=value`, one property per line.
 - Lines starting with `#` are comments (header banner only).
 - Properties are **merged across every partition**: system, system_ext, product, vendor, odm and the `_dlkm` images. A real device composes `build.prop` from all of these. The corpus reproduces that composed view.
-- The verified-boot hash is included as **`ro.boot.vbmeta.digest`** (lowercase hex SHA-256 of the device's `vbmeta`), alongside the properties.
+- The verified-boot hash is included as **`ro.boot.vbmeta.digest`** (lowercase hex SHA-256 of the device's `vbmeta`), alongside the properties. Some older builds lack it.
 - Count is typically ~300-390 properties per build.
 
 Channel is encoded in the filename: no infix = stable, `_beta_` = beta, `_canary_` = canary. The `<incremental>` is Google's build incremental number.
@@ -59,7 +59,7 @@ A machine-readable manifest at the repository root. Two top-level fields: `gener
 | `source` | Pipeline that produced the committed corpus (`ci` or `seed`). |
 | `builds` | Recent builds of the channel, newest first (up to 8). Each entry: `prop` (repo-relative `.prop` path), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
-Existing field names are stable. New fields may be added, none are renamed.
+Existing field names are stable. New fields may be added, none are renamed. A field with no value in the source build is omitted, so treat every field of a build except `prop` and `incremental` as optional.
 
 ## Releases
 
@@ -67,7 +67,7 @@ Each data wave is a release tagged `build-YYYYMMDD`, with every `.prop` attached
 
 ## Signatures
 
-Every `.prop` and `index.json` has a detached signature beside it at `<path>.sig`: one line, `fp-victorgabriel7dev-buildprop-v1:<base64>`, where the base64 is an Ed25519 signature over the lowercase-hex SHA-256 of the file's bytes. The public key is published raw (32 bytes) at `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, so the feed verifies on its own: recompute the file's SHA-256 hex, base64-decode the `.sig`, and check it against that key with any Ed25519 verifier. A consumer that enforces signatures fetches `<path>.sig` next to each file and rejects on a mismatch or a missing signature.
+`index.json` and every `.prop` it lists have a detached signature beside them at `<path>.sig`: one line, `fp-victorgabriel7dev-buildprop-v1:<base64>`, where the base64 is an Ed25519 signature over the lowercase-hex SHA-256 of the file's bytes. The public key is published raw (32 bytes) at `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, so the feed verifies on its own: recompute the file's SHA-256 hex, base64-decode the `.sig`, and check it against that key with any Ed25519 verifier. A consumer that enforces signatures fetches `<path>.sig` next to each file and rejects on a mismatch or a missing signature. Older archived builds outside `index.json` may have no signature, and release assets ship without `.sig` files. After a data wave the new signatures follow shortly, so on a stale signature retry later instead of accepting the file unverified.
 
 ## Source of truth
 

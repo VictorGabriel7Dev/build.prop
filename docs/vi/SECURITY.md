@@ -33,9 +33,9 @@
 
 Do đó, các vấn đề liên quan tới bảo mật chỉ giới hạn ở **chuỗi công cụ** (các script trích xuất và workflow), ví dụ:
 
-- một phụ thuộc hoặc bước xử lý ảnh có thể chạy mã không tin cậy trong lúc trích xuất;
-- một cấu hình sai của workflow có thể làm rò rỉ một token hoặc phát hành thứ gì đó ngoài ý muốn;
-- một mối lo về chuỗi cung ứng trong `requirements.sh` hoặc (các) submodule.
+- một phụ thuộc hoặc bước xử lý ảnh có thể chạy mã không tin cậy trong lúc trích xuất
+- một cấu hình sai của workflow có thể làm rò rỉ một token hoặc phát hành thứ gì đó ngoài ý muốn
+- một mối lo về chuỗi cung ứng trong `requirements.sh` hoặc (các) submodule
 
 ## Báo cáo
 

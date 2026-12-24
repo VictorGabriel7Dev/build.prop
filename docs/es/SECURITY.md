@@ -33,9 +33,9 @@
 
 Por tanto, los problemas relevantes para la seguridad se limitan al **toolchain** (los scripts de extracción y el workflow), por ejemplo:
 
-- una dependencia o un paso de manejo de imágenes que podría ejecutar código no confiable durante la extracción;
-- una mala configuración del workflow que podría filtrar un token o publicar algo no deseado;
-- una preocupación de cadena de suministro en `requirements.sh` o los submódulos.
+- una dependencia o un paso de manejo de imágenes que podría ejecutar código no confiable durante la extracción
+- una mala configuración del workflow que podría filtrar un token o publicar algo no deseado
+- una preocupación de cadena de suministro en `requirements.sh` o los submódulos
 
 ## Reporte
 

@@ -33,9 +33,9 @@
 
 Bezpečnostně relevantní problémy se proto omezují na **sadu nástrojů** (extrakční skripty a workflow), například:
 
-- závislost nebo krok zpracování obrazu, který by mohl během extrakce spustit nedůvěryhodný kód;
-- chybná konfigurace workflow, která by mohla uniknout token nebo publikovat něco nezamýšleného;
-- obava o dodavatelský řetězec v `requirements.sh` nebo v submodulu/submodulech.
+- závislost nebo krok zpracování obrazu, který by mohl během extrakce spustit nedůvěryhodný kód
+- chybná konfigurace workflow, která by mohla uniknout token nebo publikovat něco nezamýšleného
+- obava o dodavatelský řetězec v `requirements.sh` nebo v submodulu/submodulech
 
 ## Nahlašování
 

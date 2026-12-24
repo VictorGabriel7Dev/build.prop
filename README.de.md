@@ -43,7 +43,7 @@ Drei Wege, keine Einrichtung nötig:
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, ein maschinenlesbares Manifest, das jedes Gerät, jeden Kanal und den neuesten Build abbildet, mit `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` und `vbmeta_digest`. Ideal für Automatisierung und Werkzeuge.
 - **Releases**, jede `.prop` wird einzeln (plus `index.json`) an das neueste [release](https://github.com/VictorGabriel7Dev/build.prop/releases) angehängt (getaggt mit `build-YYYYMMDD`).
-- **Prüfen**, jede `.prop` und jede `index.json` wird mit einer separaten Ed25519-Signatur (`<path>.sig`) ausgeliefert, prüfbar gegen den öffentlichen Schlüssel in `keyring/`, sodass sich die Daten selbst verifizieren.
+- **Prüfen**, `index.json` und jede darin aufgeführte `.prop` wird mit einer separaten Ed25519-Signatur (`<path>.sig`) ausgeliefert, prüfbar gegen den öffentlichen Schlüssel in `keyring/`, sodass sich die Daten selbst verifizieren.
 
 Jede `.prop` ist der vollständige, organisierte Satz der Eigenschaften für genau dieses Gerät und diesen Build, alle Partitionen, plus `ro.boot.vbmeta.digest`.
 
@@ -61,8 +61,8 @@ Um eine einzelne `.prop` lokal zu extrahieren, statt sie herunterzuladen, brauch
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 Unterstützte Geräte sind die Factory- und OTA-Images auf [Google Android Images](https://developers.google.com/android/images) und den [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota). Die Extraktion liest jede Payload-Partition einzeln nacheinander (geringer Speicherbedarf) und verarbeitet EROFS-, ext4-, sparse- und boot/init_boot-Images.
@@ -71,7 +71,7 @@ Unterstützte Geräte sind die Factory- und OTA-Images auf [Google Android Image
 
 Das Archiv bleibt automatisch aktuell: sobald Google neue Builds veröffentlicht, werden sie extrahiert (vollständig, alle Partitionen, mit `vbmeta.digest`), die neuen `.prop` werden unter `<codename>/` committet, die `index.json` wird aktualisiert und ein datiertes Release (`build-YYYYMMDD`) wird erstellt, sodass Watcher bei jeder Welle benachrichtigt werden.
 
-Eine generische, bedarfsgesteuerte `.github/workflows/build.yml` steht ebenfalls bereit (`workflow_dispatch`) als manuelle Rückfalloption, um die neueste `.prop` eines Geräts zu bauen.
+Die Pipeline ist `.github/workflows/build.yml`. Sie lässt sich auch bei Bedarf (`workflow_dispatch`) für ausgewählte Geräte und Kanäle starten.
 
 ## KI-Agenten
 

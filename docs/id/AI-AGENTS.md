@@ -73,7 +73,7 @@ Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca o
 }
 ```
 
-Nama field stabil. Field baru mungkin ditambahkan seiring waktu tetapi yang sudah ada tidak diganti namanya. Gunakan field `latest` (atau `builds[].prop` mana pun) untuk menemukan sebuah `.prop`, jangan menyusun ulang path secara manual.
+Nama field stabil. Field baru mungkin ditambahkan seiring waktu tetapi yang sudah ada tidak diganti namanya. Gunakan field `latest` (atau `builds[].prop` mana pun) untuk menemukan sebuah `.prop`, jangan menyusun ulang path secara manual. Field tanpa nilai dihilangkan.
 
 ## Bentuk `.prop`
 

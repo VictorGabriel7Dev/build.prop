@@ -73,7 +73,7 @@ Dit corpus is gebouwd om door programma's en agents verbruikt te worden, niet al
 }
 ```
 
-Veldnamen zijn stabiel. Na verloop van tijd kunnen er nieuwe velden worden toegevoegd, maar bestaande worden niet hernoemd. Gebruik het `latest`-veld (of een willekeurige `builds[].prop`) om een `.prop` te vinden, bouw het pad niet met de hand na.
+Veldnamen zijn stabiel. Na verloop van tijd kunnen er nieuwe velden worden toegevoegd, maar bestaande worden niet hernoemd. Gebruik het `latest`-veld (of een willekeurige `builds[].prop`) om een `.prop` te vinden, bouw het pad niet met de hand na. Velden zonder waarde worden weggelaten.
 
 ## Vorm van `.prop`
 

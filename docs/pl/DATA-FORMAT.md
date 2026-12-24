@@ -36,7 +36,7 @@ Każdy `<codename>/<codename>[_<channel>]_<incremental>.prop` to **pełny** `bui
 - `key=value`, po jednej właściwości na wiersz.
 - Wiersze zaczynające się od `#` to komentarze (tylko baner nagłówka).
 - Właściwości są **scalone ze wszystkich partycji**: system, system_ext, product, vendor, odm oraz obrazów `_dlkm`. Prawdziwe urządzenie składa `build.prop` z nich wszystkich. Korpus odtwarza ten złożony widok.
-- Hasz verified boot jest dołączony jako **`ro.boot.vbmeta.digest`** (SHA-256 w małych literach hex z `vbmeta` urządzenia), obok właściwości.
+- Hasz verified boot jest dołączony jako **`ro.boot.vbmeta.digest`** (SHA-256 w małych literach hex z `vbmeta` urządzenia), obok właściwości. Niektóre starsze kompilacje go nie mają.
 - Liczba to zwykle ~300-390 właściwości na kompilację.
 
 Kanał jest zakodowany w nazwie pliku: brak wrostka = stable, `_beta_` = beta, `_canary_` = canary. `<incremental>` to numer inkrementalny kompilacji Google.
@@ -59,7 +59,7 @@ Maszynowo czytelny manifest w katalogu głównym repozytorium. Dwa pola najwyżs
 | `source` | Pipeline, który wyprodukował zatwierdzony korpus (`ci` lub `seed`). |
 | `builds` | Niedawne kompilacje kanału, od najnowszej (do 8). Każdy wpis: `prop` (ścieżka do `.prop` względem repozytorium), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
-Istniejące nazwy pól są stabilne. Mogą pojawić się nowe pola, żadne nie jest zmieniane.
+Istniejące nazwy pól są stabilne. Mogą pojawić się nowe pola, żadne nie jest zmieniane. Pole bez wartości w kompilacji źródłowej jest pomijane, dlatego wszystkie pola kompilacji poza `prop` i `incremental` traktuj jako opcjonalne.
 
 ## Wydania
 
@@ -67,7 +67,7 @@ Każda fala danych to wydanie oznaczone tagiem `build-YYYYMMDD`, z każdym `.pro
 
 ## Podpisy
 
-Każdy `.prop` i `index.json` ma obok siebie oddzielony podpis w `<path>.sig`: jedna linia, `fp-victorgabriel7dev-buildprop-v1:<base64>`, gdzie base64 to podpis Ed25519 nad SHA-256 w hex małymi literami z bajtów pliku. Klucz publiczny jest publikowany w surowej postaci (32 bajty) w `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, więc feed weryfikuje się sam: ponownie oblicz SHA-256 w hex pliku, zdekoduj `.sig` z base64 i sprawdź go względem tego klucza dowolnym weryfikatorem Ed25519. Konsument, który wymusza podpisy, pobiera `<path>.sig` obok każdego pliku i odrzuca go przy niezgodności lub braku podpisu.
+`index.json` i każdy wymieniony w nim `.prop` ma obok siebie oddzielony podpis w `<path>.sig`: jedna linia, `fp-victorgabriel7dev-buildprop-v1:<base64>`, gdzie base64 to podpis Ed25519 nad SHA-256 w hex małymi literami z bajtów pliku. Klucz publiczny jest publikowany w surowej postaci (32 bajty) w `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, więc feed weryfikuje się sam: ponownie oblicz SHA-256 w hex pliku, zdekoduj `.sig` z base64 i sprawdź go względem tego klucza dowolnym weryfikatorem Ed25519. Konsument, który wymusza podpisy, pobiera `<path>.sig` obok każdego pliku i odrzuca go przy niezgodności lub braku podpisu. Starsze zarchiwizowane kompilacje spoza `index.json` mogą nie mieć podpisu, a pliki w wydaniach nie zawierają `.sig`. Po każdej fali danych nowe podpisy pojawiają się z niewielkim opóźnieniem, więc przy nieaktualnym podpisie spróbuj ponownie później, zamiast przyjmować plik bez weryfikacji.
 
 ## Źródło prawdy
 

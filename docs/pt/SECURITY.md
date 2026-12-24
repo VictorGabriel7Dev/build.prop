@@ -33,9 +33,9 @@ O **Pixel Prop Builder** é um arquivo de dados **públicos**, as propriedades d
 
 Questões relevantes para segurança, portanto, limitam-se à **toolchain** (os scripts de extração e o workflow), por exemplo:
 
-- uma dependência ou etapa de tratamento de imagem que possa executar código não confiável durante a extração;
-- uma má configuração de workflow que possa vazar um token ou publicar algo não intencional;
-- uma preocupação de cadeia de suprimentos em `requirements.sh` ou no(s) submódulo(s).
+- uma dependência ou etapa de tratamento de imagem que possa executar código não confiável durante a extração
+- uma má configuração de workflow que possa vazar um token ou publicar algo não intencional
+- uma preocupação de cadeia de suprimentos em `requirements.sh` ou no(s) submódulo(s)
 
 ## Como reportar
 

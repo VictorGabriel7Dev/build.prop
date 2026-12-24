@@ -36,7 +36,7 @@ Her `<codename>/<codename>[_<channel>]_<incremental>.prop`, tam olarak bir cihaz
 - `key=value`, satır başına bir özellik.
 - `#` ile başlayan satırlar yorumdur (yalnızca başlık afişi).
 - Özellikler **her bölümden birleştirilir**: system, system_ext, product, vendor, odm ve `_dlkm` imajları. Gerçek bir cihaz `build.prop` dosyasını bunların hepsinden oluşturur. Külliyat bu oluşturulmuş görünümü yeniden üretir.
-- Verified-boot hash'i, özelliklerin yanında **`ro.boot.vbmeta.digest`** olarak dahil edilir (cihazın `vbmeta` değerinin küçük harfli onaltılık SHA-256 değeri).
+- Verified-boot hash'i, özelliklerin yanında **`ro.boot.vbmeta.digest`** olarak dahil edilir (cihazın `vbmeta` değerinin küçük harfli onaltılık SHA-256 değeri). Bazı eski derlemelerde bulunmaz.
 - Sayı tipik olarak derleme başına ~300-390 özelliktir.
 
 Kanal dosya adında kodlanmıştır: ek yok = stable, `_beta_` = beta, `_canary_` = canary. `<incremental>`, Google'ın derleme incremental numarasıdır.
@@ -59,7 +59,7 @@ Depo kökünde makine tarafından okunabilir bir manifesto. İki üst düzey ala
 | `source` | İşlenen corpus'u üreten pipeline (`ci` veya `seed`). |
 | `builds` | Kanalın son derlemeleri, en yenisi önce (en fazla 8). Her giriş: `prop` (depoya göreli `.prop` yolu), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
-Mevcut alan adları kararlıdır. Yeni alanlar eklenebilir, hiçbiri yeniden adlandırılmaz.
+Mevcut alan adları kararlıdır. Yeni alanlar eklenebilir, hiçbiri yeniden adlandırılmaz. Kaynak derlemede değeri olmayan alan atlanır, bu nedenle `prop` ve `incremental` dışındaki tüm derleme alanlarını isteğe bağlı kabul edin.
 
 ## Sürümler
 
@@ -67,7 +67,7 @@ Her veri dalgası, `build-YYYYMMDD` etiketli bir sürümdür. Her `.prop` ayrı 
 
 ## İmzalar
 
-Her `.prop` ve `index.json` dosyasının yanında `<path>.sig` konumunda ayrık bir imza bulunur: tek satır, `fp-victorgabriel7dev-buildprop-v1:<base64>`; buradaki base64, dosyanın baytları üzerindeki küçük harfli hex SHA-256 değerine ait bir Ed25519 imzasıdır. Genel anahtar ham olarak (32 bayt) `keyring/fp-victorgabriel7dev-buildprop-v1.pub` konumunda yayımlanır, böylece feed kendi kendini doğrular: dosyanın SHA-256 hex değerini yeniden hesaplayın, `.sig` değerini base64'ten çözün ve herhangi bir Ed25519 doğrulayıcısıyla o anahtara karşı denetleyin. İmzaları zorunlu kılan bir tüketici, her dosyanın yanındaki `<path>.sig` dosyasını alır ve bir uyumsuzlukta veya eksik imzada reddeder.
+`index.json` dosyasının ve listelediği her `.prop` dosyasının yanında `<path>.sig` konumunda ayrık bir imza bulunur: tek satır, `fp-victorgabriel7dev-buildprop-v1:<base64>`; buradaki base64, dosyanın baytları üzerindeki küçük harfli hex SHA-256 değerine ait bir Ed25519 imzasıdır. Genel anahtar ham olarak (32 bayt) `keyring/fp-victorgabriel7dev-buildprop-v1.pub` konumunda yayımlanır, böylece feed kendi kendini doğrular: dosyanın SHA-256 hex değerini yeniden hesaplayın, `.sig` değerini base64'ten çözün ve herhangi bir Ed25519 doğrulayıcısıyla o anahtara karşı denetleyin. İmzaları zorunlu kılan bir tüketici, her dosyanın yanındaki `<path>.sig` dosyasını alır ve bir uyumsuzlukta veya eksik imzada reddeder. `index.json` dışında kalan eski arşiv derlemelerinin imzası olmayabilir ve sürüm dosyaları `.sig` içermez. Her veri dalgasından sonra yeni imzalar kısa süre içinde yayımlanır, bu yüzden güncel olmayan bir imzayla karşılaşırsanız dosyayı doğrulamadan kabul etmek yerine daha sonra yeniden deneyin.
 
 ## Doğruluk kaynağı
 

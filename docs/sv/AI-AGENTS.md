@@ -73,7 +73,7 @@ Den här korpusen är byggd för att konsumeras av program och agenter, inte bar
 }
 ```
 
-Fältnamnen är stabila. Nya fält kan läggas till med tiden, men befintliga byter inte namn. Använd `latest`-fältet (eller valfri `builds[].prop`) för att lokalisera en `.prop`, konstruera inte sökvägen för hand.
+Fältnamnen är stabila. Nya fält kan läggas till med tiden, men befintliga byter inte namn. Använd `latest`-fältet (eller valfri `builds[].prop`) för att lokalisera en `.prop`, konstruera inte sökvägen för hand. Fält utan värde utelämnas.
 
 ## `.prop`-form
 

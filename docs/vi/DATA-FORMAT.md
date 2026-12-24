@@ -36,7 +36,7 @@ Mỗi `<codename>/<codename>[_<channel>]_<incremental>.prop` là tệp `build.pr
 - `key=value`, mỗi dòng một thuộc tính.
 - Các dòng bắt đầu bằng `#` là chú thích (chỉ banner tiêu đề).
 - Các thuộc tính được **gộp từ mọi phân vùng**: system, system_ext, product, vendor, odm và các ảnh `_dlkm`. Một thiết bị thật tạo `build.prop` từ tất cả các phân vùng này. Corpus tái hiện lại chế độ xem đã gộp đó.
-- Hash verified boot được bao gồm dưới dạng **`ro.boot.vbmeta.digest`** (SHA-256 dạng hex chữ thường của `vbmeta` của thiết bị), cùng với các thuộc tính.
+- Hash verified boot được bao gồm dưới dạng **`ro.boot.vbmeta.digest`** (SHA-256 dạng hex chữ thường của `vbmeta` của thiết bị), cùng với các thuộc tính. Một số bản build cũ không có giá trị này.
 - Số lượng thường là ~300-390 thuộc tính cho mỗi bản build.
 
 Kênh được mã hóa trong tên tệp: không có infix = stable, `_beta_` = beta, `_canary_` = canary. `<incremental>` là số incremental của bản build từ Google.
@@ -59,7 +59,7 @@ Một manifest mà máy đọc được tại gốc kho. Hai trường ở cấp
 | `source` | Pipeline đã tạo ra corpus được commit (`ci` hoặc `seed`). |
 | `builds` | Các bản build gần đây của kênh, mới nhất trước (tối đa 8). Mỗi mục: `prop` (đường dẫn `.prop` tương đối với kho), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
-Tên các trường hiện có là ổn định. Các trường mới có thể được thêm vào, không có trường nào bị đổi tên.
+Tên các trường hiện có là ổn định. Các trường mới có thể được thêm vào, không có trường nào bị đổi tên. Trường không có giá trị trong bản build nguồn sẽ bị lược bỏ, vì vậy hãy coi mọi trường của một bản build là tùy chọn, trừ `prop` và `incremental`.
 
 ## Releases
 
@@ -67,7 +67,7 @@ Mỗi đợt dữ liệu là một release được gắn thẻ `build-YYYYMMDD`
 
 ## Chữ ký
 
-Mỗi `.prop` và `index.json` có một chữ ký tách rời nằm cạnh nó tại `<path>.sig`: một dòng, `fp-victorgabriel7dev-buildprop-v1:<base64>`, trong đó base64 là chữ ký Ed25519 trên SHA-256 dạng hex chữ thường của các byte của tệp. Khóa công khai được công bố ở dạng thô (32 byte) tại `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, nên feed tự xác minh chính nó: tính lại SHA-256 hex của tệp, giải mã `.sig` từ base64, và kiểm tra nó với khóa đó bằng bất kỳ trình xác minh Ed25519 nào. Một bên tiêu thụ thực thi chữ ký sẽ lấy `<path>.sig` cạnh mỗi tệp và từ chối khi có sự không khớp hoặc thiếu chữ ký.
+`index.json` và mỗi `.prop` mà nó liệt kê có một chữ ký tách rời nằm cạnh nó tại `<path>.sig`: một dòng, `fp-victorgabriel7dev-buildprop-v1:<base64>`, trong đó base64 là chữ ký Ed25519 trên SHA-256 dạng hex chữ thường của các byte của tệp. Khóa công khai được công bố ở dạng thô (32 byte) tại `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, nên feed tự xác minh chính nó: tính lại SHA-256 hex của tệp, giải mã `.sig` từ base64, và kiểm tra nó với khóa đó bằng bất kỳ trình xác minh Ed25519 nào. Một bên tiêu thụ thực thi chữ ký sẽ lấy `<path>.sig` cạnh mỗi tệp và từ chối khi có sự không khớp hoặc thiếu chữ ký. Các bản build lưu trữ cũ nằm ngoài `index.json` có thể không có chữ ký, và các tệp trong bản phát hành không kèm `.sig`. Sau mỗi đợt dữ liệu, chữ ký mới sẽ được đăng ngay sau đó ít lâu, nên khi gặp chữ ký đã cũ, hãy thử lại sau thay vì chấp nhận tệp chưa được xác minh.
 
 ## Nguồn của sự thật
 

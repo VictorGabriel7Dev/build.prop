@@ -73,7 +73,7 @@ This corpus is built to be consumed by programs and agents, not only read by peo
 }
 ```
 
-Field names are stable. New fields may be added over time but existing ones are not renamed. Use the `latest` field (or any `builds[].prop`) to locate a `.prop`, do not reconstruct the path by hand.
+Field names are stable. New fields may be added over time but existing ones are not renamed. Use the `latest` field (or any `builds[].prop`) to locate a `.prop`, do not reconstruct the path by hand. Fields with no value are omitted.
 
 ## `.prop` shape
 

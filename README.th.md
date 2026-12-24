@@ -43,7 +43,7 @@
   - `<codename>_canary_<incremental>.prop` canary
 - **`index.json`** ไฟล์ manifest ที่เครื่องอ่านได้ ซึ่งจับคู่แต่ละอุปกรณ์ channel และ build ล่าสุด พร้อม `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` และ `vbmeta_digest` เหมาะอย่างยิ่งสำหรับงานอัตโนมัติและเครื่องมือต่าง ๆ
 - **Releases** แต่ละไฟล์ `.prop` จะถูกแนบแยกต่างหาก (พร้อม `index.json`) กับ [release](https://github.com/VictorGabriel7Dev/build.prop/releases) ล่าสุด (ติดแท็ก `build-YYYYMMDD`)
-- **ตรวจสอบ** ทุกไฟล์ `.prop` และ `index.json` มาพร้อมลายเซ็น Ed25519 แบบแยก (`<path>.sig`) ซึ่งตรวจสอบได้กับกุญแจสาธารณะใน `keyring/` ดังนั้นข้อมูลจึงตรวจสอบตัวเองได้
+- **ตรวจสอบ** `index.json` และทุกไฟล์ `.prop` ที่ระบุไว้ในนั้นมาพร้อมลายเซ็น Ed25519 แบบแยก (`<path>.sig`) ซึ่งตรวจสอบได้กับกุญแจสาธารณะใน `keyring/` ดังนั้นข้อมูลจึงตรวจสอบตัวเองได้
 
 `.prop` แต่ละไฟล์คือชุดคุณสมบัติฉบับเต็มที่จัดระเบียบแล้วสำหรับอุปกรณ์และ build นั้นโดยเฉพาะ ทุกพาร์ทิชัน พร้อม `ro.boot.vbmeta.digest`
 
@@ -61,8 +61,8 @@
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 อุปกรณ์ที่รองรับคืออิมเมจ factory และ OTA ที่อยู่บน [Google Android Images](https://developers.google.com/android/images) และ [หน้า Beta OTA](https://developer.android.com/about/versions/17/download-ota) การแยกไฟล์จะอ่านแต่ละพาร์ทิชันของ payload ทีละรายการ (ใช้หน่วยความจำต่ำ) และรองรับอิมเมจแบบ EROFS, ext4, sparse และ boot/init_boot
@@ -71,7 +71,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 คลังเก็บจะเป็นปัจจุบันโดยอัตโนมัติ: เมื่อ Google เผยแพร่ build ใหม่ build เหล่านั้นจะถูกแยกออกมา (ฉบับเต็ม ทุกพาร์ทิชัน พร้อม `vbmeta.digest`) ไฟล์ `.prop` ใหม่จะถูก commit ไว้ภายใต้ `<codename>/` `index.json` จะถูกรีเฟรช และมีการสร้าง release ที่ระบุวันที่ (`build-YYYYMMDD`) เพื่อให้ผู้ติดตามได้รับแจ้งทุกระลอก
 
-นอกจากนี้ยังมี `.github/workflows/build.yml` แบบทั่วไปที่เรียกใช้ตามคำสั่ง (`workflow_dispatch`) ให้ใช้เป็นทางสำรองแบบแมนนวลสำหรับการ build `.prop` ล่าสุดของอุปกรณ์หนึ่ง ๆ
+ไปป์ไลน์คือ `.github/workflows/build.yml` และยังสั่งรันตามต้องการ (`workflow_dispatch`) สำหรับอุปกรณ์และ channel ที่เลือกได้ด้วย
 
 ## เอเจนต์ AI
 

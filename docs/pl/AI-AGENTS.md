@@ -73,7 +73,7 @@ Ten korpus jest zbudowany tak, aby mogły z niego korzystać programy i agenci, 
 }
 ```
 
-Nazwy pól są stabilne. Z czasem mogą pojawić się nowe pola, ale istniejące nie są zmieniane. Użyj pola `latest` (lub dowolnego `builds[].prop`), aby zlokalizować `.prop`, nie odtwarzaj ścieżki ręcznie.
+Nazwy pól są stabilne. Z czasem mogą pojawić się nowe pola, ale istniejące nie są zmieniane. Użyj pola `latest` (lub dowolnego `builds[].prop`), aby zlokalizować `.prop`, nie odtwarzaj ścieżki ręcznie. Pola bez wartości są pomijane.
 
 ## Kształt `.prop`
 

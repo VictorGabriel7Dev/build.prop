@@ -33,9 +33,9 @@
 
 Säkerhetsrelevanta problem är därför begränsade till **verktygskedjan** (extraktionsskripten och arbetsflödet), till exempel:
 
-- ett beroende eller ett avbildshanteringssteg som skulle kunna köra opålitlig kod under extraktionen;
-- en felkonfiguration av arbetsflödet som skulle kunna läcka en token eller publicera något oavsiktligt;
-- ett leveranskedjeproblem i `requirements.sh` eller submodulen/submodulerna.
+- ett beroende eller ett avbildshanteringssteg som skulle kunna köra opålitlig kod under extraktionen
+- en felkonfiguration av arbetsflödet som skulle kunna läcka en token eller publicera något oavsiktligt
+- ett leveranskedjeproblem i `requirements.sh` eller submodulen/submodulerna
 
 ## Rapportering
 

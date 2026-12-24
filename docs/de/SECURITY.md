@@ -33,9 +33,9 @@
 
 Sicherheitsrelevante Probleme beschränken sich daher auf die **Toolchain** (die Extraktionsskripte und den Workflow), zum Beispiel:
 
-- eine Abhängigkeit oder ein Image-Verarbeitungsschritt, der während der Extraktion nicht vertrauenswürdigen Code ausführen könnte;
-- eine Fehlkonfiguration des Workflows, die ein Token leaken oder etwas Unbeabsichtigtes veröffentlichen könnte;
-- ein Supply-Chain-Problem in `requirements.sh` oder dem/den Submodul(en).
+- eine Abhängigkeit oder ein Image-Verarbeitungsschritt, der während der Extraktion nicht vertrauenswürdigen Code ausführen könnte
+- eine Fehlkonfiguration des Workflows, die ein Token leaken oder etwas Unbeabsichtigtes veröffentlichen könnte
+- ein Supply-Chain-Problem in `requirements.sh` oder dem/den Submodul(en)
 
 ## Melden
 

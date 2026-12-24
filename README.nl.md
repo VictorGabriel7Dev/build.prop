@@ -43,7 +43,7 @@ Drie manieren, geen installatie nodig:
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, een machineleesbaar manifest dat elk apparaat, kanaal en nieuwste build koppelt, met `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` en `vbmeta_digest`. Ideaal voor automatisering en tooling.
 - **Releases**, elke `.prop` wordt afzonderlijk bijgevoegd (plus `index.json`) bij de nieuwste [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (getagd met `build-YYYYMMDD`).
-- **Verifieer**, elke `.prop` en `index.json` wordt geleverd met een losse Ed25519-handtekening (`<path>.sig`), controleerbaar tegen de publieke sleutel in `keyring/`, zodat de gegevens zichzelf verifiëren.
+- **Verifieer**, `index.json` en elke `.prop` die erin staat worden geleverd met een losse Ed25519-handtekening (`<path>.sig`), controleerbaar tegen de publieke sleutel in `keyring/`, zodat de gegevens zichzelf verifiëren.
 
 Elke `.prop` is de volledige, geordende set eigenschappen voor precies dat apparaat en die build, alle partities, plus `ro.boot.vbmeta.digest`.
 
@@ -61,8 +61,8 @@ Om één `.prop` lokaal te extraheren in plaats van hem te downloaden, heb je ee
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 Ondersteunde apparaten zijn de factory- en OTA-images op [Google Android Images](https://developers.google.com/android/images) en de [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota). De extractie leest elke payload-partitie één voor één (laag geheugengebruik) en verwerkt EROFS-, ext4-, sparse- en boot/init_boot-images.
@@ -71,7 +71,7 @@ Ondersteunde apparaten zijn de factory- en OTA-images op [Google Android Images]
 
 Het archief blijft automatisch actueel: zodra Google nieuwe builds publiceert, worden ze geëxtraheerd (volledig, alle partities, met `vbmeta.digest`), de nieuwe `.prop` worden vastgelegd onder `<codename>/`, `index.json` wordt vernieuwd en er wordt een gedateerde release (`build-YYYYMMDD`) uitgebracht, zodat volgers van elke golf op de hoogte worden gebracht.
 
-Er is ook een generieke `.github/workflows/build.yml` op aanvraag beschikbaar (`workflow_dispatch`) als handmatige terugvaloptie om de nieuwste `.prop` van een apparaat te bouwen.
+De pipeline is `.github/workflows/build.yml`. Je kunt die ook op aanvraag (`workflow_dispatch`) draaien voor gekozen apparaten en kanalen.
 
 ## AI-agents
 

@@ -43,7 +43,7 @@
   - `<codename>_canary_<incremental>.prop`، canary
 - **`index.json`**: بيان قابل للقراءة آلياً يربط كل جهاز → قناة → أحدث build، مع `model` و`soc` و`first_api_level` و`security_patch` و`android` و`build` و`incremental` و`vbmeta_digest`. مثالي للأتمتة والأدوات.
 - **Releases**: يُرفَق كل `.prop` على حِدة (بالإضافة إلى `index.json`) بأحدث [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (الموسوم بـ `build-YYYYMMDD`).
-- **تحقَّق**: كل `.prop` و`index.json` يأتي مع توقيع Ed25519 منفصل (`<path>.sig`)، يمكن التحقق منه مقابل المفتاح العام في `keyring/`، فتتحقق البيانات من نفسها.
+- **تحقَّق**: ملف `index.json` وكل `.prop` يدرجه يأتي مع توقيع Ed25519 منفصل (`<path>.sig`)، يمكن التحقق منه مقابل المفتاح العام في `keyring/`، فتتحقق البيانات من نفسها.
 
 كل ملف `.prop` هو المجموعة الكاملة والمنظَّمة من الخصائص لذلك الجهاز وذلك الإصدار بالتحديد، كل الأقسام، بالإضافة إلى `ro.boot.vbmeta.digest`.
 
@@ -61,8 +61,8 @@
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 الأجهزة المدعومة هي صور factory وOTA الموجودة على [Google Android Images](https://developers.google.com/android/images) و[صفحات Beta OTA](https://developer.android.com/about/versions/17/download-ota). يقرأ الاستخراج كل قسم payload واحداً تلو الآخر (ذاكرة منخفضة) ويتعامل مع صور EROFS وext4 وsparse وboot/init_boot.
@@ -71,7 +71,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 يبقى الأرشيف محدَّثاً تلقائياً: ما إن تنشر Google إصدارات جديدة حتى تُستخرَج (كاملة، كل الأقسام، مع `vbmeta.digest`)، وتُودَع ملفات `.prop` الجديدة ضمن `<codename>/`، ويُحدَّث `index.json`، ويُنشأ release مؤرَّخ (`build-YYYYMMDD`) كي يُخطَر المتابعون بكل موجة.
 
-يتوفر أيضاً ملف `.github/workflows/build.yml` عام وعند الطلب (`workflow_dispatch`) كحل بديل يدوي لبناء أحدث `.prop` لجهاز ما.
+خط المعالجة هو `.github/workflows/build.yml`. ويمكن أيضاً تشغيله عند الطلب (`workflow_dispatch`) لأجهزة وقنوات محددة.
 
 ## وكلاء الذكاء الاصطناعي
 

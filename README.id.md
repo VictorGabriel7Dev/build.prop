@@ -43,7 +43,7 @@ Tiga cara, tanpa pengaturan:
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, manifes yang dapat dibaca mesin yang memetakan setiap perangkat → channel → build terbaru, dengan `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` dan `vbmeta_digest`. Ideal untuk otomatisasi dan perkakas.
 - **Releases**, setiap `.prop` dilampirkan secara individual (plus `index.json`) ke [rilis](https://github.com/VictorGabriel7Dev/build.prop/releases) terbaru (dengan tag `build-YYYYMMDD`).
-- **Verifikasi**, setiap `.prop` dan `index.json` dilengkapi tanda tangan Ed25519 terpisah (`<path>.sig`), yang dapat diperiksa terhadap kunci publik di `keyring/`, sehingga data memverifikasi dirinya sendiri.
+- **Verifikasi**, `index.json` dan setiap `.prop` yang tercantum di dalamnya dilengkapi tanda tangan Ed25519 terpisah (`<path>.sig`), yang dapat diperiksa terhadap kunci publik di `keyring/`, sehingga data memverifikasi dirinya sendiri.
 
 Setiap `.prop` adalah kumpulan properti yang lengkap dan terorganisir untuk perangkat dan build persis tersebut, semua partisi, plus `ro.boot.vbmeta.digest`.
 
@@ -61,8 +61,8 @@ Untuk mengekstrak satu `.prop` secara lokal alih-alih mengunduhnya, Anda memerlu
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 Perangkat yang didukung adalah image factory dan OTA di [Google Android Images](https://developers.google.com/android/images) dan [halaman Beta OTA](https://developer.android.com/about/versions/17/download-ota). Ekstraksi membaca setiap partisi payload satu per satu (memori rendah) dan menangani image EROFS, ext4, sparse dan boot/init_boot.
@@ -71,7 +71,7 @@ Perangkat yang didukung adalah image factory dan OTA di [Google Android Images](
 
 Arsip tetap mutakhir secara otomatis: saat Google mempublikasikan build baru, build tersebut diekstrak (lengkap, semua partisi, dengan `vbmeta.digest`), `.prop` baru di-commit di bawah `<codename>/`, `index.json` diperbarui, dan sebuah rilis bertanggal (`build-YYYYMMDD`) dibuat sehingga para pemantau diberi tahu tentang setiap gelombang.
 
-Sebuah `.github/workflows/build.yml` generik dan sesuai permintaan juga tersedia (`workflow_dispatch`) sebagai cadangan manual untuk membangun `.prop` terbaru sebuah perangkat.
+Pipeline-nya adalah `.github/workflows/build.yml`. Pipeline ini juga dapat dijalankan sesuai permintaan (`workflow_dispatch`) untuk perangkat dan channel tertentu.
 
 ## Agen AI
 

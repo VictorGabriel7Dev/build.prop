@@ -43,7 +43,7 @@ Tři způsoby, bez nutnosti nastavení:
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, strojově čitelný manifest mapující každé zařízení, kanál a nejnovější sestavení, s `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` a `vbmeta_digest`. Ideální pro automatizaci a nástroje.
 - **Vydání**, každý soubor `.prop` je přiložen samostatně (plus `index.json`) k nejnovějšímu [vydání](https://github.com/VictorGabriel7Dev/build.prop/releases) (se značkou `build-YYYYMMDD`).
-- **Ověřit**, každý `.prop` a `index.json` je dodáván s odpojeným podpisem Ed25519 (`<path>.sig`), ověřitelným proti veřejnému klíči v `keyring/`, takže data se ověří sama.
+- **Ověřit**, `index.json` a každý `.prop`, který uvádí, je dodáván s odpojeným podpisem Ed25519 (`<path>.sig`), ověřitelným proti veřejnému klíči v `keyring/`, takže data se ověří sama.
 
 Každý `.prop` je kompletní, uspořádaná sada vlastností pro přesně dané zařízení a sestavení, všechny oddíly, plus `ro.boot.vbmeta.digest`.
 
@@ -61,8 +61,8 @@ Chcete-li extrahovat jeden `.prop` lokálně místo jeho stažení, potřebujete
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 Podporovaná zařízení jsou tovární a OTA obrazy na [Google Android Images](https://developers.google.com/android/images) a [stránkách Beta OTA](https://developer.android.com/about/versions/17/download-ota). Extrakce čte každý oddíl payloadu po jednom (nízká spotřeba paměti) a zpracovává obrazy EROFS, ext4, sparse a boot/init_boot.
@@ -71,7 +71,7 @@ Podporovaná zařízení jsou tovární a OTA obrazy na [Google Android Images](
 
 Archiv se automaticky udržuje aktuální: jakmile Google publikuje nová sestavení, jsou extrahována (kompletně, všechny oddíly, s `vbmeta.digest`), nové `.prop` jsou commitovány do `<codename>/`, `index.json` je obnoven a je vytvořeno datované vydání (`build-YYYYMMDD`), aby byli sledující upozorněni na každou vlnu.
 
-K dispozici je také obecný `.github/workflows/build.yml` na vyžádání (`workflow_dispatch`) jako ruční záložní možnost pro sestavení nejnovějšího `.prop` zařízení.
+Celý proces běží v `.github/workflows/build.yml`. Lze jej také spustit na vyžádání (`workflow_dispatch`) pro vybraná zařízení a kanály.
 
 ## AI agenti
 

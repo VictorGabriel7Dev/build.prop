@@ -43,7 +43,7 @@ Ba cách, không cần thiết lập gì:
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, một manifest mà máy đọc được, ánh xạ mỗi thiết bị, kênh và bản build mới nhất, với `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` và `vbmeta_digest`. Lý tưởng cho tự động hóa và công cụ.
 - **Releases**, mỗi tệp `.prop` được đính kèm riêng lẻ (kèm `index.json`) vào [release](https://github.com/VictorGabriel7Dev/build.prop/releases) mới nhất (được gắn thẻ `build-YYYYMMDD`).
-- **Xác minh**, mỗi `.prop` và `index.json` đều kèm một chữ ký Ed25519 tách rời (`<path>.sig`), có thể kiểm tra đối chiếu với khóa công khai trong `keyring/`, nên dữ liệu tự xác minh được chính nó.
+- **Xác minh**, `index.json` và mỗi `.prop` mà nó liệt kê đều kèm một chữ ký Ed25519 tách rời (`<path>.sig`), có thể kiểm tra đối chiếu với khóa công khai trong `keyring/`, nên dữ liệu tự xác minh được chính nó.
 
 Mỗi `.prop` là tập hợp đầy đủ và được sắp xếp các thuộc tính cho đúng thiết bị và bản build đó, tất cả phân vùng, cộng với `ro.boot.vbmeta.digest`.
 
@@ -61,8 +61,8 @@ Mỗi `.prop` là tập hợp đầy đủ và được sắp xếp các thuộc
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 Các thiết bị được hỗ trợ là những ảnh factory và OTA trên [Google Android Images](https://developers.google.com/android/images) và các [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota). Quá trình trích xuất đọc từng phân vùng payload một lần một (ít bộ nhớ) và xử lý các ảnh EROFS, ext4, sparse và boot/init_boot.
@@ -71,7 +71,7 @@ Các thiết bị được hỗ trợ là những ảnh factory và OTA trên [G
 
 Kho lưu trữ tự động được giữ cập nhật: khi Google phát hành các bản build mới, chúng được trích xuất (đầy đủ, tất cả phân vùng, kèm `vbmeta.digest`), các tệp `.prop` mới được commit vào `<codename>/`, `index.json` được làm mới, và một release có ngày tháng (`build-YYYYMMDD`) được tạo để những người theo dõi được thông báo về mỗi đợt.
 
-Một `.github/workflows/build.yml` tổng quát, chạy theo yêu cầu cũng có sẵn (`workflow_dispatch`) như một phương án dự phòng thủ công để build `.prop` mới nhất của một thiết bị.
+Quy trình nằm trong `.github/workflows/build.yml`. Bạn cũng có thể chạy theo yêu cầu (`workflow_dispatch`) cho các thiết bị và kênh đã chọn.
 
 ## Tác nhân AI
 

@@ -73,7 +73,7 @@ Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve
 }
 ```
 
-Alan adları kararlıdır. Zaman içinde yeni alanlar eklenebilir, ancak mevcut olanlar yeniden adlandırılmaz. Bir `.prop` dosyasını bulmak için `latest` alanını (veya herhangi bir `builds[].prop`) kullanın, yolu elle yeniden oluşturmayın.
+Alan adları kararlıdır. Zaman içinde yeni alanlar eklenebilir, ancak mevcut olanlar yeniden adlandırılmaz. Bir `.prop` dosyasını bulmak için `latest` alanını (veya herhangi bir `builds[].prop`) kullanın, yolu elle yeniden oluşturmayın. Değeri olmayan alanlar atlanır.
 
 ## `.prop` yapısı
 

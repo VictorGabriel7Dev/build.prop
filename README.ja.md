@@ -43,7 +43,7 @@
   - `<codename>_canary_<incremental>.prop`：canary
 - **`index.json`**：各デバイス → チャンネル → 最新ビルドを対応づける機械可読のマニフェストで、`model`、`soc`、`first_api_level`、`security_patch`、`android`、`build`、`incremental`、`vbmeta_digest` を含みます。自動化やツール連携に最適です。
 - **Releases**：各 `.prop` は最新の[リリース](https://github.com/VictorGabriel7Dev/build.prop/releases)（`build-YYYYMMDD` でタグ付け）に個別に添付されます（`index.json` も添付）。
-- **検証する**：各 `.prop` と `index.json` には分離された Ed25519 署名（`<path>.sig`）が付属し、`keyring/` にある公開鍵と照合できるため、データはそれ自体で検証できます。
+- **検証する**：`index.json` とそこに記載された各 `.prop` には分離された Ed25519 署名（`<path>.sig`）が付属し、`keyring/` にある公開鍵と照合できるため、データはそれ自体で検証できます。
 
 各 `.prop` は、その正確なデバイスとビルドに対応するプロパティの完全で整理された一式です。すべてのパーティションに加え、`ro.boot.vbmeta.digest` も含みます。
 
@@ -61,8 +61,8 @@
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 対応デバイスは、[Google Android Images](https://developers.google.com/android/images) および [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota) にあるファクトリーイメージと OTA イメージです。抽出処理は各 payload パーティションを一度に 1 つずつ読み込み（低メモリ）、EROFS、ext4、sparse、boot/init_boot イメージを扱います。
@@ -71,7 +71,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 アーカイブは自動的に最新に保たれます：Google が新しいビルドを公開すると、それらが抽出され（完全、全パーティション、`vbmeta.digest` 付き）、新しい `.prop` が `<codename>/` の下にコミットされ、`index.json` が更新され、日付入りのリリース（`build-YYYYMMDD`）が作成されるため、ウォッチャーは更新のたびに通知を受け取ります。
 
-汎用でオンデマンドの `.github/workflows/build.yml`（`workflow_dispatch`）も、デバイスの最新 `.prop` を手動でビルドするためのフォールバックとして利用できます。
+パイプラインは `.github/workflows/build.yml` です。デバイスとチャンネルを選んでオンデマンド（`workflow_dispatch`）で実行することもできます。
 
 ## AI エージェント
 

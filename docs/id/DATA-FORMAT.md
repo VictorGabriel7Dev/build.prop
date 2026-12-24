@@ -36,7 +36,7 @@ Setiap `<codename>/<codename>[_<channel>]_<incremental>.prop` adalah `build.prop
 - `key=value`, satu properti per baris.
 - Baris yang diawali dengan `#` adalah komentar (hanya banner header).
 - Properti **digabungkan dari setiap partisi**: system, system_ext, product, vendor, odm dan image `_dlkm`. Perangkat nyata menyusun `build.prop` dari semua ini. Korpus mereproduksi tampilan tergabung tersebut.
-- Hash verified-boot disertakan sebagai **`ro.boot.vbmeta.digest`** (SHA-256 heksadesimal huruf kecil dari `vbmeta` perangkat), bersama dengan properti.
+- Hash verified-boot disertakan sebagai **`ro.boot.vbmeta.digest`** (SHA-256 heksadesimal huruf kecil dari `vbmeta` perangkat), bersama dengan properti. Beberapa build lama tidak memilikinya.
 - Jumlahnya biasanya ~300-390 properti per build.
 
 Channel dikodekan dalam nama file: tanpa infix = stable, `_beta_` = beta, `_canary_` = canary. `<incremental>` adalah nomor build incremental dari Google.
@@ -59,7 +59,7 @@ Manifes yang dapat dibaca mesin di root repositori. Dua field tingkat atas: `gen
 | `source` | Pipeline yang menghasilkan corpus yang di-commit (`ci` atau `seed`). |
 | `builds` | Build terbaru dari channel, terbaru lebih dulu (hingga 8). Setiap entri: `prop` (path `.prop` relatif-repo), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
-Nama field yang ada stabil. Field baru mungkin ditambahkan, tidak ada yang diganti namanya.
+Nama field yang ada stabil. Field baru mungkin ditambahkan, tidak ada yang diganti namanya. Field yang tidak memiliki nilai di build sumber dihilangkan, jadi anggap semua field sebuah build opsional kecuali `prop` dan `incremental`.
 
 ## Rilis
 
@@ -67,7 +67,7 @@ Setiap gelombang data adalah rilis dengan tag `build-YYYYMMDD`, dengan setiap `.
 
 ## Tanda tangan
 
-Setiap `.prop` dan `index.json` memiliki tanda tangan terpisah di sampingnya pada `<path>.sig`: satu baris, `fp-victorgabriel7dev-buildprop-v1:<base64>`, di mana base64 adalah tanda tangan Ed25519 atas SHA-256 hex huruf kecil dari byte file. Kunci publik dipublikasikan mentah (32 byte) di `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, sehingga feed memverifikasi dirinya sendiri: hitung ulang SHA-256 hex file, dekode `.sig` dari base64, dan periksa terhadap kunci tersebut dengan verifier Ed25519 apa pun. Konsumen yang menegakkan tanda tangan mengambil `<path>.sig` di samping setiap file dan menolaknya saat terjadi ketidakcocokan atau tanda tangan yang hilang.
+`index.json` dan setiap `.prop` yang tercantum di dalamnya memiliki tanda tangan terpisah di sampingnya pada `<path>.sig`: satu baris, `fp-victorgabriel7dev-buildprop-v1:<base64>`, di mana base64 adalah tanda tangan Ed25519 atas SHA-256 hex huruf kecil dari byte file. Kunci publik dipublikasikan mentah (32 byte) di `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, sehingga feed memverifikasi dirinya sendiri: hitung ulang SHA-256 hex file, dekode `.sig` dari base64, dan periksa terhadap kunci tersebut dengan verifier Ed25519 apa pun. Konsumen yang menegakkan tanda tangan mengambil `<path>.sig` di samping setiap file dan menolaknya saat terjadi ketidakcocokan atau tanda tangan yang hilang. Build arsip lama di luar `index.json` mungkin tidak memiliki tanda tangan, dan file pada rilis tidak disertai `.sig`. Setelah setiap gelombang data, tanda tangan baru menyusul tidak lama kemudian, jadi jika menemukan tanda tangan usang, coba lagi nanti dan jangan menerima file tanpa verifikasi.
 
 ## Sumber kebenaran
 

@@ -43,7 +43,7 @@
   - `<codename>_canary_<incremental>.prop`، canary
 - **`index.json`**: یک مانیفست قابل‌خواندن توسط ماشین که هر دستگاه → کانال → آخرین build را نگاشت می‌کند و شامل `model`، `soc`، `first_api_level`، `security_patch`، `android`، `build`، `incremental` و `vbmeta_digest` است. برای اتوماسیون و ابزارسازی ایده‌آل است.
 - **Releases**: هر `.prop` به‌صورت جداگانه (به‌همراه `index.json`) به آخرین [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (با برچسب `build-YYYYMMDD`) پیوست می‌شود.
-- **راستی‌آزمایی**: هر `.prop` و `index.json` با یک امضای مجزای Ed25519 (`<path>.sig`) عرضه می‌شود که می‌توان آن را در برابر کلید عمومی موجود در `keyring/` بررسی کرد، بنابراین داده‌ها خودشان را تأیید می‌کنند.
+- **راستی‌آزمایی**: `index.json` و هر `.prop` فهرست‌شده در آن با یک امضای مجزای Ed25519 (`<path>.sig`) عرضه می‌شود که می‌توان آن را در برابر کلید عمومی موجود در `keyring/` بررسی کرد، بنابراین داده‌ها خودشان را تأیید می‌کنند.
 
 هر `.prop` مجموعه‌ی کامل و سازمان‌یافته‌ی ویژگی‌ها برای همان دستگاه و build دقیق است، همه‌ی پارتیشن‌ها، به‌علاوه‌ی `ro.boot.vbmeta.digest`.
 
@@ -61,8 +61,8 @@
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 دستگاه‌های پشتیبانی‌شده همان ایمیج‌های factory و OTA در [Google Android Images](https://developers.google.com/android/images) و [صفحات Beta OTA](https://developer.android.com/about/versions/17/download-ota) هستند. استخراج هر پارتیشن payload را یکی‌یکی می‌خواند (مصرف حافظه‌ی کم) و ایمیج‌های EROFS، ext4، sparse و boot/init_boot را مدیریت می‌کند.
@@ -71,7 +71,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 آرشیو به‌صورت خودکار به‌روز می‌ماند: به‌محض اینکه گوگل build‌های جدید را منتشر کند، آن‌ها استخراج می‌شوند (کامل، همه‌ی پارتیشن‌ها، با `vbmeta.digest`)، فایل‌های `.prop` جدید زیر `<codename>/` کامیت می‌شوند، `index.json` تازه‌سازی می‌شود و یک release تاریخ‌دار (`build-YYYYMMDD`) ساخته می‌شود تا دنبال‌کنندگان از هر موج به‌روزرسانی مطلع شوند.
 
-یک `.github/workflows/build.yml` عمومی و درخواستی (`workflow_dispatch`) نیز به‌عنوان راه‌حل جایگزین دستی برای ساختن آخرین `.prop` یک دستگاه در دسترس است.
+خط پردازش همان `.github/workflows/build.yml` است. می‌توان آن را به‌صورت درخواستی (`workflow_dispatch`) نیز برای دستگاه‌ها و کانال‌های دلخواه اجرا کرد.
 
 ## عامل‌های هوش مصنوعی
 

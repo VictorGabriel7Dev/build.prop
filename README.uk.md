@@ -43,7 +43,7 @@
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, машиночитаний маніфест, що зіставляє кожен пристрій, канал та останнє складання, з полями `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` та `vbmeta_digest`. Ідеально для автоматизації та інструментів.
 - **Релізи**, кожен `.prop` додається окремо (разом з `index.json`) до останнього [релізу](https://github.com/VictorGabriel7Dev/build.prop/releases) (з тегом `build-YYYYMMDD`).
-- **Перевірка**, кожен `.prop` та `index.json` постачається з окремим підписом Ed25519 (`<path>.sig`), який можна перевірити за відкритим ключем у `keyring/`, тож дані перевіряються самі собою.
+- **Перевірка**, `index.json` і кожен зазначений у ньому `.prop` постачається з окремим підписом Ed25519 (`<path>.sig`), який можна перевірити за відкритим ключем у `keyring/`, тож дані перевіряються самі собою.
 
 Кожен `.prop` є повним, упорядкованим набором властивостей для цього конкретного пристрою та складання, усі розділи, плюс `ro.boot.vbmeta.digest`.
 
@@ -61,8 +61,8 @@
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 Підтримувані пристрої є заводськими та OTA образами на [Google Android Images](https://developers.google.com/android/images) та [сторінках Beta OTA](https://developer.android.com/about/versions/17/download-ota). Витягування читає кожен розділ payload по черзі (низьке споживання пам'яті) та обробляє образи EROFS, ext4, sparse і boot/init_boot.
@@ -71,7 +71,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 Архів оновлюється автоматично: щойно Google публікує нові складання, вони витягуються (повністю, усі розділи, з `vbmeta.digest`), нові `.prop` комітяться в `<codename>/`, `index.json` оновлюється, і створюється датований реліз (`build-YYYYMMDD`), щоб спостерігачі отримували сповіщення про кожну хвилю.
 
-Також доступний універсальний `.github/workflows/build.yml` на вимогу (`workflow_dispatch`) як ручний запасний варіант для збирання останнього `.prop` пристрою.
+Увесь конвеєр міститься в `.github/workflows/build.yml`. Його також можна запустити на вимогу (`workflow_dispatch`) для вибраних пристроїв і каналів.
 
 ## AI агенти
 

@@ -73,7 +73,7 @@ Tento korpus je vytvořen tak, aby jej konzumovaly programy a agenti, nejen aby 
 }
 ```
 
-Názvy polí jsou stabilní. Časem mohou být přidána nová pole, ale existující nejsou přejmenovávána. K nalezení `.prop` použijte pole `latest` (nebo libovolné `builds[].prop`), neskládejte cestu ručně.
+Názvy polí jsou stabilní. Časem mohou být přidána nová pole, ale existující nejsou přejmenovávána. K nalezení `.prop` použijte pole `latest` (nebo libovolné `builds[].prop`), neskládejte cestu ručně. Pole bez hodnoty se vynechávají.
 
 ## Podoba `.prop`
 

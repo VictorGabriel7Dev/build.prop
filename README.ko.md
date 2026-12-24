@@ -43,7 +43,7 @@
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**: 각 기기 → 채널 → 최신 빌드를 매핑하는 머신 판독용 매니페스트로, `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental`, `vbmeta_digest`를 포함합니다. 자동화와 도구 연동에 이상적입니다.
 - **Releases**: 각 `.prop`가 최신 [릴리스](https://github.com/VictorGabriel7Dev/build.prop/releases)(`build-YYYYMMDD`로 태그됨)에 개별적으로 첨부됩니다(`index.json` 포함).
-- **검증하기**: 각 `.prop`와 `index.json`에는 분리된 Ed25519 서명(`<path>.sig`)이 함께 제공되며, `keyring/`에 있는 공개 키와 대조해 확인할 수 있어 데이터가 스스로를 검증합니다.
+- **검증하기**: `index.json`과 거기에 나열된 각 `.prop`에는 분리된 Ed25519 서명(`<path>.sig`)이 함께 제공되며, `keyring/`에 있는 공개 키와 대조해 확인할 수 있어 데이터가 스스로를 검증합니다.
 
 각 `.prop`은 해당 기기와 빌드에 정확히 대응하는, 완전하고 정리된 속성 집합입니다. 모든 파티션과 함께 `ro.boot.vbmeta.digest`도 포함합니다.
 
@@ -61,8 +61,8 @@
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 지원되는 기기는 [Google Android Images](https://developers.google.com/android/images)와 [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota)에 있는 팩토리 이미지 및 OTA 이미지입니다. 추출은 각 payload 파티션을 한 번에 하나씩 읽으며(낮은 메모리), EROFS, ext4, sparse 및 boot/init_boot 이미지를 처리합니다.
@@ -71,7 +71,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 아카이브는 자동으로 최신 상태를 유지합니다: Google이 새 빌드를 게시하면 추출되고(전체, 모든 파티션, `vbmeta.digest` 포함), 새로운 `.prop`이 `<codename>/` 아래에 커밋되며, `index.json`이 갱신되고, 날짜가 붙은 릴리스(`build-YYYYMMDD`)가 생성되어 관찰자들이 모든 업데이트 물결마다 알림을 받습니다.
 
-범용이고 온디맨드인 `.github/workflows/build.yml`(`workflow_dispatch`)도 기기의 최신 `.prop`을 수동으로 빌드하기 위한 대체 수단으로 제공됩니다.
+파이프라인은 `.github/workflows/build.yml`입니다. 원하는 기기와 채널을 골라 온디맨드(`workflow_dispatch`)로 실행할 수도 있습니다.
 
 ## AI 에이전트
 

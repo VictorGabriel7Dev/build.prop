@@ -43,7 +43,7 @@ Trzy sposoby, bez konfiguracji:
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, maszynowo czytelny manifest mapujący każde urządzenie → kanał → najnowszą kompilację, z `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` i `vbmeta_digest`. Idealny do automatyzacji i narzędzi.
 - **Releases**, każdy plik `.prop` jest dołączany osobno (plus `index.json`) do najnowszego [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (oznaczonego tagiem `build-YYYYMMDD`).
-- **Zweryfikuj**, każdy `.prop` i `index.json` jest dostarczany z osobnym podpisem Ed25519 (`<path>.sig`), weryfikowalnym względem klucza publicznego w `keyring/`, więc dane weryfikują się same.
+- **Zweryfikuj**, `index.json` i każdy wymieniony w nim `.prop` jest dostarczany z osobnym podpisem Ed25519 (`<path>.sig`), weryfikowalnym względem klucza publicznego w `keyring/`, więc dane weryfikują się same.
 
 Każdy `.prop` to pełny, uporządkowany zestaw właściwości dla dokładnie tego urządzenia i tej kompilacji, wszystkie partycje, plus `ro.boot.vbmeta.digest`.
 
@@ -61,8 +61,8 @@ Aby wyodrębnić pojedynczy `.prop` lokalnie, zamiast go pobierać, potrzebujesz
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  cubs grizzly_beta
-./extract_images.sh                                              # -> <codename>/<codename>_<build_id>.prop
+./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
+./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
 ```
 
 Obsługiwane urządzenia to obrazy factory i OTA z [Google Android Images](https://developers.google.com/android/images) oraz [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota). Wyodrębnianie odczytuje każdą partycję payload po kolei (niskie zużycie pamięci) i obsługuje obrazy EROFS, ext4, sparse oraz boot/init_boot.
@@ -71,7 +71,7 @@ Obsługiwane urządzenia to obrazy factory i OTA z [Google Android Images](https
 
 Archiwum jest automatycznie utrzymywane w aktualności: gdy Google publikuje nowe kompilacje, są one wyodrębniane (w całości, wszystkie partycje, z `vbmeta.digest`), nowe `.prop` są zatwierdzane pod `<codename>/`, `index.json` jest odświeżany, a datowane wydanie (`build-YYYYMMDD`) jest tworzone, aby obserwujący byli powiadamiani o każdej fali.
 
-Dostępny jest też uniwersalny `.github/workflows/build.yml` na żądanie (`workflow_dispatch`) jako ręczna opcja awaryjna do zbudowania najnowszego `.prop` urządzenia.
+Cały proces realizuje `.github/workflows/build.yml`. Można go też uruchomić na żądanie (`workflow_dispatch`) dla wybranych urządzeń i kanałów.
 
 ## Agenci AI
 

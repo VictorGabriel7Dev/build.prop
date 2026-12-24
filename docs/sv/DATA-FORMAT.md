@@ -36,7 +36,7 @@ Varje `<codename>/<codename>[_<channel>]_<incremental>.prop` är den **fullstän
 - `key=value`, en egenskap per rad.
 - Rader som börjar med `#` är kommentarer (endast rubrikbannern).
 - Egenskaper är **sammanslagna över varje partition**: system, system_ext, product, vendor, odm och `_dlkm`-avbilderna. En riktig enhet sätter samman `build.prop` från alla dessa. Korpusen återskapar den sammansatta vyn.
-- Verified-boot-hashen inkluderas som **`ro.boot.vbmeta.digest`** (gemen hex-SHA-256 av enhetens `vbmeta`), tillsammans med egenskaperna.
+- Verified-boot-hashen inkluderas som **`ro.boot.vbmeta.digest`** (gemen hex-SHA-256 av enhetens `vbmeta`), tillsammans med egenskaperna. Vissa äldre byggen saknar den.
 - Antalet är vanligtvis ~300-390 egenskaper per bygge.
 
 Kanalen är kodad i filnamnet: ingen infix = stable, `_beta_` = beta, `_canary_` = canary. `<incremental>` är Googles build-incremental-nummer.
@@ -59,7 +59,7 @@ Ett maskinläsbart manifest i förvarets rot. Två fält på översta nivån: `g
 | `source` | Pipeline som producerade det committade korpuset (`ci` eller `seed`). |
 | `builds` | Senaste byggena för kanalen, senaste först (upp till 8). Varje post: `prop` (förvarsrelativ `.prop`-sökväg), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
 
-Befintliga fältnamn är stabila. Nya fält kan läggas till, inga byter namn.
+Befintliga fältnamn är stabila. Nya fält kan läggas till, inga byter namn. Ett fält utan värde i källbygget utelämnas, så behandla alla fält i ett bygge utom `prop` och `incremental` som valfria.
 
 ## Releaser
 
@@ -67,7 +67,7 @@ Varje datavåg är en release taggad `build-YYYYMMDD`, med varje `.prop` bifogad
 
 ## Signaturer
 
-Varje `.prop` och `index.json` har bredvid sig en fristående signatur i `<path>.sig`: en rad, `fp-victorgabriel7dev-buildprop-v1:<base64>`, där base64 är en Ed25519-signatur över filbytenas SHA-256 i gemen hex. Den publika nyckeln publiceras rå (32 byte) i `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, så att feeden verifierar sig själv: räkna om filens SHA-256 i hex, avkoda `.sig` från base64 och kontrollera den mot den nyckeln med valfri Ed25519-verifierare. En konsument som framtvingar signaturer hämtar `<path>.sig` bredvid varje fil och avvisar den vid en avvikelse eller en saknad signatur.
+`index.json` och varje `.prop` som den listar har bredvid sig en fristående signatur i `<path>.sig`: en rad, `fp-victorgabriel7dev-buildprop-v1:<base64>`, där base64 är en Ed25519-signatur över filbytenas SHA-256 i gemen hex. Den publika nyckeln publiceras rå (32 byte) i `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, så att feeden verifierar sig själv: räkna om filens SHA-256 i hex, avkoda `.sig` från base64 och kontrollera den mot den nyckeln med valfri Ed25519-verifierare. En konsument som framtvingar signaturer hämtar `<path>.sig` bredvid varje fil och avvisar den vid en avvikelse eller en saknad signatur. Äldre arkiverade byggen utanför `index.json` kan sakna signatur, och filerna i utgåvorna levereras utan `.sig`. Efter varje datavåg följer de nya signaturerna kort därefter, så försök igen senare om signaturen är inaktuell i stället för att godta filen overifierad.
 
 ## Sanningskälla
 

@@ -33,9 +33,9 @@
 
 Beveiligingsrelevante kwesties zijn daarom beperkt tot de **toolchain** (de extractiescripts en de workflow), bijvoorbeeld:
 
-- een afhankelijkheid of image-verwerkingsstap die tijdens de extractie niet-vertrouwde code zou kunnen uitvoeren;
-- een verkeerd geconfigureerde workflow die een token zou kunnen lekken of iets onbedoelds zou kunnen publiceren;
-- een supply-chain-zorg in `requirements.sh` of de submodule(s).
+- een afhankelijkheid of image-verwerkingsstap die tijdens de extractie niet-vertrouwde code zou kunnen uitvoeren
+- een verkeerd geconfigureerde workflow die een token zou kunnen lekken of iets onbedoelds zou kunnen publiceren
+- een supply-chain-zorg in `requirements.sh` of de submodule(s)
 
 ## Melden
 

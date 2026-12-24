@@ -73,7 +73,7 @@ Questo corpus è costruito per essere consumato da programmi e agenti, non solo 
 }
 ```
 
-I nomi dei campi sono stabili. Nuovi campi possono essere aggiunti nel tempo, ma quelli esistenti non vengono rinominati. Usa il campo `latest` (o un qualsiasi `builds[].prop`) per individuare un `.prop`, non ricostruire il percorso a mano.
+I nomi dei campi sono stabili. Nuovi campi possono essere aggiunti nel tempo, ma quelli esistenti non vengono rinominati. Usa il campo `latest` (o un qualsiasi `builds[].prop`) per individuare un `.prop`, non ricostruire il percorso a mano. I campi senza valore vengono omessi.
 
 ## Forma di `.prop`
 

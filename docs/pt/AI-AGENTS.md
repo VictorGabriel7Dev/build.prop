@@ -73,7 +73,7 @@ Este corpus é feito para ser consumido por programas e agentes, não apenas lid
 }
 ```
 
-Os nomes dos campos são estáveis. Novos campos podem ser adicionados ao longo do tempo, mas os existentes não são renomeados. Use o campo `latest` (ou qualquer `builds[].prop`) para localizar um `.prop`, não reconstrua o caminho à mão.
+Os nomes dos campos são estáveis. Novos campos podem ser adicionados ao longo do tempo, mas os existentes não são renomeados. Use o campo `latest` (ou qualquer `builds[].prop`) para localizar um `.prop`, não reconstrua o caminho à mão. Campos sem valor são omitidos.
 
 ## Formato do `.prop`
 
