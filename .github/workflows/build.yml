@@ -173,13 +173,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      # No artifact at all is a normal quiet run and succeeds. A failed download must stop the job,
+      # otherwise a real wave would be reported as "nothing new".
       - name: Gather new .prop from all devices
         uses: actions/download-artifact@v8
         with:
           pattern: prop-*
           merge-multiple: true
           path: incoming/
-        continue-on-error: true
 
       - name: Merge into the tree and regenerate index.json
         id: merge

@@ -45,6 +45,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Fixed
 - `index.json`, `.sig` and the public key keep their exact bytes on every checkout, so signatures also verify on Windows clones.
 - Documentation of the data contract: which files are signed, which fields are optional, and how the pipeline is triggered.
+- A failed artifact download now fails the run instead of being reported as a run with nothing new.
 - `VENDORED.md` states the correct license and checksum for `lpunpack.py`.
 
 ### Security
