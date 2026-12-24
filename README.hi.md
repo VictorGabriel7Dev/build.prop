@@ -43,6 +43,7 @@
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, एक मशीन-पठनीय मेनिफ़ेस्ट जो प्रत्येक डिवाइस → channel → नवीनतम build को मैप करता है, जिसमें `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` और `vbmeta_digest` होते हैं। स्वचालन और टूलिंग के लिए आदर्श।
 - **Releases**, प्रत्येक `.prop` अलग-अलग संलग्न किया जाता है (साथ में `index.json`) नवीनतम [release](https://github.com/VictorGabriel7Dev/build.prop/releases) में (टैग `build-YYYYMMDD`)।
+- **सत्यापित करें**, प्रत्येक `.prop` और `index.json` एक अलग Ed25519 हस्ताक्षर (`<path>.sig`) के साथ आता है, जिसे `keyring/` में मौजूद सार्वजनिक कुंजी के विरुद्ध जाँचा जा सकता है, ताकि डेटा स्वयं को सत्यापित कर सके।
 
 प्रत्येक `.prop` उस सटीक डिवाइस और build के लिए प्रॉपर्टीज़ का पूर्ण, व्यवस्थित सेट है, सभी पार्टीशन, साथ में `ro.boot.vbmeta.digest`।
 

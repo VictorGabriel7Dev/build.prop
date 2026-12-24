@@ -43,6 +43,7 @@
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, машиночитаемый манифест, сопоставляющий каждое устройство, канал и последнюю сборку, с `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` и `vbmeta_digest`. Идеально для автоматизации и инструментов.
 - **Релизы**, каждый `.prop` прикрепляется отдельно (плюс `index.json`) к последнему [релизу](https://github.com/VictorGabriel7Dev/build.prop/releases) (с тегом `build-YYYYMMDD`).
+- **Проверка**, каждый `.prop` и `index.json` поставляется с отсоединённой подписью Ed25519 (`<path>.sig`), которую можно проверить по открытому ключу в `keyring/`, так что данные проверяются сами по себе.
 
 Каждый `.prop` представляет собой полный, организованный набор свойств для этого конкретного устройства и сборки, все разделы, плюс `ro.boot.vbmeta.digest`.
 

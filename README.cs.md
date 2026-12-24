@@ -43,6 +43,7 @@ Tři způsoby, bez nutnosti nastavení:
   - `<codename>_canary_<incremental>.prop`, canary
 - **`index.json`**, strojově čitelný manifest mapující každé zařízení, kanál a nejnovější sestavení, s `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` a `vbmeta_digest`. Ideální pro automatizaci a nástroje.
 - **Vydání**, každý soubor `.prop` je přiložen samostatně (plus `index.json`) k nejnovějšímu [vydání](https://github.com/VictorGabriel7Dev/build.prop/releases) (se značkou `build-YYYYMMDD`).
+- **Ověřit**, každý `.prop` a `index.json` je dodáván s odpojeným podpisem Ed25519 (`<path>.sig`), ověřitelným proti veřejnému klíči v `keyring/`, takže data se ověří sama.
 
 Každý `.prop` je kompletní, uspořádaná sada vlastností pro přesně dané zařízení a sestavení, všechny oddíly, plus `ro.boot.vbmeta.digest`.
 

@@ -43,6 +43,7 @@
   - `<codename>_canary_<incremental>.prop`، canary
 - **`index.json`**: بيان قابل للقراءة آلياً يربط كل جهاز → قناة → أحدث build، مع `model` و`soc` و`first_api_level` و`security_patch` و`android` و`build` و`incremental` و`vbmeta_digest`. مثالي للأتمتة والأدوات.
 - **Releases**: يُرفَق كل `.prop` على حِدة (بالإضافة إلى `index.json`) بأحدث [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (الموسوم بـ `build-YYYYMMDD`).
+- **تحقَّق**: كل `.prop` و`index.json` يأتي مع توقيع Ed25519 منفصل (`<path>.sig`)، يمكن التحقق منه مقابل المفتاح العام في `keyring/`، فتتحقق البيانات من نفسها.
 
 كل ملف `.prop` هو المجموعة الكاملة والمنظَّمة من الخصائص لذلك الجهاز وذلك الإصدار بالتحديد، كل الأقسام، بالإضافة إلى `ro.boot.vbmeta.digest`.
 

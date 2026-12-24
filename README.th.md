@@ -43,6 +43,7 @@
   - `<codename>_canary_<incremental>.prop` canary
 - **`index.json`** ไฟล์ manifest ที่เครื่องอ่านได้ ซึ่งจับคู่แต่ละอุปกรณ์ channel และ build ล่าสุด พร้อม `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` และ `vbmeta_digest` เหมาะอย่างยิ่งสำหรับงานอัตโนมัติและเครื่องมือต่าง ๆ
 - **Releases** แต่ละไฟล์ `.prop` จะถูกแนบแยกต่างหาก (พร้อม `index.json`) กับ [release](https://github.com/VictorGabriel7Dev/build.prop/releases) ล่าสุด (ติดแท็ก `build-YYYYMMDD`)
+- **ตรวจสอบ** ทุกไฟล์ `.prop` และ `index.json` มาพร้อมลายเซ็น Ed25519 แบบแยก (`<path>.sig`) ซึ่งตรวจสอบได้กับกุญแจสาธารณะใน `keyring/` ดังนั้นข้อมูลจึงตรวจสอบตัวเองได้
 
 `.prop` แต่ละไฟล์คือชุดคุณสมบัติฉบับเต็มที่จัดระเบียบแล้วสำหรับอุปกรณ์และ build นั้นโดยเฉพาะ ทุกพาร์ทิชัน พร้อม `ro.boot.vbmeta.digest`
 
