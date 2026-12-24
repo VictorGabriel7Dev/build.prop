@@ -102,10 +102,15 @@ for _b in $DOCS; do
   [ -n "$_s" ] && cp "$_s" "$WIKI/$_b.md"
 done
 
+# a docs/ subdir that is NOT a language: media galleries and tooling-source dirs. The "_" prefix is
+# reserved for non-language doc subdirs (e.g. _tree-comments) so they never become a bogus wiki language.
+_nonlang() { case "$1" in _*|screenshots|assets|images) return 0 ;; *) return 1 ;; esac; }
+
 # Translations in docs/<lang>/ -> "<lang>-<DOC>" pages.
 for d in "$SRC"/*/; do
   [ -d "$d" ] || continue
   lang="$(basename "$d")"
+  _nonlang "$lang" && continue
   for f in "$d"*.md; do
     [ -f "$f" ] || continue
     cp "$f" "$WIKI/${lang}-$(basename "$f")"
@@ -321,6 +326,7 @@ fi
       for d in "$SRC"/*/; do
         [ -d "$d" ] || continue
         lang="$(basename "$d")"
+        _nonlang "$lang" && continue
         echo "### ${lang}"
         echo
         for f in "$d"*.md; do
@@ -337,6 +343,7 @@ fi
       for d in "$SRC"/*/; do
         [ -d "$d" ] || continue
         lang="$(basename "$d")"
+        _nonlang "$lang" && continue
         if [ "$WIKI_LANGUAGES_INDEX_STYLE" = endonym ]; then
           echo "## $(endonym "$lang") (${lang})"
         else
@@ -458,6 +465,12 @@ for fn in os.listdir(wiki):
     if DOTPATHS:
         nt = re.sub(r"\]\((\.[^):#]+)\)", _repo, nt)
     nt = re.sub(r"\]\(LICENSE\)", "](" + REPO + "/blob/" + BRANCH + "/LICENSE)", nt)
+    # A bare ](CHANGELOG.md) when CHANGELOG is NOT published as a wiki page (WIKI_EXTRA_DOCS unset): send it
+    # to the GitHub blob, mirroring LICENSE. Else it dies in the flat wiki namespace on the EN page, while
+    # the translations (which climb out via ](../../CHANGELOG.md)) were already redirected to GitHub -> the
+    # EN page diverged with a dead link. If CHANGELOG IS published, it is in `docs` and rx made it a wiki link.
+    if "CHANGELOG" not in docs:
+        nt = re.sub(r"\]\(CHANGELOG\.md\)", "](" + REPO + "/blob/" + BRANCH + "/CHANGELOG.md)", nt)
     if nt != t:
         open(p, "w", encoding="utf-8").write(nt)
 PY
