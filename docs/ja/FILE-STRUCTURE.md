@@ -35,7 +35,7 @@
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
 │   └── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
-├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds); index.json.sig signs it
+├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
 ├── README.md + README.<lang>.md # 22 languages
 ├── docs/                       # documentation, mirrored to the Wiki
@@ -56,9 +56,9 @@ build.prop/
 
 各デバイスには、そのコードネームで名付けられたディレクトリが 1 つあります（例：`akita/`、`husky/`）。その中には、各チャンネルの直近ビルドの `.prop` ファイルが入っています：
 
-- `<codename>_<incremental>.prop` - stable
-- `<codename>_beta_<incremental>.prop` - beta
-- `<codename>_canary_<incremental>.prop` - canary
+- `<codename>_<incremental>.prop`, stable
+- `<codename>_beta_<incremental>.prop`, beta
+- `<codename>_canary_<incremental>.prop`, canary
 
 各チャンネルの最近のビルドが保持されます（アーカイブは蓄積されます）。`.prop` の内容については [DATA-FORMAT](DATA-FORMAT.md) を参照してください。
 
