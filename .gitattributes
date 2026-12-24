@@ -4,15 +4,16 @@
 # Enforce LF line endings for build.prop and related files
 *.sh text eol=lf
 *.prop text eol=lf
+# Signed bytes: a CRLF checkout would break every signature check
+index.json text eol=lf
+*.sig text eol=lf
 *.config text eol=lf
 
 # README.md should also have consistent line endings
 README.md text eol=lf
 
-# Mark shell scripts as text and enforce LF
-*.sh text eol=lf
-
 # Binary files
+*.pub binary
 *.png binary
 *.jpg binary
 *.jpeg binary

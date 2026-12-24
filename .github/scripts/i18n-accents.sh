@@ -1,7 +1,7 @@
 #!/bin/sh
 # ======================================================================
 #  PIXEL PROP BUILDER  ::  browsable, auto-updated archive of real Pixel build.prop data
-#  Straight from Google's official factory and OTA images - full, all partitions, with vbmeta.digest.
+#  Straight from Google's official factory and OTA images: full, all partitions, with vbmeta.digest.
 #
 #  Copyright (C) 2026  VictorGabriel7Dev
 #  SPDX-License-Identifier: GPL-3.0-or-later

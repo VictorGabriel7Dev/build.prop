@@ -20,7 +20,7 @@
 #  E-mail    : contato@victorgabriel.dev
 # ======================================================================
 #
-# collect_prop.sh - collect the generated .prop into <codename>/<codename>_<build_id>.prop.
+# collect_prop.sh - collect the generated .prop into <codename>/<product>_<incremental>.prop.
 
 # Using util_functions.sh
 [ -f "util_functions.sh" ] && . ./util_functions.sh || { echo "util_functions.sh not found" && exit 1; }
