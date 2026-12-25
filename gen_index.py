@@ -51,14 +51,21 @@ def prop(txt, *keys):
     return None
 
 
-def check_unique(devices):
-    """Consumers resolve a channel from device + incremental: refuse to publish an ambiguous index."""
-    for cn, d in devices.items():
+def check_contract(out):
+    """What shell consumers rely on, checked before anything is written: device + incremental names one
+    build in one channel, incrementals are digit strings, and no text needs an escaped quote."""
+    for cn, d in out["devices"].items():
         seen = {}
         for ch, c in d["channels"].items():
             for inc in [b["incremental"] for b in c["builds"]] + c.get("archive", []):
+                if not (isinstance(inc, str) and inc.isdigit()):
+                    raise SystemExit(f"{cn}/{ch}: incremental {inc!r} is not a digit string")
                 if seen.setdefault(inc, ch) != ch:
                     raise SystemExit(f"{cn}: build {inc} is in both {seen[inc]} and {ch}")
+    text = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
+    if "\\" in text:
+        raise SystemExit("index.json would contain an escaped character")
+    return text
 
 
 def build_index(root=".", source="seed"):
@@ -122,8 +129,8 @@ def build_index(root=".", source="seed"):
             chans[ch] = {k: v for k, v in entry.items() if v is not None}
         out["devices"][cn] = {"model": d["model"], "soc": d["soc"],
                               "first_api_level": d["first_api_level"], "channels": chans}
-    check_unique(out["devices"])
-    (root / "index.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
+    text = check_contract(out)
+    (root / "index.json").write_text(text)
     return out
 
 
