@@ -35,6 +35,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - README banner, `AI agents`, `Documentation`, `Trademarks` and `Tags` sections.
 - Detached Ed25519 signatures beside `index.json` and every `.prop` it lists (`<path>.sig`), verifiable against the public key published under `keyring/`, so the feed can be checked without any external key.
 - `index.json` now lists the recent builds of each channel (`builds`, newest first) alongside the latest, so a consumer can pick an earlier build.
+- `index.json` lists the older builds still in the repository (`archive`), so device plus incremental resolves the channel of every build. The generator refuses to write an index where a build sits in two channels.
 
 ### Changed
 - README `Contact` section renamed to `Contacts`.

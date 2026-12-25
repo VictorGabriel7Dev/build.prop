@@ -27,7 +27,8 @@ and sorting the tree.
 All values come straight from the build.prop files (Google's OTA data). Channel is read from the
 file name: <codename>_<inc>.prop = release, <codename>_beta_<inc> = beta, <codename>_canary_<inc> =
 canary. Per channel, `builds` lists the most recent entries (newest first, capped at
-KEEP_PER_CHANNEL) and `latest` points at builds[0]; each channel entry also carries `source`, the
+KEEP_PER_CHANNEL) and `latest` points at builds[0]. `archive` lists the incrementals of the older
+builds, so device + incremental resolves the channel of every .prop kept here. Each channel entry also carries `source`, the
 pipeline that produced the committed corpus (additive; consumers ignore it if unknown).
 
 This is THE single index generator. Run standalone (`python3 gen_index.py . [--source seed|ci]`)
@@ -38,6 +39,8 @@ import json, re, sys, pathlib, datetime
 # How many recent builds to advertise per channel. The corpus keeps more on disk; this caps only
 # what the manifest lists, so index.json stays small while still exposing earlier profiles.
 KEEP_PER_CHANNEL = 8
+# A complete build has 300+ properties, an early partial extraction has fewer than this.
+MIN_FULL = 250
 
 
 def prop(txt, *keys):
@@ -46,6 +49,16 @@ def prop(txt, *keys):
         if m and m.group(1).strip():
             return m.group(1).strip()
     return None
+
+
+def check_unique(devices):
+    """Consumers resolve a channel from device + incremental: refuse to publish an ambiguous index."""
+    for cn, d in devices.items():
+        seen = {}
+        for ch, c in d["channels"].items():
+            for inc in [b["incremental"] for b in c["builds"]] + c.get("archive", []):
+                if seen.setdefault(inc, ch) != ch:
+                    raise SystemExit(f"{cn}: build {inc} is in both {seen[inc]} and {ch}")
 
 
 def build_index(root=".", source="seed"):
@@ -78,7 +91,7 @@ def build_index(root=".", source="seed"):
         if fa and d["first_api_level"] is None and fa.isdigit():
             d["first_api_level"] = int(fa)
         d["channels"].setdefault(ch, []).append({
-            "_incn": incn, "prop": f"{cn}/{f.name}",
+            "_incn": incn, "_full": len(re.findall(r"^[^#\n=]+=", txt, re.M)) >= MIN_FULL, "prop": f"{cn}/{f.name}",
             "build": prop(txt, "ro.build.id", "ro.build.display.id"),
             "incremental": prop(txt, "ro.build.version.incremental") or inc,
             "security_patch": prop(txt, "ro.build.version.security_patch", "ro.vendor.build.security_patch"),
@@ -91,21 +104,25 @@ def build_index(root=".", source="seed"):
     for cn in sorted(devices):
         d = devices[cn]
         chans = {}
+        full = {e["incremental"] for es in d["channels"].values() for e in es if e["_full"]}
         for ch in ("release", "beta", "canary"):
-            entries = d["channels"].get(ch)
+            # a partial copy of a build that is also here in full adds nothing, and may sit in the wrong channel
+            entries = [e for e in d["channels"].get(ch, []) if e["_full"] or e["incremental"] not in full]
             if not entries:
                 continue
             entries.sort(key=lambda e: e["_incn"], reverse=True)
-            builds = [{k: v for k, v in e.items() if k != "_incn" and v is not None}
+            builds = [{k: v for k, v in e.items() if k[0] != "_" and v is not None}
                       for e in entries[:KEEP_PER_CHANNEL]]
             top = builds[0]
             entry = {"latest": top["prop"], "build": top.get("build"),
                      "incremental": top.get("incremental"), "security_patch": top.get("security_patch"),
                      "android": top.get("android"), "vbmeta_digest": top.get("vbmeta_digest"),
-                     "source": source, "builds": builds}
+                     "source": source, "builds": builds,
+                     "archive": [e["incremental"] for e in entries[KEEP_PER_CHANNEL:]] or None}
             chans[ch] = {k: v for k, v in entry.items() if v is not None}
         out["devices"][cn] = {"model": d["model"], "soc": d["soc"],
                               "first_api_level": d["first_api_level"], "channels": chans}
+    check_unique(out["devices"])
     (root / "index.json").write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     return out
 

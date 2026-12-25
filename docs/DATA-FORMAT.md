@@ -58,6 +58,7 @@ A machine-readable manifest at the repository root. Two top-level fields: `gener
 | `vbmeta_digest` | The `ro.boot.vbmeta.digest` of the newest build. |
 | `source` | Pipeline that produced the committed corpus (`ci` or `seed`). |
 | `builds` | Recent builds of the channel, newest first (up to 8). Each entry: `prop` (repo-relative `.prop` path), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | Incrementals of the older builds of the channel that are still in the repository, newest first. Present only when there are any. Device plus incremental identifies one build in one channel, so look a build up here or in `builds` instead of inferring its channel. |
 
 Existing field names are stable. New fields may be added, none are renamed. A field with no value in the source build is omitted, so treat every field of a build except `prop` and `incremental` as optional.
 

@@ -58,6 +58,7 @@ Channel को फ़ाइल नाम में एन्कोड किय�
 | `vbmeta_digest` | नवीनतम build का `ro.boot.vbmeta.digest`। |
 | `source` | वह pipeline जिसने कमिट किए गए corpus को बनाया (`ci` या `seed`)। |
 | `builds` | channel के हाल के builds, नवीनतम पहले (अधिकतम 8)। प्रत्येक प्रविष्टि: `prop` (रिपॉज़िटरी-सापेक्ष `.prop` पथ), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`। |
+| `archive` | चैनल के उन पुराने builds के incremental नंबर जो अब भी रिपॉज़िटरी में हैं, नवीनतम पहले। केवल तब मौजूद जब ऐसे builds हों। डिवाइस और incremental मिलकर एक channel में एक ही build की पहचान करते हैं, इसलिए channel का अनुमान लगाने के बजाय build को यहाँ या `builds` में खोजें। |
 
 मौजूदा फ़ील्ड नाम स्थिर हैं। नए फ़ील्ड जोड़े जा सकते हैं, किसी का नाम नहीं बदला जाता। जिस फ़ील्ड का स्रोत build में कोई मान नहीं होता उसे छोड़ दिया जाता है, इसलिए `prop` और `incremental` को छोड़कर build के सभी फ़ील्ड को वैकल्पिक मानें।
 

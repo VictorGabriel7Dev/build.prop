@@ -58,6 +58,7 @@
 | `vbmeta_digest` | 最新构建的 `ro.boot.vbmeta.digest`。 |
 | `source` | 生成已提交语料的流水线（`ci` 或 `seed`）。 |
 | `builds` | 渠道的近期构建，最新在前（最多 8 个）。每个条目：`prop`（`.prop` 的仓库相对路径）、`build`、`incremental`、`security_patch`、`android`、`vbmeta_digest`。 |
+| `archive` | 该渠道中仍保留在仓库里的较旧构建的 incremental 编号，从新到旧。仅在存在此类构建时出现。设备加 incremental 可唯一确定某个渠道中的一个构建，因此请在此处或 `builds` 中查找构建，不要推断其渠道。 |
 
 现有字段名是稳定的。可能会新增字段，但不会重命名任何字段。源构建中没有值的字段会被省略，因此除 `prop` 和 `incremental` 外，构建的所有字段都应视为可选。
 

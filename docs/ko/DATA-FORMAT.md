@@ -58,6 +58,7 @@
 | `vbmeta_digest` | 최신 빌드의 `ro.boot.vbmeta.digest`. |
 | `source` | 커밋된 코퍼스를 생성한 파이프라인(`ci` 또는 `seed`). |
 | `builds` | 채널의 최근 빌드, 최신 순(최대 8개). 각 항목: `prop`(`.prop`의 저장소 기준 상대 경로), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | 저장소에 남아 있는 이 채널의 오래된 빌드의 incremental 번호이며, 최신순입니다. 해당 빌드가 있을 때만 존재합니다. 기기와 incremental의 조합은 한 채널의 한 빌드를 가리키므로, 채널을 추측하지 말고 여기나 `builds`에서 찾으세요. |
 
 기존 필드 이름은 안정적입니다. 새 필드가 추가될 수 있지만 이름이 바뀌는 것은 없습니다. 원본 빌드에 값이 없는 필드는 생략되므로, `prop`과 `incremental`을 제외한 빌드의 모든 필드는 선택 사항으로 취급하세요.
 

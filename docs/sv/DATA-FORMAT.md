@@ -58,6 +58,7 @@ Ett maskinläsbart manifest i förvarets rot. Två fält på översta nivån: `g
 | `vbmeta_digest` | `ro.boot.vbmeta.digest` för det senaste bygget. |
 | `source` | Pipeline som producerade det committade korpuset (`ci` eller `seed`). |
 | `builds` | Senaste byggena för kanalen, senaste först (upp till 8). Varje post: `prop` (förvarsrelativ `.prop`-sökväg), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | Incremental-nummer för kanalens äldre byggen som finns kvar i förvaret, nyast först. Finns bara när det finns sådana. Enhet och incremental pekar ut ett enda bygge i en enda kanal, så slå upp bygget här eller i `builds` i stället för att gissa kanalen. |
 
 Befintliga fältnamn är stabila. Nya fält kan läggas till, inga byter namn. Ett fält utan värde i källbygget utelämnas, så behandla alla fält i ett bygge utom `prop` och `incremental` som valfria.
 

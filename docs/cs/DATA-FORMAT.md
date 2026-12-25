@@ -58,6 +58,7 @@ Strojově čitelný manifest v kořeni repozitáře. Dvě pole nejvyšší úrov
 | `vbmeta_digest` | `ro.boot.vbmeta.digest` nejnovějšího sestavení. |
 | `source` | Pipeline, která vytvořila odevzdaný korpus (`ci` nebo `seed`). |
 | `builds` | Nedávná sestavení kanálu, nejnovější první (až 8). Každá položka: `prop` (cesta k `.prop` relativní k repozitáři), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | Čísla incremental starších sestavení kanálu, která jsou stále v repozitáři, od nejnovějšího. Uvádí se, jen pokud nějaká existují. Zařízení a incremental určují jedno sestavení v jednom kanálu, proto sestavení vyhledejte zde nebo v `builds` a kanál neodvozujte. |
 
 Existující názvy polí jsou stabilní. Nová pole mohou být přidána, žádné nejsou přejmenovávány. Pole, které ve zdrojovém sestavení nemá hodnotu, se vynechá, proto považujte všechna pole sestavení kromě `prop` a `incremental` za nepovinná.
 

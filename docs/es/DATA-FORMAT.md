@@ -58,6 +58,7 @@ Un manifiesto legible por máquina en la raíz del repositorio. Dos campos de ni
 | `vbmeta_digest` | El `ro.boot.vbmeta.digest` del build más reciente. |
 | `source` | Pipeline que produjo el corpus confirmado (`ci` o `seed`). |
 | `builds` | Builds recientes del canal, el más reciente primero (hasta 8). Cada entrada: `prop` (ruta relativa al repo del `.prop`), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | Números incremental de las builds más antiguas del canal que siguen en el repositorio, de la más reciente a la más antigua. Solo aparece si hay alguna. Dispositivo e incremental identifican una única build en un único canal, así que búscala aquí o en `builds` en lugar de deducir su canal. |
 
 Los nombres de los campos existentes son estables. Pueden añadirse nuevos campos, ninguno se renombra. Un campo sin valor en la build de origen se omite, así que considera opcionales todos los campos de una build excepto `prop` e `incremental`.
 

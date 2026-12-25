@@ -58,6 +58,7 @@ Maszynowo czytelny manifest w katalogu głównym repozytorium. Dwa pola najwyżs
 | `vbmeta_digest` | `ro.boot.vbmeta.digest` najnowszej kompilacji. |
 | `source` | Pipeline, który wyprodukował zatwierdzony korpus (`ci` lub `seed`). |
 | `builds` | Niedawne kompilacje kanału, od najnowszej (do 8). Każdy wpis: `prop` (ścieżka do `.prop` względem repozytorium), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | Numery incremental starszych kompilacji kanału, które nadal są w repozytorium, od najnowszej. Pole występuje tylko wtedy, gdy takie istnieją. Urządzenie i incremental wskazują jedną kompilację w jednym kanale, więc wyszukaj ją tutaj lub w `builds`, zamiast zgadywać kanał. |
 
 Istniejące nazwy pól są stabilne. Mogą pojawić się nowe pola, żadne nie jest zmieniane. Pole bez wartości w kompilacji źródłowej jest pomijane, dlatego wszystkie pola kompilacji poza `prop` i `incremental` traktuj jako opcjonalne.
 

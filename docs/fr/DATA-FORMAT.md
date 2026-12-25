@@ -58,6 +58,7 @@ Un manifeste lisible par machine à la racine du dépôt. Deux champs de premier
 | `vbmeta_digest` | Le `ro.boot.vbmeta.digest` du build le plus récent. |
 | `source` | Pipeline qui a produit le corpus validé (`ci` ou `seed`). |
 | `builds` | Builds récents du canal, le plus récent d'abord (jusqu'à 8). Chaque entrée : `prop` (chemin `.prop` relatif au dépôt), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | Numéros incremental des builds plus anciens du canal encore présents dans le dépôt, du plus récent au plus ancien. Présent seulement s'il y en a. L'appareil et l'incremental identifient un seul build dans un seul canal, cherchez-le donc ici ou dans `builds` au lieu d'en déduire le canal. |
 
 Les noms de champs existants sont stables. De nouveaux champs peuvent être ajoutés, aucun n'est renommé. Un champ sans valeur dans le build source est omis, considérez donc tous les champs d'un build comme facultatifs, sauf `prop` et `incremental`.
 

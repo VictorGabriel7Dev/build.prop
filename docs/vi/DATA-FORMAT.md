@@ -58,6 +58,7 @@ Một manifest mà máy đọc được tại gốc kho. Hai trường ở cấp
 | `vbmeta_digest` | `ro.boot.vbmeta.digest` của bản build mới nhất. |
 | `source` | Pipeline đã tạo ra corpus được commit (`ci` hoặc `seed`). |
 | `builds` | Các bản build gần đây của kênh, mới nhất trước (tối đa 8). Mỗi mục: `prop` (đường dẫn `.prop` tương đối với kho), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | Số incremental của các bản build cũ hơn trong kênh vẫn còn trong kho, mới nhất trước. Chỉ xuất hiện khi có. Thiết bị cùng với incremental xác định một bản build duy nhất trong một kênh duy nhất, vì vậy hãy tra bản build tại đây hoặc trong `builds` thay vì suy đoán kênh. |
 
 Tên các trường hiện có là ổn định. Các trường mới có thể được thêm vào, không có trường nào bị đổi tên. Trường không có giá trị trong bản build nguồn sẽ bị lược bỏ, vì vậy hãy coi mọi trường của một bản build là tùy chọn, trừ `prop` và `incremental`.
 

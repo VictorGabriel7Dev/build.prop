@@ -58,6 +58,7 @@ Een machineleesbaar manifest in de root van de repository. Twee velden op het ho
 | `vbmeta_digest` | De `ro.boot.vbmeta.digest` van de nieuwste build. |
 | `source` | Pipeline die de vastgelegde corpus heeft geproduceerd (`ci` of `seed`). |
 | `builds` | Recente builds van het kanaal, nieuwste eerst (tot 8). Elke invoer: `prop` (pad naar `.prop` relatief aan de repo), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | Incremental-nummers van de oudere builds van het kanaal die nog in de repository staan, nieuwste eerst. Alleen aanwezig als die er zijn. Apparaat en incremental wijzen één build in één kanaal aan, dus zoek een build hier of in `builds` op in plaats van het kanaal af te leiden. |
 
 Bestaande veldnamen zijn stabiel. Er kunnen nieuwe velden worden toegevoegd, geen enkele wordt hernoemd. Een veld zonder waarde in de bronbuild wordt weggelaten, dus beschouw alle velden van een build behalve `prop` en `incremental` als optioneel.
 

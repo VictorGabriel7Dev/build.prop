@@ -58,6 +58,7 @@ Manifes yang dapat dibaca mesin di root repositori. Dua field tingkat atas: `gen
 | `vbmeta_digest` | `ro.boot.vbmeta.digest` dari build terbaru. |
 | `source` | Pipeline yang menghasilkan corpus yang di-commit (`ci` atau `seed`). |
 | `builds` | Build terbaru dari channel, terbaru lebih dulu (hingga 8). Setiap entri: `prop` (path `.prop` relatif-repo), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | Nomor incremental dari build lama channel yang masih ada di repositori, dari yang terbaru. Hanya ada jika memang tersedia. Perangkat dan incremental menunjuk tepat satu build di satu channel, jadi cari build di sini atau di `builds`, jangan menebak channel-nya. |
 
 Nama field yang ada stabil. Field baru mungkin ditambahkan, tidak ada yang diganti namanya. Field yang tidak memiliki nilai di build sumber dihilangkan, jadi anggap semua field sebuah build opsional kecuali `prop` dan `incremental`.
 

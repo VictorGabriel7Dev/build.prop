@@ -58,6 +58,7 @@ Depo kökünde makine tarafından okunabilir bir manifesto. İki üst düzey ala
 | `vbmeta_digest` | En yeni derlemenin `ro.boot.vbmeta.digest` değeri. |
 | `source` | İşlenen corpus'u üreten pipeline (`ci` veya `seed`). |
 | `builds` | Kanalın son derlemeleri, en yenisi önce (en fazla 8). Her giriş: `prop` (depoya göreli `.prop` yolu), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | Kanalın hâlâ depoda bulunan eski derlemelerinin incremental numaraları, en yeniden eskiye. Yalnızca böyle derlemeler varsa bulunur. Cihaz ve incremental tek bir kanaldaki tek bir derlemeyi belirler, bu yüzden kanalı tahmin etmek yerine derlemeyi burada veya `builds` içinde arayın. |
 
 Mevcut alan adları kararlıdır. Yeni alanlar eklenebilir, hiçbiri yeniden adlandırılmaz. Kaynak derlemede değeri olmayan alan atlanır, bu nedenle `prop` ve `incremental` dışındaki tüm derleme alanlarını isteğe bağlı kabul edin.
 

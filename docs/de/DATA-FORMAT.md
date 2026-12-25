@@ -58,6 +58,7 @@ Ein maschinenlesbares Manifest im Repository-Stammverzeichnis. Zwei Felder der o
 | `vbmeta_digest` | Der `ro.boot.vbmeta.digest` des neuesten Builds. |
 | `source` | Pipeline, die den committeten Korpus erzeugt hat (`ci` oder `seed`). |
 | `builds` | Jüngste Builds des Kanals, neueste zuerst (bis zu 8). Jeder Eintrag: `prop` (Repo-relativer `.prop`-Pfad), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
+| `archive` | Incremental-Nummern der älteren Builds des Kanals, die noch im Repository liegen, neueste zuerst. Nur vorhanden, wenn es welche gibt. Gerät und Incremental bestimmen genau einen Build in einem Kanal, schlage ihn daher hier oder in `builds` nach, statt den Kanal abzuleiten. |
 
 Bestehende Feldnamen sind stabil. Neue Felder können hinzukommen, keines wird umbenannt. Ein Feld ohne Wert im Quell-Build wird weggelassen, behandle daher alle Felder eines Builds außer `prop` und `incremental` als optional.
 

@@ -58,6 +58,7 @@ Channel ถูกเข้ารหัสไว้ในชื่อไฟล์
 | `vbmeta_digest` | ค่า `ro.boot.vbmeta.digest` ของ build ล่าสุด |
 | `source` | ไปป์ไลน์ที่สร้าง corpus ที่คอมมิต (`ci` หรือ `seed`) |
 | `builds` | build ล่าสุดของ channel เรียงใหม่สุดก่อน (สูงสุด 8) แต่ละรายการ: `prop` (พาธ `.prop` สัมพัทธ์กับที่เก็บโค้ด), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest` |
+| `archive` | หมายเลข incremental ของ build เก่าใน channel ที่ยังอยู่ในที่เก็บโค้ด เรียงจากใหม่ไปเก่า มีเฉพาะเมื่อมี build ดังกล่าว อุปกรณ์กับ incremental ระบุ build เดียวใน channel เดียว ดังนั้นให้ค้นหา build ที่นี่หรือใน `builds` แทนการเดา channel |
 
 ชื่อฟิลด์ที่มีอยู่มีความคงที่ อาจมีการเพิ่มฟิลด์ใหม่ แต่จะไม่มีการเปลี่ยนชื่อฟิลด์ใด ฟิลด์ที่ไม่มีค่าใน build ต้นทางจะถูกละไว้ ดังนั้นให้ถือว่าทุกฟิลด์ของ build เป็นทางเลือก ยกเว้น `prop` และ `incremental`
 
