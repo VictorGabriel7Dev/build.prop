@@ -78,10 +78,15 @@ en_src() {   # print the English source path for a doc base (empty if none)
   done
   return 0
 }
+# a docs/ subdir that is NOT a language: media galleries and tooling-source dirs. The "_" prefix is
+# reserved for non-language doc subdirs (e.g. _tree-comments) so they never become a bogus wiki language.
+_nonlang() { case "$1" in _*|screenshots|assets|images) return 0 ;; *) return 1 ;; esac; }
+
 # full doc-name set = what a reference language dir carries (plus any docs/*.md EN-only)
 DOCS=""
 for _d in "$SRC"/*/; do
   [ -d "$_d" ] || continue
+  _nonlang "$(basename "$_d")" && continue   # else the reference would be a dir with no docs and the EN pages vanish
   for _f in "$_d"*.md; do
     [ -f "$_f" ] || continue
     _b="$(basename "$_f" .md)"; case " $DOCS " in *" $_b "*) ;; *) DOCS="$DOCS $_b" ;; esac
@@ -101,10 +106,6 @@ for _b in $DOCS; do
   _s="$(en_src "$_b")"
   [ -n "$_s" ] && cp "$_s" "$WIKI/$_b.md"
 done
-
-# a docs/ subdir that is NOT a language: media galleries and tooling-source dirs. The "_" prefix is
-# reserved for non-language doc subdirs (e.g. _tree-comments) so they never become a bogus wiki language.
-_nonlang() { case "$1" in _*|screenshots|assets|images) return 0 ;; *) return 1 ;; esac; }
 
 # Translations in docs/<lang>/ -> "<lang>-<DOC>" pages.
 for d in "$SRC"/*/; do
