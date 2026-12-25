@@ -112,6 +112,6 @@ Android, Pixel et Google sont des marques déposées de Google LLC. Ce projet es
 
 **GNU GPL-3.0-or-later**, voir [LICENSE](LICENSE). Copyleft : quiconque distribue une version modifiée doit en proposer le code source selon les mêmes termes.
 
-## Tags
+## Étiquettes
 
 `android` `pixel` `build-prop` `ota` `factory-image` `vbmeta` `system-properties` `build-properties` `automation` `dataset`
