@@ -65,7 +65,8 @@ This corpus is built to be consumed by programs and agents, not only read by peo
               "android": "17",
               "vbmeta_digest": "<sha256 hex>"
             }
-          ]
+          ],
+          "archive": ["16820155", "16712086"]
         }
       }
     }
@@ -74,6 +75,8 @@ This corpus is built to be consumed by programs and agents, not only read by peo
 ```
 
 Field names are stable. New fields may be added over time but existing ones are not renamed. Use the `latest` field (or any `builds[].prop`) to locate a `.prop`, do not reconstruct the path by hand. Fields with no value are omitted.
+
+Older builds that are still in the repository are listed by incremental in the channel's `archive`, present only when there are any. A device plus an incremental identifies one build in one channel, so to learn which channel a build belongs to, look its incremental up in `builds` and `archive`. Do not infer the channel from the build ID.
 
 ## `.prop` shape
 
@@ -85,6 +88,7 @@ Each `.prop` is the **full** property set for that build, merged across **every 
 2. Pick the device and channel you need, read its `latest` (or any `builds[].prop`).
 3. Fetch that `.prop` (raw from the repo, or the matching release asset).
 4. Parse `key=value` lines, ignore comment lines.
+5. To trust what you fetched, verify its detached signature at `<path>.sig`, see [DATA-FORMAT](DATA-FORMAT.md).
 
 Prefer the release assets for a pinned, point-in-time snapshot. Prefer the repo `raw` for always-latest.
 

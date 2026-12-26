@@ -65,7 +65,8 @@ Ten korpus jest zbudowany tak, aby mogły z niego korzystać programy i agenci, 
               "android": "17",
               "vbmeta_digest": "<sha256 hex>"
             }
-          ]
+          ],
+          "archive": ["16820155", "16712086"]
         }
       }
     }
@@ -74,6 +75,8 @@ Ten korpus jest zbudowany tak, aby mogły z niego korzystać programy i agenci, 
 ```
 
 Nazwy pól są stabilne. Z czasem mogą pojawić się nowe pola, ale istniejące nie są zmieniane. Użyj pola `latest` (lub dowolnego `builds[].prop`), aby zlokalizować `.prop`, nie odtwarzaj ścieżki ręcznie. Pola bez wartości są pomijane.
+
+Starsze kompilacje, które nadal są w repozytorium, są wymienione według numeru incremental w polu `archive` kanału, które występuje tylko wtedy, gdy takie istnieją. Urządzenie i incremental wskazują jedną kompilację w jednym kanale, więc aby ustalić, do którego kanału należy kompilacja, wyszukaj jej incremental w `builds` i `archive`. Nie zgaduj kanału na podstawie Build ID.
 
 ## Kształt `.prop`
 
@@ -85,6 +88,7 @@ Każdy `.prop` to **pełny** zestaw właściwości dla tej kompilacji, scalony z
 2. Wybierz potrzebne urządzenie i kanał, odczytaj jego `latest` (lub dowolnego `builds[].prop`).
 3. Pobierz ten `.prop` (surowy z repozytorium lub pasujący zasób wydania).
 4. Parsuj wiersze `key=value`, ignoruj wiersze komentarzy.
+5. Aby zaufać pobranym danym, zweryfikuj ich oddzielony podpis w `<path>.sig`, zobacz [DATA-FORMAT](DATA-FORMAT.md).
 
 Preferuj zasoby wydania dla przypiętego, punktowego w czasie zrzutu. Preferuj `raw` z repozytorium dla zawsze najnowszego.
 

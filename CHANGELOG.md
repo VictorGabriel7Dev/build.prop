@@ -42,12 +42,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Prose clause separators normalized.
 - `download_latest_ota_build.sh` downloads over a single connection and looks up Android 17 betas by default.
 - Artifact and checkout actions updated to their current major versions.
+- The agent data contract documents `archive` and signature verification, and the file-structure page lists the bundled tools.
 
 ### Fixed
 - `index.json`, `.sig` and the public key keep their exact bytes on every checkout, so signatures also verify on Windows clones.
 - Documentation of the data contract: which files are signed, which fields are optional, and how the pipeline is triggered.
 - A failed artifact download now fails the run instead of being reported as a run with nothing new.
 - `VENDORED.md` states the correct license and checksum for `lpunpack.py`.
+- An extraction that fails or comes out incomplete now fails the run and is never published, instead of ending as a quiet run.
+- A data wave is committed on top of the current branch tip and retried, so a commit that lands during the run no longer rejects it.
+- The index generator refuses a build listed twice for the same device and replaces `index.json` atomically.
 
 ### Security
 - Hardened the extraction workflow against shell injection by passing dispatch inputs through the environment instead of inline interpolation.

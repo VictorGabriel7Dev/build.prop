@@ -36,6 +36,7 @@ Säkerhetsrelevanta problem är därför begränsade till **verktygskedjan** (ex
 - ett beroende eller ett avbildshanteringssteg som skulle kunna köra opålitlig kod under extraktionen
 - en felkonfiguration av arbetsflödet som skulle kunna läcka en token eller publicera något oavsiktligt
 - ett leveranskedjeproblem i `requirements.sh` eller submodulen/submodulerna
+- en signerad fil (`index.json` eller en `.prop`) vars signatur inte går att verifiera mot nyckeln i `keyring/`
 
 ## Rapportering
 

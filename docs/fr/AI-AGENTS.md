@@ -65,7 +65,8 @@ Ce corpus est conçu pour être consommé par des programmes et des agents, pas 
               "android": "17",
               "vbmeta_digest": "<sha256 hex>"
             }
-          ]
+          ],
+          "archive": ["16820155", "16712086"]
         }
       }
     }
@@ -74,6 +75,8 @@ Ce corpus est conçu pour être consommé par des programmes et des agents, pas 
 ```
 
 Les noms de champs sont stables. De nouveaux champs peuvent être ajoutés au fil du temps mais les champs existants ne sont pas renommés. Utilisez le champ `latest` (ou n'importe quel `builds[].prop`) pour localiser un `.prop`, ne reconstruisez pas le chemin à la main. Les champs sans valeur sont omis.
+
+Les builds plus anciens encore présents dans le dépôt sont répertoriés par incremental dans le champ `archive` du canal, présent seulement s'il y en a. L'appareil et l'incremental identifient un seul build dans un seul canal. Pour savoir à quel canal appartient un build, cherchez donc son incremental dans `builds` et `archive`. Ne déduisez pas le canal à partir de l'ID du build.
 
 ## Forme de `.prop`
 
@@ -85,6 +88,7 @@ Chaque `.prop` est l'ensemble **complet** des propriétés de ce build, fusionn�
 2. Choisissez l'appareil et le canal dont vous avez besoin, lisez son `latest` (ou n'importe quel `builds[].prop`).
 3. Récupérez ce `.prop` (en raw depuis le dépôt, ou l'asset de release correspondant).
 4. Analysez les lignes `key=value`, ignorez les lignes de commentaire.
+5. Pour vous fier à ce que vous avez récupéré, vérifiez sa signature détachée dans `<path>.sig`, voir [DATA-FORMAT](DATA-FORMAT.md).
 
 Préférez les assets de release pour un instantané figé à un moment précis. Préférez le `raw` du dépôt pour toujours le plus récent.
 

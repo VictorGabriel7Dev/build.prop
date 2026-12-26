@@ -65,7 +65,8 @@ Dit corpus is gebouwd om door programma's en agents verbruikt te worden, niet al
               "android": "17",
               "vbmeta_digest": "<sha256 hex>"
             }
-          ]
+          ],
+          "archive": ["16820155", "16712086"]
         }
       }
     }
@@ -74,6 +75,8 @@ Dit corpus is gebouwd om door programma's en agents verbruikt te worden, niet al
 ```
 
 Veldnamen zijn stabiel. Na verloop van tijd kunnen er nieuwe velden worden toegevoegd, maar bestaande worden niet hernoemd. Gebruik het `latest`-veld (of een willekeurige `builds[].prop`) om een `.prop` te vinden, bouw het pad niet met de hand na. Velden zonder waarde worden weggelaten.
+
+Oudere builds die nog in de repository staan, worden op incremental vermeld in het `archive` van het kanaal, dat alleen aanwezig is als die er zijn. Apparaat en incremental wijzen één build in één kanaal aan, dus om te weten bij welk kanaal een build hoort, zoek je de incremental ervan op in `builds` en `archive`. Leid het kanaal niet af uit de Build-ID.
 
 ## Vorm van `.prop`
 
@@ -85,6 +88,7 @@ Elke `.prop` is de **volledige** set eigenschappen voor die build, samengevoegd 
 2. Kies het apparaat en kanaal dat je nodig hebt, lees zijn `latest` (of een willekeurige `builds[].prop`).
 3. Haal die `.prop` op (raw uit de repo, of het bijbehorende release-asset).
 4. Parseer `key=value`-regels, negeer commentaarregels.
+5. Om te vertrouwen op wat je hebt opgehaald, verifieer je de losstaande handtekening in `<path>.sig`, zie [DATA-FORMAT](DATA-FORMAT.md).
 
 Geef de voorkeur aan de release-assets voor een vastgezette momentopname. Geef de voorkeur aan de repo-`raw` voor altijd-nieuwste.
 

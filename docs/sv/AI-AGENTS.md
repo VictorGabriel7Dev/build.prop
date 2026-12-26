@@ -65,7 +65,8 @@ Den här korpusen är byggd för att konsumeras av program och agenter, inte bar
               "android": "17",
               "vbmeta_digest": "<sha256 hex>"
             }
-          ]
+          ],
+          "archive": ["16820155", "16712086"]
         }
       }
     }
@@ -74,6 +75,8 @@ Den här korpusen är byggd för att konsumeras av program och agenter, inte bar
 ```
 
 Fältnamnen är stabila. Nya fält kan läggas till med tiden, men befintliga byter inte namn. Använd `latest`-fältet (eller valfri `builds[].prop`) för att lokalisera en `.prop`, konstruera inte sökvägen för hand. Fält utan värde utelämnas.
+
+Äldre byggen som finns kvar i förvaret listas per incremental i kanalens `archive`, som bara finns när det finns sådana. Enhet och incremental pekar ut ett enda bygge i en enda kanal, så för att ta reda på vilken kanal ett bygge tillhör slår du upp dess incremental i `builds` och `archive`. Gissa inte kanalen utifrån Build-ID.
 
 ## `.prop`-form
 
@@ -85,6 +88,7 @@ Varje `.prop` är den **fullständiga** uppsättningen egenskaper för det bygge
 2. Välj den enhet och kanal du behöver, läs dess `latest` (eller valfri `builds[].prop`).
 3. Hämta den `.prop` (raw från förvaret, eller den matchande release-tillgången).
 4. Tolka `key=value`-rader, ignorera kommentarsrader.
+5. För att kunna lita på det du har hämtat verifierar du dess fristående signatur i `<path>.sig`, se [DATA-FORMAT](DATA-FORMAT.md).
 
 Föredra release-tillgångarna för en fastnålad ögonblicksbild vid en viss tidpunkt. Föredra förvarets `raw` för alltid-senaste.
 

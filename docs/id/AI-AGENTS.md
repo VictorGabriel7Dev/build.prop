@@ -65,7 +65,8 @@ Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca o
               "android": "17",
               "vbmeta_digest": "<sha256 hex>"
             }
-          ]
+          ],
+          "archive": ["16820155", "16712086"]
         }
       }
     }
@@ -74,6 +75,8 @@ Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca o
 ```
 
 Nama field stabil. Field baru mungkin ditambahkan seiring waktu tetapi yang sudah ada tidak diganti namanya. Gunakan field `latest` (atau `builds[].prop` mana pun) untuk menemukan sebuah `.prop`, jangan menyusun ulang path secara manual. Field tanpa nilai dihilangkan.
+
+Build lama yang masih ada di repositori dicantumkan berdasarkan incremental di `archive` milik channel, yang hanya ada jika memang tersedia. Perangkat dan incremental menunjuk tepat satu build di satu channel, jadi untuk mengetahui channel sebuah build, cari incremental-nya di `builds` dan `archive`. Jangan menebak channel dari Build ID.
 
 ## Bentuk `.prop`
 
@@ -85,6 +88,7 @@ Setiap `.prop` adalah kumpulan properti **lengkap** untuk build tersebut, digabu
 2. Pilih perangkat dan channel yang Anda butuhkan, baca `latest`-nya (atau `builds[].prop` mana pun).
 3. Ambil `.prop` tersebut (raw dari repo, atau aset rilis yang sesuai).
 4. Parse baris `key=value`, abaikan baris komentar.
+5. Untuk memercayai apa yang Anda ambil, verifikasi tanda tangan terpisahnya di `<path>.sig`, lihat [DATA-FORMAT](DATA-FORMAT.md).
 
 Gunakan aset rilis untuk snapshot yang tersemat pada satu titik waktu. Gunakan `raw` repo untuk yang selalu terbaru.
 

@@ -36,6 +36,7 @@ Sicherheitsrelevante Probleme beschränken sich daher auf die **Toolchain** (die
 - eine Abhängigkeit oder ein Image-Verarbeitungsschritt, der während der Extraktion nicht vertrauenswürdigen Code ausführen könnte
 - eine Fehlkonfiguration des Workflows, die ein Token leaken oder etwas Unbeabsichtigtes veröffentlichen könnte
 - ein Supply-Chain-Problem in `requirements.sh` oder dem/den Submodul(en)
+- eine signierte Datei (`index.json` oder eine `.prop`), deren Signatur sich nicht gegen den Schlüssel in `keyring/` verifizieren lässt
 
 ## Melden
 

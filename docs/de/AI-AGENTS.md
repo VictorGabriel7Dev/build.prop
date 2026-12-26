@@ -65,7 +65,8 @@ Dieser Korpus ist dafür gebaut, von Programmen und Agenten konsumiert und nicht
               "android": "17",
               "vbmeta_digest": "<sha256 hex>"
             }
-          ]
+          ],
+          "archive": ["16820155", "16712086"]
         }
       }
     }
@@ -74,6 +75,8 @@ Dieser Korpus ist dafür gebaut, von Programmen und Agenten konsumiert und nicht
 ```
 
 Feldnamen sind stabil. Neue Felder können mit der Zeit hinzukommen, bestehende werden aber nicht umbenannt. Verwende das Feld `latest` (oder ein beliebiges `builds[].prop`), um eine `.prop` zu lokalisieren, konstruiere den Pfad nicht von Hand. Felder ohne Wert werden weggelassen.
+
+Ältere Builds, die noch im Repository liegen, sind nach Incremental im `archive` des Kanals aufgeführt, das nur vorhanden ist, wenn es welche gibt. Gerät und Incremental bestimmen genau einen Build in einem Kanal. Um herauszufinden, zu welchem Kanal ein Build gehört, schlage sein Incremental also in `builds` und `archive` nach. Leite den Kanal nicht aus der Build-ID ab.
 
 ## Form von `.prop`
 
@@ -85,6 +88,7 @@ Jede `.prop` ist der **vollständige** Satz von Eigenschaften für diesen Build,
 2. Wähle das Gerät und den Kanal, den du brauchst, lies dessen `latest` (oder ein beliebiges `builds[].prop`).
 3. Hole diese `.prop` (raw aus dem Repo oder das passende Release-Asset).
 4. Parse die `key=value`-Zeilen, ignoriere Kommentarzeilen.
+5. Um dem Abgerufenen zu vertrauen, prüfe die abgetrennte Signatur unter `<path>.sig`, siehe [DATA-FORMAT](DATA-FORMAT.md).
 
 Bevorzuge die Release-Assets für einen gepinnten, zeitpunktbezogenen Snapshot. Bevorzuge das Repo-`raw` für den jeweils aktuellsten Stand.
 

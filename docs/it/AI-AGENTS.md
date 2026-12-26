@@ -65,7 +65,8 @@ Questo corpus è costruito per essere consumato da programmi e agenti, non solo 
               "android": "17",
               "vbmeta_digest": "<sha256 hex>"
             }
-          ]
+          ],
+          "archive": ["16820155", "16712086"]
         }
       }
     }
@@ -74,6 +75,8 @@ Questo corpus è costruito per essere consumato da programmi e agenti, non solo 
 ```
 
 I nomi dei campi sono stabili. Nuovi campi possono essere aggiunti nel tempo, ma quelli esistenti non vengono rinominati. Usa il campo `latest` (o un qualsiasi `builds[].prop`) per individuare un `.prop`, non ricostruire il percorso a mano. I campi senza valore vengono omessi.
+
+Le build più vecchie ancora presenti nel repository sono elencate per incremental nell'`archive` del canale, presente solo se ce ne sono. Dispositivo e incremental identificano una sola build in un solo canale, quindi per sapere a quale canale appartiene una build cerca il suo incremental in `builds` e `archive`. Non dedurre il canale dal Build ID.
 
 ## Forma di `.prop`
 
@@ -85,6 +88,7 @@ Ogni `.prop` è l'insieme di proprietà **completo** per quel build, unito da **
 2. Scegli il dispositivo e il canale che ti servono, leggi il suo `latest` (o un qualsiasi `builds[].prop`).
 3. Scarica quel `.prop` (raw dal repo, o l'asset di release corrispondente).
 4. Analizza le righe `key=value`, ignora le righe di commento.
+5. Per fidarti di ciò che hai scaricato, verifica la sua firma separata in `<path>.sig`, vedi [DATA-FORMAT](DATA-FORMAT.md).
 
 Preferisci gli asset di release per uno snapshot fissato a un momento preciso. Preferisci il `raw` del repo per avere sempre l'ultima versione.
 

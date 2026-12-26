@@ -36,6 +36,7 @@ Security-relevant issues are therefore limited to the **toolchain** (the extract
 - a dependency or image-handling step that could run untrusted code during extraction
 - a workflow misconfiguration that could leak a token or publish something unintended
 - a supply-chain concern in `requirements.sh` or the submodule(s)
+- a signed file (`index.json` or a `.prop`) whose signature does not verify against the key in `keyring/`
 
 ## Reporting
 

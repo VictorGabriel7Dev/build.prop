@@ -36,6 +36,7 @@ Questões relevantes para segurança, portanto, limitam-se à **toolchain** (os 
 - uma dependência ou etapa de tratamento de imagem que possa executar código não confiável durante a extração
 - uma má configuração de workflow que possa vazar um token ou publicar algo não intencional
 - uma preocupação de cadeia de suprimentos em `requirements.sh` ou no(s) submódulo(s)
+- um arquivo assinado (`index.json` ou um `.prop`) cuja assinatura não confere com a chave em `keyring/`
 
 ## Como reportar
 

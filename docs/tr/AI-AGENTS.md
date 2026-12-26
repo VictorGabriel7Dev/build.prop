@@ -65,7 +65,8 @@ Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve
               "android": "17",
               "vbmeta_digest": "<sha256 hex>"
             }
-          ]
+          ],
+          "archive": ["16820155", "16712086"]
         }
       }
     }
@@ -74,6 +75,8 @@ Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve
 ```
 
 Alan adları kararlıdır. Zaman içinde yeni alanlar eklenebilir, ancak mevcut olanlar yeniden adlandırılmaz. Bir `.prop` dosyasını bulmak için `latest` alanını (veya herhangi bir `builds[].prop`) kullanın, yolu elle yeniden oluşturmayın. Değeri olmayan alanlar atlanır.
+
+Hâlâ depoda bulunan eski derlemeler, kanalın `archive` alanında incremental numarasıyla listelenir ve bu alan yalnızca böyle derlemeler varsa bulunur. Cihaz ve incremental tek bir kanaldaki tek bir derlemeyi belirler, bu yüzden bir derlemenin hangi kanala ait olduğunu öğrenmek için incremental değerini `builds` ve `archive` içinde arayın. Kanalı derleme kimliğinden tahmin etmeyin.
 
 ## `.prop` yapısı
 
@@ -85,6 +88,7 @@ Her `.prop`, o derleme için **her bölümden** (system, system_ext, product, ve
 2. İhtiyaç duyduğunuz cihaz ve kanalı seçin, `latest` (veya herhangi bir `builds[].prop`) değerini okuyun.
 3. O `.prop` dosyasını getirin (depodan raw olarak veya eşleşen sürüm varlığından).
 4. `key=value` satırlarını ayrıştırın, yorum satırlarını yok sayın.
+5. Getirdiğiniz içeriğe güvenmek için `<path>.sig` konumundaki ayrık imzasını doğrulayın, bkz. [DATA-FORMAT](DATA-FORMAT.md).
 
 Sabitlenmiş, belirli bir zamandaki anlık görüntü için sürüm varlıklarını tercih edin. Her zaman en güncel için depo `raw` yolunu tercih edin.
 

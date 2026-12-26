@@ -36,6 +36,7 @@ Oleh karena itu, masalah yang relevan dengan keamanan terbatas pada **toolchain*
 - sebuah dependensi atau langkah penanganan image yang dapat menjalankan kode tidak tepercaya selama ekstraksi
 - kesalahan konfigurasi workflow yang dapat membocorkan token atau mempublikasikan sesuatu yang tidak diinginkan
 - kekhawatiran supply-chain pada `requirements.sh` atau submodule
+- file bertanda tangan (`index.json` atau sebuah `.prop`) yang tanda tangannya gagal diverifikasi dengan kunci di `keyring/`
 
 ## Pelaporan
 

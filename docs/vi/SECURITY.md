@@ -36,6 +36,7 @@ Do đó, các vấn đề liên quan tới bảo mật chỉ giới hạn ở **
 - một phụ thuộc hoặc bước xử lý ảnh có thể chạy mã không tin cậy trong lúc trích xuất
 - một cấu hình sai của workflow có thể làm rò rỉ một token hoặc phát hành thứ gì đó ngoài ý muốn
 - một mối lo về chuỗi cung ứng trong `requirements.sh` hoặc (các) submodule
+- một tệp đã ký (`index.json` hoặc một `.prop`) có chữ ký không xác minh được với khóa trong `keyring/`
 
 ## Báo cáo
 

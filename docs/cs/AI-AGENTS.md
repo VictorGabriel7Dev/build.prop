@@ -65,7 +65,8 @@ Tento korpus je vytvořen tak, aby jej konzumovaly programy a agenti, nejen aby 
               "android": "17",
               "vbmeta_digest": "<sha256 hex>"
             }
-          ]
+          ],
+          "archive": ["16820155", "16712086"]
         }
       }
     }
@@ -74,6 +75,8 @@ Tento korpus je vytvořen tak, aby jej konzumovaly programy a agenti, nejen aby 
 ```
 
 Názvy polí jsou stabilní. Časem mohou být přidána nová pole, ale existující nejsou přejmenovávána. K nalezení `.prop` použijte pole `latest` (nebo libovolné `builds[].prop`), neskládejte cestu ručně. Pole bez hodnoty se vynechávají.
+
+Starší sestavení, která jsou stále v repozitáři, jsou uvedena podle čísla incremental v poli `archive` daného kanálu, které se uvádí, jen pokud nějaká existují. Zařízení a incremental určují jedno sestavení v jednom kanálu, takže pokud chcete zjistit, ke kterému kanálu sestavení patří, vyhledejte jeho incremental v `builds` a `archive`. Kanál neodvozujte z ID sestavení.
 
 ## Podoba `.prop`
 
@@ -85,6 +88,7 @@ Každý `.prop` je **kompletní** sada vlastností pro dané sestavení, slouče
 2. Vyberte zařízení a kanál, který potřebujete, přečtěte jeho `latest` (nebo libovolné `builds[].prop`).
 3. Stáhněte daný `.prop` (raw z repozitáře nebo odpovídající příloha vydání).
 4. Analyzujte řádky `key=value`, ignorujte řádky s komentáři.
+5. Chcete-li staženým datům důvěřovat, ověřte jejich oddělený podpis v `<path>.sig`, viz [DATA-FORMAT](DATA-FORMAT.md).
 
 Pro připnutý snímek k danému okamžiku preferujte přílohy vydání. Pro vždy nejnovější preferujte `raw` z repozitáře.
 

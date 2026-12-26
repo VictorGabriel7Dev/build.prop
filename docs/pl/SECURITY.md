@@ -36,6 +36,7 @@ Kwestie istotne dla bezpieczeństwa ograniczają się zatem do **łańcucha narz
 - zależność lub krok obsługi obrazu, który mógłby uruchomić niezaufany kod podczas ekstrakcji
 - błędna konfiguracja workflow, która mogłaby ujawnić token lub opublikować coś niezamierzonego
 - problem z łańcuchem dostaw w `requirements.sh` lub w submodułach
+- podpisany plik (`index.json` lub `.prop`), którego podpis nie przechodzi weryfikacji kluczem z `keyring/`
 
 ## Zgłaszanie
 

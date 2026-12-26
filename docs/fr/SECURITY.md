@@ -36,6 +36,7 @@ Les problèmes de sécurité pertinents se limitent donc à la **chaîne d'outil
 - une dépendance ou une étape de gestion d'image qui pourrait exécuter du code non fiable pendant l'extraction 
 - une mauvaise configuration du workflow qui pourrait divulguer un token ou publier quelque chose d'involontaire 
 - une préoccupation de chaîne d'approvisionnement dans `requirements.sh` ou le(s) sous-module(s)
+- un fichier signé (`index.json` ou un `.prop`) dont la signature n'est pas validée par la clé présente dans `keyring/`
 
 ## Signalement
 

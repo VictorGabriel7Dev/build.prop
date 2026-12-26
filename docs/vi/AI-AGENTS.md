@@ -65,7 +65,8 @@ Corpus này được xây dựng để được tiêu thụ bởi các chương 
               "android": "17",
               "vbmeta_digest": "<sha256 hex>"
             }
-          ]
+          ],
+          "archive": ["16820155", "16712086"]
         }
       }
     }
@@ -74,6 +75,8 @@ Corpus này được xây dựng để được tiêu thụ bởi các chương 
 ```
 
 Tên các trường là ổn định. Các trường mới có thể được thêm vào theo thời gian nhưng các trường hiện có không bị đổi tên. Dùng trường `latest` (hoặc bất kỳ `builds[].prop` nào) để định vị một `.prop`, đừng tự dựng lại đường dẫn bằng tay. Các trường không có giá trị sẽ bị lược bỏ.
+
+Các bản build cũ hơn vẫn còn trong kho được liệt kê theo incremental trong `archive` của kênh, trường này chỉ xuất hiện khi có. Thiết bị cùng với incremental xác định một bản build duy nhất trong một kênh duy nhất, vì vậy để biết một bản build thuộc kênh nào, hãy tra incremental của nó trong `builds` và `archive`. Đừng suy đoán kênh từ Build ID.
 
 ## Hình dạng của `.prop`
 
@@ -85,6 +88,7 @@ Mỗi `.prop` là tập hợp thuộc tính **đầy đủ** cho bản build đ�
 2. Chọn thiết bị và kênh bạn cần, đọc `latest` (hoặc bất kỳ `builds[].prop` nào) của nó.
 3. Lấy `.prop` đó (raw từ kho, hoặc tài nguyên release khớp).
 4. Phân tích các dòng `key=value`, bỏ qua các dòng chú thích.
+5. Để tin tưởng những gì bạn đã lấy về, hãy xác minh chữ ký tách rời của nó tại `<path>.sig`, xem [DATA-FORMAT](DATA-FORMAT.md).
 
 Ưu tiên các tài nguyên release cho một ảnh chụp tại một thời điểm, được ghim. Ưu tiên `raw` của kho cho bản luôn mới nhất.
 
