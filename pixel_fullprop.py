@@ -20,7 +20,7 @@
 #  WhatsApp  : @VictorGabriel_Dev https://wa.me/@VictorGabriel_Dev
 #  E-mail    : contato@victorgabriel.dev
 # ======================================================================
-"""FULL B: COMPLETE build.prop (all partitions) for the 3 channels, last N of each.
+"""Complete build.prop (all partitions) for the three channels, last N of each.
 
 - stable  : official OTA zip (developers.google.com/android/ota) -> payload.bin -> payload_dumper.
 - beta/canary : flashstation factory -> image-*.zip -> *.img (or super.img via lpunpack).
@@ -44,6 +44,8 @@ PART_BASES = ["system", "system_ext", "product", "vendor", "odm", "system_dlkm",
 OTA_URL = "https://developers.google.com/android/ota?partial=1"
 OTA_COOKIE = "devsite_wall_acks=nexus-ota-tos"
 UA = "Mozilla/5.0 (X11; Linux x86_64) pixel_fullprop/1.0"
+# A complete build has 300+ properties. Fewer than this is a broken extraction, never published.
+MIN_FULL = 250
 
 BOX = """# ======================================================================
 #  PIXEL PROP BUILDER  ::  Pixel build.prop archive
@@ -198,6 +200,10 @@ def add_vbmeta(imgdir, merged, acdir, prod_build):
             pass
 
 
+def n_props(txt):
+    return sum(1 for l in txt.splitlines() if l.startswith("ro.") and "=" in l)
+
+
 def write_prop(out, merged):
     body = "".join(f"{k}={v}\n" for k, v in sorted(merged.items()))
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -211,8 +217,7 @@ def extract_factory(code, track, b, fork, acervo, tmp, force, dry, lowdisk):
     if out.exists() and not force:
         # skip only if it is ALREADY full (~320 props); an old subset (78-87p) re-extracts to full
         try:
-            if sum(1 for l in out.read_text(errors="replace").splitlines()
-                   if l.startswith("ro.") and "=" in l) >= 250:
+            if n_props(out.read_text(errors="replace")) >= MIN_FULL:
                 return "skip"
         except Exception:
             pass
@@ -239,8 +244,8 @@ def extract_factory(code, track, b, fork, acervo, tmp, force, dry, lowdisk):
                         "vbmeta_system.img", "vbmeta_vendor.img"]:
                 sh(["7z", "x", "-y", str(inner), img, f"-o{imgdir}"])
         merged, got = read_bp_from_imgs(imgdir, acdir, prod_build)
-        if not merged:
-            print(f"  ! {code} {track} {inc}: no build.prop extracted"); return "err"
+        if len(merged) < MIN_FULL:
+            print(f"  ! {code} {track} {inc}: incomplete extraction ({len(merged)} props, {got} partitions)"); return "err"
         add_vbmeta(imgdir, merged, acdir, prod_build)
         write_prop(out, merged)
         print(f"  + {code}/{out.name}  ({len(merged)} props, {got} partitions)")
@@ -261,8 +266,7 @@ def extract_url(code, track, build, url, fork, acervo, tmp, force, dry):
         for f in glob.glob(str(devdir / f"{code}{tok}_*.prop")):
             try:
                 txt = pathlib.Path(f).read_text(errors="replace")
-                if f"ro.build.id={bid_up}\n" in txt and \
-                   sum(1 for l in txt.splitlines() if l.startswith("ro.") and "=" in l) >= 250:
+                if f"ro.build.id={bid_up}\n" in txt and n_props(txt) >= MIN_FULL:
                     return "skip"   # we already have this build FULL
             except Exception:
                 pass
@@ -284,8 +288,8 @@ def extract_url(code, track, build, url, fork, acervo, tmp, force, dry):
         acdir = pathlib.Path(acervo) / prod_build
         sh(["7z", "x", "-y", str(inner)], cwd=str(imgdir))
         merged, got = read_bp_from_imgs(imgdir, acdir, prod_build)
-        if not merged:
-            print(f"  ! {code} {track} {build}: no build.prop"); return "err"
+        if len(merged) < MIN_FULL:
+            print(f"  ! {code} {track} {build}: incomplete extraction ({len(merged)} props, {got} partitions)"); return "err"
         add_vbmeta(imgdir, merged, acdir, prod_build)
         real_inc = merged.get("ro.build.version.incremental", build)
         out = devdir / f"{code}{tok}_{real_inc}.prop"
@@ -299,7 +303,7 @@ def extract_url(code, track, build, url, fork, acervo, tmp, force, dry):
 
 
 def extract_ota(code, b, fork, acervo, tmp, force, dry, workers):
-    """stable: OTA zip oficial -> payload.bin -> payload_dumper -> *.img."""
+    """stable: official OTA zip -> payload.bin -> payload_dumper -> *.img."""
     bid = b["build_id"]
     bid_up = bid.upper()
     devdir = pathlib.Path(fork) / code
@@ -335,8 +339,8 @@ def extract_ota(code, b, fork, acervo, tmp, force, dry, workers):
         payload.unlink(missing_ok=True)
         acdir = pathlib.Path(acervo) / prod_build
         merged, got = read_bp_from_imgs(imgdir, acdir, prod_build)
-        if not merged:
-            print(f"  ! {code} stable {bid}: no build.prop extracted"); return "err"
+        if len(merged) < MIN_FULL:
+            print(f"  ! {code} stable {bid}: incomplete extraction ({len(merged)} props, {got} partitions)"); return "err"
         add_vbmeta(imgdir, merged, acdir, prod_build)
         real_inc = merged.get("ro.build.version.incremental", bid)
         out = devdir / f"{code}_{real_inc}.prop"
@@ -371,8 +375,7 @@ def main():
         for cn, track, build, url in items:
             r = extract_url(cn, track, build, url, fork, acervo, tmp, force, dry)
             tally[r] = tally.get(r, 0) + 1; sys.stdout.flush()
-        print(f"\nDONE ok:{tally.get('ok',0)} skip:{tally.get('skip',0)} err:{tally.get('err',0)} dry:{tally.get('dry',0)}")
-        return
+        return done(tally)
     if PROFILES.exists():
         codenames = list(json.loads(PROFILES.read_text())["pixels"].keys())
         if only:
@@ -380,7 +383,7 @@ def main():
     elif only:
         codenames = list(only)   # no profile index here: the device list is the caller's --only
     else:
-        print("need --only <device[,device...]> (no pixel_profiles.json present)"); return
+        print("need --only <device[,device...]> (no pixel_profiles.json present)"); return 2
     if "--slice" in sys.argv:
         i, n = (int(x) for x in _arg("--slice").split("/")); codenames = codenames[i::n]
     tally = {}
@@ -392,13 +395,15 @@ def main():
                     r = extract_ota(code, b, fork, acervo, tmp, force, dry, workers)
                     tally[r] = tally.get(r, 0) + 1; sys.stdout.flush()
             except Exception as e:
-                print(f"{code}: ota ERRO {type(e).__name__}: {str(e)[:60]}")
+                print(f"{code}: ota ERROR {type(e).__name__}: {str(e)[:60]}")
+                tally["err"] = tally.get("err", 0) + 1
         # beta/canary: flashstation
         if "beta" in tracks or "canary" in tracks:
             try:
                 builds = pf.list_builds(f"{code}_beta")
             except Exception as e:
-                print(f"{code}: list ERRO {type(e).__name__}: {str(e)[:50]}"); continue
+                print(f"{code}: list ERROR {type(e).__name__}: {str(e)[:50]}")
+                tally["err"] = tally.get("err", 0) + 1; continue
             by = {"beta": [], "canary": []}
             for b in builds:
                 t = "canary" if b.get("canary") else "beta"
@@ -409,8 +414,14 @@ def main():
                     for b in by[t]:
                         r = extract_factory(code, t, b, fork, acervo, tmp, force, dry, lowdisk)
                         tally[r] = tally.get(r, 0) + 1; sys.stdout.flush()
+    return done(tally)
+
+
+def done(tally):
+    """Prints the tally. Non-zero when anything failed, so a broken run is never read as a quiet one."""
     print(f"\nDONE ok:{tally.get('ok',0)} skip:{tally.get('skip',0)} err:{tally.get('err',0)} dry:{tally.get('dry',0)}")
+    return 1 if tally.get("err") else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

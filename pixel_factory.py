@@ -31,12 +31,12 @@ the whole ~4 GB zip, in seconds:
                      '- system.img       (streamed, stops at the first match) -> security_patch, SDK
 
 Both are EROFS and keep build.prop as plain text, so each member is inflated in memory and the stream
-is dropped as soon as the properties appear - nothing touches disk.
+is dropped as soon as the properties appear, so nothing touches disk.
 
 Note on fingerprints: ro.system.build.fingerprint in system.img is the generic system image's
 (google/generic_system_google/generic:...). The device fingerprint (google/<product>/<device>:...)
 lives in ro.product.build.fingerprint (product.img, expensive) and identically in
-ro.system_dlkm.build.fingerprint (~1 MB, cheap) - hence reading system_dlkm.
+ro.system_dlkm.build.fingerprint (~1 MB, cheap), hence reading system_dlkm.
 """
 import json
 import re
@@ -61,15 +61,15 @@ def _noop(_msg):
 # --------------------------------------------------------------------------- HTTP
 def _http(url, headers=None, retries=4):
     """GET with retry. Returns the OPEN response (the caller reads and closes it)."""
-    ultimo = None
-    for tentativa in range(retries):
+    last_exc = None
+    for attempt in range(retries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
             return urllib.request.urlopen(req, timeout=60)
         except Exception as exc:  # noqa: BLE001 - network failed, try again
-            ultimo = exc
-            time.sleep(2 * (tentativa + 1))
-    raise FactoryError(f"GET {url}: {ultimo}")
+            last_exc = exc
+            time.sleep(2 * (attempt + 1))
+    raise FactoryError(f"GET {url}: {last_exc}")
 
 
 def _get_bytes(url, start=None, end=None, headers=None):
@@ -95,9 +95,9 @@ def latest_build(product="comet_beta", track="canary"):
     m = re.search(r"<body data-client-config=[^;]*;([^&\"]+)", page)
     if not m:
         raise FactoryError("could not read the flash.android.com API key")
-    dados = json.loads(_get_bytes(f"{FLASH_API}?product={product}&key={m.group(1)}",
+    data = json.loads(_get_bytes(f"{FLASH_API}?product={product}&key={m.group(1)}",
                                   headers={"Referer": FLASH_HOME}))   # the API requires the Referer
-    builds = dados.get("flashstationBuild") or []
+    builds = data.get("flashstationBuild") or []
     if not builds:
         raise FactoryError(f"the API returned no build for product={product}")
 
@@ -109,13 +109,13 @@ def latest_build(product="comet_beta", track="canary"):
             return not meta.get("canary")
         return True
 
-    escolhidos = [b for b in builds if serve(b) and b.get("factoryImageDownloadUrl")]
-    if not escolhidos:
+    chosen = [b for b in builds if serve(b) and b.get("factoryImageDownloadUrl")]
+    if not chosen:
         raise FactoryError(f"no build matches track={track} for product={product}")
-    melhor = max(escolhidos, key=lambda b: int(b.get("buildId") or 0))
-    return {"build_id": melhor["buildId"], "name": melhor.get("releaseCandidateName", ""),
-            "url": melhor["factoryImageDownloadUrl"],
-            "track": ((melhor.get("previewMetadata") or {}).get("releaseTrackVersionName") or track)}
+    best = max(chosen, key=lambda b: int(b.get("buildId") or 0))
+    return {"build_id": best["buildId"], "name": best.get("releaseCandidateName", ""),
+            "url": best["factoryImageDownloadUrl"],
+            "track": ((best.get("previewMetadata") or {}).get("releaseTrackVersionName") or track)}
 
 
 def list_builds(product="comet_beta"):
@@ -125,10 +125,10 @@ def list_builds(product="comet_beta"):
     m = re.search(r"<body data-client-config=[^;]*;([^&\"]+)", page)
     if not m:
         raise FactoryError("could not read the flash.android.com API key")
-    dados = json.loads(_get_bytes(f"{FLASH_API}?product={product}&key={m.group(1)}",
+    data = json.loads(_get_bytes(f"{FLASH_API}?product={product}&key={m.group(1)}",
                                   headers={"Referer": FLASH_HOME}))
     out = []
-    for b in (dados.get("flashstationBuild") or []):
+    for b in (data.get("flashstationBuild") or []):
         if not b.get("factoryImageDownloadUrl"):
             continue
         meta = b.get("previewMetadata") or {}
@@ -140,7 +140,7 @@ def list_builds(product="comet_beta"):
     return out
 
 
-# --------------------------------------------------------------------------- zip por HTTP
+# --------------------------------------------------------------------------- zip over HTTP
 def _zip64_extra(extra, csz, usz, lho):
     """Replaces the 0xFFFFFFFF markers with the values from the zip64 extra field."""
     pos = 0
@@ -148,18 +148,18 @@ def _zip64_extra(extra, csz, usz, lho):
         hid, hsz = struct.unpack("<HH", extra[pos:pos + 4])
         if hid == 0x0001:
             blob, off = extra[pos + 4:pos + 4 + hsz], 0
-            for nome in ("usz", "csz", "lho"):
-                if (nome == "usz" and usz != 0xFFFFFFFF) or \
-                   (nome == "csz" and csz != 0xFFFFFFFF) or \
-                   (nome == "lho" and lho != 0xFFFFFFFF):
+            for name in ("usz", "csz", "lho"):
+                if (name == "usz" and usz != 0xFFFFFFFF) or \
+                   (name == "csz" and csz != 0xFFFFFFFF) or \
+                   (name == "lho" and lho != 0xFFFFFFFF):
                     continue
                 if off + 8 > len(blob):
                     break
                 val = struct.unpack("<Q", blob[off:off + 8])[0]
                 off += 8
-                if nome == "usz":
+                if name == "usz":
                     usz = val
-                elif nome == "csz":
+                elif name == "csz":
                     csz = val
                 else:
                     lho = val
@@ -173,18 +173,18 @@ class RemoteZip:
     def __init__(self, url, base=0, size=None):
         self.url, self.base = url, base
         self.size = size if size is not None else _content_length(url)
-        self.entries = self._ler_diretorio_central()
+        self.entries = self._read_central_directory()
 
-    def _ler_diretorio_central(self):
-        cauda_n = min(self.size, 66000)
-        cauda = _get_bytes(self.url, self.base + self.size - cauda_n, self.base + self.size - 1)
-        pos = cauda.rfind(b"PK\x05\x06")
+    def _read_central_directory(self):
+        tail_n = min(self.size, 66000)
+        tail = _get_bytes(self.url, self.base + self.size - tail_n, self.base + self.size - 1)
+        pos = tail.rfind(b"PK\x05\x06")
         if pos < 0:
             raise FactoryError(f"end of central directory not found in {self.url}")
-        cd_size, cd_off = struct.unpack("<II", cauda[pos + 12:pos + 20])
-        loc = cauda.rfind(b"PK\x06\x07")          # zip64, only when the zip needs it
+        cd_size, cd_off = struct.unpack("<II", tail[pos + 12:pos + 20])
+        loc = tail.rfind(b"PK\x06\x07")          # zip64, only when the zip needs it
         if loc >= 0:
-            eocd64_off = struct.unpack("<Q", cauda[loc + 8:loc + 16])[0]
+            eocd64_off = struct.unpack("<Q", tail[loc + 8:loc + 16])[0]
             head = _get_bytes(self.url, self.base + eocd64_off, self.base + eocd64_off + 55)
             cd_size, cd_off = struct.unpack("<QQ", head[40:56])
         cd = _get_bytes(self.url, self.base + cd_off, self.base + cd_off + cd_size - 1)
@@ -193,80 +193,80 @@ class RemoteZip:
         while pos + 46 <= len(cd) and cd[pos:pos + 4] == b"PK\x01\x02":
             meth, csz, usz, nlen, elen, clen, lho = struct.unpack(
                 "<H8xIIHHH8xI", cd[pos + 10:pos + 46])
-            nome = cd[pos + 46:pos + 46 + nlen].decode("utf-8", "replace")
+            name = cd[pos + 46:pos + 46 + nlen].decode("utf-8", "replace")
             extra = cd[pos + 46 + nlen:pos + 46 + nlen + elen]
             if 0xFFFFFFFF in (csz, usz, lho):
                 csz, usz, lho = _zip64_extra(extra, csz, usz, lho)
-            entries[nome] = {"method": meth, "csize": csz, "usize": usz, "lho": lho}
+            entries[name] = {"method": meth, "csize": csz, "usize": usz, "lho": lho}
             pos += 46 + nlen + elen + clen
         if not entries:
             raise FactoryError(f"empty central directory in {self.url}")
         return entries
 
-    def data_offset(self, nome):
+    def data_offset(self, name):
         """Absolute offset of the member's content (the local header carries its own sizes)."""
-        e = self.entries[nome]
+        e = self.entries[name]
         head = _get_bytes(self.url, self.base + e["lho"], self.base + e["lho"] + 29)
         if head[:4] != b"PK\x03\x04":
-            raise FactoryError(f"broken local header in {nome}")
+            raise FactoryError(f"broken local header in {name}")
         nlen, elen = struct.unpack("<HH", head[26:30])
         return self.base + e["lho"] + 30 + nlen + elen
 
-    def scan_props(self, nome, agulha, window=65536, chunk=1 << 20, log=_noop):
+    def scan_props(self, name, needle, window=65536, chunk=1 << 20, log=_noop):
         """Streams the member and returns the build.prop text around the 1st match."""
-        e = self.entries[nome]
+        e = self.entries[name]
         if e["method"] not in (0, 8):
-            raise FactoryError(f"{nome}: compression method {e['method']} not supported")
-        inicio = self.data_offset(nome)
+            raise FactoryError(f"{name}: compression method {e['method']} not supported")
+        start = self.data_offset(name)
         dec = zlib.decompressobj(-zlib.MAX_WBITS) if e["method"] == 8 else None
-        lidos, buf = 0, b""
-        with _http(self.url, {"Range": f"bytes={inicio}-{inicio + e['csize'] - 1}"}) as resp:
-            while lidos < e["csize"]:
-                bloco = resp.read(chunk)
-                if not bloco:
+        read_n, buf = 0, b""
+        with _http(self.url, {"Range": f"bytes={start}-{start + e['csize'] - 1}"}) as resp:
+            while read_n < e["csize"]:
+                block = resp.read(chunk)
+                if not block:
                     break
-                lidos += len(bloco)
-                buf += dec.decompress(bloco) if dec else bloco
-                hit = buf.find(agulha)
+                read_n += len(block)
+                buf += dec.decompress(block) if dec else block
+                hit = buf.find(needle)
                 if hit < 0:
-                    buf = buf[-(window + len(agulha)):]      # keep a match that falls on the seam
+                    buf = buf[-(window + len(needle)):]      # keep a match that falls on the seam
                 elif len(buf) - hit >= window:
-                    log(f"    {nome}: props found after {lidos / 1e6:.0f} MB")
+                    log(f"    {name}: props found after {read_n / 1e6:.0f} MB")
                     return buf[max(0, hit - window):hit + window]
                 else:
                     buf = buf[max(0, hit - window):]         # keep the context and read the rest
-        hit = buf.find(agulha)
+        hit = buf.find(needle)
         if hit >= 0:
-            log(f"    {nome}: props found after {lidos / 1e6:.0f} MB")
+            log(f"    {name}: props found after {read_n / 1e6:.0f} MB")
             return buf[max(0, hit - window):hit + window]
-        raise FactoryError(f"{nome}: '{agulha.decode()}' not found after {lidos / 1e6:.0f} MB")
+        raise FactoryError(f"{name}: '{needle.decode()}' not found after {read_n / 1e6:.0f} MB")
 
 
-_LINHA_PROP = re.compile(r"^[A-Za-z0-9_.\-]+=[^\x00-\x08\x0b-\x1f\x7f]*$")
+_PROP_LINE = re.compile(r"^[A-Za-z0-9_.\-]+=[^\x00-\x08\x0b-\x1f\x7f]*$")
 
 
-def parse_props(blob, agulha):
-    """Props from the SINGLE build.prop that contains `agulha` (the window may touch other files)."""
-    linhas = blob.decode("utf-8", "replace").splitlines()
-    ancora = next((i for i, ln in enumerate(linhas) if agulha.decode() in ln), None)
-    if ancora is None:
+def parse_props(blob, needle):
+    """Props from the SINGLE build.prop that contains `needle` (the window may touch other files)."""
+    lines = blob.decode("utf-8", "replace").splitlines()
+    anchor = next((i for i, ln in enumerate(lines) if needle.decode() in ln), None)
+    if anchor is None:
         return {}
 
-    def eh_prop(ln):
-        return ln == "" or ln.startswith("#") or bool(_LINHA_PROP.match(ln))
+    def is_prop(ln):
+        return ln == "" or ln.startswith("#") or bool(_PROP_LINE.match(ln))
 
-    primeira = ancora
-    while primeira > 0 and eh_prop(linhas[primeira - 1]):
-        primeira -= 1
-    ultima = ancora
-    while ultima + 1 < len(linhas) and eh_prop(linhas[ultima + 1]):
-        ultima += 1
+    first = anchor
+    while first > 0 and is_prop(lines[first - 1]):
+        first -= 1
+    last = anchor
+    while last + 1 < len(lines) and is_prop(lines[last + 1]):
+        last += 1
 
     props = {}
-    for linha in linhas[primeira:ultima + 1]:
-        if linha.startswith("ro.") and "=" in linha:
-            chave, val = linha.split("=", 1)
-            props.setdefault(chave.strip(), val.strip())
+    for line in lines[first:last + 1]:
+        if line.startswith("ro.") and "=" in line:
+            key, val = line.split("=", 1)
+            props.setdefault(key.strip(), val.strip())
     return props
 
 
@@ -274,50 +274,50 @@ def parse_all_props(blob):
     """ALL the `ro.*=...` in the window (not just the contiguous block). For the monolithic build.prop
     of the system.img on Pixels without `system_dlkm` (P6/6a), where identity and version come in a single scan."""
     props = {}
-    for linha in blob.decode("utf-8", "replace").splitlines():
-        if linha.startswith("ro.") and "=" in linha and _LINHA_PROP.match(linha):
-            chave, val = linha.split("=", 1)
-            props.setdefault(chave.strip(), val.strip())
+    for line in blob.decode("utf-8", "replace").splitlines():
+        if line.startswith("ro.") and "=" in line and _PROP_LINE.match(line):
+            key, val = line.split("=", 1)
+            props.setdefault(key.strip(), val.strip())
     return props
 
 
 # the two cheapest images that answer the identity/version props, cheapest first
-AGULHA_DLKM = b"ro.product.system_dlkm.brand="
-AGULHA_SYSTEM = b"ro.build.version.security_patch="
+NEEDLE_DLKM = b"ro.product.system_dlkm.brand="
+NEEDLE_SYSTEM = b"ro.build.version.security_patch="
 
 
 def collect_props(factory_url, log=_noop):
     """Props from the two cheapest images in the factory. dict `ro.*` -> value."""
     log(f"  factory (Range, no download): {factory_url}")
-    externo = RemoteZip(factory_url)
-    interno_nome = next((n for n in externo.entries if re.search(r"/image-.*\.zip$", n)), None)
-    if not interno_nome:
+    outer = RemoteZip(factory_url)
+    inner_name = next((n for n in outer.entries if re.search(r"/image-.*\.zip$", n)), None)
+    if not inner_name:
         raise FactoryError("image-*.zip not found inside the factory")
-    if externo.entries[interno_nome]["method"] != 0:
-        raise FactoryError(f"{interno_nome} is compressed; cannot be addressed by Range")
-    interno = RemoteZip(factory_url, base=externo.data_offset(interno_nome),
-                        size=externo.entries[interno_nome]["csize"])
+    if outer.entries[inner_name]["method"] != 0:
+        raise FactoryError(f"{inner_name} is compressed, cannot be addressed by Range")
+    inner = RemoteZip(factory_url, base=outer.data_offset(inner_name),
+                        size=outer.entries[inner_name]["csize"])
 
     props = {}
-    if "system_dlkm.img" in interno.entries:
-        # Pixel 8+: identity + FINGERPRINT + UUID in system_dlkm (~1 MB); the rest in system.img
-        props.update(parse_props(interno.scan_props("system_dlkm.img", AGULHA_DLKM,
-                                                    window=8192, log=log), AGULHA_DLKM))
-        props.update(parse_props(interno.scan_props("system.img", AGULHA_SYSTEM, log=log),
-                                 AGULHA_SYSTEM))
+    if "system_dlkm.img" in inner.entries:
+        # Pixel 8+: identity + FINGERPRINT + UUID in system_dlkm (~1 MB), the rest in system.img
+        props.update(parse_props(inner.scan_props("system_dlkm.img", NEEDLE_DLKM,
+                                                    window=8192, log=log), NEEDLE_DLKM))
+        props.update(parse_props(inner.scan_props("system.img", NEEDLE_SYSTEM, log=log),
+                                 NEEDLE_SYSTEM))
     else:
         # Pixel 6/6a (no system_dlkm): the system.img is 640MB deflate (unfeasible). The SAME official
         # factory carries everything in 2 small members: vendor_dlkm (~17MB: REAL fingerprint + identity
         # + versions/uuid/id) and vendor (security_patch + board + first_api_level).
-        props.update(parse_all_props(interno.scan_props("vendor_dlkm.img",
+        props.update(parse_all_props(inner.scan_props("vendor_dlkm.img",
                      b"ro.vendor_dlkm.build.fingerprint=", window=131072, log=log)))
-        props.update(parse_all_props(interno.scan_props("vendor.img",
+        props.update(parse_all_props(inner.scan_props("vendor.img",
                      b"ro.vendor.build.security_patch=", window=131072, log=log)))
     return props
 
 
-def como_build_prop(props):
-    """Serializes the props into a `key=value` text - to archive in the usual format.
+def as_build_prop(props):
+    """Serializes the props into a `key=value` text, to archive in the usual format.
 
     Fills ro.product.build.fingerprint from ro.system_dlkm.build.fingerprint when missing: they are
     the same value, and it is the key consumers look for first.
@@ -326,6 +326,9 @@ def como_build_prop(props):
     fp = props.get("ro.system_dlkm.build.fingerprint")
     if fp and not props.get("ro.product.build.fingerprint"):
         props["ro.product.build.fingerprint"] = fp
-    cab = ("# generated by pixel_factory.py (read over HTTP Range - the factory was NOT downloaded)\n"
+    header = ("# generated by pixel_factory.py (read over HTTP Range, the factory was NOT downloaded)\n"
            "# source: system_dlkm.img + system.img from the flashstation factory\n")
-    return cab + "".join(f"{k}={v}\n" for k, v in sorted(props.items()))
+    return header + "".join(f"{k}={v}\n" for k, v in sorted(props.items()))
+
+
+como_build_prop = as_build_prop   # former name, kept for existing callers

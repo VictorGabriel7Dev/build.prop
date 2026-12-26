@@ -171,7 +171,10 @@ jobs:
     if: ${{ always() && github.event.inputs.renotes == '' }}
     runs-on: ubuntu-latest
     steps:
+      # The branch tip, not the commit the run started from: main may have moved while the devices built.
       - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
 
       # No artifact at all is a normal quiet run and succeeds. A failed download must stop the job,
       # otherwise a real wave would be reported as "nothing new".
@@ -212,6 +215,7 @@ jobs:
             printf '%s\n' "$VGD_SIGNING_KEY" > "$RUNNER_TEMP/vgd_sign"
             git config gpg.format ssh
             git config user.signingkey "$RUNNER_TEMP/vgd_sign"
+            git config commit.gpgsign true   # a rebased commit is signed again
             SIGN="-S"
           fi
           git add -A -- $(ls -d */ | grep -vE '^(\.github|payload_dumper|output|incoming)') index.json
@@ -220,7 +224,12 @@ jobs:
           PT="${PER_TRACK:-4}"
           git commit $SIGN -m "props: ${#NEWPROPS[@]} new/updated .prop (${TAG})" \
                      -m "Built in GitHub Actions (last ${PT} per channel, full partitions + ro.boot.vbmeta.digest)."
-          git push
+          # main can still move between the checkout and here: replay the wave on top and retry
+          n=0
+          until git push; do
+            n=$((n+1)); [ "$n" -ge 3 ] && exit 1
+            git pull --rebase
+          done
           # dated release: individual .prop assets + index.json; create (notifies) or update
           DEVS=$(python3 -c "import json;print(', '.join(sorted(json.load(open('index.json'))['devices'])))")
           { printf '%s\n\n' "Pixel build.prop corpus: the last builds of each channel (stable / beta / canary) per device, all partitions merged plus ro.boot.vbmeta.digest. .prop attached individually; index.json maps device -> channel -> latest build plus the recent builds list." ; \
@@ -254,7 +263,7 @@ jobs:
           fi
           URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           ARGS=(--data-urlencode "chat_id=${TG_ALERTAS_CHAT}"
-                --data-urlencode "text=build.prop corpus: a GitHub Actions run FAILED - ${URL}")
+                --data-urlencode "text=build.prop corpus: a GitHub Actions run FAILED: ${URL}")
           # forum supergroup: post into the configured topic when set
           [ -n "$TG_ALERTAS_THREAD" ] && ARGS+=(--data-urlencode "message_thread_id=${TG_ALERTAS_THREAD}")
           curl -fsS "https://api.telegram.org/bot${TG_BOT_TOKEN}/sendMessage" "${ARGS[@]}" \

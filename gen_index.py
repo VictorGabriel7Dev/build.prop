@@ -28,13 +28,14 @@ All values come straight from the build.prop files (Google's OTA data). Channel 
 file name: <codename>_<inc>.prop = release, <codename>_beta_<inc> = beta, <codename>_canary_<inc> =
 canary. Per channel, `builds` lists the most recent entries (newest first, capped at
 KEEP_PER_CHANNEL) and `latest` points at builds[0]. `archive` lists the incrementals of the older
-builds, so device + incremental resolves the channel of every .prop kept here. Each channel entry also carries `source`, the
-pipeline that produced the committed corpus (additive; consumers ignore it if unknown).
+builds, so device + incremental resolves the channel of every .prop kept here. Each channel entry
+also carries `source`, the pipeline that produced the committed corpus (additive, consumers
+ignore it if unknown).
 
 This is THE single index generator. Run standalone (`python3 gen_index.py . [--source seed|ci]`)
 or import `build_index()` so other tooling never keeps a second copy of this logic.
 """
-import json, re, sys, pathlib, datetime
+import json, os, re, sys, pathlib, datetime
 
 # How many recent builds to advertise per channel. The corpus keeps more on disk; this caps only
 # what the manifest lists, so index.json stays small while still exposing earlier profiles.
@@ -60,8 +61,9 @@ def check_contract(out):
             for inc in [b["incremental"] for b in c["builds"]] + c.get("archive", []):
                 if not (isinstance(inc, str) and inc.isdigit()):
                     raise SystemExit(f"{cn}/{ch}: incremental {inc!r} is not a digit string")
-                if seen.setdefault(inc, ch) != ch:
-                    raise SystemExit(f"{cn}: build {inc} is in both {seen[inc]} and {ch}")
+                if inc in seen:
+                    raise SystemExit(f"{cn}: build {inc} is listed twice ({seen[inc]} and {ch})")
+                seen[inc] = ch
     text = json.dumps(out, indent=2, ensure_ascii=False) + "\n"
     if "\\" in text:
         raise SystemExit("index.json would contain an escaped character")
@@ -70,9 +72,9 @@ def check_contract(out):
 
 def build_index(root=".", source="seed"):
     """Scan <root>/<codename>/*.prop, write <root>/index.json, return the manifest dict.
-    `source` tags every channel entry with the pipeline that produced the committed corpus:
-    one authoritative committer (the out-of-band "seed"); "ci" only if the manual workflow ever
-    contributes. Additive field - existing readers that do not know it simply skip it."""
+    `source` tags every channel entry with the pipeline that produced the committed corpus: "ci"
+    for the GitHub Actions workflow, "seed" for a run outside it. Additive field, readers that do
+    not know it simply skip it."""
     root = pathlib.Path(root)
     devices = {}
     for f in sorted(root.glob("*/*.prop")):
@@ -130,7 +132,9 @@ def build_index(root=".", source="seed"):
         out["devices"][cn] = {"model": d["model"], "soc": d["soc"],
                               "first_api_level": d["first_api_level"], "channels": chans}
     text = check_contract(out)
-    (root / "index.json").write_text(text)
+    tmp = root / "index.json.tmp"
+    tmp.write_text(text)
+    os.replace(tmp, root / "index.json")   # never leave a half-written manifest behind
     return out
 
 
