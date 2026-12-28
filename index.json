@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T12:38:34Z",
+  "generated": "2026-12-28T15:10:35Z",
   "devices": {
     "akita": {
       "model": "Pixel 8a",
@@ -498,8 +498,11 @@
             },
             {
               "prop": "bluejay/bluejay_15435411.prop",
+              "build": "CP2A.260605.012.B1",
               "incremental": "15435411",
-              "security_patch": "2026-06-05"
+              "security_patch": "2026-06-05",
+              "android": "17",
+              "vbmeta_digest": "5b69253610c5126bbfa260828c6cf57cbc72b9d05d3e67a8d36c5bb841c85a0b"
             },
             {
               "prop": "bluejay/bluejay_15265174.prop",
@@ -3275,8 +3278,11 @@
             },
             {
               "prop": "oriole/oriole_15435411.prop",
+              "build": "CP2A.260605.012.B1",
               "incremental": "15435411",
-              "security_patch": "2026-06-05"
+              "security_patch": "2026-06-05",
+              "android": "17",
+              "vbmeta_digest": "44f081bb51a323b31dcfb04e4e498e504fdc8deb0964c2eb538ace8d17676f31"
             }
           ]
         },
@@ -3879,8 +3885,11 @@
             },
             {
               "prop": "raven/raven_15435411.prop",
+              "build": "CP2A.260605.012.B1",
               "incremental": "15435411",
-              "security_patch": "2026-06-05"
+              "security_patch": "2026-06-05",
+              "android": "17",
+              "vbmeta_digest": "c1148d391a88f2b8ad09410bf35ee75ed0828d20ee187409145babc118958ce5"
             }
           ]
         },

@@ -334,8 +334,10 @@ def extract_ota(code, b, fork, acervo, tmp, force, dry, workers):
         # stable OTA gets a native ro.boot.vbmeta.digest (no backfill).
         parts = ",".join(PART_BASES + ["vbmeta", "vbmeta_system", "vbmeta_vendor", "boot",
                                        "init_boot", "dtbo", "vendor_boot", "vendor_kernel_boot", "pvmfw"])
-        sh(["payload_dumper", "--partitions", parts, "--workers", str(workers),
-            "--out", str(imgdir), str(payload)], timeout=2400)
+        r = sh(["payload_dumper", "--partitions", parts, "--workers", str(workers),
+                "--out", str(imgdir), str(payload)], timeout=2400)
+        if r.returncode != 0 and not any(imgdir.glob("*.img")):
+            print(f"  ! {code} stable {bid}: payload_dumper failed (exit {r.returncode})"); return "err"
         payload.unlink(missing_ok=True)
         acdir = pathlib.Path(acervo) / prod_build
         merged, got = read_bp_from_imgs(imgdir, acdir, prod_build)
