@@ -31,7 +31,7 @@ Usage: pixel_fullprop.py [--only cheetah,comet] [--tracks stable,beta,canary] [-
                        [--slice i/n] [--fork DIR] [--acervo DIR] [--tmp DIR] [--force]
                        [--lowdisk] [--workers N] [--dry-run]
 """
-import sys, os, re, json, subprocess, tempfile, shutil, glob, pathlib, importlib.util, urllib.request
+import sys, os, re, json, struct, hashlib, subprocess, tempfile, shutil, glob, pathlib, importlib.util, urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 LIB = HERE / "pixel_factory.py"
@@ -200,6 +200,39 @@ def add_vbmeta(imgdir, merged, acdir, prod_build):
             pass
 
 
+KEY_FILE = "vbmeta_public_key.sha256"
+
+
+def vbmeta_key_digest(img):
+    """SHA-256 of the public key that signs a vbmeta image (AVB header: auxiliary block after the
+    authentication one, key offset and size at bytes 64-80)."""
+    d = pathlib.Path(img).read_bytes()
+    if d[:4] != b"AVB0":
+        raise ValueError("not a vbmeta image")
+    aux = 256 + struct.unpack(">Q", d[12:20])[0]
+    off, size = struct.unpack(">2Q", d[64:80])
+    key = d[aux + off:aux + off + size]
+    if not size or len(key) != size:
+        raise ValueError("vbmeta image without a public key")
+    return hashlib.sha256(key).hexdigest()
+
+
+def record_vbmeta_key(imgdir, devdir, label):
+    """Keeps the model's key digest beside its .prop files. The key never changes within a model, so a
+    different one is reported as an error and the recorded value stays."""
+    try:
+        new = vbmeta_key_digest(imgdir / "vbmeta.img")
+    except (OSError, ValueError, struct.error) as e:
+        print(f"  ! {label}: vbmeta key unreadable ({e})"); return "err"
+    f = pathlib.Path(devdir) / KEY_FILE
+    if f.exists():
+        if f.read_text().strip() != new:
+            print(f"  ! {label}: vbmeta key {new} differs from the recorded one"); return "err"
+    else:
+        f.write_text(new + "\n")
+    return "ok"
+
+
 def n_props(txt):
     return sum(1 for l in txt.splitlines() if l.startswith("ro.") and "=" in l)
 
@@ -249,7 +282,7 @@ def extract_factory(code, track, b, fork, acervo, tmp, force, dry, lowdisk):
         add_vbmeta(imgdir, merged, acdir, prod_build)
         write_prop(out, merged)
         print(f"  + {code}/{out.name}  ({len(merged)} props, {got} partitions)")
-        return "ok"
+        return record_vbmeta_key(imgdir, out.parent, f"{code}/{out.name}")
     except subprocess.TimeoutExpired:
         print(f"  ! {code} {track} {inc}: TIMEOUT"); return "err"
     finally:
@@ -295,7 +328,7 @@ def extract_url(code, track, build, url, fork, acervo, tmp, force, dry):
         out = devdir / f"{code}{tok}_{real_inc}.prop"
         write_prop(out, merged)
         print(f"  + {code}/{out.name}  ({len(merged)} props, {got} partitions)")
-        return "ok"
+        return record_vbmeta_key(imgdir, out.parent, f"{code}/{out.name}")
     except subprocess.TimeoutExpired:
         print(f"  ! {code} {track} {build}: TIMEOUT"); return "err"
     finally:
@@ -350,7 +383,7 @@ def extract_ota(code, b, fork, acervo, tmp, force, dry, workers):
         # are new builds OR old subsets (no build.id, same incremental) that MUST become full.
         write_prop(out, merged)
         print(f"  + {code}/{out.name}  ({len(merged)} props, {got} partitions)")
-        return "ok"
+        return record_vbmeta_key(imgdir, out.parent, f"{code}/{out.name}")
     except subprocess.TimeoutExpired:
         print(f"  ! {code} stable {bid}: TIMEOUT"); return "err"
     finally:

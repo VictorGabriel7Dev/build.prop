@@ -24,7 +24,8 @@
 .prop plus a short list of recent builds, so a consumer fetches a single file instead of listing
 and sorting the tree.
 
-All values come straight from the build.prop files (Google's OTA data). Channel is read from the
+All values come straight from the build.prop files (Google's OTA data), except the digest of the key
+that signs the model's vbmeta, read from <codename>/vbmeta_public_key.sha256. Channel is read from the
 file name: <codename>_<inc>.prop = release, <codename>_beta_<inc> = beta, <codename>_canary_<inc> =
 canary. Per channel, `builds` lists the most recent entries (newest first, capped at
 KEEP_PER_CHANNEL) and `latest` points at builds[0]. `archive` lists the incrementals of the older
@@ -52,6 +53,17 @@ def prop(txt, *keys):
     return None
 
 
+def vbmeta_key(devdir):
+    """The recorded vbmeta public key digest of a model, None when it has none yet."""
+    f = devdir / "vbmeta_public_key.sha256"
+    if not f.exists():
+        return None
+    v = f.read_text().strip()
+    if not re.fullmatch(r"[0-9a-f]{64}", v):
+        raise SystemExit(f"{f}: not a SHA-256 digest")
+    return v
+
+
 def check_contract(out):
     """What shell consumers rely on, checked before anything is written: device + incremental names one
     build in one channel, incrementals are digit strings, and no text needs an escaped quote."""
@@ -75,7 +87,7 @@ def build_index(root=".", source="seed", check=False):
     `source` tags every channel entry with the pipeline that produced the committed corpus: "ci"
     for the GitHub Actions workflow, "seed" for a run outside it. Additive field, readers that do
     not know it simply skip it. With `check` nothing is written: it fails when a partial .prop has no
-    complete copy or when the committed index.json does not match the files."""
+    complete copy, a device has no vbmeta key digest or index.json does not match the files."""
     root = pathlib.Path(root)
     devices = {}
     for f in sorted(root.glob("*/*.prop")):
@@ -135,15 +147,24 @@ def build_index(root=".", source="seed", check=False):
             chans[ch] = {k: v for k, v in entry.items() if v is not None}
         out["devices"][cn] = {"model": d["model"], "soc": d["soc"],
                               "first_api_level": d["first_api_level"], "channels": chans}
+        key = vbmeta_key(root / cn)
+        if key:
+            dev = out["devices"][cn]
+            dev["vbmeta_public_key_digest"] = key
+            dev["channels"] = dev.pop("channels")   # metadata first, channels last
     for f in partial:
         print(f"not listed, partial and with no complete copy: {f}", file=sys.stderr)
     text = check_contract(out)
     if check:
         cur = json.loads((root / "index.json").read_text())
         strip = lambda x: json.loads(re.sub(r'"source": "[a-z]+"', '"source": ""', json.dumps(x["devices"])))
-        if partial or strip(cur) != strip(out):
-            raise SystemExit("check failed: " + ("partial .prop without a complete copy" if partial
-                                                 else "index.json does not match the .prop files"))
+        nokey = [cn for cn, d in out["devices"].items() if "vbmeta_public_key_digest" not in d]
+        if partial:
+            raise SystemExit("check failed: partial .prop without a complete copy")
+        if nokey:
+            raise SystemExit("check failed: no vbmeta_public_key.sha256 for " + ", ".join(nokey))
+        if strip(cur) != strip(out):
+            raise SystemExit("check failed: index.json does not match the files")
         return out
     tmp = root / "index.json.tmp"
     tmp.write_text(text)

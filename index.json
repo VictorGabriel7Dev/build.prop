@@ -1,10 +1,11 @@
 {
-  "generated": "2026-12-28T15:10:35Z",
+  "generated": "2026-12-28T18:23:40Z",
   "devices": {
     "akita": {
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "9de25fb02bb5530d44149d148437c82e267e557322530aa6f03b0ac2e92931da",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",
@@ -226,6 +227,7 @@
       "model": "Pixel 10 Pro",
       "soc": "Google Tensor G5",
       "first_api_level": 36,
+      "vbmeta_public_key_digest": "244baaf78d0fee555a562fdd3f70ef61036492fba7ad192b83bb8d427e380b17",
       "channels": {
         "release": {
           "latest": "blazer/blazer_16940461.prop",
@@ -440,6 +442,7 @@
       "model": "Pixel 6a",
       "soc": "Google Tensor",
       "first_api_level": 32,
+      "vbmeta_public_key_digest": "9ac4174153d45e4545b0f49e22fe63273999b6ac1cb6949c3a9f03ec8807eee9",
       "channels": {
         "release": {
           "latest": "bluejay/bluejay_16937301.prop",
@@ -666,6 +669,7 @@
       "model": "Pixel 9 Pro",
       "soc": "Google Tensor G4",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "06035f636bdb7f299a94b51c7d5645a913551327ffc5452b00c5830476d3208e",
       "channels": {
         "release": {
           "latest": "caiman/caiman_16937301.prop",
@@ -880,6 +884,7 @@
       "model": "Pixel 7 Pro",
       "soc": "Google GS201",
       "first_api_level": 33,
+      "vbmeta_public_key_digest": "26ac4c60beb1e378357cad0c3061347af8df6fbabbb0d8cea2445855ee01e368",
       "channels": {
         "release": {
           "latest": "cheetah/cheetah_16937301.prop",
@@ -1100,6 +1105,7 @@
       "model": "Pixel 9 Pro Fold",
       "soc": "Google Tensor G4",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "800e9093d29614f5bc3fc76a0e819ba0a5c0c94a7d6a17c53e7d017d346b7172",
       "channels": {
         "release": {
           "latest": "comet/comet_16937301.prop",
@@ -1314,6 +1320,7 @@
       "model": "Pixel 11",
       "soc": "Google Tensor G6",
       "first_api_level": 37,
+      "vbmeta_public_key_digest": "6bdf2d55d85648098947994ec7fe6521381368ec6181cbbf6be5515cf4ad8817",
       "channels": {
         "release": {
           "latest": "cubs/cubs_16938170.prop",
@@ -1510,6 +1517,7 @@
       "model": "Pixel Fold",
       "soc": "Google GS201",
       "first_api_level": 33,
+      "vbmeta_public_key_digest": "3bbd4712d8714812e762d3fb6d2d5724800c3342b1835cdbc1d3634ae59d646e",
       "channels": {
         "release": {
           "latest": "felix/felix_16937301.prop",
@@ -1738,6 +1746,7 @@
       "model": "Pixel 10",
       "soc": "Google Tensor G5",
       "first_api_level": 36,
+      "vbmeta_public_key_digest": "757c626a2a91fe852536546048d7ca3f50df6c745c026db9ff89cc4703c59481",
       "channels": {
         "release": {
           "latest": "frankel/frankel_16940461.prop",
@@ -1952,6 +1961,7 @@
       "model": "Pixel 11 Pro",
       "soc": "Google Tensor G6",
       "first_api_level": 37,
+      "vbmeta_public_key_digest": "e14876fd7340ff70f4bbf29c4578e8714dedaaf07e7bd64a1193ddc6d9bb043d",
       "channels": {
         "release": {
           "latest": "grizzly/grizzly_16938170.prop",
@@ -2148,6 +2158,7 @@
       "model": "Pixel 8 Pro",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "e5362ddf4676e8aa134db520749bcb1f44fe6556f5e7bfab130cb6343476fc15",
       "channels": {
         "release": {
           "latest": "husky/husky_16937301.prop",
@@ -2369,6 +2380,7 @@
       "model": "Pixel 11 Pro XL",
       "soc": "Google Tensor G6",
       "first_api_level": 37,
+      "vbmeta_public_key_digest": "47dd7fe7fa25141e6d211d9741d424ae16331a77df981e56daf21f59e29ab625",
       "channels": {
         "release": {
           "latest": "kodiak/kodiak_16938170.prop",
@@ -2565,6 +2577,7 @@
       "model": "Pixel 9 Pro XL",
       "soc": "Google Tensor G4",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "d05975cfd778082e3d1623c91419f6d8634e579a786592118ccea057537579b7",
       "channels": {
         "release": {
           "latest": "komodo/komodo_16937301.prop",
@@ -2779,6 +2792,7 @@
       "model": "Pixel 7a",
       "soc": "Google GS201",
       "first_api_level": 33,
+      "vbmeta_public_key_digest": "003f1ade9d476e612b00f2983e6ad7dcd15e6a80cc2dbb008da7d6839ed73a8f",
       "channels": {
         "release": {
           "latest": "lynx/lynx_16937301.prop",
@@ -3007,6 +3021,7 @@
       "model": "Pixel 10 Pro XL",
       "soc": "Google Tensor G5",
       "first_api_level": 36,
+      "vbmeta_public_key_digest": "ca5c81da02b8debb054fc625135a7833698a9b32148e8a2ef619ebc62ab2e3d8",
       "channels": {
         "release": {
           "latest": "mustang/mustang_16940461.prop",
@@ -3228,6 +3243,7 @@
       "model": "Pixel 6",
       "soc": "Google Tensor",
       "first_api_level": 31,
+      "vbmeta_public_key_digest": "0f6e75c80183b5dec074b0054d4271e99389ebe4b136b0819de1f150ba0ff9d7",
       "channels": {
         "release": {
           "latest": "oriole/oriole_16701390.prop",
@@ -3394,6 +3410,7 @@
       "model": "Pixel 7",
       "soc": "Google GS201",
       "first_api_level": 33,
+      "vbmeta_public_key_digest": "8b2c4cd539f5075e8e7cf212adb3db0413fbd77d321199c73d5a473c51f2e10d",
       "channels": {
         "release": {
           "latest": "panther/panther_16937301.prop",
@@ -3614,6 +3631,7 @@
       "model": "Pixel 10 Pro Fold",
       "soc": "Google Tensor G5",
       "first_api_level": 36,
+      "vbmeta_public_key_digest": "072d8e3269350849f3de787ac7a319f264c34fa326a7e70917fd96aaefd2fb0e",
       "channels": {
         "release": {
           "latest": "rango/rango_16940461.prop",
@@ -3835,6 +3853,7 @@
       "model": "Pixel 6 Pro",
       "soc": "Google Tensor",
       "first_api_level": 31,
+      "vbmeta_public_key_digest": "42ed1bca352fabd428f34e8fcee62776f4cb2c66e06f82e5a59ff4495267bfc2",
       "channels": {
         "release": {
           "latest": "raven/raven_16701390.prop",
@@ -4001,6 +4020,7 @@
       "model": "Pixel 8",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "64def0828ff5d3eac65c3f5cef46c1d855fe0a5d8525e90fb94fc3dba9988c87",
       "channels": {
         "release": {
           "latest": "shiba/shiba_16937301.prop",
@@ -4222,6 +4242,7 @@
       "model": "Pixel 10a",
       "soc": "Google Tensor G4",
       "first_api_level": 35,
+      "vbmeta_public_key_digest": "e354cd6bbb15d64b2e95b2f79e9df6ce22b8a5d0d66cfb70330d6a1bcd7212a0",
       "channels": {
         "release": {
           "latest": "stallion/stallion_16951543.prop",
@@ -4436,6 +4457,7 @@
       "model": "Pixel Tablet",
       "soc": "Google GS201",
       "first_api_level": 33,
+      "vbmeta_public_key_digest": "c72e569827ec2e19a1073d927e3b6a1c6c8322da795d5ce44bf3b95031b37c0a",
       "channels": {
         "release": {
           "latest": "tangorpro/tangorpro_16937301.prop",
@@ -4656,6 +4678,7 @@
       "model": "Pixel 9a",
       "soc": "Google Tensor G4",
       "first_api_level": 35,
+      "vbmeta_public_key_digest": "3327af62d84ab897af2523a16dcb5801e60c5d5b97f41ca1bd099c4784f7b743",
       "channels": {
         "release": {
           "latest": "tegu/tegu_16937301.prop",
@@ -4877,6 +4900,7 @@
       "model": "Pixel 9",
       "soc": "Google Tensor G4",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "acb5a4dd184e2c44cfa6a53d2d5c5e8674c9498a59f8ae8019942ac1fceb1e6c",
       "channels": {
         "release": {
           "latest": "tokay/tokay_16937301.prop",
@@ -5091,6 +5115,7 @@
       "model": "Pixel 11 Pro Fold",
       "soc": "Google Tensor G6",
       "first_api_level": 37,
+      "vbmeta_public_key_digest": "106857a6fb8eed09a0799c83e4aacf69544e2137d98dff7043e87ba3dcbcfa2c",
       "channels": {
         "release": {
           "latest": "yogi/yogi_16938170.prop",

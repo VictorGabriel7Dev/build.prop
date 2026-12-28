@@ -7,6 +7,7 @@
 # Signed bytes: a CRLF checkout would break every signature check
 index.json text eol=lf
 *.sig text eol=lf
+*.sha256 text eol=lf
 *.config text eol=lf
 
 # README.md should also have consistent line endings

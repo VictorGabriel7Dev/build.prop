@@ -143,14 +143,17 @@ jobs:
             --fork . --acervo /mnt/bp/acervo --tmp /mnt/bp/work \
             --workers 1
 
+      # Runs after a failed extraction too: the builds of this device that did come out are published,
+      # and the failed step still turns the run red.
       - name: Collect this device's .prop
         id: collect
+        if: ${{ !cancelled() }}
         env:
           DEVICE: ${{ matrix.device }}
         run: |
           mkdir -p upload
           mapfile -t changed < <(git status --porcelain --untracked-files=all \
-              | grep -E '\.prop$' | grep -vE ' (payload_dumper|output)/' | cut -c4-)
+              | grep -E '(\.prop|/vbmeta_public_key\.sha256)$' | grep -vE ' (payload_dumper|output)/' | cut -c4-)
           if [ ${#changed[@]} -eq 0 ]; then
             echo "Nothing new for $DEVICE."; echo "has=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
@@ -159,11 +162,11 @@ jobs:
           echo "has=true" >> "$GITHUB_OUTPUT"
 
       - name: Upload artifact
-        if: steps.collect.outputs.has == 'true'
+        if: ${{ !cancelled() && steps.collect.outputs.has == 'true' }}
         uses: actions/upload-artifact@v7
         with:
           name: prop-${{ matrix.device }}
-          path: upload/**/*.prop
+          path: upload/
           retention-days: 3
 
   aggregate:
