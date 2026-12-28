@@ -51,6 +51,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A failed artifact download now fails the run instead of being reported as a run with nothing new.
 - `VENDORED.md` states the correct license and checksum for `lpunpack.py`.
 - An extraction that fails or comes out incomplete now fails the run and is never published, instead of ending as a quiet run.
+- The Wiki home pages show the project description again, in every language, instead of a banner rule.
 - A failed build no longer holds back the other builds of the same device in that run.
 - A data wave is committed on top of the current branch tip and retried, so a commit that lands during the run no longer rejects it.
 - Four older builds that only had a partial property set (`raven`, `bluejay` and `oriole` 15435411, `tokay` beta 16451184) are now complete, with `ro.boot.vbmeta.digest`.
