@@ -52,6 +52,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - An extraction that fails or comes out incomplete now fails the run and is never published, instead of ending as a quiet run.
 - A data wave is committed on top of the current branch tip and retried, so a commit that lands during the run no longer rejects it.
 - Four older builds that only had a partial property set (`raven`, `bluejay` and `oriole` 15435411, `tokay` beta 16451184) are now complete, with `ro.boot.vbmeta.digest`.
+- `index.json` lists complete builds only. CI fails on a partial `.prop` without a complete copy and on a manifest out of step with the files.
+- `collect_prop.sh` never replaces a fuller `.prop` with a smaller one.
 - The extractor names `payload_dumper` as the cause when that tool fails.
 - The index generator refuses a build listed twice for the same device and replaces `index.json` atomically.
 

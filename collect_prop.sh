@@ -46,6 +46,7 @@ build_id=$(grep_prop "ro.build.version.incremental" "$content")
 
 out="${codename}/${product}_${build_id}.prop"
 mkdir -p "${codename}"
+tmp="${out}.tmp"
 {
   cat <<'EOF'
 # ======================================================================
@@ -73,5 +74,17 @@ EOF
   # only the property lines (key=value); drop ANY comment from the extractor
   # (e.g. the "# Beautiful Pixel Props / By @T3SL4" that Tesla's build_props.sh injects)
   grep -vE '^[[:space:]]*#' "$prop" | grep '='
-} > "$out"
+} > "$tmp"
+
+# Never trade a fuller copy of the same build for a smaller one.
+new=$(grep -c '^ro\.' "$tmp")
+old=0
+[ -f "$out" ] && old=$(grep -c '^ro\.' "$out")
+if [ "$new" -lt "$old" ]; then
+  rm -f "$tmp"
+  print_message "Kept \"$out\": it has $old properties, this extraction only $new" error
+  exit 1
+fi
+mv -f "$tmp" "$out"
+[ "$new" -lt 250 ] && print_message "\"$out\" is partial ($new properties) and will not be listed in index.json" warning
 print_message "Prop saved to \"$out\"" info

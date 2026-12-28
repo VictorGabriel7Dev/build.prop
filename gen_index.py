@@ -32,7 +32,7 @@ builds, so device + incremental resolves the channel of every .prop kept here. E
 also carries `source`, the pipeline that produced the committed corpus (additive, consumers
 ignore it if unknown).
 
-This is THE single index generator. Run standalone (`python3 gen_index.py . [--source seed|ci]`)
+This is THE single index generator. Run standalone (`python3 gen_index.py . [--source seed|ci] [--check]`)
 or import `build_index()` so other tooling never keeps a second copy of this logic.
 """
 import json, os, re, sys, pathlib, datetime
@@ -70,11 +70,12 @@ def check_contract(out):
     return text
 
 
-def build_index(root=".", source="seed"):
+def build_index(root=".", source="seed", check=False):
     """Scan <root>/<codename>/*.prop, write <root>/index.json, return the manifest dict.
     `source` tags every channel entry with the pipeline that produced the committed corpus: "ci"
     for the GitHub Actions workflow, "seed" for a run outside it. Additive field, readers that do
-    not know it simply skip it."""
+    not know it simply skip it. With `check` nothing is written: it fails when a partial .prop has no
+    complete copy or when the committed index.json does not match the files."""
     root = pathlib.Path(root)
     devices = {}
     for f in sorted(root.glob("*/*.prop")):
@@ -110,13 +111,16 @@ def build_index(root=".", source="seed"):
 
     out = {"generated": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
            "devices": {}}
+    partial = []
     for cn in sorted(devices):
         d = devices[cn]
         chans = {}
         full = {e["incremental"] for es in d["channels"].values() for e in es if e["_full"]}
         for ch in ("release", "beta", "canary"):
-            # a partial copy of a build that is also here in full adds nothing, and may sit in the wrong channel
-            entries = [e for e in d["channels"].get(ch, []) if e["_full"] or e["incremental"] not in full]
+            # only complete builds are listed: a partial one misleads, and may sit in the wrong channel
+            entries = [e for e in d["channels"].get(ch, []) if e["_full"]]
+            partial += [e["prop"] for e in d["channels"].get(ch, [])
+                        if not e["_full"] and e["incremental"] not in full]
             if not entries:
                 continue
             entries.sort(key=lambda e: e["_incn"], reverse=True)
@@ -131,7 +135,16 @@ def build_index(root=".", source="seed"):
             chans[ch] = {k: v for k, v in entry.items() if v is not None}
         out["devices"][cn] = {"model": d["model"], "soc": d["soc"],
                               "first_api_level": d["first_api_level"], "channels": chans}
+    for f in partial:
+        print(f"not listed, partial and with no complete copy: {f}", file=sys.stderr)
     text = check_contract(out)
+    if check:
+        cur = json.loads((root / "index.json").read_text())
+        strip = lambda x: json.loads(re.sub(r'"source": "[a-z]+"', '"source": ""', json.dumps(x["devices"])))
+        if partial or strip(cur) != strip(out):
+            raise SystemExit("check failed: " + ("partial .prop without a complete copy" if partial
+                                                 else "index.json does not match the .prop files"))
+        return out
     tmp = root / "index.json.tmp"
     tmp.write_text(text)
     os.replace(tmp, root / "index.json")   # never leave a half-written manifest behind
@@ -140,11 +153,13 @@ def build_index(root=".", source="seed"):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    check = "--check" in args
+    args = [a for a in args if a != "--check"]
     source = "seed"
     if "--source" in args:
         i = args.index("--source")
         source = args[i + 1] if i + 1 < len(args) else "seed"
         del args[i:i + 2]
     root = args[0] if args else "."
-    res = build_index(root, source=source)
+    res = build_index(root, source=source, check=check)
     print(f"index.json: {len(res['devices'])} devices")

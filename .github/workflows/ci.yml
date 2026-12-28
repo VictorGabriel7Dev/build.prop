@@ -46,7 +46,8 @@ jobs:
         run: python3 -m py_compile gen_index.py pixel_factory.py pixel_fullprop.py lpunpack.py .github/scripts/gen-doc-nav.py
 
       - name: Validate index.json
-        run: python3 -c "import json; json.load(open('index.json')); print('index.json ok')"
+        # Every .prop complete (or with a complete copy beside it) and the manifest in step with the files.
+        run: python3 gen_index.py . --check
 
       - name: Check translation accents (docs + READMEs)
         run: sh .github/scripts/i18n-accents.sh .
