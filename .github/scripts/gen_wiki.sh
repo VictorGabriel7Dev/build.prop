@@ -411,7 +411,7 @@ for _b in $DOCS; do
 done
 
 # Guard (recurrence): every generated page must carry EXACTLY ONE language switcher. A source
-# switcher the strip missed would double up with the fresh one (the owner's 22/12 duplicate report).
+# switcher the strip missed would double up with the fresh one.
 for _pg in "$WIKI"/*.md; do
   [ -f "$_pg" ] || continue
   case "$(basename "$_pg" .md)" in Home|_Sidebar|Languages) continue ;; esac

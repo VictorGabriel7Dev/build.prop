@@ -21,11 +21,11 @@
 # ======================================================================
 set -u
 
-# --- floors (tuned against the real fleet; see tooling/AUDIT.md) ---
+# --- floors (tuned against real translated trees) ---
 CONTENT_FLOOR=400   # min non-whitespace chars to judge a file at all
 KEYS_FLOOR=15       # ...or this many json keys (a lang json with many short values is still substantial)
 ABS_ACCENT_FLOOR=3  # a substantial file with fewer non-ASCII bytes than this is a clean fold
-RATIO_PERMILLE=2    # ...or density below 2 per-mille (0.2%); the leanest real file (it) is >2x this
+RATIO_PERMILLE=1    # ...or density below 1 per-mille, counted without the switcher line; the leanest real file (it) sits just above
 
 # accented-Latin langs that reliably carry diacritics -> CHECKED
 CHECKED=" es fr it pt de cs pl sv tr vi ro hu hr sk "
@@ -51,7 +51,7 @@ base_code() {
 lexicon() {
 	case "$1" in
 	es) echo "configuracion instalacion tambien sesion contrasena contrasenas restauracion documentacion codigo codigos conexion ejecucion actualizacion aplicacion telefono aqui traves compilacion pestana pestanas accion arbol modulo modulos verificacion proximo proxima guia tamano boveda pequeno pequena funcion comprobacion almacen automaticamente automatico automatica seccion edicion operacion exportacion importacion demas ademas transaccion raiz estandar compresion boton direccion informacion recuperacion opcion depuracion despues segun algun ningun estan todavia metodo metodos rapido rapida facil categoria minimo maximo jamas grafico anadir anade diseno senal sincronizacion rotacion resolucion autenticacion atestacion proteccion descripcion atencion correccion contribucion explicacion razon ultimos lineas paginas numeros unicamente unico unica unicos asi mas linea leidos auditoria instantanea estatico canonico intentalo falsificacion peticion automaticas" ;;
-	fr) echo "systeme systemes etre deja apres parametre parametres redemarrage demarrage redemarrer redemarrez cle cles securite reglage reglages verifie verifier verifiez telecharger telechargement deverrouillage integrite necessaire necessaires probleme problemes numero bibliotheque methode methodes donnees etat generee derniere premiere tres meme memes hote ecran ecrit ecrire echec echoue requete reponse resultat resultats plutot facon activite propriete proprietes modele operateur interieur privee desactive desactiver recuperer creer caracteres acces succes memoire etape etapes etiquettes reseau defaut arriere entierement reessayer reessayez verite developpeur chiffree integre verificateur ete telecharge detache controle reecrit recente identite installee recupere ecrite banniere ecosysteme reellement chaine chaines" ;;
+	fr) echo "systeme systemes etre deja apres parametre parametres redemarrage demarrage redemarrer redemarrez cle cles securite reglage reglages verifie verifiez telecharger telechargement deverrouillage integrite necessaire necessaires probleme problemes numero bibliotheque methode methodes donnees etat generee derniere premiere tres meme memes hote ecran ecrit ecrire echec echoue requete reponse resultat resultats plutot facon activite propriete proprietes modele operateur interieur privee desactive desactiver recuperer creer caracteres acces succes memoire etape etapes etiquettes reseau defaut arriere entierement reessayer reessayez verite developpeur chiffree integre verificateur ete telecharge detache controle reecrit recente identite installee recupere ecrite banniere ecosysteme reellement chaine chaines" ;;
 	it) echo "cosi puo piu perche cioe gia modalita proprieta attivita funzionalita integrita identita finche poiche verita compatibilita capacita disponibilita comunita affinche percio citta qualita quantita possibilita priorita visibilita verra potra dovra liberta novita responsabilita portabilita profondita anziche fedelta velocita =cio" ;;
 	pt) echo "nao voce voces sao entao padrao padroes versao versoes instalacao configuracao configuracoes tambem restauracao usuario usuarios documentacao codigo codigos seguranca apos atualizacao atualizacoes correcao correcoes binario binarios execucao possivel conteudo acao acoes diretorio estao nivel modulo modulos repositorio conexao sessao sessoes botao permissao permissoes confianca servico servicos compilacao relatorio mudanca mudancas distribuido secao licenca edicao operacao necessario necessaria espaco transacao saida reinicializacao opcao opcoes disponivel historico proprio propria proximo proxima rapido rapida metodo metodos verificacao funcao funcoes informacao informacoes traducao traducoes aplicacao contribuicao contribuicoes comentarios maquina atestacao exportacao recuperacao depuracao descricao protecao unico unica mantem arvore autenticacao canonico confiavel compativel legivel" ;;
 	de) echo "fuer ueber gerat geraet geraete schlussel schluessel lauft laeuft konnen koennen mussen muessen zuruck zurueck loschen loeschen offnen oeffnen prufen pruefen gepruft geprueft prufung pruefung ausfuhren ausfuehren hinzufugen hinzufuegen verfugbar verfuegbar vollstandig vollstandige vollstaendig wahrend waehrend nachste nachsten naechste naechsten ungultig ungueltig gultig gueltig bestatigen bestaetigen unterstutzt unterstuetzt enthalt enthaelt andert aendern anderung anderungen aenderung aenderungen zusatzlich zusaetzlich standardmassig standardmaessig verschlusselt verschluesselt verschlusselung ubersetzung ubersetzungen uebersetzung uebersetzungen benotigt benoetigt fuhrt fuehrt tatsachlich dafur dafuer gegenuber geandert geaendert identitat identitaet integritat integritaet unabhangig oberflache loscht spater spaeter fruher frueher moglich moeglich ubersprungen zuruckgesetzt zurucksetzen =uber =fur gerats geraets ladt notig noetig uberschreibt binardatei binardateien offnet pruft bestatige wahle durfen duerfen erklart" ;;
@@ -70,7 +70,7 @@ lexicon() {
 # folded_segments <file> <code> -> one "<where>TAB<word>TAB<text>" line per folded value/paragraph.
 folded_segments() {
 	case "$1" in *.md) _kind=md ;; *.xml) _kind=xml ;; *) _kind=str ;; esac
-	LC_ALL=C awk -v kind="$_kind" -v words="$(lexicon "$2")" '
+	LC_ALL=C awk -v kind="$_kind" -v code="$2" -v words="$(lexicon "$2")" '
 	BEGIN { n = split(words, w, " "); for (i = 1; i <= n; i++) lex[w[i]] = 1 }
 	# drop what is not prose: code spans, tags, link targets, urls, placeholders
 	function clean(s) {
@@ -80,14 +80,16 @@ folded_segments() {
 	}
 	function judge(where, s,    m, i, j, k, tok, part, t) {
 		s = clean(s)
-		# lead bytes of the accented Latin letters; typographic quotes, bullets and emoji do not count
-		if (s ~ /[\303-\312\314\315\341]/) return
+		# every paragraph is read, accented or not: a file that lost only part of its diacritics still has
+		# accents in most paragraphs
 		gsub(/\342\200\231/, " ", s)
 		m = split(s, tok, /[ \t\r\n\047]+/)
 		for (i = 1; i <= m; i++) {
 			t = tok[i]
 			if (t ~ /^(-+[A-Za-z]|[#$@\/.~])/) continue      # a flag, anchor, variable or path
+			if (t ~ /[\200-\377]/) continue                 # a word that carries a non-ASCII letter is not a folded one
 			sub(/^[^A-Za-z]+/, "", t); sub(/[^A-Za-z]+$/, "", t)
+			if (code == "tr" && t !~ /[a-z]/) continue        # Turkish capitals: I is the capital of the dotless i
 			if (t !~ /^[A-Za-z]+(-[A-Za-z]+)*$/) continue
 			k = split(t, part, "-")
 			for (j = 1; j <= k; j++) if ((tolower(part[j]) in lex) || (("=" part[j]) in lex)) {
@@ -193,6 +195,24 @@ lang_code_of() {
 	esac
 }
 
+# prose <file>: a .md without HTML comments, fenced and inline code, link addresses and lines of links; any other file as it is.
+prose() {
+	case "$1" in *.md) ;; *) cat "$1"; return ;; esac
+	LC_ALL=C awk '
+		incom { p = index($0, "-->"); if (!p) next; $0 = substr($0, p + 3); incom = 0 }
+		/^[ \t>]*(```|~~~)/ { fence = !fence; next }
+		fence { next }
+		{
+			while ((p = index($0, "<!--")) > 0) {
+				q = index(substr($0, p), "-->")
+				if (!q) { $0 = substr($0, 1, p - 1); incom = 1; break }
+				$0 = substr($0, 1, p - 1) substr($0, p + q + 2)
+			}
+			l = $0; if (gsub(/\]\(/, "", l) >= 4) next      # a line of links (the language switcher)
+			gsub(/`[^`]*`/, ""); gsub(/\]\([^)]*\)/, "]"); gsub(/https?:[^ \t)>]*/, ""); print
+		}' "$1"
+}
+
 if [ "${1:-}" = "--self-test" ]; then
 	# A substantial pt translation that lost its diacritics (accent-stripped "clean fold") must FAIL;
 	# the same file WITH its accents must pass. Travels with the vendored copy into module CI.
@@ -217,7 +237,22 @@ if [ "${1:-}" = "--self-test" ]; then
 		printf '<resources>\n<string name="a">Não há versão</string>\n<string name="x">%s</string>\n</resources>\n' "$_x" > "$st/$_v-res/res/values-pt-rBR/strings.xml"
 		printf 'window.W = {\n  a: "Não há versão",\n  x: "%s"\n};\n' "$_x" > "$st/$_v-js/widget-i18n/pt-BR.js"
 	done
+	# a paragraph that kept one accent and lost another, and a fully folded doc under a language switcher, FAIL;
+	# an accented Polish word and a Turkish capital are not folded words
+	mkdir -p "$st/part/docs/pt" "$st/nav/docs/it" "$st/legit/docs/pl" "$st/legit/docs/tr"
+	printf '# Guia\n\n%s\n\nA instalação usa a configuracao padrão do módulo.\n' "$_long" > "$st/part/docs/pt/GUIDE.md"
+	_sw='> [English](a.md) | [Português](b.md) | [Español](c.md) | [Français](d.md) | [Čeština](e.md) | [Türkçe](f.md) | [Tiếng Việt](g.md)'
+	{ echo "$_sw"; echo; i=1; while [ "$i" -le 30 ]; do echo "Il modulo installa i file e riavvia il servizio quando serve, senza altre azioni numero $i."; echo; i=$((i+1)); done; } > "$st/nav/docs/it/GUIDE.md"
+	printf '# Sieć\n\nSieć działa, a każda zmiana się zapisuje.\n' > "$st/legit/docs/pl/GUIDE.md"
+	printf '# Yedek\n\nBu oturumlar için AYNI arka uç gerekir, başka bir şey değil.\n' > "$st/legit/docs/tr/GUIDE.md"
 	_seg=""
+	"$0" "$st/part" >/dev/null 2>&1 && _seg="$_seg partial-fold"
+	"$0" "$st/nav" >/dev/null 2>&1 && _seg="$_seg folded-under-switcher"
+	# a page of links with a long license comment and no word that takes an accent
+	mkdir -p "$st/links/docs/de"
+	{ echo '<!--'; i=1; while [ "$i" -le 30 ]; do echo "  Free software, see the license text line $i"; i=$((i+1)); done; echo '-->'; echo '# HMA'; i=1; while [ "$i" -le 12 ]; do echo "* Kanal $i: https://example.org/a/long/address/$i"; i=$((i+1)); done; } > "$st/links/docs/de/LINKS.md"
+	"$0" "$st/links" >/dev/null 2>&1 || _seg="$_seg links-page"
+	"$0" "$st/legit" >/dev/null 2>&1 || _seg="$_seg legit-words"
 	for _k in json readme docs res js; do
 		"$0" "$st/fine-$_k" >/dev/null 2>&1 || _seg="$_seg fine-$_k"
 		"$0" "$st/fold-$_k" >/dev/null 2>&1 && _seg="$_seg fold-$_k"
@@ -258,14 +293,16 @@ while IFS= read -r f; do
 	segs=$(folded_segments "$f" "$code")
 	if [ -n "$segs" ]; then
 		_n=$(printf '%s\n' "$segs" | wc -l | tr -d ' ')
-		printf '::error::i18n-accents: %s folded key(s)/paragraph(s) with no diacritics at all in %s (lang=%s):\n' "$_n" "$f" "$code" >&2
+		printf '::error::i18n-accents: %s key(s)/paragraph(s) with a word that lost its diacritics in %s (lang=%s):\n' "$_n" "$f" "$code" >&2
 		printf '%s\n' "$segs" | awk -F'\t' '{ printf "    %s: \"%s\" in: %s\n", $1, $2, $3 }' >&2
 		segflagged=$((segflagged + _n))
 	fi
 
 	# metrics: non-whitespace content size, json key count, non-ASCII byte count
-	content=$(( $(LC_ALL=C tr -d '[:space:]' < "$f" | wc -c) ))
-	nonascii=$(( $(LC_ALL=C tr -d '\000-\177' < "$f" | wc -c) ))
+	# density is a property of the prose: the license comment, code and addresses of a page of links are not
+	content=$(( $(prose "$f" | LC_ALL=C tr -d '[:space:]' | wc -c) ))
+	# a line of links (the language switcher) carries the accents of every other language: it is not this file's prose
+	nonascii=$(( $(prose "$f" | LC_ALL=C tr -d '\000-\177' | wc -c) ))
 	keys=0
 	case "$f" in *.json) keys=$(( $(grep -oE '"[^"]+"[[:space:]]*:' "$f" 2>/dev/null | wc -l) )) ;; esac
 
