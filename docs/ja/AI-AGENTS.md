@@ -37,7 +37,7 @@
 
 ## `index.json` の構造
 
-`devices` は、各コードネームをそのハードウェアメタデータ（`model`、`soc`、`first_api_level`）と `channels` マップに対応づけます。各チャンネル（`release`、`beta`、`canary`）は、その最新ビルドのフィールドに加えて、最近のビルドを新しい順に並べた `builds` リストを保持します：
+`devices` は、各コードネームをそのハードウェアメタデータ（`model`、`soc`、`first_api_level`、`vbmeta_public_key_digest`）と `channels` マップに対応づけます。各チャンネル（`release`、`beta`、`canary`）は、その最新ビルドのフィールドに加えて、最近のビルドを新しい順に並べた `builds` リストを保持します：
 
 ```json
 {
@@ -47,6 +47,7 @@
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

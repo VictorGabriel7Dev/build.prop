@@ -37,7 +37,7 @@ Dit corpus is gebouwd om door programma's en agents verbruikt te worden, niet al
 
 ## Vorm van `index.json`
 
-`devices` koppelt elke codename aan zijn hardware-metadata (`model`, `soc`, `first_api_level`) en een `channels`-map. Elk kanaal (`release`, `beta`, `canary`) draagt de velden van zijn nieuwste build plus een `builds`-lijst van de recente builds, nieuwste eerst:
+`devices` koppelt elke codename aan zijn hardware-metadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) en een `channels`-map. Elk kanaal (`release`, `beta`, `canary`) draagt de velden van zijn nieuwste build plus een `builds`-lijst van de recente builds, nieuwste eerst:
 
 ```json
 {
@@ -47,6 +47,7 @@ Dit corpus is gebouwd om door programma's en agents verbruikt te worden, niet al
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

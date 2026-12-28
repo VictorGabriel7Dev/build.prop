@@ -37,7 +37,7 @@
 
 ## بنية `index.json`
 
-يربط `devices` كل اسم رمزي (codename) ببياناته الوصفية العتادية (`model` و`soc` و`first_api_level`) وبخريطة `channels`. تحمل كل قناة (`release` و`beta` و`canary`) حقول أحدث build لها بالإضافة إلى قائمة `builds` بآخر الإصدارات، الأحدث أولاً:
+يربط `devices` كل اسم رمزي (codename) ببياناته الوصفية العتادية (`model` و`soc` و`first_api_level` و`vbmeta_public_key_digest`) وبخريطة `channels`. تحمل كل قناة (`release` و`beta` و`canary`) حقول أحدث build لها بالإضافة إلى قائمة `builds` بآخر الإصدارات، الأحدث أولاً:
 
 ```json
 {
@@ -47,6 +47,7 @@
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

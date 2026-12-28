@@ -41,7 +41,7 @@
   - `<codename>_<incremental>.prop`：stable
   - `<codename>_beta_<incremental>.prop`：beta
   - `<codename>_canary_<incremental>.prop`：canary
-- **`index.json`**：各デバイス → チャンネル → 最新ビルドを対応づける機械可読のマニフェストで、`model`、`soc`、`first_api_level`、`security_patch`、`android`、`build`、`incremental`、`vbmeta_digest` を含みます。自動化やツール連携に最適です。
+- **`index.json`**：各デバイス → チャンネル → 最新ビルドを対応づける機械可読のマニフェストで、`model`、`soc`、`first_api_level`、`vbmeta_public_key_digest`、`security_patch`、`android`、`build`、`incremental`、`vbmeta_digest` を含みます。自動化やツール連携に最適です。
 - **Releases**：各 `.prop` は最新の[リリース](https://github.com/VictorGabriel7Dev/build.prop/releases)（`build-YYYYMMDD` でタグ付け）に個別に添付されます（`index.json` も添付）。
 
 **検証する**：`index.json` とそこに記載された各 `.prop` には分離された Ed25519 署名（`<path>.sig`）が付属し、`keyring/` にある公開鍵と照合できるため、データはそれ自体で検証できます。

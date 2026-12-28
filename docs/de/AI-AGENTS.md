@@ -37,7 +37,7 @@ Dieser Korpus ist dafür gebaut, von Programmen und Agenten konsumiert und nicht
 
 ## Form von `index.json`
 
-`devices` ordnet jeden Codenamen seinen Hardware-Metadaten (`model`, `soc`, `first_api_level`) und einer `channels`-Map zu. Jeder Kanal (`release`, `beta`, `canary`) trägt die Felder seines neuesten Builds plus eine `builds`-Liste der jüngsten Builds, neuester zuerst:
+`devices` ordnet jeden Codenamen seinen Hardware-Metadaten (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) und einer `channels`-Map zu. Jeder Kanal (`release`, `beta`, `canary`) trägt die Felder seines neuesten Builds plus eine `builds`-Liste der jüngsten Builds, neuester zuerst:
 
 ```json
 {
@@ -47,6 +47,7 @@ Dieser Korpus ist dafür gebaut, von Programmen und Agenten konsumiert und nicht
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

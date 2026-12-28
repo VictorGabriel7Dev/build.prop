@@ -36,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Detached Ed25519 signatures beside `index.json` and every `.prop` it lists (`<path>.sig`), verifiable against the public key published under `keyring/`, so the feed can be checked without any external key.
 - `index.json` now lists the recent builds of each channel (`builds`, newest first) alongside the latest, so a consumer can pick an earlier build.
 - `index.json` lists the older builds still in the repository (`archive`), so device plus incremental resolves the channel of every build. The generator refuses to write an index where a build sits in two channels.
+- `index.json` carries `vbmeta_public_key_digest` per device, the SHA-256 of the key that signs its `vbmeta`, recorded in `<codename>/vbmeta_public_key.sha256` and checked on every extraction.
 
 ### Changed
 - README `Contact` section renamed to `Contacts`.
@@ -50,6 +51,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A failed artifact download now fails the run instead of being reported as a run with nothing new.
 - `VENDORED.md` states the correct license and checksum for `lpunpack.py`.
 - An extraction that fails or comes out incomplete now fails the run and is never published, instead of ending as a quiet run.
+- A failed build no longer holds back the other builds of the same device in that run.
 - A data wave is committed on top of the current branch tip and retried, so a commit that lands during the run no longer rejects it.
 - Four older builds that only had a partial property set (`raven`, `bluejay` and `oriole` 15435411, `tokay` beta 16451184) are now complete, with `ro.boot.vbmeta.digest`.
 - `index.json` lists complete builds only. CI fails on a partial `.prop` without a complete copy and on a manifest out of step with the files.

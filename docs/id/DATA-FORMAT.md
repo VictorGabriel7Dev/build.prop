@@ -43,13 +43,14 @@ Channel dikodekan dalam nama file: tanpa infix = stable, `_beta_` = beta, `_cana
 
 ## `index.json`
 
-Manifes yang dapat dibaca mesin di root repositori. Dua field tingkat atas: `generated`, stempel waktu UTC saat manifes dibuat (`YYYY-MM-DDTHH:MM:SSZ`), dan `devices`, sebuah objek yang dikunci berdasarkan codename (codename terurut). Setiap codename membawa metadata perangkat keras (`model`, `soc`, `first_api_level`) dan sebuah map `channels`. Setiap channel (`release`, `beta`, `canary`) mendeskripsikan build terbarunya dan mencantumkan build-build terbaru:
+Manifes yang dapat dibaca mesin di root repositori. Dua field tingkat atas: `generated`, stempel waktu UTC saat manifes dibuat (`YYYY-MM-DDTHH:MM:SSZ`), dan `devices`, sebuah objek yang dikunci berdasarkan codename (codename terurut). Setiap codename membawa metadata perangkat keras (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) dan sebuah map `channels`. Setiap channel (`release`, `beta`, `canary`) mendeskripsikan build terbarunya dan mencantumkan build-build terbaru:
 
 | Field | Arti |
 |---|---|
 | `model` | Nama pemasaran (mis. `Pixel 8a`). Tingkat perangkat. |
 | `soc` | System-on-chip. Tingkat perangkat. |
 | `first_api_level` | `ro.product.first_api_level` (API saat perangkat diluncurkan). Tingkat perangkat. |
+| `vbmeta_public_key_digest` | SHA-256 dari kunci publik yang menandatangani `vbmeta` perangkat, sama di semua channel. Mulai Android 16, bootloader menampilkannya sebagai `ro.boot.vbmeta.public_key_digest`, jadi nilai ini bukan bagian dari file `.prop`. Tingkat perangkat. |
 | `latest` | Path relatif-repo ke `.prop` terbaru dari channel. Sama dengan `builds[0].prop`. |
 | `build` | Build ID dari build terbaru (mis. `BP31.250610.004`). |
 | `incremental` | Nomor build incremental dari build terbaru. |

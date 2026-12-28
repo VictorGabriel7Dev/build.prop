@@ -41,7 +41,7 @@ Tiga cara, tanpa pengaturan:
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, manifes yang dapat dibaca mesin yang memetakan setiap perangkat → channel → build terbaru, dengan `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` dan `vbmeta_digest`. Ideal untuk otomatisasi dan perkakas.
+- **`index.json`**, manifes yang dapat dibaca mesin yang memetakan setiap perangkat → channel → build terbaru, dengan `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` dan `vbmeta_digest`. Ideal untuk otomatisasi dan perkakas.
 - **Releases**, setiap `.prop` dilampirkan secara individual (plus `index.json`) ke [rilis](https://github.com/VictorGabriel7Dev/build.prop/releases) terbaru (dengan tag `build-YYYYMMDD`).
 
 **Verifikasi:** `index.json` dan setiap `.prop` yang tercantum di dalamnya dilengkapi tanda tangan Ed25519 terpisah (`<path>.sig`), yang dapat diperiksa terhadap kunci publik di `keyring/`, sehingga data memverifikasi dirinya sendiri.

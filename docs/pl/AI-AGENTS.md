@@ -37,7 +37,7 @@ Ten korpus jest zbudowany tak, aby mogły z niego korzystać programy i agenci, 
 
 ## Kształt `index.json`
 
-`devices` mapuje każdą nazwę kodową na jej metadane sprzętowe (`model`, `soc`, `first_api_level`) oraz mapę `channels`. Każdy kanał (`release`, `beta`, `canary`) niesie pola swojej najnowszej kompilacji oraz listę `builds` z ostatnimi kompilacjami, od najnowszej:
+`devices` mapuje każdą nazwę kodową na jej metadane sprzętowe (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) oraz mapę `channels`. Każdy kanał (`release`, `beta`, `canary`) niesie pola swojej najnowszej kompilacji oraz listę `builds` z ostatnimi kompilacjami, od najnowszej:
 
 ```json
 {
@@ -47,6 +47,7 @@ Ten korpus jest zbudowany tak, aby mogły z niego korzystać programy i agenci, 
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

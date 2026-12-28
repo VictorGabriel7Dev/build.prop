@@ -43,13 +43,14 @@
 
 ## `index.json`
 
-저장소 루트에 있는 머신 판독용 매니페스트입니다. 최상위 필드는 두 개입니다. `generated`는 매니페스트가 빌드된 UTC 타임스탬프(`YYYY-MM-DDTHH:MM:SSZ`)이고, `devices`는 코드네임을 키로 하는 객체입니다(코드네임은 정렬됨). 각 코드네임은 하드웨어 메타데이터(`model`, `soc`, `first_api_level`)와 `channels` 맵을 가지며, 각 채널(`release`, `beta`, `canary`)은 자신의 최신 빌드를 설명하고 최근 빌드들을 나열합니다:
+저장소 루트에 있는 머신 판독용 매니페스트입니다. 최상위 필드는 두 개입니다. `generated`는 매니페스트가 빌드된 UTC 타임스탬프(`YYYY-MM-DDTHH:MM:SSZ`)이고, `devices`는 코드네임을 키로 하는 객체입니다(코드네임은 정렬됨). 각 코드네임은 하드웨어 메타데이터(`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`)와 `channels` 맵을 가지며, 각 채널(`release`, `beta`, `canary`)은 자신의 최신 빌드를 설명하고 최근 빌드들을 나열합니다:
 
 | 필드 | 의미 |
 |---|---|
 | `model` | 마케팅 이름(예: `Pixel 8a`). 기기 레벨. |
 | `soc` | System-on-chip. 기기 레벨. |
 | `first_api_level` | `ro.product.first_api_level`(기기가 처음 출시된 API). 기기 레벨. |
+| `vbmeta_public_key_digest` | 기기의 `vbmeta`에 서명하는 공개 키의 SHA-256이며 모든 채널에서 동일합니다. Android 16부터 부트로더가 `ro.boot.vbmeta.public_key_digest`로 노출하므로 `.prop` 파일에는 포함되지 않습니다. 기기 레벨. |
 | `latest` | 채널의 최신 `.prop`에 대한 저장소 기준 상대 경로. `builds[0].prop`와 같음. |
 | `build` | 최신 빌드의 빌드 ID(예: `BP31.250610.004`). |
 | `incremental` | 최신 빌드의 빌드 incremental 번호. |

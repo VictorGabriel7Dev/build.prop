@@ -43,13 +43,14 @@
 
 ## `index.json`
 
-リポジトリのルートにある機械可読のマニフェストです。トップレベルのフィールドは2つです。`generated` はマニフェストがビルドされた UTC タイムスタンプ（`YYYY-MM-DDTHH:MM:SSZ`）で、`devices` はコードネームをキーとするオブジェクトです（コードネームはソート済み）。各コードネームはハードウェアのメタデータ（`model`、`soc`、`first_api_level`）と `channels` マップを保持し、各チャンネル（`release`、`beta`、`canary`）はその最新ビルドを記述し、最近のビルドを列挙します：
+リポジトリのルートにある機械可読のマニフェストです。トップレベルのフィールドは2つです。`generated` はマニフェストがビルドされた UTC タイムスタンプ（`YYYY-MM-DDTHH:MM:SSZ`）で、`devices` はコードネームをキーとするオブジェクトです（コードネームはソート済み）。各コードネームはハードウェアのメタデータ（`model`、`soc`、`first_api_level`、`vbmeta_public_key_digest`）と `channels` マップを保持し、各チャンネル（`release`、`beta`、`canary`）はその最新ビルドを記述し、最近のビルドを列挙します：
 
 | フィールド | 意味 |
 |---|---|
 | `model` | マーケティング名（例：`Pixel 8a`）。デバイスレベル。 |
 | `soc` | System-on-chip。デバイスレベル。 |
 | `first_api_level` | `ro.product.first_api_level`（デバイスが発売時に採用した API）。デバイスレベル。 |
+| `vbmeta_public_key_digest` | デバイスの `vbmeta` に署名する公開鍵の SHA-256。全チャンネルで同じ値です。Android 16 以降はブートローダーが `ro.boot.vbmeta.public_key_digest` として公開するため、`.prop` ファイルには含まれません。デバイスレベル。 |
 | `latest` | チャンネルの最新 `.prop` へのリポジトリ相対パス。`builds[0].prop` に等しい。 |
 | `build` | 最新ビルドのビルド ID（例：`BP31.250610.004`）。 |
 | `incremental` | 最新ビルドのビルドインクリメンタル番号。 |

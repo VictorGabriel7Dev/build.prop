@@ -37,7 +37,7 @@
 
 ## Структура `index.json`
 
-`devices` зіставляє кожне кодове ім'я з його апаратними метаданими (`model`, `soc`, `first_api_level`) та картою `channels`. Кожен канал (`release`, `beta`, `canary`) несе поля свого найновішого складання плюс список `builds` із нещодавніми складаннями, від найновішого:
+`devices` зіставляє кожне кодове ім'я з його апаратними метаданими (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) та картою `channels`. Кожен канал (`release`, `beta`, `canary`) несе поля свого найновішого складання плюс список `builds` із нещодавніми складаннями, від найновішого:
 
 ```json
 {
@@ -47,6 +47,7 @@
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

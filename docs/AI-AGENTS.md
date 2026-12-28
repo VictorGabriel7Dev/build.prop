@@ -37,7 +37,7 @@ This corpus is built to be consumed by programs and agents, not only read by peo
 
 ## `index.json` shape
 
-`devices` maps each codename to its hardware metadata (`model`, `soc`, `first_api_level`) and a `channels` map. Each channel (`release`, `beta`, `canary`) carries its newest build's fields plus a `builds` list of the recent builds, newest first:
+`devices` maps each codename to its hardware metadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) and a `channels` map. Each channel (`release`, `beta`, `canary`) carries its newest build's fields plus a `builds` list of the recent builds, newest first:
 
 ```json
 {
@@ -47,6 +47,7 @@ This corpus is built to be consumed by programs and agents, not only read by peo
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

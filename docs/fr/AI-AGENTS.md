@@ -37,7 +37,7 @@ Ce corpus est conçu pour être consommé par des programmes et des agents, pas 
 
 ## Forme d'`index.json`
 
-`devices` associe chaque codename à ses métadonnées matérielles (`model`, `soc`, `first_api_level`) et à une map `channels`. Chaque canal (`release`, `beta`, `canary`) porte les champs de son build le plus récent, plus une liste `builds` des builds récents, du plus récent au plus ancien :
+`devices` associe chaque codename à ses métadonnées matérielles (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) et à une map `channels`. Chaque canal (`release`, `beta`, `canary`) porte les champs de son build le plus récent, plus une liste `builds` des builds récents, du plus récent au plus ancien :
 
 ```json
 {
@@ -47,6 +47,7 @@ Ce corpus est conçu pour être consommé par des programmes et des agents, pas 
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

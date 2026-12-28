@@ -41,7 +41,7 @@ Trzy sposoby, bez konfiguracji:
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, maszynowo czytelny manifest mapujący każde urządzenie → kanał → najnowszą kompilację, z `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` i `vbmeta_digest`. Idealny do automatyzacji i narzędzi.
+- **`index.json`**, maszynowo czytelny manifest mapujący każde urządzenie → kanał → najnowszą kompilację, z `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` i `vbmeta_digest`. Idealny do automatyzacji i narzędzi.
 - **Releases**, każdy plik `.prop` jest dołączany osobno (plus `index.json`) do najnowszego [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (oznaczonego tagiem `build-YYYYMMDD`).
 
 **Zweryfikuj:** `index.json` i każdy wymieniony w nim `.prop` jest dostarczany z osobnym podpisem Ed25519 (`<path>.sig`), weryfikowalnym względem klucza publicznego w `keyring/`, więc dane weryfikują się same.

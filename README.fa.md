@@ -41,7 +41,7 @@
   - `<codename>_<incremental>.prop`، stable
   - `<codename>_beta_<incremental>.prop`، beta
   - `<codename>_canary_<incremental>.prop`، canary
-- **`index.json`**: یک مانیفست قابل‌خواندن توسط ماشین که هر دستگاه → کانال → آخرین build را نگاشت می‌کند و شامل `model`، `soc`، `first_api_level`، `security_patch`، `android`، `build`، `incremental` و `vbmeta_digest` است. برای اتوماسیون و ابزارسازی ایده‌آل است.
+- **`index.json`**: یک مانیفست قابل‌خواندن توسط ماشین که هر دستگاه → کانال → آخرین build را نگاشت می‌کند و شامل `model`، `soc`، `first_api_level`، `vbmeta_public_key_digest`، `security_patch`، `android`، `build`، `incremental` و `vbmeta_digest` است. برای اتوماسیون و ابزارسازی ایده‌آل است.
 - **Releases**: هر `.prop` به‌صورت جداگانه (به‌همراه `index.json`) به آخرین [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (با برچسب `build-YYYYMMDD`) پیوست می‌شود.
 
 **راستی‌آزمایی**: `index.json` و هر `.prop` فهرست‌شده در آن با یک امضای مجزای Ed25519 (`<path>.sig`) عرضه می‌شود که می‌توان آن را در برابر کلید عمومی موجود در `keyring/` بررسی کرد، بنابراین داده‌ها خودشان را تأیید می‌کنند.

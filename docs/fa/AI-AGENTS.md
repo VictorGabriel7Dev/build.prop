@@ -37,7 +37,7 @@
 
 ## ساختار `index.json`
 
-`devices` هر نام‌رمز (codename) را به فراداده‌ی سخت‌افزاری‌اش (`model` و `soc` و `first_api_level`) و یک نقشه‌ی `channels` نگاشت می‌کند. هر کانال (`release` و `beta` و `canary`) فیلدهای جدیدترین build خود را به‌همراه یک فهرست `builds` از build‌های اخیر، جدیدترین ابتدا، در بر دارد:
+`devices` هر نام‌رمز (codename) را به فراداده‌ی سخت‌افزاری‌اش (`model` و `soc` و `first_api_level` و `vbmeta_public_key_digest`) و یک نقشه‌ی `channels` نگاشت می‌کند. هر کانال (`release` و `beta` و `canary`) فیلدهای جدیدترین build خود را به‌همراه یک فهرست `builds` از build‌های اخیر، جدیدترین ابتدا، در بر دارد:
 
 ```json
 {
@@ -47,6 +47,7 @@
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

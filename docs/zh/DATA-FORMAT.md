@@ -43,13 +43,14 @@
 
 ## `index.json`
 
-位于仓库根目录的一份机器可读清单。两个顶层字段：`generated` 是构建该清单时的 UTC 时间戳（`YYYY-MM-DDTHH:MM:SSZ`），`devices` 是以代号为键的对象（代号已排序）。每个代号携带硬件元数据（`model`、`soc`、`first_api_level`）以及一个 `channels` 映射。每个渠道（`release`、`beta`、`canary`）描述其最新构建并列出近期的构建：
+位于仓库根目录的一份机器可读清单。两个顶层字段：`generated` 是构建该清单时的 UTC 时间戳（`YYYY-MM-DDTHH:MM:SSZ`），`devices` 是以代号为键的对象（代号已排序）。每个代号携带硬件元数据（`model`、`soc`、`first_api_level`、`vbmeta_public_key_digest`）以及一个 `channels` 映射。每个渠道（`release`、`beta`、`canary`）描述其最新构建并列出近期的构建：
 
 | 字段 | 含义 |
 |---|---|
 | `model` | 营销名称（例如 `Pixel 8a`）。设备级。 |
 | `soc` | 片上系统。设备级。 |
 | `first_api_level` | `ro.product.first_api_level`（设备出厂时搭载的 API）。设备级。 |
+| `vbmeta_public_key_digest` | 为设备 `vbmeta` 签名的公钥的 SHA-256，在所有渠道中都相同。从 Android 16 起，引导加载程序以 `ro.boot.vbmeta.public_key_digest` 的形式提供该值，因此它不在 `.prop` 文件中。设备级。 |
 | `latest` | 渠道最新 `.prop` 的仓库相对路径。等于 `builds[0].prop`。 |
 | `build` | 最新构建的构建 ID（例如 `BP31.250610.004`）。 |
 | `incremental` | 最新构建的构建 incremental 编号。 |

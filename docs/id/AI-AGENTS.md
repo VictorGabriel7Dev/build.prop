@@ -37,7 +37,7 @@ Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca o
 
 ## Bentuk `index.json`
 
-`devices` memetakan setiap codename ke metadata perangkat kerasnya (`model`, `soc`, `first_api_level`) dan sebuah peta `channels`. Setiap channel (`release`, `beta`, `canary`) membawa field build terbarunya plus daftar `builds` berisi build terkini, yang terbaru lebih dulu:
+`devices` memetakan setiap codename ke metadata perangkat kerasnya (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) dan sebuah peta `channels`. Setiap channel (`release`, `beta`, `canary`) membawa field build terbarunya plus daftar `builds` berisi build terkini, yang terbaru lebih dulu:
 
 ```json
 {
@@ -47,6 +47,7 @@ Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca o
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

@@ -41,7 +41,7 @@ Drie manieren, geen installatie nodig:
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, een machineleesbaar manifest dat elk apparaat, kanaal en nieuwste build koppelt, met `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` en `vbmeta_digest`. Ideaal voor automatisering en tooling.
+- **`index.json`**, een machineleesbaar manifest dat elk apparaat, kanaal en nieuwste build koppelt, met `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` en `vbmeta_digest`. Ideaal voor automatisering en tooling.
 - **Releases**, elke `.prop` wordt afzonderlijk bijgevoegd (plus `index.json`) bij de nieuwste [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (getagd met `build-YYYYMMDD`).
 
 **Verifieer:** `index.json` en elke `.prop` die erin staat worden geleverd met een losse Ed25519-handtekening (`<path>.sig`), controleerbaar tegen de publieke sleutel in `keyring/`, zodat de gegevens zichzelf verifiëren.

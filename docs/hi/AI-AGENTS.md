@@ -37,7 +37,7 @@
 
 ## `index.json` का आकार
 
-`devices` प्रत्येक codename को उसके हार्डवेयर मेटाडेटा (`model`, `soc`, `first_api_level`) और एक `channels` मैप से मैप करता है। प्रत्येक channel (`release`, `beta`, `canary`) अपने नवीनतम build के फ़ील्ड रखता है, साथ ही हालिया builds की एक `builds` सूची, नवीनतम पहले:
+`devices` प्रत्येक codename को उसके हार्डवेयर मेटाडेटा (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) और एक `channels` मैप से मैप करता है। प्रत्येक channel (`release`, `beta`, `canary`) अपने नवीनतम build के फ़ील्ड रखता है, साथ ही हालिया builds की एक `builds` सूची, नवीनतम पहले:
 
 ```json
 {
@@ -47,6 +47,7 @@
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

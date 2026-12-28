@@ -43,13 +43,14 @@ Het kanaal is in de bestandsnaam gecodeerd: geen infix = stable, `_beta_` = beta
 
 ## `index.json`
 
-Een machineleesbaar manifest in de root van de repository. Twee velden op het hoogste niveau: `generated`, de UTC-tijdstempel waarop het manifest is gebouwd (`YYYY-MM-DDTHH:MM:SSZ`), en `devices`, een object met de codename als sleutel (codenames gesorteerd). Elke codename draagt hardware-metadata (`model`, `soc`, `first_api_level`) en een `channels`-map. Elk kanaal (`release`, `beta`, `canary`) beschrijft zijn nieuwste build en somt de recente op:
+Een machineleesbaar manifest in de root van de repository. Twee velden op het hoogste niveau: `generated`, de UTC-tijdstempel waarop het manifest is gebouwd (`YYYY-MM-DDTHH:MM:SSZ`), en `devices`, een object met de codename als sleutel (codenames gesorteerd). Elke codename draagt hardware-metadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) en een `channels`-map. Elk kanaal (`release`, `beta`, `canary`) beschrijft zijn nieuwste build en somt de recente op:
 
 | Veld | Betekenis |
 |---|---|
 | `model` | Marketingnaam (bijv. `Pixel 8a`). Apparaatniveau. |
 | `soc` | System-on-chip. Apparaatniveau. |
 | `first_api_level` | `ro.product.first_api_level` (de API waarop het apparaat is gelanceerd). Apparaatniveau. |
+| `vbmeta_public_key_digest` | SHA-256 van de publieke sleutel waarmee de `vbmeta` van het apparaat is ondertekend, in elk kanaal dezelfde. Vanaf Android 16 maakt de bootloader deze beschikbaar als `ro.boot.vbmeta.public_key_digest`, daarom staat hij niet in de `.prop`-bestanden. Apparaatniveau. |
 | `latest` | Pad naar de nieuwste `.prop` van het kanaal, relatief aan de repo. Gelijk aan `builds[0].prop`. |
 | `build` | Build-ID van de nieuwste build (bijv. `BP31.250610.004`). |
 | `incremental` | Build-incrementnummer van de nieuwste build. |

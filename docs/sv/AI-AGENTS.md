@@ -37,7 +37,7 @@ Den här korpusen är byggd för att konsumeras av program och agenter, inte bar
 
 ## `index.json`-form
 
-`devices` kopplar varje kodnamn till dess hårdvarumetadata (`model`, `soc`, `first_api_level`) och en `channels`-karta. Varje kanal (`release`, `beta`, `canary`) bär fälten för sitt nyaste bygge plus en `builds`-lista med de senaste byggena, nyast först:
+`devices` kopplar varje kodnamn till dess hårdvarumetadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) och en `channels`-karta. Varje kanal (`release`, `beta`, `canary`) bär fälten för sitt nyaste bygge plus en `builds`-lista med de senaste byggena, nyast först:
 
 ```json
 {
@@ -47,6 +47,7 @@ Den här korpusen är byggd för att konsumeras av program och agenter, inte bar
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

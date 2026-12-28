@@ -37,7 +37,7 @@ Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve
 
 ## `index.json` yapısı
 
-`devices`, her kod adını donanım meta verilerine (`model`, `soc`, `first_api_level`) ve bir `channels` eşlemesine eşler. Her kanal (`release`, `beta`, `canary`), en yeni derlemesinin alanlarını ve son derlemeleri en yeniden başlayarak içeren bir `builds` listesini taşır:
+`devices`, her kod adını donanım meta verilerine (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) ve bir `channels` eşlemesine eşler. Her kanal (`release`, `beta`, `canary`), en yeni derlemesinin alanlarını ve son derlemeleri en yeniden başlayarak içeren bir `builds` listesini taşır:
 
 ```json
 {
@@ -47,6 +47,7 @@ Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

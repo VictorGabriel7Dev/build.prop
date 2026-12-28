@@ -37,7 +37,7 @@ Tento korpus je vytvořen tak, aby jej konzumovaly programy a agenti, nejen aby 
 
 ## Podoba `index.json`
 
-`devices` mapuje každý kódový název na jeho hardwarová metadata (`model`, `soc`, `first_api_level`) a mapu `channels`. Každý kanál (`release`, `beta`, `canary`) nese pole svého nejnovějšího sestavení plus seznam `builds` s nedávnými sestaveními, od nejnovějšího:
+`devices` mapuje každý kódový název na jeho hardwarová metadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) a mapu `channels`. Každý kanál (`release`, `beta`, `canary`) nese pole svého nejnovějšího sestavení plus seznam `builds` s nedávnými sestaveními, od nejnovějšího:
 
 ```json
 {
@@ -47,6 +47,7 @@ Tento korpus je vytvořen tak, aby jej konzumovaly programy a agenti, nejen aby 
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

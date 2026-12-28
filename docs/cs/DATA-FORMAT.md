@@ -43,13 +43,14 @@ Kanál je zakódován v názvu souboru: žádný infix = stable, `_beta_` = beta
 
 ## `index.json`
 
-Strojově čitelný manifest v kořeni repozitáře. Dvě pole nejvyšší úrovně: `generated`, časové razítko v UTC, kdy byl manifest sestaven (`YYYY-MM-DDTHH:MM:SSZ`), a `devices`, objekt klíčovaný kódovým názvem (kódové názvy seřazené). Každý kódový název nese metadata hardwaru (`model`, `soc`, `first_api_level`) a mapu `channels`. Každý kanál (`release`, `beta`, `canary`) popisuje své nejnovější sestavení a uvádí ta nedávná:
+Strojově čitelný manifest v kořeni repozitáře. Dvě pole nejvyšší úrovně: `generated`, časové razítko v UTC, kdy byl manifest sestaven (`YYYY-MM-DDTHH:MM:SSZ`), a `devices`, objekt klíčovaný kódovým názvem (kódové názvy seřazené). Každý kódový název nese metadata hardwaru (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) a mapu `channels`. Každý kanál (`release`, `beta`, `canary`) popisuje své nejnovější sestavení a uvádí ta nedávná:
 
 | Pole | Význam |
 |---|---|
 | `model` | Marketingový název (např. `Pixel 8a`). Na úrovni zařízení. |
 | `soc` | System-on-chip. Na úrovni zařízení. |
 | `first_api_level` | `ro.product.first_api_level` (API, se kterým zařízení vyšlo). Na úrovni zařízení. |
+| `vbmeta_public_key_digest` | SHA-256 veřejného klíče, kterým je podepsaný `vbmeta` zařízení, stejný ve všech kanálech. Od Androidu 16 ho bootloader zpřístupňuje jako `ro.boot.vbmeta.public_key_digest`, proto není součástí souborů `.prop`. Na úrovni zařízení. |
 | `latest` | Cesta k nejnovějšímu `.prop` kanálu relativní k repozitáři. Rovná se `builds[0].prop`. |
 | `build` | ID nejnovějšího sestavení (např. `BP31.250610.004`). |
 | `incremental` | Inkrementální číslo nejnovějšího sestavení. |

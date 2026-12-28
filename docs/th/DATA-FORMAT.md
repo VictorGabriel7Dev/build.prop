@@ -43,13 +43,14 @@ Channel ถูกเข้ารหัสไว้ในชื่อไฟล์
 
 ## `index.json`
 
-ไฟล์ manifest ที่เครื่องอ่านได้ที่รากของที่เก็บโค้ด ฟิลด์ระดับบนสุดมีสองฟิลด์: `generated` คือ UTC timestamp ที่สร้าง manifest ขึ้น (`YYYY-MM-DDTHH:MM:SSZ`) และ `devices` คืออ็อบเจกต์ที่ใช้ codename เป็นคีย์ (codename เรียงลำดับแล้ว) แต่ละ codename มีเมตาดาตาฮาร์ดแวร์ (`model`, `soc`, `first_api_level`) และ map `channels` แต่ละ channel (`release`, `beta`, `canary`) อธิบาย build ล่าสุดของตนและแสดงรายการ build ล่าสุด:
+ไฟล์ manifest ที่เครื่องอ่านได้ที่รากของที่เก็บโค้ด ฟิลด์ระดับบนสุดมีสองฟิลด์: `generated` คือ UTC timestamp ที่สร้าง manifest ขึ้น (`YYYY-MM-DDTHH:MM:SSZ`) และ `devices` คืออ็อบเจกต์ที่ใช้ codename เป็นคีย์ (codename เรียงลำดับแล้ว) แต่ละ codename มีเมตาดาตาฮาร์ดแวร์ (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) และ map `channels` แต่ละ channel (`release`, `beta`, `canary`) อธิบาย build ล่าสุดของตนและแสดงรายการ build ล่าสุด:
 
 | ฟิลด์ | ความหมาย |
 |---|---|
 | `model` | ชื่อทางการตลาด (เช่น `Pixel 8a`) ระดับอุปกรณ์ |
 | `soc` | System-on-chip ระดับอุปกรณ์ |
 | `first_api_level` | `ro.product.first_api_level` (API ที่อุปกรณ์เปิดตัวมาด้วย) ระดับอุปกรณ์ |
+| `vbmeta_public_key_digest` | SHA-256 ของกุญแจสาธารณะที่ใช้ลงลายเซ็น `vbmeta` ของอุปกรณ์ เหมือนกันในทุก channel ตั้งแต่ Android 16 เป็นต้นไป bootloader จะเปิดเผยค่านี้เป็น `ro.boot.vbmeta.public_key_digest` จึงไม่อยู่ในไฟล์ `.prop` ระดับอุปกรณ์ |
 | `latest` | พาธสัมพัทธ์กับที่เก็บโค้ดไปยัง `.prop` ล่าสุดของ channel เท่ากับ `builds[0].prop` |
 | `build` | Build ID ของ build ล่าสุด (เช่น `BP31.250610.004`) |
 | `incremental` | หมายเลข incremental ของ build ล่าสุด |

@@ -37,7 +37,7 @@ Corpus này được xây dựng để được tiêu thụ bởi các chương 
 
 ## Hình dạng của `index.json`
 
-`devices` ánh xạ mỗi codename tới siêu dữ liệu phần cứng của nó (`model`, `soc`, `first_api_level`) và một map `channels`. Mỗi kênh (`release`, `beta`, `canary`) mang theo các trường của bản build mới nhất của nó, cộng với một danh sách `builds` gồm các bản build gần đây, mới nhất trước:
+`devices` ánh xạ mỗi codename tới siêu dữ liệu phần cứng của nó (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) và một map `channels`. Mỗi kênh (`release`, `beta`, `canary`) mang theo các trường của bản build mới nhất của nó, cộng với một danh sách `builds` gồm các bản build gần đây, mới nhất trước:
 
 ```json
 {
@@ -47,6 +47,7 @@ Corpus này được xây dựng để được tiêu thụ bởi các chương 
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

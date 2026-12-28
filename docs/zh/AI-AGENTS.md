@@ -37,7 +37,7 @@
 
 ## `index.json` 结构
 
-`devices` 将每个代号映射到它的硬件元数据（`model`、`soc`、`first_api_level`）和一个 `channels` 映射。每个渠道（`release`、`beta`、`canary`）携带其最新构建的字段，外加一个按从新到旧排列、包含最近构建的 `builds` 列表：
+`devices` 将每个代号映射到它的硬件元数据（`model`、`soc`、`first_api_level`、`vbmeta_public_key_digest`）和一个 `channels` 映射。每个渠道（`release`、`beta`、`canary`）携带其最新构建的字段，外加一个按从新到旧排列、包含最近构建的 `builds` 列表：
 
 ```json
 {
@@ -47,6 +47,7 @@
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

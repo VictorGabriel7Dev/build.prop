@@ -43,13 +43,14 @@ Kanal dosya adında kodlanmıştır: ek yok = stable, `_beta_` = beta, `_canary_
 
 ## `index.json`
 
-Depo kökünde makine tarafından okunabilir bir manifesto. İki üst düzey alan: `generated`, manifestonun oluşturulduğu UTC zaman damgası (`YYYY-MM-DDTHH:MM:SSZ`) ve `devices`, kod adına göre anahtarlanan bir nesne (kod adları sıralı). Her kod adı donanım meta verilerini (`model`, `soc`, `first_api_level`) ve bir `channels` haritası taşır. Her kanal (`release`, `beta`, `canary`) en yeni derlemesini tanımlar ve son derlemeleri listeler:
+Depo kökünde makine tarafından okunabilir bir manifesto. İki üst düzey alan: `generated`, manifestonun oluşturulduğu UTC zaman damgası (`YYYY-MM-DDTHH:MM:SSZ`) ve `devices`, kod adına göre anahtarlanan bir nesne (kod adları sıralı). Her kod adı donanım meta verilerini (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) ve bir `channels` haritası taşır. Her kanal (`release`, `beta`, `canary`) en yeni derlemesini tanımlar ve son derlemeleri listeler:
 
 | Alan | Anlamı |
 |---|---|
 | `model` | Pazarlama adı (ör. `Pixel 8a`). Cihaz düzeyi. |
 | `soc` | Yonga üzerinde sistem. Cihaz düzeyi. |
 | `first_api_level` | `ro.product.first_api_level` (cihazın piyasaya çıktığı API). Cihaz düzeyi. |
+| `vbmeta_public_key_digest` | Cihazın `vbmeta` imajını imzalayan genel anahtarın SHA-256 değeri, tüm kanallarda aynıdır. Android 16'dan itibaren bootloader bunu `ro.boot.vbmeta.public_key_digest` olarak sunar, bu yüzden `.prop` dosyalarında yer almaz. Cihaz düzeyi. |
 | `latest` | Kanalın en yeni `.prop` dosyasına depoya göreli yol. `builds[0].prop` ile aynıdır. |
 | `build` | En yeni derlemenin derleme kimliği (ör. `BP31.250610.004`). |
 | `incremental` | En yeni derlemenin incremental numarası. |

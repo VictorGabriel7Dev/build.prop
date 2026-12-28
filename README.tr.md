@@ -41,7 +41,7 @@ Her yeni Pixel için **her kanalın son derlemelerinin** (stable, beta ve canary
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, her cihazı, kanalı ve en son derlemeyi eşleyen, makine tarafından okunabilir bir manifesto, `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` ve `vbmeta_digest` ile. Otomasyon ve araçlar için idealdir.
+- **`index.json`**, her cihazı, kanalı ve en son derlemeyi eşleyen, makine tarafından okunabilir bir manifesto, `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` ve `vbmeta_digest` ile. Otomasyon ve araçlar için idealdir.
 - **Releases**, her `.prop` en son [sürüme](https://github.com/VictorGabriel7Dev/build.prop/releases) ayrı ayrı eklenir (artı `index.json`) (`build-YYYYMMDD` etiketli).
 
 **Doğrulayın:** `index.json` ve listelediği her `.prop` ayrı bir Ed25519 imzasıyla (`<path>.sig`) birlikte gelir, `keyring/` içindeki açık anahtara karşı doğrulanabilir, böylece veriler kendi kendini doğrular.

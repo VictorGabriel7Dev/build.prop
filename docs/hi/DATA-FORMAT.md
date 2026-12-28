@@ -43,13 +43,14 @@ Channel को फ़ाइल नाम में एन्कोड किय�
 
 ## `index.json`
 
-रिपॉज़िटरी रूट पर एक मशीन-पठनीय मेनिफ़ेस्ट। दो शीर्ष-स्तरीय फ़ील्ड: `generated`, वह UTC टाइमस्टैम्प जिस पर मेनिफ़ेस्ट बनाया गया (`YYYY-MM-DDTHH:MM:SSZ`), और `devices`, codename द्वारा कुंजीबद्ध एक ऑब्जेक्ट (codenames क्रमबद्ध)। प्रत्येक codename हार्डवेयर मेटाडेटा (`model`, `soc`, `first_api_level`) और एक `channels` मैप रखता है। प्रत्येक channel (`release`, `beta`, `canary`) अपने नवीनतम build का वर्णन करता है और हाल के builds को सूचीबद्ध करता है:
+रिपॉज़िटरी रूट पर एक मशीन-पठनीय मेनिफ़ेस्ट। दो शीर्ष-स्तरीय फ़ील्ड: `generated`, वह UTC टाइमस्टैम्प जिस पर मेनिफ़ेस्ट बनाया गया (`YYYY-MM-DDTHH:MM:SSZ`), और `devices`, codename द्वारा कुंजीबद्ध एक ऑब्जेक्ट (codenames क्रमबद्ध)। प्रत्येक codename हार्डवेयर मेटाडेटा (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) और एक `channels` मैप रखता है। प्रत्येक channel (`release`, `beta`, `canary`) अपने नवीनतम build का वर्णन करता है और हाल के builds को सूचीबद्ध करता है:
 
 | फ़ील्ड | अर्थ |
 |---|---|
 | `model` | मार्केटिंग नाम (जैसे `Pixel 8a`)। डिवाइस स्तर। |
 | `soc` | System-on-chip। डिवाइस स्तर। |
 | `first_api_level` | `ro.product.first_api_level` (वह API जिस पर डिवाइस लॉन्च हुआ)। डिवाइस स्तर। |
+| `vbmeta_public_key_digest` | उस सार्वजनिक कुंजी का SHA-256 जो डिवाइस के `vbmeta` पर हस्ताक्षर करती है, हर channel में एक ही। Android 16 से बूटलोडर इसे `ro.boot.vbmeta.public_key_digest` के रूप में उपलब्ध कराता है, इसलिए यह `.prop` फ़ाइलों का हिस्सा नहीं है। डिवाइस स्तर। |
 | `latest` | channel के नवीनतम `.prop` का रिपॉज़िटरी-सापेक्ष पथ। `builds[0].prop` के बराबर। |
 | `build` | नवीनतम build की Build ID (जैसे `BP31.250610.004`)। |
 | `incremental` | नवीनतम build का Build incremental नंबर। |

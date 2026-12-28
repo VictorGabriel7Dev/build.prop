@@ -43,13 +43,14 @@ Kanalen är kodad i filnamnet: ingen infix = stable, `_beta_` = beta, `_canary_`
 
 ## `index.json`
 
-Ett maskinläsbart manifest i förvarets rot. Två fält på översta nivån: `generated`, UTC-tidsstämpeln då manifestet byggdes (`YYYY-MM-DDTHH:MM:SSZ`), och `devices`, ett objekt med kodnamn som nyckel (kodnamn sorterade). Varje kodnamn bär hårdvarumetadata (`model`, `soc`, `first_api_level`) och en `channels`-karta. Varje kanal (`release`, `beta`, `canary`) beskriver sitt senaste bygge och listar de senaste:
+Ett maskinläsbart manifest i förvarets rot. Två fält på översta nivån: `generated`, UTC-tidsstämpeln då manifestet byggdes (`YYYY-MM-DDTHH:MM:SSZ`), och `devices`, ett objekt med kodnamn som nyckel (kodnamn sorterade). Varje kodnamn bär hårdvarumetadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) och en `channels`-karta. Varje kanal (`release`, `beta`, `canary`) beskriver sitt senaste bygge och listar de senaste:
 
 | Fält | Betydelse |
 |---|---|
 | `model` | Marknadsföringsnamn (t.ex. `Pixel 8a`). Enhetsnivå. |
 | `soc` | System-on-chip. Enhetsnivå. |
 | `first_api_level` | `ro.product.first_api_level` (den API-nivå som enheten lanserades med). Enhetsnivå. |
+| `vbmeta_public_key_digest` | SHA-256 för den publika nyckel som signerar enhetens `vbmeta`, samma i alla kanaler. Från Android 16 visar bootloadern den som `ro.boot.vbmeta.public_key_digest`, därför ingår den inte i `.prop`-filerna. Enhetsnivå. |
 | `latest` | Förvarsrelativ sökväg till kanalens senaste `.prop`. Lika med `builds[0].prop`. |
 | `build` | Build-ID för det senaste bygget (t.ex. `BP31.250610.004`). |
 | `incremental` | Build-incremental-nummer för det senaste bygget. |

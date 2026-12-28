@@ -41,7 +41,7 @@
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, машиночитаний маніфест, що зіставляє кожен пристрій, канал та останнє складання, з полями `model`, `soc`, `first_api_level`, `security_patch`, `android`, `build`, `incremental` та `vbmeta_digest`. Ідеально для автоматизації та інструментів.
+- **`index.json`**, машиночитаний маніфест, що зіставляє кожен пристрій, канал та останнє складання, з полями `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` та `vbmeta_digest`. Ідеально для автоматизації та інструментів.
 - **Релізи**, кожен `.prop` додається окремо (разом з `index.json`) до останнього [релізу](https://github.com/VictorGabriel7Dev/build.prop/releases) (з тегом `build-YYYYMMDD`).
 
 **Перевірка:** `index.json` і кожен зазначений у ньому `.prop` постачається з окремим підписом Ed25519 (`<path>.sig`), який можна перевірити за відкритим ключем у `keyring/`, тож дані перевіряються самі собою.

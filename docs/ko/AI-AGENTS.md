@@ -37,7 +37,7 @@
 
 ## `index.json` 형태
 
-`devices`는 각 코드네임을 해당 하드웨어 메타데이터(`model`, `soc`, `first_api_level`)와 `channels` 맵에 매핑합니다. 각 채널(`release`, `beta`, `canary`)은 최신 빌드의 필드와 함께 최근 빌드를 최신순으로 담은 `builds` 목록을 가집니다:
+`devices`는 각 코드네임을 해당 하드웨어 메타데이터(`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`)와 `channels` 맵에 매핑합니다. 각 채널(`release`, `beta`, `canary`)은 최신 빌드의 필드와 함께 최근 빌드를 최신순으로 담은 `builds` 목록을 가집니다:
 
 ```json
 {
@@ -47,6 +47,7 @@
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

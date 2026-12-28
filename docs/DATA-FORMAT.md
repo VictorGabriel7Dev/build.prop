@@ -43,13 +43,14 @@ Channel is encoded in the filename: no infix = stable, `_beta_` = beta, `_canary
 
 ## `index.json`
 
-A machine-readable manifest at the repository root. Two top-level fields: `generated`, the UTC timestamp the manifest was built (`YYYY-MM-DDTHH:MM:SSZ`), and `devices`, an object keyed by codename (codenames sorted). Each codename carries hardware metadata (`model`, `soc`, `first_api_level`) and a `channels` map. Each channel (`release`, `beta`, `canary`) describes its newest build and lists the recent ones:
+A machine-readable manifest at the repository root. Two top-level fields: `generated`, the UTC timestamp the manifest was built (`YYYY-MM-DDTHH:MM:SSZ`), and `devices`, an object keyed by codename (codenames sorted). Each codename carries hardware metadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) and a `channels` map. Each channel (`release`, `beta`, `canary`) describes its newest build and lists the recent ones:
 
 | Field | Meaning |
 |---|---|
 | `model` | Marketing name (e.g. `Pixel 8a`). Device level. |
 | `soc` | System-on-chip. Device level. |
 | `first_api_level` | `ro.product.first_api_level` (the API the device launched on). Device level. |
+| `vbmeta_public_key_digest` | SHA-256 of the public key that signs the device's `vbmeta`, the same in every channel. From Android 16 on, the bootloader exposes it as `ro.boot.vbmeta.public_key_digest`, so it is not part of the `.prop` files. Device level. |
 | `latest` | Repo-relative path to the newest `.prop` of the channel. Equals `builds[0].prop`. |
 | `build` | Build ID of the newest build (e.g. `BP31.250610.004`). |
 | `incremental` | Build incremental number of the newest build. |

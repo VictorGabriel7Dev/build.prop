@@ -43,13 +43,14 @@ Kênh được mã hóa trong tên tệp: không có infix = stable, `_beta_` = 
 
 ## `index.json`
 
-Một manifest mà máy đọc được tại gốc kho. Hai trường ở cấp cao nhất: `generated`, dấu thời gian UTC khi manifest được tạo (`YYYY-MM-DDTHH:MM:SSZ`), và `devices`, một đối tượng được khóa theo codename (codename đã được sắp xếp). Mỗi codename mang siêu dữ liệu phần cứng (`model`, `soc`, `first_api_level`) và một map `channels`. Mỗi kênh (`release`, `beta`, `canary`) mô tả bản build mới nhất của nó và liệt kê các bản gần đây:
+Một manifest mà máy đọc được tại gốc kho. Hai trường ở cấp cao nhất: `generated`, dấu thời gian UTC khi manifest được tạo (`YYYY-MM-DDTHH:MM:SSZ`), và `devices`, một đối tượng được khóa theo codename (codename đã được sắp xếp). Mỗi codename mang siêu dữ liệu phần cứng (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) và một map `channels`. Mỗi kênh (`release`, `beta`, `canary`) mô tả bản build mới nhất của nó và liệt kê các bản gần đây:
 
 | Trường | Ý nghĩa |
 |---|---|
 | `model` | Tên tiếp thị (ví dụ `Pixel 8a`). Cấp thiết bị. |
 | `soc` | System-on-chip. Cấp thiết bị. |
 | `first_api_level` | `ro.product.first_api_level` (API mà thiết bị ra mắt). Cấp thiết bị. |
+| `vbmeta_public_key_digest` | SHA-256 của khóa công khai dùng để ký `vbmeta` của thiết bị, giống nhau ở mọi kênh. Từ Android 16, bootloader cung cấp giá trị này dưới tên `ro.boot.vbmeta.public_key_digest`, vì vậy nó không nằm trong các tệp `.prop`. Cấp thiết bị. |
 | `latest` | Đường dẫn tương đối với kho tới `.prop` mới nhất của kênh. Bằng `builds[0].prop`. |
 | `build` | Build ID của bản build mới nhất (ví dụ `BP31.250610.004`). |
 | `incremental` | Số incremental của bản build mới nhất. |

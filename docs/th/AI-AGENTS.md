@@ -37,7 +37,7 @@
 
 ## รูปร่างของ `index.json`
 
-`devices` จับคู่แต่ละ codename เข้ากับเมตาดาตาฮาร์ดแวร์ของมัน (`model`, `soc`, `first_api_level`) และแมป `channels` แต่ละ channel (`release`, `beta`, `canary`) บรรจุฟิลด์ของ build ที่ใหม่ที่สุดของมัน พร้อมรายการ `builds` ของ build ล่าสุด ๆ เรียงจากใหม่ที่สุดก่อน:
+`devices` จับคู่แต่ละ codename เข้ากับเมตาดาตาฮาร์ดแวร์ของมัน (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) และแมป `channels` แต่ละ channel (`release`, `beta`, `canary`) บรรจุฟิลด์ของ build ที่ใหม่ที่สุดของมัน พร้อมรายการ `builds` ของ build ล่าสุด ๆ เรียงจากใหม่ที่สุดก่อน:
 
 ```json
 {
@@ -47,6 +47,7 @@
       "model": "Pixel 8a",
       "soc": "Google Tensor G3",
       "first_api_level": 34,
+      "vbmeta_public_key_digest": "<sha256 hex>",
       "channels": {
         "release": {
           "latest": "akita/akita_16937301.prop",

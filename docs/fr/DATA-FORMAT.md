@@ -43,13 +43,14 @@ Le canal est encodé dans le nom de fichier : pas d'infixe = stable, `_beta_` = 
 
 ## `index.json`
 
-Un manifeste lisible par machine à la racine du dépôt. Deux champs de premier niveau : `generated`, l'horodatage UTC auquel le manifeste a été construit (`YYYY-MM-DDTHH:MM:SSZ`), et `devices`, un objet indexé par codename (codenames triés). Chaque codename porte des métadonnées matérielles (`model`, `soc`, `first_api_level`) et une map `channels`. Chaque canal (`release`, `beta`, `canary`) décrit son build le plus récent et liste les récents :
+Un manifeste lisible par machine à la racine du dépôt. Deux champs de premier niveau : `generated`, l'horodatage UTC auquel le manifeste a été construit (`YYYY-MM-DDTHH:MM:SSZ`), et `devices`, un objet indexé par codename (codenames triés). Chaque codename porte des métadonnées matérielles (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) et une map `channels`. Chaque canal (`release`, `beta`, `canary`) décrit son build le plus récent et liste les récents :
 
 | Champ | Signification |
 |---|---|
 | `model` | Nom commercial (p. ex. `Pixel 8a`). Niveau appareil. |
 | `soc` | System-on-chip. Niveau appareil. |
 | `first_api_level` | `ro.product.first_api_level` (l'API avec laquelle l'appareil a été lancé). Niveau appareil. |
+| `vbmeta_public_key_digest` | SHA-256 de la clé publique qui signe le `vbmeta` de l'appareil, la même dans tous les canaux. À partir d'Android 16, le bootloader l'expose sous `ro.boot.vbmeta.public_key_digest`, elle ne fait donc pas partie des fichiers `.prop`. Niveau appareil. |
 | `latest` | Chemin relatif au dépôt vers le `.prop` le plus récent du canal. Équivaut à `builds[0].prop`. |
 | `build` | ID du build le plus récent (p. ex. `BP31.250610.004`). |
 | `incremental` | Numéro de build incrémental du build le plus récent. |
