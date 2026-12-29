@@ -158,8 +158,8 @@ def ota_builds(code, n):
     for m in pat.finditer(_OTA_CACHE["page"]):
         if m.group(0) not in seen:
             seen.add(m.group(0)); out.append({"build_id": m.group(1), "url": m.group(0)})
-    if not out:   # an empty or changed page must not read as "nothing new"
-        raise RuntimeError(f"no OTA build listed for {code}")
+    if not out and not re.search(r"/dl/android/aosp/[a-z_]+-ota-[a-z0-9._]+-[0-9a-f]+\.zip", _OTA_CACHE["page"]):
+        raise RuntimeError("no OTA build listed for any device")   # an empty or changed page is not "nothing new"
     return out[-n:]
 
 
@@ -449,13 +449,17 @@ def main():
         i, n = (int(x) for x in _arg("--slice").split("/")); codenames = codenames[i::n]
     tally = {}
     for code in codenames:
+        served, empty = 0, []
         # stable: OTA page
         if "stable" in tracks:
             try:
-                for b in ota_builds(code, per_track):
+                builds = ota_builds(code, per_track)
+                served += len(builds); empty += [] if builds else ["stable"]
+                for b in builds:
                     r = extract_ota(code, b, fork, acervo, tmp, force, dry, workers)
                     tally[r] = tally.get(r, 0) + 1; sys.stdout.flush()
             except Exception as e:
+                served += 1   # already counted as an error, not as an unknown device
                 print(f"{code}: ota ERROR {type(e).__name__}: {str(e)[:60]}")
                 tally["err"] = tally.get("err", 0) + 1
         # beta/canary: flashstation
@@ -465,6 +469,7 @@ def main():
             except Exception as e:
                 print(f"{code}: list ERROR {type(e).__name__}: {str(e)[:50]}")
                 tally["err"] = tally.get("err", 0) + 1; continue
+            served += len(builds); empty += [] if builds else ["beta/canary"]
             by = {"beta": [], "canary": []}
             for b in builds:
                 t = "canary" if b.get("canary") else "beta"
@@ -475,6 +480,11 @@ def main():
                     for b in by[t]:
                         r = extract_factory(code, t, b, fork, acervo, tmp, force, dry, lowdisk)
                         tally[r] = tally.get(r, 0) + 1; sys.stdout.flush()
+        if empty and served:   # the source is up and only stopped serving this device
+            print(f"::warning::{code}: Google lists no {' or '.join(empty)} build for this device")
+        elif empty:
+            print(f"{code}: ERROR no build in any source, check the codename")
+            tally["err"] = tally.get("err", 0) + 1
     return done(tally)
 
 

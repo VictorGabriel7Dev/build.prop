@@ -58,7 +58,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - A failed build no longer holds back the other builds of the same device in that run.
 - A data wave is applied to the current branch tip and the index regenerated on it, so a commit that lands during the run neither rejects the wave nor leaves the index behind.
 - A wave with only a new device is published, and re-running a run whose release upload failed completes that release.
-- An empty answer from Google is reported as an error instead of a run with nothing new.
+- An empty answer from Google is reported as an error instead of a run with nothing new. When Google only stops serving one device in one source, that is a warning.
 - `blazer`, `frankel` and `mustang` beta 16708287, which lacked the product partition, are complete, and 22 older stable builds gained `ro.boot.vbmeta.digest`.
 - The manual scripts run as documented: they are executable, name beta builds correctly, merge every partition, keep the download when extraction fails and return an error when no `.prop` is written.
 - Four older builds that only had a partial property set (`raven`, `bluejay` and `oriole` 15435411, `tokay` beta 16451184) are now complete, with `ro.boot.vbmeta.digest`.

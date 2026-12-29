@@ -118,9 +118,21 @@ def latest_build(product="comet_beta", track="canary"):
             "track": ((best.get("previewMetadata") or {}).get("releaseTrackVersionName") or track)}
 
 
+# Asked when a product comes back empty, to tell a retired device from a source that stopped answering.
+REFERENCE = ("comet_beta", "tegu_beta", "frankel_beta")
+
+
 def list_builds(product="comet_beta"):
-    """ALL builds served for `product` (beta AND canary), newest to oldest.
+    """ALL builds served for `product` (beta AND canary), newest to oldest. Empty only when the source still
+    serves other devices, otherwise an error: an empty answer must not read as "nothing new".
     List of dicts: build_id, name, url, track, canary. Used to assemble the corpus of the N most recent."""
+    out = _served(product)
+    if not out and not any(_served(p) for p in REFERENCE if p != product):
+        raise FactoryError(f"the API returned no build for product={product} nor for any other device")
+    return out
+
+
+def _served(product):
     page = _http(FLASH_HOME).read().decode("utf-8", "replace")
     m = re.search(r"<body data-client-config=[^;]*;([^&\"]+)", page)
     if not m:
@@ -136,8 +148,6 @@ def list_builds(product="comet_beta"):
                     "url": b["factoryImageDownloadUrl"],
                     "track": meta.get("releaseTrackVersionName") or ("canary" if meta.get("canary") else "beta"),
                     "canary": bool(meta.get("canary"))})
-    if not out:   # an empty answer must not read as "nothing new"
-        raise FactoryError(f"the API returned no build for product={product}")
     out.sort(key=lambda x: int(x["build_id"] or 0), reverse=True)
     return out
 
