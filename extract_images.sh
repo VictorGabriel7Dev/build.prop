@@ -176,6 +176,7 @@ rc=0
 for dir in "$EI"/*; do  # List directory ./*
 	if [ -d "$dir" ]; then # Check if it is a directory
 		dir=${dir%*/}         # Remove last /
+		[ -f "$dir/system.prop" ] && [ ! -d "$dir/extracted" ] && continue # collected by an earlier run
 		print_message "Processing \"${dir##*/}\"…" info
 
 		# Time the extraction

@@ -34,7 +34,7 @@ declare PARTITIONS2EXTRACT=("product" "vendor" "vendor_dlkm" "system" "system_ex
 # On Debian and Ubuntu "p7zip" alone has no 7z command on older releases, and simg2img has its own package
 if dnf_system; then
 	install_packages "zip" "unzip" "7zip" "erofs-utils" "lz4" "cpio" "dos2unix" "aria2" "curl" "file" "xxd" "android-tools"
-elif command -v apt-get >/dev/null 2>&1; then
+elif command -v apt-get >/dev/null 2>&1 && [[ "${PREFIX:-}" != *com.termux* ]]; then
 	install_packages "zip" "unzip" "p7zip-full" "erofs-utils" "lz4" "cpio" "dos2unix" "aria2" "curl" "file" "xxd" "android-sdk-libsparse-utils"
 else
 	install_packages "zip" "unzip" "p7zip" "erofs-utils" "lz4" "cpio" "dos2unix" "aria2" "curl" "file"
@@ -60,8 +60,11 @@ if ! payload_dumper -h &>/dev/null; then
 fi
 
 # Everything the extraction calls. A missing one would only show up later, as an empty partition
-for c in 7z unzip curl file xxd simg2img fsck.erofs lz4 cpio aria2c payload_dumper; do
+for c in 7z unzip curl file fsck.erofs lz4 cpio aria2c payload_dumper; do
 	command -v "$c" >/dev/null 2>&1 || print_message "Missing required command: $c" error
+done
+for c in xxd simg2img; do # only some images need these, and their package name varies
+	command -v "$c" >/dev/null 2>&1 || print_message "$c not found: sparse or packed images may not extract" warning
 done
 
 # Install unpack_bootimg if not already installed

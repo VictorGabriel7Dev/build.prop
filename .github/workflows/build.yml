@@ -228,9 +228,10 @@ jobs:
           fi
           mapfile -t WAVE < <(cd "$RUNNER_TEMP/wave" && find . -name '*.prop' -printf '%P\n' | sort)
           PT="${PER_TRACK:-4}"
-          # one tag per wave, never moved: a second wave on the same day gets .2, .3...
+          # one tag per wave, never moved: a second wave on the same day gets .2, .3... A tag named in a commit is
+          # taken too: that wave may still be waiting for a re-run to create its release
           DAY="build-$(date +%Y%m%d)"; TAG="$DAY"; i=2
-          while git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; do TAG="$DAY.$i"; i=$((i+1)); done
+          while git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null || git log --format=%s | grep -F "($TAG)" >/dev/null; do TAG="$DAY.$i"; i=$((i+1)); done
           n=0
           while :; do
             git add -A -- $(ls -d */ | grep -vE '^(\.github|payload_dumper|output|incoming)') index.json

@@ -166,7 +166,7 @@ def ota_builds(code, n):
 def read_bp_from_imgs(imgdir, acdir, prod_build):
     """Reads the build.prop of each partition in imgdir (accepts super.img via lpunpack), ARCHIVES, MERGES."""
     # super.img (Pixel 11 A16+: dynamic partitions) -> simg2img + lpunpack
-    if not any(glob.glob(str(imgdir / f"{b}*.img")) for b in PART_BASES):
+    if not any((imgdir / f"{b}{s}.img").exists() for b in PART_BASES for s in ("", "_a")):
         sup = imgdir / "super.img"
         if sup.exists():
             raw = imgdir / "super.raw"
