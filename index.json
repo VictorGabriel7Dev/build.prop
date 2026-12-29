@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-28T18:23:40Z",
+  "generated": "2026-12-29T06:50:20Z",
   "devices": {
     "akita": {
       "model": "Pixel 8a",
@@ -61,7 +61,8 @@
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "67cbefecdd07919f5d2e0eee768ef96be37ad1bac66207dff46a8631ac20a443"
             },
             {
               "prop": "akita/akita_15265044.prop",
@@ -490,14 +491,16 @@
               "build": "CP2A.260705.006.A1",
               "incremental": "15641370",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "3fa59990c482f71bb16921222ca0f42b356da4834192b961d9fd276c1eb3de62"
             },
             {
               "prop": "bluejay/bluejay_15641320.prop",
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "cd45e170fb70d973aba8262245ae1794fa5597b5086c600c68c41ecec3871211"
             },
             {
               "prop": "bluejay/bluejay_15435411.prop",
@@ -932,14 +935,16 @@
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "6c7e09f115115f4889bc80c231a15bbcd4a3f97cfbd88c78eb2e3c3d3086a3d4"
             },
             {
               "prop": "cheetah/cheetah_15430684.prop",
               "build": "CP2A.260605.012",
               "incremental": "15430684",
               "security_patch": "2026-06-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "9351059d2da5ba08ba43c4a20031f90daad4a0a9540c99dfb234e1f4180c5b6c"
             },
             {
               "prop": "cheetah/cheetah_15265174.prop",
@@ -1565,14 +1570,16 @@
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "e868c6d1aa96c7a48110a6448dd3b05682f2ccfc7f04a2145255c36b9cf09b69"
             },
             {
               "prop": "felix/felix_15430684.prop",
               "build": "CP2A.260605.012",
               "incremental": "15430684",
               "security_patch": "2026-06-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "fc1f3399da098691fb1e294db77a0d915d54fb8bd23901ce0cb701b6e4531e40"
             },
             {
               "prop": "felix/felix_15265044.prop",
@@ -2214,7 +2221,8 @@
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "b974d4bce919962e084fb1e78eaf290c749f36b0dc06a27308aceba25f71a9b5"
             },
             {
               "prop": "husky/husky_15265044.prop",
@@ -2840,14 +2848,16 @@
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "dccd96b3e8cb3d0cec3f53597f8ed227291ff22a5b62bd0fe86c82a3ca143cd6"
             },
             {
               "prop": "lynx/lynx_15430684.prop",
               "build": "CP2A.260605.012",
               "incremental": "15430684",
               "security_patch": "2026-06-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "10aabe11922cd8b8c8bf36fba5f64724dd5297d5ec07eb50cfcda01bf6a817dc"
             },
             {
               "prop": "lynx/lynx_15265044.prop",
@@ -3077,7 +3087,8 @@
               "build": "CP2A.260805.005",
               "incremental": "15828068",
               "security_patch": "2026-08-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "088f171066c35a2c8dbe09ea0f78a4b58e7003d51e7831880d7c43bb7def9a26"
             },
             {
               "prop": "mustang/mustang_14586012.prop",
@@ -3283,14 +3294,16 @@
               "build": "CP2A.260705.006.A1",
               "incremental": "15641370",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "7fd689429872c21ab776ce9e854fbc3b81777d775b8096bcdef72e71e9eaa4f4"
             },
             {
               "prop": "oriole/oriole_15641320.prop",
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "c021d9c6692052cea0413b6e8138ce091981adcd0403b88b32f6b557d2fe3a71"
             },
             {
               "prop": "oriole/oriole_15435411.prop",
@@ -3458,14 +3471,16 @@
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "e04391a15c81b4826a0d11d8a32280670d9c1d4ec85ae9402c9f6d82e47647d5"
             },
             {
               "prop": "panther/panther_15430684.prop",
               "build": "CP2A.260605.012",
               "incremental": "15430684",
               "security_patch": "2026-06-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "2ff07272be22e88e3f03ccd54c0937ec2a3f891e1cba11ad0e92f868e56d85f6"
             },
             {
               "prop": "panther/panther_15265174.prop",
@@ -3687,7 +3702,8 @@
               "build": "CP2A.260805.005",
               "incremental": "15828068",
               "security_patch": "2026-08-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "51e122027adce50c184848d28e16d392da5dd5be4a10a8b30d621b0dea769f95"
             },
             {
               "prop": "rango/rango_14586012.prop",
@@ -3893,14 +3909,16 @@
               "build": "CP2A.260705.006.A1",
               "incremental": "15641370",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "50a55ea65072a6f11aa81df621f906b0a2ffa7e9f3ce390cdfc1c327163a3926"
             },
             {
               "prop": "raven/raven_15641320.prop",
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "6cf0be373428d57d1920f3dbead5cb45b3c928b300f52887b277350b2ef4214b"
             },
             {
               "prop": "raven/raven_15435411.prop",
@@ -4076,7 +4094,8 @@
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "170262e6d04ae8c7b8740ab50b933de6739b7febaabba79ff7b6c710d02882eb"
             },
             {
               "prop": "shiba/shiba_15265044.prop",
@@ -4505,14 +4524,16 @@
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "1305e84ff788e7f85433182a1adb8e4c5e827b6cced2a677435fa2788b5a1837"
             },
             {
               "prop": "tangorpro/tangorpro_15430684.prop",
               "build": "CP2A.260605.012",
               "incremental": "15430684",
               "security_patch": "2026-06-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "8c3f809a74caa5e1a054bcba462897c73cd6ddc459e541d24e84595e78d35656"
             },
             {
               "prop": "tangorpro/tangorpro_15081906.prop",
@@ -4734,7 +4755,8 @@
               "build": "CP2A.260705.006",
               "incremental": "15641320",
               "security_patch": "2026-07-05",
-              "android": "17"
+              "android": "17",
+              "vbmeta_digest": "6eeb369acf128c413b9463af0199cdd78aa1cf653577f92ef1d598212ea570a7"
             },
             {
               "prop": "tegu/tegu_14586866.prop",

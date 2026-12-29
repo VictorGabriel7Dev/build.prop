@@ -42,6 +42,7 @@ ro.board.api_frozen=true
 ro.board.api_level=202604
 ro.board.platform=zuma
 ro.boot.dynamic_partitions=true
+ro.boot.vbmeta.digest=170262e6d04ae8c7b8740ab50b933de6739b7febaabba79ff7b6c710d02882eb
 ro.boot.vendor.overlay.theme=com.android.internal.systemui.navbar.gestural;com.google.android.systemui.gxoverlay
 ro.build.ab_update=true
 ro.build.backported_fixes.alias_bitset.long_list=114

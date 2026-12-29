@@ -44,6 +44,7 @@ ro.board.api_frozen=true
 ro.board.api_level=202604
 ro.board.platform=laguna
 ro.boot.dynamic_partitions=true
+ro.boot.vbmeta.digest=51e122027adce50c184848d28e16d392da5dd5be4a10a8b30d621b0dea769f95
 ro.boot.vendor.overlay.theme=com.android.internal.systemui.navbar.gestural;com.google.android.systemui.gxoverlay
 ro.build.ab_update=true
 ro.build.backported_fixes.alias_bitset.long_list=114

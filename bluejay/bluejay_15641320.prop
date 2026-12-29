@@ -35,6 +35,7 @@ ro.board.api_frozen=true
 ro.board.api_level=202604
 ro.board.platform=gs101
 ro.boot.dynamic_partitions=true
+ro.boot.vbmeta.digest=cd45e170fb70d973aba8262245ae1794fa5597b5086c600c68c41ecec3871211
 ro.boot.vendor.overlay.theme=com.android.internal.systemui.navbar.gestural;com.google.android.systemui.gxoverlay
 ro.build.ab_update=true
 ro.build.backported_fixes.alias_bitset.long_list=114
