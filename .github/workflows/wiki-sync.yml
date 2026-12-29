@@ -21,7 +21,7 @@
 
 name: Wiki sync
 
-# Mirror docs/ (plus the root CONTRIBUTING/CODE_OF_CONDUCT/SECURITY/CHANGELOG) into the
+# Mirror docs/ (plus the root CONTRIBUTING/CODE_OF_CONDUCT/SECURITY) into the
 # GitHub project Wiki. docs/ is the source of truth; this renders the pages with
 # gen_wiki.sh and pushes them into the separate build.prop.wiki.git repo. The wiki must be
 # initialized once (create any page in the web UI) before the first run.
@@ -37,7 +37,7 @@ on:
       - 'README.md'
       - 'README.*.md'
       - '.github/workflows/wiki-sync.yml'
-      - '.github/scripts/gen_wiki.sh'
+      - '.github/scripts/*wiki*'
   workflow_dispatch: {}
 
 permissions:

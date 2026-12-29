@@ -31,7 +31,14 @@ declare PARTITIONS2EXTRACT=("product" "vendor" "vendor_dlkm" "system" "system_ex
 [[ $(type -t "print_message") != function ]] && . ./util_functions.sh
 
 # Install required packages and libs
-install_packages "zip" "p7zip" "erofs-utils" "lz4" "cpio" "dos2unix" "aria2"
+# On Debian and Ubuntu "p7zip" alone has no 7z command on older releases, and simg2img has its own package
+if dnf_system; then
+	install_packages "zip" "unzip" "7zip" "erofs-utils" "lz4" "cpio" "dos2unix" "aria2" "curl" "file" "xxd" "android-tools"
+elif command -v apt-get >/dev/null 2>&1; then
+	install_packages "zip" "unzip" "p7zip-full" "erofs-utils" "lz4" "cpio" "dos2unix" "aria2" "curl" "file" "xxd" "android-sdk-libsparse-utils"
+else
+	install_packages "zip" "unzip" "p7zip" "erofs-utils" "lz4" "cpio" "dos2unix" "aria2" "curl" "file"
+fi
 
 # Check whethever python was installed, TODO: Improve install_packages function.
 if ! command -v python3 >/dev/null 2>&1; then
@@ -42,11 +49,25 @@ fi
 python3 -m pip -V &>/dev/null || print_message "Could not find pip module in python3, To fix this issue simply aria2c and install https://bootstrap.pypa.io/get-pip.py from python3" error
 
 # Check if payload_dumper is available
-payload_dumper -h &>/dev/null || print_message "Could not find payload_dumper executable. Install it using python3 -m pip install payload_dumper/" error
+# payload_dumper comes from the bundled submodule, in a private environment: many systems refuse a global pip install
+[ -d ".venv/bin" ] && PATH="$PATH:$PWD/.venv/bin"
+if ! payload_dumper -h &>/dev/null; then
+	print_message "payload_dumper not found. Installing it in ./.venv…" info
+	[ -f "payload_dumper/pyproject.toml" ] || git submodule update --init payload_dumper
+	python3 -m venv .venv && .venv/bin/python -m pip install -q ./payload_dumper ||
+		print_message "Could not install payload_dumper in ./.venv" error
+	PATH="$PATH:$PWD/.venv/bin"
+fi
+
+# Everything the extraction calls. A missing one would only show up later, as an empty partition
+for c in 7z unzip curl file xxd simg2img fsck.erofs lz4 cpio aria2c payload_dumper; do
+	command -v "$c" >/dev/null 2>&1 || print_message "Missing required command: $c" error
+done
 
 # Install unpack_bootimg if not already installed
-while [ ! -f "./unpack_bootimg.py" ]; do
+if [ ! -f "./unpack_bootimg.py" ]; then
 	print_message "./unpack_bootimg.py not found. installing…" info
-	aria2c -q "https://android.googlesource.com/platform/system/tools/mkbootimg/+/refs/heads/master/unpack_bootimg.py?format=TEXT" -o unpack.b64 && base64 -d unpack.b64 > unpack_bootimg.py && rm unpack.b64
-    chmod +x unpack_bootimg.py
-done
+	aria2c -q "https://android.googlesource.com/platform/system/tools/mkbootimg/+/refs/heads/master/unpack_bootimg.py?format=TEXT" -o unpack.b64 && base64 -d unpack.b64 > unpack_bootimg.py && rm unpack.b64 ||
+		{ rm -f unpack.b64 unpack_bootimg.py; print_message "Could not download unpack_bootimg.py" error; }
+	chmod +x unpack_bootimg.py
+fi

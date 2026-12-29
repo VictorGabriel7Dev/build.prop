@@ -167,17 +167,20 @@ jobs:
         with:
           name: prop-${{ matrix.device }}
           path: upload/
+          overwrite: true      # a re-run of the job replaces what the first attempt uploaded
           retention-days: 3
 
   aggregate:
     needs: [prepare, build]
-    if: ${{ always() && github.event.inputs.renotes == '' }}
+    # Still runs when some device failed, never after the run is cancelled.
+    if: ${{ !cancelled() && github.event.inputs.renotes == '' }}
     runs-on: ubuntu-latest
     steps:
       # The branch tip, not the commit the run started from: main may have moved while the devices built.
       - uses: actions/checkout@v7
         with:
           ref: ${{ github.ref_name }}
+          fetch-depth: 0       # a re-run looks up the commit that already published its wave
 
       # No artifact at all is a normal quiet run and succeeds. A failed download must stop the job,
       # otherwise a real wave would be reported as "nothing new".
@@ -194,12 +197,15 @@ jobs:
           if ! ls incoming/*/*.prop >/dev/null 2>&1; then
             echo "No new .prop produced this run."; echo "changed=0" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          cp -rf incoming/* .
-          rm -rf incoming
+          mv incoming "$RUNNER_TEMP/wave"
+          cp -rf "$RUNNER_TEMP/wave/." .
           python3 gen_index.py . --source ci
-          N=$(git status --porcelain | grep -cE '\.prop$' || true)
+          # untracked files listed one by one, or a new device would show up only as its directory
+          N=$(git status --porcelain --untracked-files=all | grep -cE '\.prop$' || true)
+          git status --porcelain --untracked-files=all | grep -E '\.prop$' | head -50 || true
+          # already committed by an earlier attempt of this run: its release may be half uploaded
+          if [ "$N" -eq 0 ] && [ "$GITHUB_RUN_ATTEMPT" -gt 1 ]; then N=rerun; fi
           echo "changed=$N" >> "$GITHUB_OUTPUT"
-          git status --porcelain | grep -E '\.prop$' | head -50 || true
 
       - name: Commit, push and release
         if: steps.merge.outputs.changed != '0' && (github.event.inputs.commit || 'true') == 'true'
@@ -218,35 +224,49 @@ jobs:
             printf '%s\n' "$VGD_SIGNING_KEY" > "$RUNNER_TEMP/vgd_sign"
             git config gpg.format ssh
             git config user.signingkey "$RUNNER_TEMP/vgd_sign"
-            git config commit.gpgsign true   # a rebased commit is signed again
             SIGN="-S"
           fi
-          git add -A -- $(ls -d */ | grep -vE '^(\.github|payload_dumper|output|incoming)') index.json
-          mapfile -t NEWPROPS < <(git diff --cached --name-only | grep -E '\.prop$')
-          TAG="build-$(date +%Y%m%d)"
+          mapfile -t WAVE < <(cd "$RUNNER_TEMP/wave" && find . -name '*.prop' -printf '%P\n' | sort)
           PT="${PER_TRACK:-4}"
-          git commit $SIGN -m "props: ${#NEWPROPS[@]} new/updated .prop (${TAG})" \
-                     -m "Built in GitHub Actions (last ${PT} per channel, full partitions + ro.boot.vbmeta.digest)."
-          # main can still move between the checkout and here: replay the wave on top and retry
+          # one tag per wave, never moved: a second wave on the same day gets .2, .3...
+          DAY="build-$(date +%Y%m%d)"; TAG="$DAY"; i=2
+          while git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null; do TAG="$DAY.$i"; i=$((i+1)); done
           n=0
-          until git push; do
+          while :; do
+            git add -A -- $(ls -d */ | grep -vE '^(\.github|payload_dumper|output|incoming)') index.json
+            if git diff --cached --quiet -- "${WAVE[@]}"; then
+              # already on main, from an earlier attempt: finish the release of that commit
+              git reset -q --hard
+              TAG="$(git log -1 --format=%s -- "${WAVE[@]}" | sed -n 's/.*(\(build-[0-9.]*\))$/\1/p')"
+              [ -n "$TAG" ] || { echo "no wave commit found for these files"; exit 1; }
+              break
+            fi
+            git commit $SIGN -m "props: ${#WAVE[@]} new/updated .prop (${TAG})" \
+                       -m "Built in GitHub Actions (last ${PT} per channel, full partitions + ro.boot.vbmeta.digest)."
+            git push && break
+            # main moved: apply the wave to the new tip and regenerate the index, so it always matches the files
             n=$((n+1)); [ "$n" -ge 3 ] && exit 1
-            git pull --rebase
+            git fetch -q origin "$GITHUB_REF_NAME"
+            git reset -q --hard FETCH_HEAD
+            cp -rf "$RUNNER_TEMP/wave/." .
+            python3 gen_index.py . --source ci
           done
-          # dated release: individual .prop assets + index.json; create (notifies) or update
+          SHA="$(git log -1 --format=%H -- "${WAVE[@]}")"
+          git show "$SHA:index.json" > "$RUNNER_TEMP/index.json"
+          # dated release: individual .prop assets + index.json. Create it (notifies), or complete a half-made one
           DEVS=$(python3 -c "import json;print(', '.join(sorted(json.load(open('index.json'))['devices'])))")
-          { printf '%s\n\n' "Pixel build.prop corpus: the last builds of each channel (stable / beta / canary) per device, all partitions merged plus ro.boot.vbmeta.digest. .prop attached individually; index.json maps device -> channel -> latest build plus the recent builds list." ; \
+          { printf '%s\n\n' "New builds of the Pixel build.prop corpus, all partitions merged plus ro.boot.vbmeta.digest. The .prop files of this wave are attached individually, the tag holds the whole archive, and index.json maps each device and channel to its builds." ; \
             printf '%s\n'   "Devices: ${DEVS}." ; } > "$RUNNER_TEMP/notes.md"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release edit "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
           else
-            gh release create "$TAG" --title "$TAG - Pixel build.prop corpus" --notes-file "$RUNNER_TEMP/notes.md"
+            gh release create "$TAG" --target "$SHA" --title "$TAG - Pixel build.prop corpus" --notes-file "$RUNNER_TEMP/notes.md"
           fi
-          gh release upload "$TAG" index.json --clobber
-          for ((i=0; i<${#NEWPROPS[@]}; i+=80)); do
-            gh release upload "$TAG" "${NEWPROPS[@]:i:80}" --clobber
+          gh release upload "$TAG" "$RUNNER_TEMP/index.json" --clobber
+          for ((i=0; i<${#WAVE[@]}; i+=80)); do
+            gh release upload "$TAG" "${WAVE[@]:i:80}" --clobber
           done
-          echo "Released $TAG with ${#NEWPROPS[@]} .prop."
+          echo "Released $TAG with ${#WAVE[@]} .prop."
 
   # Pings Telegram only when a run fails, so the corpus can be left unattended. No-op unless the
   # TG_BOT_TOKEN and TG_ALERTAS_CHAT repository secrets are set.

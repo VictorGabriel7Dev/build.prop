@@ -50,7 +50,7 @@ for file in ./dl/*; do                                      # Iterate through fi
 			print_message "Extracting OTA image…" debug
 
 			# Skip image if it failed to get extracted
-			if ! 7z e "$file" -o"$EAI" "payload.bin" -r &>/dev/null; then
+			if ! 7z e -y "$file" -o"$EAI" "payload.bin" -r &>/dev/null; then
 				print_message "Failed to extract payload.bin from $file using 7z. Skipping…\n" warning
 				continue
 			fi
@@ -110,7 +110,7 @@ if [ -d "$EAI_BP" ]; then
 						print_message "Extracting \"$image_name\"…" debug
 
 						# Skip image if it failed to get extracted
-						if ! 7z e "$file" -o"$EI_BP/$basename" "$image_name.img" -r &>/dev/null; then
+						if ! 7z e -y "$file" -o"$EI_BP/$basename" "$image_name.img" -r &>/dev/null; then
 							print_message "Failed to extract $image_name.img from $file using 7z. Skipping…\n" warning
 							rm -rf "$EI_BP/$basename/$image_name.img"
 							continue
@@ -118,8 +118,12 @@ if [ -d "$EAI_BP" ]; then
 					done
 				fi
 
-				# We dont need the image anymore
-				rm "$file"
+				# We dont need the image anymore, unless nothing came out of it
+				if compgen -G "$EI_BP/$basename/*.img" >/dev/null; then
+					rm "$file"
+				else
+					print_message "Nothing extracted from \"$file\", keeping it." warning
+				fi
 
 				# Time the extraction
 				extraction_end=$(date +%s)
@@ -168,6 +172,7 @@ done
 
 # Build props and collect .prop files after extraction
 [ -d "$EI" ] && print_message "Building props and collecting .prop files…\n" info
+rc=0
 for dir in "$EI"/*; do  # List directory ./*
 	if [ -d "$dir" ]; then # Check if it is a directory
 		dir=${dir%*/}         # Remove last /
@@ -178,11 +183,12 @@ for dir in "$EI"/*; do  # List directory ./*
 
 		# Build system.prop (the full, organized .prop with all partitions)
 		print_message "Building props…" info
-		./build_props.sh "$dir"
+		./build_props.sh "$dir" || { rc=1; continue; }
 
 		# Collect the .prop file (module building removed; this repo distributes .prop)
 		print_message "Collecting .prop…" info
-		./collect_prop.sh "$dir"
+		./collect_prop.sh "$dir" || { rc=1; continue; }
+		rm -rf "$dir/extracted" # the .prop is saved, the unpacked partitions are not needed anymore
 
 		# Time the extraction
 		extraction_end=$(date +%s)
@@ -192,3 +198,5 @@ for dir in "$EI"/*; do  # List directory ./*
 		print_message "Build time: $extraction_runtime seconds\n" debug
 	fi
 done
+
+exit "$rc"

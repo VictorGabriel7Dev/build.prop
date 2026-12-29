@@ -78,6 +78,11 @@ process_directories() {
 }
 
 # Function to install packages by name using various package managers
+# True when dnf really manages this system, not just when the command exists
+dnf_system() {
+  command -v dnf >/dev/null 2>&1 && rpm -q bash >/dev/null 2>&1
+}
+
 install_packages() {
   local package_names=("$@")
   local package_manager=""
@@ -105,7 +110,14 @@ install_packages() {
 
   # ── Detect package manager (normal flow) ──
   if [[ -z "$package_manager" ]]; then
-    if command -v apt-get >/dev/null 2>&1; then
+    # first, because a Fedora machine may also carry apt or pacman as plain tools
+    if dnf_system; then
+      package_manager="dnf"
+      pm_update_cmd=(dnf makecache -y)
+      pm_install_cmd=(dnf install -y)
+      pm_query_cmd=(rpm -q)
+      pm_query_use_exit_code=true
+    elif command -v apt-get >/dev/null 2>&1; then
       package_manager="apt-get"
       pm_update_cmd=(apt-get update -qq)
       pm_install_cmd=(apt-get install -y -qq)
@@ -122,12 +134,6 @@ install_packages() {
       pm_update_cmd=(pacman -Sy)
       pm_install_cmd=(pacman -S --noconfirm --needed)
       pm_query_cmd=(pacman -Q)
-      pm_query_use_exit_code=true
-    elif command -v dnf >/dev/null 2>&1; then
-      package_manager="dnf"
-      pm_update_cmd=(dnf makecache -y)
-      pm_install_cmd=(dnf install -y)
-      pm_query_cmd=(rpm -q)
       pm_query_use_exit_code=true
     elif command -v yum >/dev/null 2>&1; then
       package_manager="yum"

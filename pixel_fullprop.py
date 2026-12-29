@@ -38,14 +38,18 @@ LIB = HERE / "pixel_factory.py"
 _s = importlib.util.spec_from_file_location("pixel_factory", LIB)
 pf = importlib.util.module_from_spec(_s); _s.loader.exec_module(pf)
 
+_g = importlib.util.spec_from_file_location("gen_index", HERE / "gen_index.py")
+gi = importlib.util.module_from_spec(_g); _g.loader.exec_module(gi)   # what a complete build is, defined once
+
 PROFILES = HERE / "pixel_profiles.json"
 # partition bases (super.img expands into these); we accept <base>.img AND <base>_a.img (slot A/B)
 PART_BASES = ["system", "system_ext", "product", "vendor", "odm", "system_dlkm", "vendor_dlkm"]
+# Every image avbtool reads to compute the vbmeta digest. With one missing there is no digest.
+VBMETA_CHAIN = ["vbmeta", "vbmeta_system", "vbmeta_vendor", "boot", "init_boot", "dtbo", "vendor_boot",
+                "vendor_kernel_boot", "pvmfw"]
 OTA_URL = "https://developers.google.com/android/ota?partial=1"
 OTA_COOKIE = "devsite_wall_acks=nexus-ota-tos"
 UA = "Mozilla/5.0 (X11; Linux x86_64) pixel_fullprop/1.0"
-# A complete build has 300+ properties. Fewer than this is a broken extraction, never published.
-MIN_FULL = 250
 
 BOX = """# ======================================================================
 #  PIXEL PROP BUILDER  ::  Pixel build.prop archive
@@ -101,6 +105,12 @@ def lpunpack_cmd(raw, outdir):
     return ["python3", "-I", pyl, str(raw), str(outdir)]
 
 
+def payload_dumper():
+    """The command on PATH, or the one requirements.sh installs in ./.venv."""
+    local = HERE / ".venv" / "bin" / "payload_dumper"
+    return shutil.which("payload_dumper") or (str(local) if local.exists() else "payload_dumper")
+
+
 def bp_paths(img):
     r = subprocess.run(["7z", "l", "-slt", img], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True)
     return [ln[7:] for ln in r.stdout.splitlines()
@@ -148,6 +158,8 @@ def ota_builds(code, n):
     for m in pat.finditer(_OTA_CACHE["page"]):
         if m.group(0) not in seen:
             seen.add(m.group(0)); out.append({"build_id": m.group(1), "url": m.group(0)})
+    if not out:   # an empty or changed page must not read as "nothing new"
+        raise RuntimeError(f"no OTA build listed for {code}")
     return out[-n:]
 
 
@@ -233,8 +245,44 @@ def record_vbmeta_key(imgdir, devdir, label):
     return "ok"
 
 
-def n_props(txt):
-    return sum(1 for l in txt.splitlines() if l.startswith("ro.") and "=" in l)
+def missing(props):
+    """What a freshly extracted or archived build lacks, "" when nothing: every partition, the incremental
+    and the vbmeta digest."""
+    lost = gi.incomplete(props)
+    for k in ("ro.build.version.incremental", "ro.boot.vbmeta.digest"):
+        if not lost and not props.get(k):
+            lost = f"no {k}"
+    return lost
+
+
+def archived(path):
+    """True when the file is there and complete. Anything less is extracted again."""
+    try:
+        return not missing(gi.parse(pathlib.Path(path).read_text(errors="replace")))
+    except OSError:
+        return False
+
+
+def twin(out):
+    """The same build already archived complete under another channel, None when there is none."""
+    code, inc = out.parent.name, out.stem.rsplit("_", 1)[1]
+    return next((f for f in out.parent.glob(f"{code}*_{inc}.prop") if f != out and archived(f)), None)
+
+
+def publish(out, merged, got, imgdir, label):
+    """The only way a build enters the archive: complete, in one channel, signed by the model's key."""
+    lost = missing(merged)
+    if lost:
+        print(f"  ! {label}: incomplete extraction, {lost} ({len(merged)} props, {got} partitions)"); return "err"
+    dup = twin(out)
+    if dup:
+        print(f"  ! {label}: already archived as {dup.name}"); return "err"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    if record_vbmeta_key(imgdir, out.parent, label) != "ok":
+        return "err"
+    write_prop(out, merged)
+    print(f"  + {out.parent.name}/{out.name}  ({len(merged)} props, {got} partitions)")
+    return "ok"
 
 
 def write_prop(out, merged):
@@ -247,13 +295,12 @@ def extract_factory(code, track, b, fork, acervo, tmp, force, dry, lowdisk):
     """beta/canary: flashstation factory (image-*.zip + *.img/super.img)."""
     inc = str(b["build_id"])
     out = pathlib.Path(fork) / code / f"{code}_{track}_{inc}.prop"
-    if out.exists() and not force:
-        # skip only if it is ALREADY full (~320 props); an old subset (78-87p) re-extracts to full
-        try:
-            if n_props(out.read_text(errors="replace")) >= MIN_FULL:
-                return "skip"
-        except Exception:
-            pass
+    if not force:
+        if archived(out):
+            return "skip"
+        dup = twin(out)
+        if dup:   # known before downloading anything
+            print(f"  ! {code} {track} {inc}: already archived as {dup.name}"); return "err"
     fac = b["url"].rsplit("/", 1)[1]
     prod_build = re.sub(r"-factory-.*", "", fac)
     if dry:
@@ -261,8 +308,8 @@ def extract_factory(code, track, b, fork, acervo, tmp, force, dry, lowdisk):
     work = pathlib.Path(tempfile.mkdtemp(dir=tmp, prefix=f"{code}_{track}_"))
     try:
         zf = work / fac
-        download(b["url"], zf)
-        if not zf.exists() or zf.stat().st_size < 50_000_000:
+        dl = download(b["url"], zf)
+        if dl.returncode != 0 or not zf.exists() or zf.stat().st_size < 50_000_000:
             print(f"  ! {code} {track} {inc}: download failed"); return "err"
         sh(["7z", "x", "-y", str(zf)], cwd=str(work)); zf.unlink()
         inner = next(iter(glob.glob(str(work / "**/image-*.zip"), recursive=True)), None)
@@ -273,16 +320,11 @@ def extract_factory(code, track, b, fork, acervo, tmp, force, dry, lowdisk):
         if not lowdisk:
             sh(["7z", "x", "-y", str(inner)], cwd=str(imgdir))
         else:
-            for img in [f"{b2}.img" for b2 in PART_BASES] + ["super.img", "vbmeta.img",
-                        "vbmeta_system.img", "vbmeta_vendor.img"]:
-                sh(["7z", "x", "-y", str(inner), img, f"-o{imgdir}"])
+            for img in PART_BASES + ["super"] + VBMETA_CHAIN:
+                sh(["7z", "x", "-y", str(inner), f"{img}.img", f"-o{imgdir}"])
         merged, got = read_bp_from_imgs(imgdir, acdir, prod_build)
-        if len(merged) < MIN_FULL:
-            print(f"  ! {code} {track} {inc}: incomplete extraction ({len(merged)} props, {got} partitions)"); return "err"
         add_vbmeta(imgdir, merged, acdir, prod_build)
-        write_prop(out, merged)
-        print(f"  + {code}/{out.name}  ({len(merged)} props, {got} partitions)")
-        return record_vbmeta_key(imgdir, out.parent, f"{code}/{out.name}")
+        return publish(out, merged, got, imgdir, f"{code} {track} {inc}")
     except subprocess.TimeoutExpired:
         print(f"  ! {code} {track} {inc}: TIMEOUT"); return "err"
     finally:
@@ -297,12 +339,8 @@ def extract_url(code, track, build, url, fork, acervo, tmp, force, dry):
     bid_up = build.upper()
     if not force:
         for f in glob.glob(str(devdir / f"{code}{tok}_*.prop")):
-            try:
-                txt = pathlib.Path(f).read_text(errors="replace")
-                if f"ro.build.id={bid_up}\n" in txt and n_props(txt) >= MIN_FULL:
-                    return "skip"   # we already have this build FULL
-            except Exception:
-                pass
+            if f"ro.build.id={bid_up}\n" in pathlib.Path(f).read_text(errors="replace") and archived(f):
+                return "skip"   # we already have this build FULL
     fac = url.rsplit("/", 1)[1]
     prod_build = re.sub(r"-factory-.*", "", fac)
     if dry:
@@ -310,8 +348,8 @@ def extract_url(code, track, build, url, fork, acervo, tmp, force, dry):
     work = pathlib.Path(tempfile.mkdtemp(dir=tmp, prefix=f"{code}_{track or 'stable'}_"))
     try:
         zf = work / fac
-        download(url, zf)
-        if not zf.exists() or zf.stat().st_size < 50_000_000:
+        dl = download(url, zf)
+        if dl.returncode != 0 or not zf.exists() or zf.stat().st_size < 50_000_000:
             print(f"  ! {code} {track} {build}: download failed"); return "err"
         sh(["7z", "x", "-y", str(zf)], cwd=str(work)); zf.unlink()
         inner = next(iter(glob.glob(str(work / "**/image-*.zip"), recursive=True)), None)
@@ -321,14 +359,10 @@ def extract_url(code, track, build, url, fork, acervo, tmp, force, dry):
         acdir = pathlib.Path(acervo) / prod_build
         sh(["7z", "x", "-y", str(inner)], cwd=str(imgdir))
         merged, got = read_bp_from_imgs(imgdir, acdir, prod_build)
-        if len(merged) < MIN_FULL:
-            print(f"  ! {code} {track} {build}: incomplete extraction ({len(merged)} props, {got} partitions)"); return "err"
         add_vbmeta(imgdir, merged, acdir, prod_build)
         real_inc = merged.get("ro.build.version.incremental", build)
         out = devdir / f"{code}{tok}_{real_inc}.prop"
-        write_prop(out, merged)
-        print(f"  + {code}/{out.name}  ({len(merged)} props, {got} partitions)")
-        return record_vbmeta_key(imgdir, out.parent, f"{code}/{out.name}")
+        return publish(out, merged, got, imgdir, f"{code} {track or 'stable'} {build}")
     except subprocess.TimeoutExpired:
         print(f"  ! {code} {track} {build}: TIMEOUT"); return "err"
     finally:
@@ -343,19 +377,16 @@ def extract_ota(code, b, fork, acervo, tmp, force, dry, workers):
     # do we already have this stable? (ro.build.id matches) -> skip without downloading
     if not force:
         for f in glob.glob(str(devdir / f"{code}_[0-9]*.prop")):
-            try:
-                if f"ro.build.id={bid_up}\n" in pathlib.Path(f).read_text(errors="replace"):
-                    return "skip"
-            except Exception:
-                pass
+            if f"ro.build.id={bid_up}\n" in pathlib.Path(f).read_text(errors="replace") and archived(f):
+                return "skip"
     prod_build = f"{code}-{bid}"
     if dry:
         print(f"  [dry] {code} stable {bid}"); return "dry"
     work = pathlib.Path(tempfile.mkdtemp(dir=tmp, prefix=f"{code}_stable_"))
     try:
         zf = work / b["url"].rsplit("/", 1)[1]
-        download(b["url"], zf, cookie=OTA_COOKIE)
-        if not zf.exists() or zf.stat().st_size < 50_000_000:
+        dl = download(b["url"], zf, cookie=OTA_COOKIE)
+        if dl.returncode != 0 or not zf.exists() or zf.stat().st_size < 50_000_000:
             print(f"  ! {code} stable {bid}: download failed"); return "err"
         sh(["7z", "e", "-y", str(zf), "payload.bin", f"-o{work}"]); zf.unlink()
         payload = work / "payload.bin"
@@ -365,25 +396,20 @@ def extract_ota(code, b, fork, acervo, tmp, force, dry, workers):
         # FS + vbmeta chain: avbtool calculate_vbmeta_digest needs vbmeta + vbmeta_system/vendor
         # + boot/init_boot/dtbo/vendor_boot/... (otherwise it breaks on a missing 'boot.img'). With them the
         # stable OTA gets a native ro.boot.vbmeta.digest (no backfill).
-        parts = ",".join(PART_BASES + ["vbmeta", "vbmeta_system", "vbmeta_vendor", "boot",
-                                       "init_boot", "dtbo", "vendor_boot", "vendor_kernel_boot", "pvmfw"])
-        r = sh(["payload_dumper", "--partitions", parts, "--workers", str(workers),
+        parts = ",".join(PART_BASES + VBMETA_CHAIN)
+        r = sh([payload_dumper(), "--partitions", parts, "--workers", str(workers),
                 "--out", str(imgdir), str(payload)], timeout=2400)
         if r.returncode != 0 and not any(imgdir.glob("*.img")):
             print(f"  ! {code} stable {bid}: payload_dumper failed (exit {r.returncode})"); return "err"
         payload.unlink(missing_ok=True)
         acdir = pathlib.Path(acervo) / prod_build
         merged, got = read_bp_from_imgs(imgdir, acdir, prod_build)
-        if len(merged) < MIN_FULL:
-            print(f"  ! {code} stable {bid}: incomplete extraction ({len(merged)} props, {got} partitions)"); return "err"
         add_vbmeta(imgdir, merged, acdir, prod_build)
         real_inc = merged.get("ro.build.version.incremental", bid)
         out = devdir / f"{code}_{real_inc}.prop"
-        # always write: the ro.build.id pre-check already skipped the existing FULL ones; what reaches here
-        # are new builds OR old subsets (no build.id, same incremental) that MUST become full.
-        write_prop(out, merged)
-        print(f"  + {code}/{out.name}  ({len(merged)} props, {got} partitions)")
-        return record_vbmeta_key(imgdir, out.parent, f"{code}/{out.name}")
+        # the pre-check already skipped what is archived complete: this is a new build, or an old partial
+        # copy of the same incremental that becomes complete
+        return publish(out, merged, got, imgdir, f"{code} stable {bid}")
     except subprocess.TimeoutExpired:
         print(f"  ! {code} stable {bid}: TIMEOUT"); return "err"
     finally:

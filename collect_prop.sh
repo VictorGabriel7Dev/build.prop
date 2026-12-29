@@ -32,8 +32,7 @@ prop="$dir/system.prop"
 [ -f "$prop" ] || { print_message "No system.prop in \"$dir\"" error && exit 1; }
 content=$(cat "$prop")
 
-codename=$(grep_prop "ro.product.vendor.name" "$content")
-[ -z "$codename" ] && codename=$(grep_prop "ro.product.system.name" "$content")
+codename=$(grep_prop "ro.product.vendor.device" "$content")
 # Directory = plain codename; filename prefix = PRODUCT (carries the track: cheetah_beta /
 # cheetah_canary / cheetah for stable), so every prefix coexists and is self-describing.
 product=$(grep_prop "ro.product.product.name" "$content")

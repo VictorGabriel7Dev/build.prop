@@ -25,7 +25,7 @@
 and sorting the tree.
 
 All values come straight from the build.prop files (Google's OTA data), except the digest of the key
-that signs the model's vbmeta, read from <codename>/vbmeta_public_key.sha256. Channel is read from the
+that verifies the model's vbmeta, read from <codename>/vbmeta_public_key.sha256. Channel is read from the
 file name: <codename>_<inc>.prop = release, <codename>_beta_<inc> = beta, <codename>_canary_<inc> =
 canary. Per channel, `builds` lists the most recent entries (newest first, capped at
 KEEP_PER_CHANNEL) and `latest` points at builds[0]. `archive` lists the incrementals of the older
@@ -43,6 +43,20 @@ import json, os, re, sys, pathlib, datetime
 KEEP_PER_CHANNEL = 8
 # A complete build has 300+ properties, an early partial extraction has fewer than this.
 MIN_FULL = 250
+# Partitions every Pixel has. A build without one of these fingerprints lost a whole image, whatever its count.
+PARTITIONS = ("system", "system_ext", "product", "vendor", "vendor_dlkm")
+
+
+def parse(txt):
+    return dict(l.split("=", 1) for l in txt.splitlines() if "=" in l and not l.startswith("#"))
+
+
+def incomplete(props):
+    """Why a set of properties is not a complete build, "" when it is."""
+    lost = [p for p in PARTITIONS if not props.get(f"ro.{p}.build.fingerprint")]
+    if lost:
+        return "no " + ", ".join(lost)
+    return "" if len(props) >= MIN_FULL else f"only {len(props)} properties"
 
 
 def prop(txt, *keys):
@@ -113,7 +127,7 @@ def build_index(root=".", source="seed", check=False):
         if fa and d["first_api_level"] is None and fa.isdigit():
             d["first_api_level"] = int(fa)
         d["channels"].setdefault(ch, []).append({
-            "_incn": incn, "_full": len(re.findall(r"^[^#\n=]+=", txt, re.M)) >= MIN_FULL, "prop": f"{cn}/{f.name}",
+            "_incn": incn, "_full": not incomplete(parse(txt)), "prop": f"{cn}/{f.name}",
             "build": prop(txt, "ro.build.id", "ro.build.display.id"),
             "incremental": prop(txt, "ro.build.version.incremental") or inc,
             "security_patch": prop(txt, "ro.build.version.security_patch", "ro.vendor.build.security_patch"),

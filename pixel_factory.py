@@ -136,6 +136,8 @@ def list_builds(product="comet_beta"):
                     "url": b["factoryImageDownloadUrl"],
                     "track": meta.get("releaseTrackVersionName") or ("canary" if meta.get("canary") else "beta"),
                     "canary": bool(meta.get("canary"))})
+    if not out:   # an empty answer must not read as "nothing new"
+        raise FactoryError(f"the API returned no build for product={product}")
     out.sort(key=lambda x: int(x["build_id"] or 0), reverse=True)
     return out
 

@@ -46,11 +46,8 @@ for device_name in "$@"; do # Loop over each argument (device name)
   # Extract any possible Android version from the device name
   android_version=$(echo "$device_name" | grep -oP '\K\d+')
 
-  # Check if the Android version is between 14 and 17, otherwise print warning
-  [[ $android_version -ge 14 && $android_version -le 17 ]] || print_message "Android version isn't between 14 and 17, Trying anyway…" warning
-
-  # Assign android_version, defaulting to 17 if not set
-  android_version="${android_version:-17}"
+  # Beta builds are listed per Android version: default to the newest beta page when none is given
+  android_version="${android_version:-18}"
 
   # Remove any numbers from the device name
   device_name=${device_name//[^[:alpha:]_]/}
@@ -79,6 +76,8 @@ for device_name in "$@"; do # Loop over each argument (device name)
 
     # Download the build using wget
     # wget --tries=inf --show-progress -P ./dl -q "$last_build_url" &
+  else
+    print_message "No OTA build found for \"$device_name\"" warning
   fi
 done
 
@@ -87,5 +86,5 @@ done
 
 # Download the build using aria2. Single connection/segment (-x1 -s1 -j1): parallel segments
 # corrupt the zip tail ("data after end of archive"), the pattern abandoned in pixel_fullprop.py.
-aria2c -Z -m0 -x1 -s1 -j1 --file-allocation=none --enable-rpc=false --optimize-concurrent-downloads=true --disable-ipv6=true --allow-overwrite=true --remove-control-file=true --always-resume=true --download-result=full --summary-interval=0 -d ./dl "${BUILD_URL_LIST[@]}"
+aria2c -Z -m0 -x1 -s1 -j1 --file-allocation=none --enable-rpc=false --optimize-concurrent-downloads=true --disable-ipv6=true --allow-overwrite=true --remove-control-file=true --always-resume=true --download-result=full --summary-interval=0 -d ./dl "${BUILD_URL_LIST[@]}" || print_message "Download failed" error
 print_message "Download complete" info
