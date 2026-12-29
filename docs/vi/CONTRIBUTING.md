@@ -35,8 +35,8 @@ Các tệp `.prop` và `index.json` được **tạo ra** từ các ảnh factor
 
 ## Cách giúp đỡ
 
-- **Một thiết bị bị thiếu, sai hoặc cũ?** Mở một issue với codename của thiết bị và kênh (stable/beta/canary). Kho lưu trữ theo những gì Google thực sự phát hành, nên một thiết bị chỉ xuất hiện khi có một ảnh sẵn có.
-- **Cải thiện chuỗi công cụ.** Các bản sửa cho `requirements.sh`, `download_latest_ota_build.sh`, `extract_images.sh`, `build_props.sh`, `collect_prop.sh`, `pixel_fullprop.py`, `pixel_factory.py` hoặc `gen_index.py` được chào đón: phủ sóng trình quản lý gói tốt hơn, xử lý ảnh bền hơn, thông báo lỗi rõ ràng hơn.
+- **Một thiết bị bị thiếu, sai hoặc cũ?** Mở một issue với codename của thiết bị và kênh (stable/beta/canary). Kho lưu trữ bám theo những gì Google thực sự phát hành, nên một thiết bị chỉ xuất hiện khi có một ảnh sẵn có.
+- **Cải thiện chuỗi công cụ.** Các bản sửa cho `requirements.sh`, `download_latest_ota_build.sh`, `extract_images.sh`, `build_props.sh`, `collect_prop.sh`, `pixel_fullprop.py`, `pixel_factory.py` hoặc `gen_index.py` được chào đón: hỗ trợ trình quản lý gói tốt hơn, xử lý ảnh bền hơn, thông báo lỗi rõ ràng hơn.
 - **Bản dịch.** README được phát hành ở 22 ngôn ngữ và tài liệu ở `docs/<lang>/`. Hãy giữ bản dịch trung thực với nguồn tiếng Anh và đừng chạm vào đích của liên kết, mã hay đường dẫn.
 
 ## Quy tắc
@@ -48,7 +48,7 @@ Các tệp `.prop` và `index.json` được **tạo ra** từ các ảnh factor
 
 ## AI và tác nhân
 
-Những người đóng góp là tác nhân được chào đón, giữ ở cùng mức xét duyệt như con người. `index.json` là một hợp đồng mà máy đọc được và mỗi `.prop` là một tệp key/value thuần. Xem [`AI-AGENTS.md`](AI-AGENTS.md) để biết hợp đồng dữ liệu.
+Những người đóng góp là tác nhân được chào đón, với cùng tiêu chuẩn xét duyệt như con người. `index.json` là một hợp đồng mà máy đọc được và mỗi `.prop` là một tệp key/value thuần. Xem [`AI-AGENTS.md`](AI-AGENTS.md) để biết hợp đồng dữ liệu.
 
 ## Giấy phép
 

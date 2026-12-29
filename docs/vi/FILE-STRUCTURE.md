@@ -34,7 +34,7 @@ Cách corpus và kho được bố trí.
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,7 +56,7 @@ build.prop/
 
 ## Các thư mục dữ liệu
 
-Mỗi thiết bị có một thư mục được đặt tên theo codename của nó (ví dụ `akita/`, `husky/`). Bên trong là các tệp `.prop` cho các bản build gần nhất của mỗi kênh:
+Mỗi thiết bị có một thư mục được đặt tên theo codename của nó (ví dụ `akita/`, `husky/`). Bên trong là các tệp `.prop` của mỗi kênh, gồm các bản build gần đây và các bản cũ hơn:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
@@ -66,11 +66,11 @@ Các bản build gần đây của mỗi kênh được giữ lại (kho lưu tr
 
 ## Chuỗi công cụ
 
-Các script trích xuất một `.prop` từ các ảnh chính thức của Google, mỗi lần một phân vùng payload (ít bộ nhớ), xử lý các ảnh EROFS, ext4, sparse và boot/init_boot. `requirements.sh` cài đặt các phụ thuộc. `download_latest_ota_build.sh` lấy một ảnh. `extract_images.sh` tạo ra `.prop`. `gen_index.py` dựng lại `index.json`. Pipeline chạy tự động trong `.github/workflows/build.yml`.
+`pixel_fullprop.py` tải xuống các ảnh chính thức của Google và trích xuất các tệp `.prop` đầy đủ, mỗi lần một bản build, xử lý các ảnh EROFS, ext4, sparse và `super.img`. `requirements.sh` cài đặt các phụ thuộc của nó. `gen_index.py` dựng lại `index.json`. Pipeline chạy tự động trong `.github/workflows/build.yml`. Các shell script còn lại là cách làm thủ công ban đầu: `download_latest_ota_build.sh` lấy một ảnh vào `dl/` và `extract_images.sh` chuyển nó thành một `.prop`, không có `ro.boot.vbmeta.digest`.
 
 ## Tài liệu
 
-`docs/` là nguồn của sự thật cho Wiki: các trang tiếng Anh nằm tại `docs/*.md`, các bản dịch của chúng tại `docs/<lang>/`, và tiêu đề điều hướng cộng với footer ghi nhận được tạo bởi `.github/scripts/gen-doc-nav.py`. Wiki được tạo từ `docs/` bởi `.github/scripts/gen_wiki.sh` và được giữ đồng bộ bởi `.github/workflows/wiki-sync.yml`.
+`docs/` là nguồn dữ liệu chuẩn cho Wiki: các trang tiếng Anh nằm tại `docs/*.md`, các bản dịch của chúng tại `docs/<lang>/`, và tiêu đề điều hướng cộng với footer ghi nhận được tạo bởi `.github/scripts/gen-doc-nav.py`. Wiki được tạo từ `docs/` bởi `.github/scripts/gen_wiki.sh` và được giữ đồng bộ bởi `.github/workflows/wiki-sync.yml`.
 
 <!-- doc-footer -->
 

@@ -41,54 +41,53 @@
   - `<codename>_<incremental>.prop`：stable
   - `<codename>_beta_<incremental>.prop`：beta
   - `<codename>_canary_<incremental>.prop`：canary
-- **`index.json`**：各デバイス → チャンネル → 最新ビルドを対応づける機械可読のマニフェストで、`model`、`soc`、`first_api_level`、`vbmeta_public_key_digest`、`security_patch`、`android`、`build`、`incremental`、`vbmeta_digest` を含みます。自動化やツール連携に最適です。
-- **Releases**：各 `.prop` は最新の[リリース](https://github.com/VictorGabriel7Dev/build.prop/releases)（`build-YYYYMMDD` でタグ付け）に個別に添付されます（`index.json` も添付）。
+- **`index.json`**：各デバイスとチャンネルをその最新ビルドに対応づける機械可読のマニフェストで、`model`、`soc`、`first_api_level`、`vbmeta_public_key_digest`、`security_patch`、`android`、`build`、`incremental`、`vbmeta_digest` を含みます。自動化やツール連携に最適です。
+- **Releases**：各データ更新は `build-YYYYMMDD` でタグ付けされた[リリース](https://github.com/VictorGabriel7Dev/build.prop/releases)であり、その更新の `.prop` ファイルが個別に添付され、`index.json` も付きます。
 
-**検証する**：`index.json` とそこに記載された各 `.prop` には分離された Ed25519 署名（`<path>.sig`）が付属し、`keyring/` にある公開鍵と照合できるため、データはそれ自体で検証できます。
+**検証する**：リポジトリでは、`index.json` とその `builds` に記載された各 `.prop` に Ed25519 の分離署名（`<path>.sig`）があり、`keyring/` にある公開鍵と照合できるため、データを独立して検証できます。
 
 各 `.prop` は、その正確なデバイスとビルドに対応するプロパティの完全で整理された一式です。すべてのパーティションに加え、`ro.boot.vbmeta.digest` も含みます。
 
 ## 内容
 
 - **最近の各 Pixel デバイス**（Pixel 6 以降）。
-- **デバイスごとに 3 チャンネル**：stable、beta、canary、それぞれの最新ビルド（Google が実際に公開している内容に依存します。発売直後のデバイスでは canary にまだ 1～2 ビルドしかない場合もあります）。
+- **デバイスごとに 3 チャンネル**：stable、beta、canary、それぞれの最新ビルド。Google が実際に公開している内容に依存します。発売直後のデバイスでは canary にまだ 1～2 ビルドしかない場合もあります。
 - **完全な `build.prop`**、ビルドごとに約 300-390 個のプロパティで、すべてのパーティションからマージされています。
 - **`vbmeta.digest`**（verified boot ハッシュ）がプロパティと並んで保存されます。
 
 ## 自分でビルドする
 
-ダウンロードする代わりにローカルで単一の `.prop` を抽出するには、Unix 系環境（Bash を備えた Linux または macOS）に加えて、`p7zip-full`、`e2fsprogs`、`erofs-utils`、`lz4`、`cpio`、`dos2unix`、`aria2`、`curl`、`xxd`、`jq`、そして `payload_dumper` を含む Python ≥3.8 が必要です。`requirements.sh` はほとんどのパッケージマネージャー（apt、pacman、dnf、yum、zypper、apk、xbps、brew、Termux）で依存関係をインストールします。
+ダウンロードする代わりにローカルで `.prop` を抽出するには、Bash と Python 3.9 以降を備えた Linux が必要です。`requirements.sh` は、それ以外のすべて（7-Zip、`erofs-utils`、`simg2img`、`payload_dumper` といくつかの一般的なツール）を、お使いのディストリビューションのパッケージマネージャーでインストールします。
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-対応デバイスは、[Google Android Images](https://developers.google.com/android/images) および [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota) にあるファクトリーイメージと OTA イメージです。抽出処理は各 payload パーティションを一度に 1 つずつ読み込み（低メモリ）、EROFS、ext4、sparse、boot/init_boot イメージを扱います。
+`--only` にはカンマ区切りで 1 つ以上のコードネームを、`--tracks` には `stable`、`beta`、`canary` のいずれか（複数可）を、`--per-track` にはそれぞれの最近のビルドをいくつ取得するかを指定します。対応デバイスは、[Google Android Images](https://developers.google.com/android/images) および [Beta OTA ページ](https://developer.android.com/about/versions/18/download-ota) にファクトリーイメージまたは OTA イメージがあるものです。各ビルドのダウンロードは数ギガバイトになります。EROFS、ext4、sparse、`super.img` イメージを扱います。
 
 ## 自動化
 
-アーカイブは自動的に最新に保たれます：Google が新しいビルドを公開すると、それらが抽出され（完全、全パーティション、`vbmeta.digest` 付き）、新しい `.prop` が `<codename>/` の下にコミットされ、`index.json` が更新され、日付入りのリリース（`build-YYYYMMDD`）が作成されるため、ウォッチャーは更新のたびに通知を受け取ります。
+アーカイブは自動的に最新に保たれます。Google が新しいビルドを公開すると、それらが抽出され（完全、全パーティション、`vbmeta.digest` 付き）、新しい `.prop` が `<codename>/` の下にコミットされ、`index.json` が更新され、日付入りのリリース（`build-YYYYMMDD`）が作成されるため、ウォッチャーは更新のたびに通知を受け取ります。
 
 パイプラインは `.github/workflows/build.yml` です。デバイスとチャンネルを選んでオンデマンド（`workflow_dispatch`）で実行することもできます。
 
 ## AI エージェント
 
-このコーパスは、人が読むためだけでなく、プログラムやエージェントが利用することを前提に構築されています。`index.json` は機械可読のコントラクト（デバイス、チャンネル、最新ビルド、主要なフィンガープリントフィールドを含む）であり、各 `.prop` はプレーンな key/value ファイルで、日付入りのリリースはすべての `.prop` を個別に添付します。エージェントや自動化による貢献も歓迎しており、人間と同じレビュー基準で扱われます。データコントラクトと利用方法については [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) を参照してください。
+このコーパスは、人が読むためだけでなく、プログラムやエージェントが利用することを前提に構築されています。`index.json` は機械可読のコントラクト（デバイス、チャンネル、最新ビルド、主要なフィンガープリントフィールドを含む）であり、各 `.prop` はプレーンな key/value ファイルで、日付入りの各リリースにはその更新の `.prop` ファイルが個別に添付されます。エージェントや自動化による貢献も歓迎しており、人間と同じレビュー基準で扱われます。データコントラクトと利用方法については [`docs/AI-AGENTS.md`](docs/ja/AI-AGENTS.md) を参照してください。
 
 ## ドキュメント
 
 完全なドキュメントは [Wiki](../../wiki) にあり、言語ごとに 1 ページ用意されています。データ形式、コーパスのファイル構造、エージェントコントラクトを扱います。
 
-- [AI エージェント](docs/AI-AGENTS.md)：プログラムとエージェントのためのデータコントラクト。
-- [データ形式](docs/DATA-FORMAT.md)：各 `.prop` と `index.json` のフィールドが意味するもの。
-- [ファイル構造](docs/FILE-STRUCTURE.md)：コーパスとリポジトリの構成。
+- [AI エージェント](docs/ja/AI-AGENTS.md)：プログラムとエージェントのためのデータコントラクト。
+- [データ形式](docs/ja/DATA-FORMAT.md)：各 `.prop` と `index.json` のフィールドが意味するもの。
+- [ファイル構造](docs/ja/FILE-STRUCTURE.md)：コーパスとリポジトリの構成。
 
 ## 謝辞
 
-このプロジェクトは、**[@T3SL4](https://github.com/0x11DFE)** による **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** の fork であり、OTA から prop への抽出パイプラインを切り開いたものです。オリジナルの作品に対するすべての功績はその作者に帰します。
+このプロジェクトは、OTA から prop への抽出パイプラインを切り開いた、**[@T3SL4](https://github.com/0x11DFE)** による **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** の fork です。オリジナルの作品に対するすべての功績はその作者に帰します。
 
 ## 関連情報
 
@@ -107,7 +106,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 ## 商標
 
-Android、Pixel、Google は Google LLC の商標です。本プロジェクトは一般に公開されているデータの独立したアーカイブであり、Google と提携関係にはなく、Google による保証や後援も受けていません。
+Android、Pixel、Google は Google LLC の商標です。本プロジェクトは一般に公開されているデータの独立したアーカイブであり、Google と提携関係にはなく、Google による承認や後援も受けていません。
 
 ## ライセンス
 

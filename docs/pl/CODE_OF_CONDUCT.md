@@ -45,7 +45,7 @@ Przykłady zachowań, które przyczyniają się do pozytywnego środowiska:
 
 Przykłady niedopuszczalnych zachowań:
 
-- Używanie języka lub obrazów o charakterze seksualnym oraz uwagi lub awanse seksualne jakiegokolwiek rodzaju.
+- Używanie języka lub obrazów o charakterze seksualnym oraz okazywanie zainteresowania seksualnego lub awanse seksualne jakiegokolwiek rodzaju.
 - Trolling, obraźliwe lub poniżające komentarze oraz ataki osobiste lub polityczne.
 - Nękanie publiczne lub prywatne.
 - Publikowanie prywatnych informacji innych osób bez ich wyraźnej zgody.

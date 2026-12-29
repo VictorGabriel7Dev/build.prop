@@ -33,11 +33,11 @@ This corpus is built to be consumed by programs and agents, not only read by peo
 
 - **`index.json`** at the repository root: a machine-readable manifest mapping every device to its channels, each with its recent builds and the fingerprint fields of the latest. This is the entry point, read it first.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: the full, merged `build.prop` for one exact device and build. Plain `key=value` lines, one per property.
-- **Dated releases** tagged `build-YYYYMMDD`: every `.prop` attached individually, plus `index.json`. Watch the releases to be notified of each wave.
+- **Dated releases** tagged `build-YYYYMMDD`: the `.prop` files of that wave attached individually, plus `index.json`. Watch the releases to be notified of each wave.
 
 ## `index.json` shape
 
-`devices` maps each codename to its hardware metadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) and a `channels` map. Each channel (`release`, `beta`, `canary`) carries its newest build's fields plus a `builds` list of the recent builds, newest first:
+`devices` maps each codename to its hardware metadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) and a `channels` map. Each channel (`release` for stable, `beta`, `canary`) carries its newest build's fields plus a `builds` list of the recent builds, newest first:
 
 ```json
 {
@@ -77,7 +77,7 @@ This corpus is built to be consumed by programs and agents, not only read by peo
 
 Field names are stable. New fields may be added over time but existing ones are not renamed. Use the `latest` field (or any `builds[].prop`) to locate a `.prop`, do not reconstruct the path by hand. Fields with no value are omitted.
 
-Older builds that are still in the repository are listed by incremental in the channel's `archive`, present only when there are any. A device plus an incremental identifies one build in one channel, so to learn which channel a build belongs to, look its incremental up in `builds` and `archive`. Do not infer the channel from the build ID.
+Older complete builds that are still in the repository are listed by incremental in the channel's `archive`, present only when there are any. A device plus an incremental identifies one build in one channel, so to learn which channel a build belongs to, look its incremental up in `builds` and `archive`. Do not infer the channel from the build ID.
 
 ## `.prop` shape
 
@@ -85,13 +85,13 @@ Each `.prop` is the **full** property set for that build, merged across **every 
 
 ## How to consume
 
-1. Fetch `index.json` (raw from the repo, or from the latest release asset).
+1. Fetch `index.json` raw from the repo.
 2. Pick the device and channel you need, read its `latest` (or any `builds[].prop`).
-3. Fetch that `.prop` (raw from the repo, or the matching release asset).
+3. Fetch that `.prop` raw from the repo.
 4. Parse `key=value` lines, ignore comment lines.
-5. To trust what you fetched, verify its detached signature at `<path>.sig`, see [DATA-FORMAT](DATA-FORMAT.md).
+5. To trust what you fetched, verify its detached signature at `<path>.sig` on the `main` branch, see [DATA-FORMAT](DATA-FORMAT.md).
 
-Prefer the release assets for a pinned, point-in-time snapshot. Prefer the repo `raw` for always-latest.
+For always-latest data, fetch `raw` from the `main` branch. For a pinned, point-in-time snapshot, fetch `raw` from the tag of a release: it holds the whole archive as of that wave.
 
 ## Contributing as an agent
 

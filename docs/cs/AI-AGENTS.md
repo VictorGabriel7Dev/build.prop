@@ -32,12 +32,12 @@ Tento korpus je vytvořen tak, aby jej konzumovaly programy a agenti, nejen aby 
 ## Co dostanete
 
 - **`index.json`** v kořeni repozitáře: strojově čitelný manifest, který každé zařízení mapuje na jeho kanály, každý s jeho nedávnými sestaveními a poli otisku toho nejnovějšího. Toto je vstupní bod, přečtěte si jej jako první.
-- **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: kompletní, sloučený `build.prop` pro jedno přesné zařízení a sestavení. Prosté řádky `key=value`, jeden na vlastnost.
-- **Datovaná vydání** se značkou `build-YYYYMMDD`: každý `.prop` přiložen samostatně, plus `index.json`. Sledujte vydání, abyste byli upozorněni na každou vlnu.
+- **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: kompletní, sloučený `build.prop` pro jedno konkrétní zařízení a sestavení. Prosté řádky `key=value`, jeden na vlastnost.
+- **Datovaná vydání** se značkou `build-YYYYMMDD`: soubory `.prop` dané vlny přiložené samostatně, plus `index.json`. Sledujte vydání, abyste byli upozorněni na každou vlnu.
 
 ## Podoba `index.json`
 
-`devices` mapuje každý kódový název na jeho hardwarová metadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) a mapu `channels`. Každý kanál (`release`, `beta`, `canary`) nese pole svého nejnovějšího sestavení plus seznam `builds` s nedávnými sestaveními, od nejnovějšího:
+`devices` mapuje každý kódový název na jeho hardwarová metadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) a mapu `channels`. Každý kanál (`release` pro stable, `beta`, `canary`) obsahuje pole svého nejnovějšího sestavení plus seznam `builds` s nedávnými sestaveními, od nejnovějšího:
 
 ```json
 {
@@ -77,7 +77,7 @@ Tento korpus je vytvořen tak, aby jej konzumovaly programy a agenti, nejen aby 
 
 Názvy polí jsou stabilní. Časem mohou být přidána nová pole, ale existující nejsou přejmenovávána. K nalezení `.prop` použijte pole `latest` (nebo libovolné `builds[].prop`), neskládejte cestu ručně. Pole bez hodnoty se vynechávají.
 
-Starší sestavení, která jsou stále v repozitáři, jsou uvedena podle čísla incremental v poli `archive` daného kanálu, které se uvádí, jen pokud nějaká existují. Zařízení a incremental určují jedno sestavení v jednom kanálu, takže pokud chcete zjistit, ke kterému kanálu sestavení patří, vyhledejte jeho incremental v `builds` a `archive`. Kanál neodvozujte z ID sestavení.
+Starší kompletní sestavení, která jsou stále v repozitáři, jsou uvedena podle čísla incremental v poli `archive` daného kanálu, které se uvádí, jen pokud nějaká existují. Zařízení a incremental určují jedno sestavení v jednom kanálu, takže pokud chcete zjistit, ke kterému kanálu sestavení patří, vyhledejte jeho incremental v `builds` a `archive`. Kanál neodvozujte z ID sestavení.
 
 ## Podoba `.prop`
 
@@ -85,17 +85,17 @@ Každý `.prop` je **kompletní** sada vlastností pro dané sestavení, slouče
 
 ## Jak jej konzumovat
 
-1. Stáhněte `index.json` (raw z repozitáře nebo z přílohy nejnovějšího vydání).
+1. Stáhněte `index.json` (raw z repozitáře).
 2. Vyberte zařízení a kanál, který potřebujete, přečtěte jeho `latest` (nebo libovolné `builds[].prop`).
-3. Stáhněte daný `.prop` (raw z repozitáře nebo odpovídající příloha vydání).
+3. Stáhněte daný `.prop` (raw z repozitáře).
 4. Analyzujte řádky `key=value`, ignorujte řádky s komentáři.
-5. Chcete-li staženým datům důvěřovat, ověřte jejich oddělený podpis v `<path>.sig`, viz [DATA-FORMAT](DATA-FORMAT.md).
+5. Chcete-li staženým datům důvěřovat, ověřte jejich oddělený podpis v `<path>.sig` ve větvi `main`, viz [DATA-FORMAT](DATA-FORMAT.md).
 
-Pro připnutý snímek k danému okamžiku preferujte přílohy vydání. Pro vždy nejnovější preferujte `raw` z repozitáře.
+Pro vždy nejnovější data stahujte `raw` z větve `main`. Pro připnutý snímek k danému okamžiku stahujte `raw` ze značky vydání: obsahuje celý archiv ve stavu k dané vlně.
 
 ## Přispívání jako agent
 
-Přispěvatelé z řad agentů a automatizace jsou vítáni, platí pro ně stejná laťka recenze jako pro lidi. Neupravujte `.prop` ani `index.json` ručně (jsou generovány). Navrhujte místo toho změny v nástrojích. Viz [CONTRIBUTING](CONTRIBUTING.md).
+Přispěvatelé z řad agentů a automatizace jsou vítáni, platí pro ně stejné nároky při revizi jako pro lidi. Neupravujte `.prop` ani `index.json` ručně (jsou generovány). Navrhujte místo toho změny v nástrojích. Viz [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

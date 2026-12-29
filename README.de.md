@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Ein versioniertes Archiv der **aktuellen Builds jedes Kanals** (stable, beta und canary) für jedes aktuelle Pixel, direkt aus Googles offiziellen Factory- und OTA-Images extrahiert. Jeder Eintrag ist die **vollständige** `build.prop`, zusammengeführt aus **allen Partitionen** (system, system_ext, product, vendor, odm und den `_dlkm`-Images), und trägt den **`ro.boot.vbmeta.digest`** (Verified-Boot-Hash). Alles wird im Repository gespeichert, in einer maschinenlesbaren `index.json` indexiert und als Release-Assets veröffentlicht. Keine Werkzeuge erforderlich.
+Ein versioniertes Archiv der **jüngsten Builds jedes Kanals** (stable, beta und canary) für jedes aktuelle Pixel, direkt aus Googles offiziellen Factory- und OTA-Images extrahiert. Jeder Eintrag ist die **vollständige** `build.prop`, zusammengeführt aus **allen Partitionen** (system, system_ext, product, vendor, odm und den `_dlkm`-Images), und trägt den **`ro.boot.vbmeta.digest`** (Verified-Boot-Hash). Alles wird im Repository gespeichert, in einer maschinenlesbaren `index.json` indexiert und als Release-Assets veröffentlicht. Keine Werkzeuge erforderlich.
 
 ## Die Daten holen
 
@@ -41,50 +41,49 @@ Drei Wege, keine Einrichtung nötig:
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, ein maschinenlesbares Manifest, das jedes Gerät, jeden Kanal und den neuesten Build abbildet, mit `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` und `vbmeta_digest`. Ideal für Automatisierung und Werkzeuge.
-- **Releases**, jede `.prop` wird einzeln (plus `index.json`) an das neueste [release](https://github.com/VictorGabriel7Dev/build.prop/releases) angehängt (getaggt mit `build-YYYYMMDD`).
+- **`index.json`**, ein maschinenlesbares Manifest, das jedem Gerät und Kanal den jeweils neuesten Build zuordnet, mit `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` und `vbmeta_digest`. Ideal für Automatisierung und Werkzeuge.
+- **Releases**, jede Datenwelle ist ein [Release](https://github.com/VictorGabriel7Dev/build.prop/releases), getaggt mit `build-YYYYMMDD`, mit den `.prop`-Dateien dieser Welle einzeln angehängt, plus `index.json`.
 
-**Prüfen:** `index.json` und jede darin aufgeführte `.prop` wird mit einer separaten Ed25519-Signatur (`<path>.sig`) ausgeliefert, prüfbar gegen den öffentlichen Schlüssel in `keyring/`, sodass sich die Daten selbst verifizieren.
+**Prüfen:** Im Repository haben `index.json` und jede in dessen `builds` aufgeführte `.prop` eine abgetrennte Ed25519-Signatur (`<path>.sig`), prüfbar gegen den öffentlichen Schlüssel in `keyring/`, sodass sich die Daten unabhängig verifizieren lassen.
 
 Jede `.prop` ist der vollständige, organisierte Satz der Eigenschaften für genau dieses Gerät und diesen Build, alle Partitionen, plus `ro.boot.vbmeta.digest`.
 
 ## Was enthalten ist
 
 - **Jedes aktuelle Pixel-Gerät** (Pixel 6 und neuer).
-- **Drei Kanäle pro Gerät**, stable, beta und canary, jeweils die neuesten Builds (abhängig davon, was Google tatsächlich veröffentlicht. Manche brandneuen Geräte haben auf canary noch nur ein oder zwei Builds).
+- **Drei Kanäle pro Gerät**, stable, beta und canary, jeweils die neuesten Builds, abhängig davon, was Google tatsächlich veröffentlicht. Manche brandneuen Geräte haben auf canary noch nur ein oder zwei Builds.
 - **Vollständige `build.prop`** pro Build (~300-390 Eigenschaften), aus allen Partitionen zusammengeführt.
 - **`vbmeta.digest`** (der Verified-Boot-Hash) neben den Eigenschaften gespeichert.
 
 ## Selbst bauen
 
-Um eine einzelne `.prop` lokal zu extrahieren, statt sie herunterzuladen, brauchst du eine Unix-ähnliche Umgebung (Linux oder macOS mit Bash) sowie `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` und Python ≥3.8 mit `payload_dumper`. `requirements.sh` installiert die Abhängigkeiten über die meisten Paketmanager hinweg (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+Um eine `.prop` lokal zu extrahieren, statt sie herunterzuladen, brauchst du Linux mit Bash und Python 3.9 oder neuer. `requirements.sh` installiert alles Weitere (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` und einige gängige Werkzeuge) mit dem Paketmanager deiner Distribution.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-Unterstützte Geräte sind die Factory- und OTA-Images auf [Google Android Images](https://developers.google.com/android/images) und den [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota). Die Extraktion liest jede Payload-Partition einzeln nacheinander (geringer Speicherbedarf) und verarbeitet EROFS-, ext4-, sparse- und boot/init_boot-Images.
+`--only` nimmt einen oder mehrere durch Kommas getrennte Codenamen entgegen, `--tracks` eine beliebige Auswahl aus `stable`, `beta` und `canary`, und `--per-track` die Anzahl der jüngsten Builds je Kanal. Unterstützt werden Geräte mit Factory- oder OTA-Images auf [Google Android Images](https://developers.google.com/android/images) und den [Beta-OTA-Seiten](https://developer.android.com/about/versions/18/download-ota). Jeder Build ist ein Download von einigen Gigabyte. Verarbeitet werden EROFS-, ext4-, sparse- und `super.img`-Images.
 
 ## Automatisierung
 
-Das Archiv bleibt automatisch aktuell: sobald Google neue Builds veröffentlicht, werden sie extrahiert (vollständig, alle Partitionen, mit `vbmeta.digest`), die neuen `.prop` werden unter `<codename>/` committet, die `index.json` wird aktualisiert und ein datiertes Release (`build-YYYYMMDD`) wird erstellt, sodass Watcher bei jeder Welle benachrichtigt werden.
+Das Archiv bleibt automatisch aktuell: Sobald Google neue Builds veröffentlicht, werden sie extrahiert (vollständig, alle Partitionen, mit `vbmeta.digest`), die neuen `.prop` werden unter `<codename>/` committet, die `index.json` wird aktualisiert und ein datiertes Release (`build-YYYYMMDD`) wird erstellt, sodass Watcher bei jeder Welle benachrichtigt werden.
 
 Die Pipeline ist `.github/workflows/build.yml`. Sie lässt sich auch bei Bedarf (`workflow_dispatch`) für ausgewählte Geräte und Kanäle starten.
 
 ## KI-Agenten
 
-Der Korpus ist dafür gebaut, von Programmen und Agenten konsumiert und nicht nur von Menschen gelesen zu werden. `index.json` ist ein maschinenlesbarer Vertrag (Gerät, Kanal, neuester Build, mit den wichtigsten Fingerprint-Feldern), jede `.prop` ist eine einfache Schlüssel/Wert-Datei, und die datierten Releases hängen jede `.prop` einzeln an. Beitragende aus Agenten und Automatisierung sind willkommen, gemessen an derselben Review-Latte wie Menschen. Siehe [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) für den Datenvertrag und wie man ihn konsumiert.
+Der Korpus ist dafür gebaut, von Programmen und Agenten konsumiert und nicht nur von Menschen gelesen zu werden. `index.json` ist ein maschinenlesbarer Vertrag (Gerät, Kanal, neuester Build, mit den wichtigsten Fingerprint-Feldern), jede `.prop` ist eine einfache Schlüssel/Wert-Datei, und jedes datierte Release enthält die `.prop`-Dateien seiner Welle als einzelne Anhänge. Agenten und Automatisierungen sind als Beitragende willkommen, für sie gelten dieselben Review-Maßstäbe wie für Menschen. Siehe [`docs/AI-AGENTS.md`](docs/de/AI-AGENTS.md) für den Datenvertrag und wie man ihn konsumiert.
 
 ## Dokumentation
 
 Die vollständige Dokumentation liegt im [Wiki](../../wiki), eine Seite pro Sprache. Sie behandelt das Datenformat, die Dateistruktur des Korpus und den Agenten-Vertrag.
 
-- [AI agents](docs/AI-AGENTS.md), der Datenvertrag für Programme und Agenten.
-- [Data format](docs/DATA-FORMAT.md), was jedes Feld von `.prop` und `index.json` bedeutet.
-- [File structure](docs/FILE-STRUCTURE.md), wie der Korpus und das Repository aufgebaut sind.
+- [KI-Agenten](docs/de/AI-AGENTS.md), der Datenvertrag für Programme und Agenten.
+- [Datenformat](docs/de/DATA-FORMAT.md), was jedes Feld von `.prop` und `index.json` bedeutet.
+- [Dateistruktur](docs/de/FILE-STRUCTURE.md), wie der Korpus und das Repository aufgebaut sind.
 
 ## Danksagungen
 
@@ -107,7 +106,7 @@ Dieses Projekt ist ein Fork von **[Pixel-Props/build.prop](https://github.com/Pi
 
 ## Marken
 
-Android, Pixel und Google sind Marken von Google LLC. Dieses Projekt ist ein unabhängiges Archiv öffentlich verfügbarer Daten und steht in keiner Verbindung zu Google, wird von Google weder unterstützt noch gesponsert.
+Android, Pixel und Google sind Marken von Google LLC. Dieses Projekt ist ein unabhängiges Archiv öffentlich verfügbarer Daten und steht in keiner Verbindung zu Google und wird von Google weder unterstützt noch gesponsert.
 
 ## Lizenz
 

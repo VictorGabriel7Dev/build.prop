@@ -34,7 +34,7 @@
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,21 +56,21 @@ build.prop/
 
 ## 데이터 디렉터리
 
-각 기기는 코드네임으로 이름 붙은 하나의 디렉터리를 가집니다(예: `akita/`, `husky/`). 그 안에는 각 채널의 최근 빌드에 대한 `.prop` 파일이 들어 있습니다:
+각 기기는 코드네임으로 이름 붙은 하나의 디렉터리를 가집니다(예: `akita/`, `husky/`). 그 안에는 각 채널의 `.prop` 파일(최근 빌드와 그보다 오래된 빌드)이 들어 있습니다:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-각 채널의 최근 빌드가 보관됩니다(아카이브는 누적됩니다). `.prop`에 무엇이 들어 있는지는 [DATA-FORMAT](DATA-FORMAT.md)를 참조하세요.
+각 채널의 최근 빌드가 보관됩니다(아카이브는 누적됩니다). `.prop`에 무엇이 들어 있는지는 [DATA-FORMAT](DATA-FORMAT.md)을 참조하세요.
 
 ## 툴체인
 
-스크립트는 Google 공식 이미지에서 `.prop`을 추출하며, payload 파티션을 한 번에 하나씩(낮은 메모리) 처리하고 EROFS, ext4, sparse 및 boot/init_boot 이미지를 다룹니다. `requirements.sh`는 의존성을 설치하고, `download_latest_ota_build.sh`는 이미지를 가져오며, `extract_images.sh`는 `.prop`을 생성합니다. `gen_index.py`는 `index.json`을 다시 빌드합니다. 이 파이프라인은 `.github/workflows/build.yml`에서 자동으로 실행됩니다.
+`pixel_fullprop.py`는 Google 공식 이미지를 다운로드하고 한 번에 한 빌드씩 완전한 `.prop` 파일을 추출하며, EROFS, ext4, sparse 및 `super.img` 이미지를 처리합니다. `requirements.sh`는 그 의존성을 설치합니다. `gen_index.py`는 `index.json`을 다시 빌드합니다. 이 파이프라인은 `.github/workflows/build.yml`에서 자동으로 실행됩니다. 나머지 셸 스크립트는 원래의 수동 방식입니다. `download_latest_ota_build.sh`는 이미지를 `dl/`로 가져오고, `extract_images.sh`는 그것을 `.prop`으로 변환하지만 `ro.boot.vbmeta.digest`는 포함되지 않습니다.
 
 ## 문서
 
-`docs/`는 Wiki의 신뢰 원천입니다: 영어 페이지는 `docs/*.md`에, 번역본은 `docs/<lang>/`에 있으며, 내비게이션 헤더와 어트리뷰션 푸터는 `.github/scripts/gen-doc-nav.py`가 생성합니다. Wiki는 `.github/scripts/gen_wiki.sh`가 `docs/`로부터 생성하고 `.github/workflows/wiki-sync.yml`이 동기화를 유지합니다.
+`docs/`는 Wiki의 신뢰할 수 있는 원본입니다: 영어 페이지는 `docs/*.md`에, 번역본은 `docs/<lang>/`에 있으며, 내비게이션 헤더와 어트리뷰션 푸터는 `.github/scripts/gen-doc-nav.py`가 생성합니다. Wiki는 `.github/scripts/gen_wiki.sh`가 `docs/`로부터 생성하고 `.github/workflows/wiki-sync.yml`이 동기화를 유지합니다.
 
 <!-- doc-footer -->
 

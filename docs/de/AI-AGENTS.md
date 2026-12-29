@@ -31,13 +31,13 @@ Dieser Korpus ist dafür gebaut, von Programmen und Agenten konsumiert und nicht
 
 ## Was du bekommst
 
-- **`index.json`** im Repository-Stammverzeichnis: ein maschinenlesbares Manifest, das jedes Gerät seinen Kanälen zuordnet, jeder mit seinen jüngsten Builds und den Fingerprint-Feldern des neuesten. Das ist der Einstiegspunkt, lies es zuerst.
+- **`index.json`** im Repository-Stammverzeichnis: ein maschinenlesbares Manifest, das jedes Gerät seinen Kanälen zuordnet, jeweils mit ihren jüngsten Builds und den Fingerprint-Feldern des neuesten. Das ist der Einstiegspunkt, lies es zuerst.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: die vollständige, zusammengeführte `build.prop` für genau ein Gerät und einen Build. Einfache `key=value`-Zeilen, eine pro Eigenschaft.
-- **Datierte Releases** getaggt mit `build-YYYYMMDD`: jede `.prop` einzeln angehängt, plus `index.json`. Beobachte die Releases, um bei jeder Welle benachrichtigt zu werden.
+- **Datierte Releases** getaggt mit `build-YYYYMMDD`: die `.prop`-Dateien dieser Welle einzeln angehängt, plus `index.json`. Beobachte die Releases, um bei jeder Welle benachrichtigt zu werden.
 
 ## Form von `index.json`
 
-`devices` ordnet jeden Codenamen seinen Hardware-Metadaten (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) und einer `channels`-Map zu. Jeder Kanal (`release`, `beta`, `canary`) trägt die Felder seines neuesten Builds plus eine `builds`-Liste der jüngsten Builds, neuester zuerst:
+`devices` ordnet jeden Codenamen seinen Hardware-Metadaten (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) und einer `channels`-Map zu. Jeder Kanal (`release` für stable, `beta`, `canary`) trägt die Felder seines neuesten Builds plus eine `builds`-Liste der jüngsten Builds, neuester zuerst:
 
 ```json
 {
@@ -77,25 +77,25 @@ Dieser Korpus ist dafür gebaut, von Programmen und Agenten konsumiert und nicht
 
 Feldnamen sind stabil. Neue Felder können mit der Zeit hinzukommen, bestehende werden aber nicht umbenannt. Verwende das Feld `latest` (oder ein beliebiges `builds[].prop`), um eine `.prop` zu lokalisieren, konstruiere den Pfad nicht von Hand. Felder ohne Wert werden weggelassen.
 
-Ältere Builds, die noch im Repository liegen, sind nach Incremental im `archive` des Kanals aufgeführt, das nur vorhanden ist, wenn es welche gibt. Gerät und Incremental bestimmen genau einen Build in einem Kanal. Um herauszufinden, zu welchem Kanal ein Build gehört, schlage sein Incremental also in `builds` und `archive` nach. Leite den Kanal nicht aus der Build-ID ab.
+Ältere vollständige Builds, die noch im Repository liegen, sind nach Incremental im `archive` des Kanals aufgeführt, das nur vorhanden ist, wenn es welche gibt. Gerät und Incremental bestimmen genau einen Build in einem Kanal. Um herauszufinden, zu welchem Kanal ein Build gehört, schlage sein Incremental also in `builds` und `archive` nach. Leite den Kanal nicht aus der Build-ID ab.
 
 ## Form von `.prop`
 
 Jede `.prop` ist der **vollständige** Satz von Eigenschaften für diesen Build, zusammengeführt aus **allen Partitionen** (system, system_ext, product, vendor, odm und den `_dlkm`-Images), plus dem Verified-Boot-Hash `ro.boot.vbmeta.digest`. Es ist eine einfache Properties-Datei: `key=value`, eine pro Zeile, Kommentare beginnen mit `#`. Parse sie wie eine standardmäßige Android-`build.prop`.
 
-## Wie man konsumiert
+## Wie man die Daten konsumiert
 
-1. Hole `index.json` (raw aus dem Repo oder aus dem neuesten Release-Asset).
+1. Hole `index.json` raw aus dem Repo.
 2. Wähle das Gerät und den Kanal, den du brauchst, lies dessen `latest` (oder ein beliebiges `builds[].prop`).
-3. Hole diese `.prop` (raw aus dem Repo oder das passende Release-Asset).
+3. Hole diese `.prop` raw aus dem Repo.
 4. Parse die `key=value`-Zeilen, ignoriere Kommentarzeilen.
-5. Um dem Abgerufenen zu vertrauen, prüfe die abgetrennte Signatur unter `<path>.sig`, siehe [DATA-FORMAT](DATA-FORMAT.md).
+5. Um dem Abgerufenen zu vertrauen, prüfe die abgetrennte Signatur unter `<path>.sig` im Branch `main`, siehe [DATA-FORMAT](DATA-FORMAT.md).
 
-Bevorzuge die Release-Assets für einen gepinnten, zeitpunktbezogenen Snapshot. Bevorzuge das Repo-`raw` für den jeweils aktuellsten Stand.
+Für stets aktuelle Daten hole `raw` aus dem Branch `main`. Für einen gepinnten, zeitpunktbezogenen Snapshot hole `raw` aus dem Tag eines Releases: Er enthält das gesamte Archiv zum Stand dieser Welle.
 
 ## Als Agent beitragen
 
-Beitragende aus Agenten und Automatisierung sind willkommen, gemessen an derselben Review-Latte wie Menschen. Bearbeite `.prop` oder `index.json` nicht von Hand (sie werden neu generiert). Schlage stattdessen Änderungen an der Toolchain vor. Siehe [CONTRIBUTING](CONTRIBUTING.md).
+Agenten und Automatisierungen sind als Beitragende willkommen, für sie gelten dieselben Review-Maßstäbe wie für Menschen. Bearbeite `.prop` oder `index.json` nicht von Hand (sie werden neu generiert). Schlage stattdessen Änderungen an der Toolchain vor. Siehe [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

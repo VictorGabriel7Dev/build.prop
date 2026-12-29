@@ -41,32 +41,31 @@
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, машиночитаемый манифест, сопоставляющий каждое устройство, канал и последнюю сборку, с `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` и `vbmeta_digest`. Идеально для автоматизации и инструментов.
-- **Релизы**, каждый `.prop` прикрепляется отдельно (плюс `index.json`) к последнему [релизу](https://github.com/VictorGabriel7Dev/build.prop/releases) (с тегом `build-YYYYMMDD`).
+- **`index.json`**, машиночитаемый манифест, сопоставляющий каждому устройству и каналу его последнюю сборку, с `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` и `vbmeta_digest`. Идеально для автоматизации и инструментов.
+- **Релизы**, каждая волна данных представляет собой [релиз](https://github.com/VictorGabriel7Dev/build.prop/releases) с тегом `build-YYYYMMDD`, к которому отдельно прикреплены файлы `.prop` этой волны, плюс `index.json`.
 
-**Проверка:** `index.json` и каждый указанный в нём `.prop` поставляется с отсоединённой подписью Ed25519 (`<path>.sig`), которую можно проверить по открытому ключу в `keyring/`, так что данные проверяются сами по себе.
+**Проверка:** в репозитории у `index.json` и каждого `.prop`, указанного в его списках `builds`, есть отсоединённая подпись Ed25519 (`<path>.sig`), которую можно проверить по открытому ключу в `keyring/`, так что данные можно проверить автономно.
 
 Каждый `.prop` представляет собой полный, организованный набор свойств для этого конкретного устройства и сборки, все разделы, плюс `ro.boot.vbmeta.digest`.
 
 ## Что внутри
 
 - **Каждое современное устройство Pixel** (Pixel 6 и новее).
-- **Три канала на устройство**, stable, beta и canary, последние сборки каждого (в зависимости от того, что Google фактически публикует. У некоторых совсем новых устройств пока есть лишь одна-две сборки на canary).
+- **Три канала на устройство**, stable, beta и canary, последние сборки каждого, в зависимости от того, что Google фактически публикует. У некоторых совсем новых устройств пока есть лишь одна-две сборки на canary.
 - **Полный `build.prop`** на каждую сборку (~300-390 свойств), объединённый из всех разделов.
 - **`vbmeta.digest`** (хеш verified boot) хранится рядом со свойствами.
 
 ## Собрать самостоятельно
 
-Чтобы извлечь один `.prop` локально вместо его загрузки, вам понадобится Unix-подобное окружение (Linux или macOS с Bash) плюс `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` и Python ≥3.8 с `payload_dumper`. `requirements.sh` устанавливает зависимости в большинстве менеджеров пакетов (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+Чтобы извлечь `.prop` локально вместо его загрузки, вам понадобится Linux с Bash и Python 3.9 или новее. `requirements.sh` устанавливает всё остальное (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` и несколько распространённых инструментов) с помощью менеджера пакетов вашего дистрибутива.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-Поддерживаемые устройства представляют собой заводские и OTA-образы на [Google Android Images](https://developers.google.com/android/images) и [страницах Beta OTA](https://developer.android.com/about/versions/17/download-ota). Извлечение читает каждый раздел payload по одному (низкое потребление памяти) и обрабатывает образы EROFS, ext4, sparse и boot/init_boot.
+`--only` принимает одно или несколько кодовых имён через запятую, `--tracks` любые из `stable`, `beta` и `canary`, а `--per-track` задаёт, сколько недавних сборок каждого канала брать. Поддерживаются устройства, для которых есть заводские или OTA-образы на [Google Android Images](https://developers.google.com/android/images) и [страницах Beta OTA](https://developer.android.com/about/versions/18/download-ota). Для каждой сборки загружается несколько гигабайт. Обрабатываются образы EROFS, ext4, sparse и `super.img`.
 
 ## Автоматизация
 
@@ -76,15 +75,15 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 ## ИИ-агенты
 
-Корпус создан для потребления программами и агентами, а не только для чтения людьми. `index.json` представляет собой машиночитаемый контракт (устройство, канал, последняя сборка, с ключевыми полями отпечатка), каждый `.prop` является обычным файлом ключ/значение, а датированные релизы прикрепляют каждый `.prop` отдельно. Участники-агенты и авторы автоматизации приветствуются и оцениваются по той же планке проверки, что и люди. См. [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) для контракта данных и того, как его потреблять.
+Корпус создан для потребления программами и агентами, а не только для чтения людьми. `index.json` представляет собой машиночитаемый контракт (устройство, канал, последняя сборка, с основными полями отпечатка), каждый `.prop` является обычным файлом ключ/значение, а к каждому датированному релизу отдельно прикреплены файлы `.prop` его волны. Участники-агенты и авторы автоматизации приветствуются и оцениваются по тем же критериям проверки, что и люди. Контракт данных и способ его потребления описаны в [`docs/AI-AGENTS.md`](docs/ru/AI-AGENTS.md).
 
 ## Документация
 
 Полная документация находится в [Wiki](../../wiki), по одной странице на язык. Она охватывает формат данных, файловую структуру корпуса и контракт для агентов.
 
-- [ИИ-агенты](docs/AI-AGENTS.md), контракт данных для программ и агентов.
-- [Формат данных](docs/DATA-FORMAT.md), что означает каждое поле `.prop` и `index.json`.
-- [Файловая структура](docs/FILE-STRUCTURE.md), как устроены корпус и репозиторий.
+- [ИИ-агенты](docs/ru/AI-AGENTS.md), контракт данных для программ и агентов.
+- [Формат данных](docs/ru/DATA-FORMAT.md), что означает каждое поле `.prop` и `index.json`.
+- [Файловая структура](docs/ru/FILE-STRUCTURE.md), как устроены корпус и репозиторий.
 
 ## Благодарности
 

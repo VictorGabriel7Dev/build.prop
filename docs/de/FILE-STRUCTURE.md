@@ -34,7 +34,7 @@ Wie der Korpus und das Repository aufgebaut sind.
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,21 +56,21 @@ build.prop/
 
 ## Die Datenverzeichnisse
 
-Jedes Gerät hat ein Verzeichnis, benannt nach seinem Codenamen (z. B. `akita/`, `husky/`). Darin liegen die `.prop`-Dateien für die letzten Builds jedes Kanals:
+Jedes Gerät hat ein Verzeichnis, benannt nach seinem Codenamen (z. B. `akita/`, `husky/`). Darin liegen die `.prop`-Dateien jedes Kanals, sowohl jüngste als auch ältere Builds:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Aktuelle Builds jedes Kanals werden aufbewahrt (das Archiv wächst). Siehe [DATA-FORMAT](DATA-FORMAT.md) für den Inhalt einer `.prop`.
+Jüngste Builds jedes Kanals werden aufbewahrt (das Archiv wächst). Siehe [DATA-FORMAT](DATA-FORMAT.md) für den Inhalt einer `.prop`.
 
 ## Die Toolchain
 
-Die Skripte extrahieren eine `.prop` aus Googles offiziellen Images, eine Payload-Partition nach der anderen (geringer Speicherbedarf), und verarbeiten EROFS-, ext4-, sparse- und boot/init_boot-Images. `requirements.sh` installiert die Abhängigkeiten. `download_latest_ota_build.sh` holt ein Image. `extract_images.sh` erzeugt die `.prop`. `gen_index.py` baut `index.json` neu auf. Die Pipeline läuft automatisch in `.github/workflows/build.yml`.
+`pixel_fullprop.py` lädt Googles offizielle Images herunter und extrahiert vollständige `.prop`-Dateien, einen Build nach dem anderen, und verarbeitet dabei EROFS-, ext4-, sparse- und `super.img`-Images. `requirements.sh` installiert die Abhängigkeiten dafür. `gen_index.py` baut `index.json` neu auf. Die Pipeline läuft automatisch in `.github/workflows/build.yml`. Die übrigen Shell-Skripte sind der ursprüngliche manuelle Weg: `download_latest_ota_build.sh` holt ein Image nach `dl/` und `extract_images.sh` macht daraus eine `.prop`, ohne `ro.boot.vbmeta.digest`.
 
 ## Dokumentation
 
-`docs/` ist die Quelle der Wahrheit für das Wiki: die englischen Seiten liegen unter `docs/*.md`, ihre Übersetzungen unter `docs/<lang>/`, und der Navigationskopf plus die Attributions-Fußzeile werden von `.github/scripts/gen-doc-nav.py` generiert. Das Wiki wird aus `docs/` von `.github/scripts/gen_wiki.sh` erzeugt und von `.github/workflows/wiki-sync.yml` synchron gehalten.
+`docs/` ist die Quelle der Wahrheit für das Wiki: Die englischen Seiten liegen unter `docs/*.md`, ihre Übersetzungen unter `docs/<lang>/`, und der Navigationskopf plus die Attributions-Fußzeile werden von `.github/scripts/gen-doc-nav.py` generiert. Das Wiki wird aus `docs/` von `.github/scripts/gen_wiki.sh` erzeugt und von `.github/workflows/wiki-sync.yml` synchron gehalten.
 
 <!-- doc-footer -->
 

@@ -43,16 +43,16 @@ Soubory `.prop` a `index.json` jsou **generovány** z oficiálních továrních 
 
 - **Neupravujte soubory `.prop` ani `index.json` ručně.** Jsou generovány. Ruční úprava je při další vlně přepsána. Opravte místo toho extraktor.
 - **Angličtina** pro kód, komentáře a commit zprávy.
-- Udržujte extrakci **nízkopaměťovou a deterministickou** (jeden oddíl po druhém), tak jak skripty již fungují.
+- Udržujte extrakci **paměťově nenáročnou a deterministickou** (jeden oddíl po druhém), tak jak skripty již fungují.
 - Před otevřením PR spusťte lokálně `./requirements.sh` a poté extrakci, abyste ověřili změnu v sadě nástrojů.
 
 ## AI a agenti
 
-Přispěvatelé z řad agentů jsou vítáni, platí pro ně stejná laťka recenze jako pro lidi. `index.json` je strojově čitelný kontrakt a každý `.prop` je prostý soubor klíč/hodnota. Datový kontrakt najdete v [`AI-AGENTS.md`](AI-AGENTS.md).
+Přispěvatelé z řad agentů jsou vítáni, platí pro ně stejné nároky při revizi jako pro lidi. `index.json` je strojově čitelný kontrakt a každý `.prop` je prostý soubor klíč/hodnota. Datový kontrakt najdete v [`AI-AGENTS.md`](AI-AGENTS.md).
 
 ## Licence
 
-Přispěním souhlasíte s tím, že váš příspěvek je licencován pod projektovou **GNU GPL-3.0-or-later**.
+Přispěním souhlasíte s tím, že váš příspěvek je licencován pod licencí projektu **GNU GPL-3.0-or-later**.
 
 <!-- doc-footer -->
 

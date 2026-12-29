@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-हर हाल के Pixel के लिए **प्रत्येक channel के हाल के builds** (stable, beta और canary) का एक संस्करणबद्ध संग्रह, जो सीधे Google की आधिकारिक factory और OTA इमेज से निकाला जाता है। प्रत्येक प्रविष्टि **पूर्ण** `build.prop` है, जो **हर पार्टीशन** (system, system_ext, product, vendor, odm और `_dlkm` इमेज) से विलय किया गया है, और **`ro.boot.vbmeta.digest`** (verified boot hash) रखता है। सब कुछ रिपॉज़िटरी में संग्रहीत होता है, मशीन-पठनीय `index.json` में अनुक्रमित होता है, और release एसेट के रूप में प्रकाशित किया जाता है। किसी टूलिंग की आवश्यकता नहीं।
+हर हालिया Pixel के लिए **प्रत्येक channel के हाल के builds** (stable, beta और canary) का एक संस्करणबद्ध संग्रह, जो सीधे Google की आधिकारिक factory और OTA इमेज से निकाला जाता है। प्रत्येक प्रविष्टि **पूर्ण** `build.prop` है, जो **हर पार्टीशन** (system, system_ext, product, vendor, odm और `_dlkm` इमेज) से विलय किया गया है, और **`ro.boot.vbmeta.digest`** (verified boot hash) रखता है। सब कुछ रिपॉज़िटरी में संग्रहीत होता है, मशीन-पठनीय `index.json` में अनुक्रमित होता है, और release एसेट के रूप में प्रकाशित किया जाता है। किसी टूलिंग की आवश्यकता नहीं।
 
 ## डेटा प्राप्त करें
 
@@ -41,50 +41,49 @@
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, एक मशीन-पठनीय मेनिफ़ेस्ट जो प्रत्येक डिवाइस → channel → नवीनतम build को मैप करता है, जिसमें `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` और `vbmeta_digest` होते हैं। स्वचालन और टूलिंग के लिए आदर्श।
-- **Releases**, प्रत्येक `.prop` अलग-अलग संलग्न किया जाता है (साथ में `index.json`) नवीनतम [release](https://github.com/VictorGabriel7Dev/build.prop/releases) में (टैग `build-YYYYMMDD`)।
+- **`index.json`**, एक मशीन-पठनीय मेनिफ़ेस्ट जो प्रत्येक डिवाइस और channel को उसके नवीनतम build से मैप करता है, जिसमें `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` और `vbmeta_digest` होते हैं। स्वचालन और टूलिंग के लिए आदर्श।
+- **Releases**, प्रत्येक डेटा लहर एक [release](https://github.com/VictorGabriel7Dev/build.prop/releases) है जिसका टैग `build-YYYYMMDD` है, जिसमें उस लहर की `.prop` फ़ाइलें अलग-अलग संलग्न होती हैं, साथ में `index.json`।
 
-**सत्यापित करें:** `index.json` और उसमें सूचीबद्ध प्रत्येक `.prop` एक अलग Ed25519 हस्ताक्षर (`<path>.sig`) के साथ आता है, जिसे `keyring/` में मौजूद सार्वजनिक कुंजी के विरुद्ध जाँचा जा सकता है, ताकि डेटा स्वयं को सत्यापित कर सके।
+**सत्यापित करें:** रिपॉज़िटरी में `index.json` और उसके `builds` में सूचीबद्ध प्रत्येक `.prop` का एक अलग Ed25519 हस्ताक्षर (`<path>.sig`) होता है, जिसे `keyring/` में मौजूद सार्वजनिक कुंजी के विरुद्ध जाँचा जा सकता है, इसलिए डेटा को स्वतंत्र रूप से सत्यापित किया जा सकता है।
 
 प्रत्येक `.prop` उस सटीक डिवाइस और build के लिए प्रॉपर्टीज़ का पूर्ण, व्यवस्थित सेट है, सभी पार्टीशन, साथ में `ro.boot.vbmeta.digest`।
 
 ## इसमें क्या है
 
-- **हर हाल का Pixel डिवाइस** (Pixel 6 और नया)।
-- **प्रति डिवाइस तीन channel**, stable, beta और canary, प्रत्येक के नवीनतम builds (यह इस पर निर्भर करता है कि Google वास्तव में क्या प्रकाशित करता है। कुछ बिल्कुल नए डिवाइस के पास canary पर अभी भी केवल एक या दो build होते हैं)।
+- **हर हालिया Pixel डिवाइस** (Pixel 6 और नया)।
+- **प्रति डिवाइस तीन channel**, stable, beta और canary, प्रत्येक के नवीनतम builds, यह इस पर निर्भर करता है कि Google वास्तव में क्या प्रकाशित करता है। कुछ बिल्कुल नए डिवाइस के पास canary पर अभी भी केवल एक या दो build होते हैं।
 - **पूर्ण `build.prop`** प्रति build (~300-390 प्रॉपर्टीज़), सभी पार्टीशन से विलय किया गया।
 - **`vbmeta.digest`** (verified boot hash) प्रॉपर्टीज़ के साथ संग्रहीत।
 
 ## स्वयं एक बनाएँ
 
-किसी `.prop` को डाउनलोड करने के बजाय स्थानीय रूप से निकालने के लिए, आपको एक Unix-जैसे वातावरण (Bash के साथ Linux या macOS) के साथ-साथ `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq`, और `payload_dumper` के साथ Python ≥3.8 की आवश्यकता है। `requirements.sh` अधिकांश पैकेज मैनेजरों में निर्भरताएँ स्थापित करता है (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux)।
+किसी `.prop` को डाउनलोड करने के बजाय स्थानीय रूप से निकालने के लिए, आपको Bash के साथ Linux और Python 3.9 या नया संस्करण चाहिए। `requirements.sh` बाकी सब कुछ (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` और कुछ सामान्य टूल) आपके डिस्ट्रिब्यूशन के पैकेज मैनेजर से स्थापित करता है।
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-समर्थित डिवाइस [Google Android Images](https://developers.google.com/android/images) और [Beta OTA पृष्ठों](https://developer.android.com/about/versions/17/download-ota) पर उपलब्ध factory और OTA इमेज हैं। निष्कर्षण प्रत्येक payload पार्टीशन को एक-एक करके पढ़ता है (कम मेमोरी) और EROFS, ext4, sparse तथा boot/init_boot इमेज को संभालता है।
+`--only` अल्पविराम से अलग किए गए एक या अधिक codenames लेता है, `--tracks` `stable`, `beta` और `canary` में से कोई भी, और `--per-track` यह कि प्रत्येक के कितने हाल के builds चाहिए। समर्थित डिवाइस वे हैं जिनकी factory या OTA इमेज [Google Android Images](https://developers.google.com/android/images) और [Beta OTA पृष्ठों](https://developer.android.com/about/versions/18/download-ota) पर उपलब्ध हैं। प्रत्येक build कुछ गीगाबाइट का डाउनलोड है। EROFS, ext4, sparse और `super.img` इमेज संभाली जाती हैं।
 
 ## स्वचालन
 
-संग्रह स्वचालित रूप से वर्तमान रहता है: जैसे ही Google नए builds प्रकाशित करता है, उन्हें निकाला जाता है (पूर्ण, सभी पार्टीशन, `vbmeta.digest` के साथ), नई `.prop` फ़ाइलें `<codename>/` के अंतर्गत कमिट की जाती हैं, `index.json` को ताज़ा किया जाता है, और एक दिनांकित release (`build-YYYYMMDD`) बनाई जाती है ताकि प्रत्येक लहर की सूचना वॉचर्स को मिल जाए।
+संग्रह स्वचालित रूप से अद्यतन रहता है। जैसे ही Google नए builds प्रकाशित करता है, उन्हें निकाला जाता है (पूर्ण, सभी पार्टीशन, `vbmeta.digest` के साथ), नई `.prop` फ़ाइलें `<codename>/` के अंतर्गत कमिट की जाती हैं, `index.json` को ताज़ा किया जाता है, और एक दिनांकित release (`build-YYYYMMDD`) बनाई जाती है ताकि प्रत्येक लहर की सूचना वॉचर्स को मिल जाए।
 
-पूरी पाइपलाइन `.github/workflows/build.yml` है। इसे चुने हुए डिवाइस और channels के लिए मांग पर (`workflow_dispatch`) भी चलाया जा सकता है।
+पाइपलाइन `.github/workflows/build.yml` है। इसे चुने हुए डिवाइस और channels के लिए मांग पर (`workflow_dispatch`) भी चलाया जा सकता है।
 
 ## AI एजेंट
 
-यह कॉर्पस प्रोग्रामों और एजेंटों द्वारा उपभोग किए जाने के लिए बनाया गया है, केवल लोगों द्वारा पढ़े जाने के लिए नहीं। `index.json` एक मशीन-पठनीय अनुबंध है (डिवाइस, channel, नवीनतम build, मुख्य fingerprint फ़ील्ड के साथ), प्रत्येक `.prop` एक सादा key/value फ़ाइल है, और दिनांकित releases प्रत्येक `.prop` को अलग-अलग संलग्न करती हैं। एजेंट और स्वचालन योगदानकर्ताओं का स्वागत है, जिन्हें मनुष्यों के समान ही समीक्षा मानक पर रखा जाता है। डेटा अनुबंध और इसे कैसे उपभोग करें, इसके लिए [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) देखें।
+यह कॉर्पस प्रोग्रामों और एजेंटों द्वारा उपभोग किए जाने के लिए बनाया गया है, केवल लोगों द्वारा पढ़े जाने के लिए नहीं। `index.json` एक मशीन-पठनीय अनुबंध है (डिवाइस, channel, नवीनतम build, मुख्य fingerprint फ़ील्ड के साथ), प्रत्येक `.prop` एक सादी key/value फ़ाइल है, और प्रत्येक दिनांकित release अपनी लहर की `.prop` फ़ाइलों को अलग-अलग संलग्न करती है। एजेंट और स्वचालन योगदानकर्ताओं का स्वागत है, जिन्हें मनुष्यों के समान ही समीक्षा मानक पर रखा जाता है। डेटा अनुबंध और इसे कैसे उपभोग करें, इसके लिए [`docs/AI-AGENTS.md`](docs/hi/AI-AGENTS.md) देखें।
 
 ## दस्तावेज़ीकरण
 
-पूर्ण दस्तावेज़ीकरण [Wiki](../../wiki) में रहता है, प्रति भाषा एक पृष्ठ। यह डेटा प्रारूप, कॉर्पस की फ़ाइल संरचना और एजेंट अनुबंध को कवर करता है।
+पूर्ण दस्तावेज़ीकरण [Wiki](../../wiki) में उपलब्ध है, प्रति भाषा एक पृष्ठ। यह डेटा प्रारूप, कॉर्पस की फ़ाइल संरचना और एजेंट अनुबंध को कवर करता है।
 
-- [AI एजेंट](docs/AI-AGENTS.md), प्रोग्रामों और एजेंटों के लिए डेटा अनुबंध।
-- [डेटा प्रारूप](docs/DATA-FORMAT.md), प्रत्येक `.prop` और `index.json` फ़ील्ड का क्या अर्थ है।
-- [फ़ाइल संरचना](docs/FILE-STRUCTURE.md), कॉर्पस और रिपॉज़िटरी किस तरह व्यवस्थित हैं।
+- [AI एजेंट](docs/hi/AI-AGENTS.md), प्रोग्रामों और एजेंटों के लिए डेटा अनुबंध।
+- [डेटा प्रारूप](docs/hi/DATA-FORMAT.md), प्रत्येक `.prop` और `index.json` फ़ील्ड का क्या अर्थ है।
+- [फ़ाइल संरचना](docs/hi/FILE-STRUCTURE.md), कॉर्पस और रिपॉज़िटरी किस तरह व्यवस्थित हैं।
 
 ## आभार
 

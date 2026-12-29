@@ -34,7 +34,7 @@ Jak jsou korpus a repozitář uspořádány.
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,21 +56,21 @@ build.prop/
 
 ## Datové adresáře
 
-Každé zařízení má jeden adresář pojmenovaný podle svého kódového názvu (např. `akita/`, `husky/`). Uvnitř jsou soubory `.prop` pro poslední sestavení každého kanálu:
+Každé zařízení má jeden adresář pojmenovaný podle svého kódového názvu (např. `akita/`, `husky/`). Uvnitř jsou soubory `.prop` každého kanálu, nedávná sestavení i starší:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Uchovávají se nedávná sestavení každého kanálu (archiv se hromadí). Viz [DATA-FORMAT](DATA-FORMAT.md) ohledně toho, co `.prop` obsahuje.
+Uchovávají se nedávná sestavení každého kanálu (archiv postupně roste). Co `.prop` obsahuje, popisuje [DATA-FORMAT](DATA-FORMAT.md).
 
 ## Sada nástrojů
 
-Skripty extrahují `.prop` z oficiálních obrazů Googlu, jeden oddíl payloadu po druhém (nízká spotřeba paměti), a zpracovávají obrazy EROFS, ext4, sparse a boot/init_boot. `requirements.sh` nainstaluje závislosti. `download_latest_ota_build.sh` stáhne obraz. `extract_images.sh` vytvoří `.prop`. `gen_index.py` znovu sestaví `index.json`. Pipeline běží automaticky v `.github/workflows/build.yml`.
+`pixel_fullprop.py` stahuje oficiální obrazy Googlu a extrahuje kompletní soubory `.prop`, jedno sestavení po druhém, a zpracovává obrazy EROFS, ext4, sparse a `super.img`. `requirements.sh` nainstaluje jeho závislosti. `gen_index.py` znovu sestaví `index.json`. Pipeline běží automaticky v `.github/workflows/build.yml`. Ostatní shellové skripty jsou původní ruční postup: `download_latest_ota_build.sh` stáhne obraz do `dl/` a `extract_images.sh` z něj vytvoří `.prop`, bez `ro.boot.vbmeta.digest`.
 
 ## Dokumentace
 
-`docs/` je zdrojem pravdy pro Wiki: anglické stránky žijí v `docs/*.md`, jejich překlady v `docs/<lang>/` a navigační hlavičku plus atribuční patičku generuje `.github/scripts/gen-doc-nav.py`. Wiki je vytvořena z `docs/` pomocí `.github/scripts/gen_wiki.sh` a udržována v synchronizaci přes `.github/workflows/wiki-sync.yml`.
+`docs/` je zdrojem pravdy pro Wiki: anglické stránky jsou v `docs/*.md`, jejich překlady v `docs/<lang>/` a navigační hlavičku plus atribuční patičku generuje `.github/scripts/gen-doc-nav.py`. Wiki je vytvořena z `docs/` pomocí `.github/scripts/gen_wiki.sh` a udržována v synchronizaci přes `.github/workflows/wiki-sync.yml`.
 
 <!-- doc-footer -->
 

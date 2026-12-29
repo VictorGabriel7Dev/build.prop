@@ -34,7 +34,7 @@
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,17 +56,17 @@ build.prop/
 
 ## Каталоги даних
 
-Кожен пристрій має один каталог, названий за його кодовим ім'ям (напр. `akita/`, `husky/`). Усередині містяться файли `.prop` для останніх складань кожного каналу:
+Кожен пристрій має один каталог, названий за його кодовим ім'ям (напр. `akita/`, `husky/`). Усередині містяться файли `.prop` кожного каналу, нещодавні збірки та старіші:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Зберігаються останні складання кожного каналу (архів накопичується). Див. [DATA-FORMAT](DATA-FORMAT.md) щодо того, що містить `.prop`.
+Зберігаються останні збірки кожного каналу (архів поповнюється). Див. [DATA-FORMAT](DATA-FORMAT.md) щодо того, що містить `.prop`.
 
 ## Інструментарій
 
-Скрипти витягують `.prop` з офіційних образів Google, по одному розділу payload за раз (низьке споживання пам'яті), обробляючи образи EROFS, ext4, sparse і boot/init_boot. `requirements.sh` встановлює залежності. `download_latest_ota_build.sh` отримує образ. `extract_images.sh` створює `.prop`. `gen_index.py` перебудовує `index.json`. Конвеєр запускається автоматично в `.github/workflows/build.yml`.
+`pixel_fullprop.py` завантажує офіційні образи Google і витягує повні файли `.prop`, по одній збірці за раз, обробляючи образи EROFS, ext4, sparse і `super.img`. `requirements.sh` встановлює його залежності. `gen_index.py` перебудовує `index.json`. Конвеєр запускається автоматично в `.github/workflows/build.yml`. Решта shell-скриптів є початковим ручним шляхом: `download_latest_ota_build.sh` завантажує образ у `dl/`, а `extract_images.sh` перетворює його на `.prop`, без `ro.boot.vbmeta.digest`.
 
 ## Документація
 

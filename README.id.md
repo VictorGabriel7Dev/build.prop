@@ -41,50 +41,49 @@ Tiga cara, tanpa pengaturan:
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, manifes yang dapat dibaca mesin yang memetakan setiap perangkat → channel → build terbaru, dengan `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` dan `vbmeta_digest`. Ideal untuk otomatisasi dan perkakas.
-- **Releases**, setiap `.prop` dilampirkan secara individual (plus `index.json`) ke [rilis](https://github.com/VictorGabriel7Dev/build.prop/releases) terbaru (dengan tag `build-YYYYMMDD`).
+- **`index.json`**, manifes yang dapat dibaca mesin yang memetakan setiap perangkat dan channel ke build terbarunya, dengan `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` dan `vbmeta_digest`. Ideal untuk otomatisasi dan perkakas.
+- **Releases**, setiap gelombang data adalah [rilis](https://github.com/VictorGabriel7Dev/build.prop/releases) dengan tag `build-YYYYMMDD`, dengan file `.prop` dari gelombang tersebut dilampirkan secara individual, plus `index.json`.
 
-**Verifikasi:** `index.json` dan setiap `.prop` yang tercantum di dalamnya dilengkapi tanda tangan Ed25519 terpisah (`<path>.sig`), yang dapat diperiksa terhadap kunci publik di `keyring/`, sehingga data memverifikasi dirinya sendiri.
+**Verifikasi:** di repositori, `index.json` dan setiap `.prop` yang tercantum dalam `builds`-nya memiliki tanda tangan Ed25519 terpisah (`<path>.sig`), yang dapat diperiksa terhadap kunci publik di `keyring/`, sehingga data dapat diverifikasi secara independen.
 
 Setiap `.prop` adalah kumpulan properti yang lengkap dan terorganisir untuk perangkat dan build persis tersebut, semua partisi, plus `ro.boot.vbmeta.digest`.
 
 ## Apa isinya
 
 - **Setiap perangkat Pixel terbaru** (Pixel 6 dan yang lebih baru).
-- **Tiga channel per perangkat**, stable, beta dan canary, build terbaru dari masing-masing (bergantung pada apa yang benar-benar dipublikasikan Google. Beberapa perangkat yang sangat baru masih hanya memiliki satu atau dua build di canary).
+- **Tiga channel per perangkat**, stable, beta dan canary, build terbaru dari masing-masing, bergantung pada apa yang benar-benar dipublikasikan Google. Beberapa perangkat yang sangat baru masih hanya memiliki satu atau dua build di canary.
 - **`build.prop` lengkap** per build (~300-390 properti), digabungkan dari semua partisi.
 - **`vbmeta.digest`** (verified boot hash) disimpan bersama properti.
 
 ## Bangun sendiri
 
-Untuk mengekstrak satu `.prop` secara lokal alih-alih mengunduhnya, Anda memerlukan lingkungan mirip Unix (Linux atau macOS dengan Bash) ditambah `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq`, dan Python ≥3.8 dengan `payload_dumper`. `requirements.sh` memasang dependensi di sebagian besar manajer paket (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+Untuk mengekstrak sebuah `.prop` secara lokal alih-alih mengunduhnya, Anda memerlukan Linux dengan Bash dan Python 3.9 atau yang lebih baru. `requirements.sh` memasang semua yang lain (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` dan beberapa alat umum) dengan manajer paket distribusi Anda.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-Perangkat yang didukung adalah image factory dan OTA di [Google Android Images](https://developers.google.com/android/images) dan [halaman Beta OTA](https://developer.android.com/about/versions/17/download-ota). Ekstraksi membaca setiap partisi payload satu per satu (memori rendah) dan menangani image EROFS, ext4, sparse dan boot/init_boot.
+`--only` menerima satu atau beberapa codename yang dipisahkan koma, `--tracks` menerima `stable`, `beta` dan `canary` dalam kombinasi apa pun, dan `--per-track` menentukan berapa banyak build terkini dari masing-masing. Perangkat yang didukung adalah yang memiliki image factory atau OTA di [Google Android Images](https://developers.google.com/android/images) dan [halaman Beta OTA](https://developer.android.com/about/versions/18/download-ota). Setiap build adalah unduhan beberapa gigabita. Image EROFS, ext4, sparse dan `super.img` ditangani.
 
 ## Otomatisasi
 
-Arsip tetap mutakhir secara otomatis: saat Google mempublikasikan build baru, build tersebut diekstrak (lengkap, semua partisi, dengan `vbmeta.digest`), `.prop` baru di-commit di bawah `<codename>/`, `index.json` diperbarui, dan sebuah rilis bertanggal (`build-YYYYMMDD`) dibuat sehingga para pemantau diberi tahu tentang setiap gelombang.
+Arsip tetap mutakhir secara otomatis. Saat Google mempublikasikan build baru, build tersebut diekstrak (lengkap, semua partisi, dengan `vbmeta.digest`), `.prop` baru di-commit di bawah `<codename>/`, `index.json` diperbarui, dan sebuah rilis bertanggal (`build-YYYYMMDD`) dibuat sehingga para pemantau diberi tahu tentang setiap gelombang.
 
 Pipeline-nya adalah `.github/workflows/build.yml`. Pipeline ini juga dapat dijalankan sesuai permintaan (`workflow_dispatch`) untuk perangkat dan channel tertentu.
 
 ## Agen AI
 
-Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca oleh manusia. `index.json` adalah kontrak yang dapat dibaca mesin (perangkat, channel, build terbaru, dengan field sidik jari utamanya), setiap `.prop` adalah file key/value biasa, dan rilis bertanggal melampirkan setiap `.prop` secara individual. Kontributor agen dan otomatisasi diterima, dengan standar tinjauan yang sama seperti manusia. Lihat [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) untuk kontrak data dan cara mengonsumsinya.
+Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca oleh manusia. `index.json` adalah kontrak yang dapat dibaca mesin (perangkat, channel, build terbaru, dengan field sidik jari utamanya), setiap `.prop` adalah file key/value biasa, dan setiap rilis bertanggal melampirkan file `.prop` dari gelombangnya secara individual. Kontributor agen dan otomatisasi diterima, dengan standar tinjauan yang sama seperti manusia. Lihat [`docs/AI-AGENTS.md`](docs/id/AI-AGENTS.md) untuk kontrak data dan cara mengonsumsinya.
 
 ## Dokumentasi
 
 Dokumentasi lengkap tersedia di [Wiki](../../wiki), satu halaman per bahasa. Mencakup format data, struktur file korpus dan kontrak agen.
 
-- [Agen AI](docs/AI-AGENTS.md), kontrak data untuk program dan agen.
-- [Format data](docs/DATA-FORMAT.md), arti setiap field `.prop` dan `index.json`.
-- [Struktur file](docs/FILE-STRUCTURE.md), bagaimana korpus dan repositori ditata.
+- [Agen AI](docs/id/AI-AGENTS.md), kontrak data untuk program dan agen.
+- [Format data](docs/id/DATA-FORMAT.md), arti setiap field `.prop` dan `index.json`.
+- [Struktur file](docs/id/FILE-STRUCTURE.md), bagaimana korpus dan repositori ditata.
 
 ## Ucapan Terima Kasih
 

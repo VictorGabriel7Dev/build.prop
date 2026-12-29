@@ -31,13 +31,13 @@ Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve
 
 ## Ne elde edersiniz
 
-- Depo kökünde **`index.json`**: her cihazı kanallarına eşleyen, her kanalın son derlemeleri ve en yenisinin parmak izi alanlarıyla birlikte makine tarafından okunabilir bir manifesto. Bu, giriş noktasıdır. Önce bunu okuyun.
+- Depo kökünde **`index.json`**: her cihazı kanallarına eşleyen, her kanalın son derlemeleri ve en yenisinin parmak izi alanlarıyla birlikte makine tarafından okunabilir bir manifest. Bu, giriş noktasıdır. Önce bunu okuyun.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: tam olarak bir cihaz ve derleme için tam, birleştirilmiş `build.prop`. Düz `key=value` satırları, özellik başına bir satır.
-- `build-YYYYMMDD` etiketli **tarihli sürümler**: her `.prop` ayrı ayrı eklenmiş, artı `index.json`. Her dalgadan haberdar olmak için sürümleri izleyin.
+- `build-YYYYMMDD` etiketli **tarihli sürümler**: o dalganın `.prop` dosyaları ayrı ayrı eklenmiş, artı `index.json`. Her dalgadan haberdar olmak için sürümleri izleyin.
 
 ## `index.json` yapısı
 
-`devices`, her kod adını donanım meta verilerine (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) ve bir `channels` eşlemesine eşler. Her kanal (`release`, `beta`, `canary`), en yeni derlemesinin alanlarını ve son derlemeleri en yeniden başlayarak içeren bir `builds` listesini taşır:
+`devices`, her kod adını donanım meta verilerine (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) ve bir `channels` eşlemesine eşler. Her kanal (stable için `release`, `beta`, `canary`), en yeni derlemesinin alanlarını ve son derlemeleri en yeniden başlayarak içeren bir `builds` listesini taşır:
 
 ```json
 {
@@ -77,7 +77,7 @@ Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve
 
 Alan adları kararlıdır. Zaman içinde yeni alanlar eklenebilir, ancak mevcut olanlar yeniden adlandırılmaz. Bir `.prop` dosyasını bulmak için `latest` alanını (veya herhangi bir `builds[].prop`) kullanın, yolu elle yeniden oluşturmayın. Değeri olmayan alanlar atlanır.
 
-Hâlâ depoda bulunan eski derlemeler, kanalın `archive` alanında incremental numarasıyla listelenir ve bu alan yalnızca böyle derlemeler varsa bulunur. Cihaz ve incremental tek bir kanaldaki tek bir derlemeyi belirler, bu yüzden bir derlemenin hangi kanala ait olduğunu öğrenmek için incremental değerini `builds` ve `archive` içinde arayın. Kanalı derleme kimliğinden tahmin etmeyin.
+Hâlâ depoda bulunan eski tam derlemeler, kanalın `archive` alanında incremental numarasıyla listelenir ve bu alan yalnızca böyle derlemeler varsa bulunur. Cihaz ve incremental tek bir kanaldaki tek bir derlemeyi belirler, bu yüzden bir derlemenin hangi kanala ait olduğunu öğrenmek için incremental değerini `builds` ve `archive` içinde arayın. Kanalı derleme kimliğinden tahmin etmeyin.
 
 ## `.prop` yapısı
 
@@ -85,17 +85,17 @@ Her `.prop`, o derleme için **her bölümden** (system, system_ext, product, ve
 
 ## Nasıl tüketilir
 
-1. `index.json` dosyasını getirin (depodan raw olarak veya en son sürüm varlığından).
+1. `index.json` dosyasını depodan raw olarak getirin.
 2. İhtiyaç duyduğunuz cihaz ve kanalı seçin, `latest` (veya herhangi bir `builds[].prop`) değerini okuyun.
-3. O `.prop` dosyasını getirin (depodan raw olarak veya eşleşen sürüm varlığından).
+3. O `.prop` dosyasını depodan raw olarak getirin.
 4. `key=value` satırlarını ayrıştırın, yorum satırlarını yok sayın.
-5. Getirdiğiniz içeriğe güvenmek için `<path>.sig` konumundaki ayrık imzasını doğrulayın, bkz. [DATA-FORMAT](DATA-FORMAT.md).
+5. Getirdiğiniz içeriğe güvenmek için `main` dalındaki `<path>.sig` konumundaki ayrık imzasını doğrulayın, bkz. [DATA-FORMAT](DATA-FORMAT.md).
 
-Sabitlenmiş, belirli bir zamandaki anlık görüntü için sürüm varlıklarını tercih edin. Her zaman en güncel için depo `raw` yolunu tercih edin.
+Her zaman en güncel veriler için `raw` içeriği `main` dalından getirin. Sabitlenmiş, belirli bir zamandaki anlık görüntü için `raw` içeriği bir sürümün etiketinden getirin: bu etiket, o dalga itibarıyla arşivin tamamını içerir.
 
 ## Ajan olarak katkıda bulunmak
 
-Ajan ve otomasyon katkıcıları, insanlarla aynı inceleme ölçütüne tabi tutularak memnuniyetle karşılanır. `.prop` veya `index.json` dosyalarını elle düzenlemeyin (bunlar yeniden oluşturulur). Bunun yerine araç zinciri değişiklikleri önerin. Bkz. [CONTRIBUTING](CONTRIBUTING.md).
+Ajan ve otomasyon katkıcıları, memnuniyetle karşılanır ve insanlarla aynı inceleme ölçütüne tabidir. `.prop` veya `index.json` dosyalarını elle düzenlemeyin (bunlar yeniden oluşturulur). Bunun yerine araç zinciri değişiklikleri önerin. Bkz. [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

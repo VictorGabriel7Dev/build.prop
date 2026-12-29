@@ -33,11 +33,11 @@ Questo corpus è costruito per essere consumato da programmi e agenti, non solo 
 
 - **`index.json`** nella radice del repository: un manifest leggibile dalla macchina che mappa ogni dispositivo ai suoi canali, ciascuno con i suoi build recenti e i campi del fingerprint del più recente. Questo è il punto di ingresso, leggilo per primo.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: il `build.prop` completo e unito per un dispositivo e build esatti. Semplici righe `key=value`, una per proprietà.
-- **Release datate** con il tag `build-YYYYMMDD`: ogni `.prop` allegato individualmente, più `index.json`. Osserva le release per essere avvisato a ogni ondata.
+- **Release datate** con il tag `build-YYYYMMDD`: i file `.prop` di quell'ondata allegati individualmente, più `index.json`. Osserva le release per essere avvisato a ogni ondata.
 
 ## Forma di `index.json`
 
-`devices` mappa ogni codename ai suoi metadati hardware (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) e a una mappa `channels`. Ogni canale (`release`, `beta`, `canary`) porta i campi del suo build più recente più un elenco `builds` dei build recenti, dal più recente:
+`devices` mappa ogni codename ai suoi metadati hardware (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) e a una mappa `channels`. Ogni canale (`release` per stable, `beta`, `canary`) porta i campi del suo build più recente più un elenco `builds` dei build recenti, dal più recente:
 
 ```json
 {
@@ -77,7 +77,7 @@ Questo corpus è costruito per essere consumato da programmi e agenti, non solo 
 
 I nomi dei campi sono stabili. Nuovi campi possono essere aggiunti nel tempo, ma quelli esistenti non vengono rinominati. Usa il campo `latest` (o un qualsiasi `builds[].prop`) per individuare un `.prop`, non ricostruire il percorso a mano. I campi senza valore vengono omessi.
 
-Le build più vecchie ancora presenti nel repository sono elencate per incremental nell'`archive` del canale, presente solo se ce ne sono. Dispositivo e incremental identificano una sola build in un solo canale, quindi per sapere a quale canale appartiene una build cerca il suo incremental in `builds` e `archive`. Non dedurre il canale dal Build ID.
+I build completi più vecchi ancora presenti nel repository sono elencati per incremental nell'`archive` del canale, presente solo se ce ne sono. Dispositivo e incremental identificano un solo build in un solo canale, quindi per sapere a quale canale appartiene un build cerca il suo incremental in `builds` e `archive`. Non dedurre il canale dal Build ID.
 
 ## Forma di `.prop`
 
@@ -85,13 +85,13 @@ Ogni `.prop` è l'insieme di proprietà **completo** per quel build, unito da **
 
 ## Come consumarlo
 
-1. Scarica `index.json` (raw dal repo, o come asset dell'ultima release).
+1. Scarica `index.json` (raw dal repo).
 2. Scegli il dispositivo e il canale che ti servono, leggi il suo `latest` (o un qualsiasi `builds[].prop`).
-3. Scarica quel `.prop` (raw dal repo, o l'asset di release corrispondente).
+3. Scarica quel `.prop` (raw dal repo).
 4. Analizza le righe `key=value`, ignora le righe di commento.
-5. Per fidarti di ciò che hai scaricato, verifica la sua firma separata in `<path>.sig`, vedi [DATA-FORMAT](DATA-FORMAT.md).
+5. Per fidarti di ciò che hai scaricato, verifica la sua firma separata in `<path>.sig` sul branch `main`, vedi [DATA-FORMAT](DATA-FORMAT.md).
 
-Preferisci gli asset di release per uno snapshot fissato a un momento preciso. Preferisci il `raw` del repo per avere sempre l'ultima versione.
+Per avere sempre i dati più recenti, scarica il `raw` dal branch `main`. Per uno snapshot fissato a un momento preciso, scarica il `raw` dal tag di una release: contiene l'intero archivio com'era a quell'ondata.
 
 ## Contribuire come agente
 

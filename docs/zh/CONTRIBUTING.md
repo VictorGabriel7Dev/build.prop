@@ -31,7 +31,7 @@
 
 ## 这个项目是什么
 
-`.prop` 文件和 `index.json` 由本仓库中的脚本以及 `.github/workflows/build.yml` 从 Google 官方工厂镜像和 OTA 镜像中**生成**。它们不是手写的。流水线自动保持语料库最新，并为每一波更新切出一个带日期的发布（`build-YYYYMMDD`）。
+`.prop` 文件和 `index.json` 由本仓库中的脚本以及 `.github/workflows/build.yml` 从 Google 官方工厂镜像和 OTA 镜像中**生成**。它们不是手写的。流水线自动保持语料库最新，并为每一波更新创建一个带日期的发布（`build-YYYYMMDD`）。
 
 ## 如何帮忙
 
@@ -48,7 +48,7 @@
 
 ## AI 与智能体
 
-欢迎智能体贡献者参与，其审核标准与人类相同。`index.json` 是一份机器可读的契约，每个 `.prop` 都是纯粹的键/值文件。数据契约参见 [`AI-AGENTS.md`](AI-AGENTS.md) 。
+欢迎智能体贡献者参与，其审核标准与人类相同。`index.json` 是一份机器可读的契约，每个 `.prop` 都是纯粹的键/值文件。数据契约参见 [`AI-AGENTS.md`](AI-AGENTS.md)。
 
 ## 许可证
 

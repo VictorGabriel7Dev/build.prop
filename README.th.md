@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-คลังเก็บแบบมีเวอร์ชันของ **build ล่าสุดของแต่ละ channel** (stable, beta และ canary) สำหรับ Pixel รุ่นใหม่ ๆ ทุกเครื่อง ซึ่งดึงมาโดยตรงจากอิมเมจ factory และ OTA อย่างเป็นทางการของ Google แต่ละรายการคือ `build.prop` **ฉบับเต็ม** ที่รวมจาก **ทุกพาร์ทิชัน** (system, system_ext, product, vendor, odm และอิมเมจ `_dlkm`) และมี **`ro.boot.vbmeta.digest`** (hash ของ verified boot) ทุกอย่างถูกเก็บไว้ในที่เก็บโค้ด จัดทำดัชนีไว้ใน `index.json` ที่เครื่องอ่านได้ และเผยแพร่เป็นแอสเซตของ release โดยไม่ต้องใช้เครื่องมือใด ๆ
+คลังเก็บแบบมีเวอร์ชันของ **build ล่าสุด ๆ ของแต่ละ channel** (stable, beta และ canary) สำหรับ Pixel รุ่นใหม่ ๆ ทุกเครื่อง ซึ่งดึงมาโดยตรงจากอิมเมจ factory และ OTA อย่างเป็นทางการของ Google แต่ละรายการคือ `build.prop` **ฉบับเต็ม** ที่รวมจาก **ทุกพาร์ทิชัน** (system, system_ext, product, vendor, odm และอิมเมจ `_dlkm`) และมี **`ro.boot.vbmeta.digest`** (hash ของ verified boot) ทุกอย่างถูกเก็บไว้ในที่เก็บโค้ด จัดทำดัชนีไว้ใน `index.json` ที่เครื่องอ่านได้ และเผยแพร่เป็นแอสเซตของ release โดยไม่ต้องใช้เครื่องมือใด ๆ
 
 ## รับข้อมูล
 
@@ -41,50 +41,49 @@
   - `<codename>_<incremental>.prop` stable
   - `<codename>_beta_<incremental>.prop` beta
   - `<codename>_canary_<incremental>.prop` canary
-- **`index.json`** ไฟล์ manifest ที่เครื่องอ่านได้ ซึ่งจับคู่แต่ละอุปกรณ์ channel และ build ล่าสุด พร้อม `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` และ `vbmeta_digest` เหมาะอย่างยิ่งสำหรับงานอัตโนมัติและเครื่องมือต่าง ๆ
-- **Releases** แต่ละไฟล์ `.prop` จะถูกแนบแยกต่างหาก (พร้อม `index.json`) กับ [release](https://github.com/VictorGabriel7Dev/build.prop/releases) ล่าสุด (ติดแท็ก `build-YYYYMMDD`)
+- **`index.json`** ไฟล์ manifest ที่เครื่องอ่านได้ ซึ่งจับคู่แต่ละอุปกรณ์และ channel เข้ากับ build ล่าสุดของมัน พร้อม `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` และ `vbmeta_digest` เหมาะอย่างยิ่งสำหรับงานอัตโนมัติและเครื่องมือต่าง ๆ
+- **Releases** ข้อมูลแต่ละระลอกคือ [release](https://github.com/VictorGabriel7Dev/build.prop/releases) ที่ติดแท็ก `build-YYYYMMDD` โดยมีไฟล์ `.prop` ของระลอกนั้นแนบแยกต่างหาก พร้อม `index.json`
 
-**ตรวจสอบ** `index.json` และทุกไฟล์ `.prop` ที่ระบุไว้ในนั้นมาพร้อมลายเซ็น Ed25519 แบบแยก (`<path>.sig`) ซึ่งตรวจสอบได้กับกุญแจสาธารณะใน `keyring/` ดังนั้นข้อมูลจึงตรวจสอบตัวเองได้
+**ตรวจสอบ:** ในที่เก็บโค้ด `index.json` และทุกไฟล์ `.prop` ที่ระบุไว้ใน `builds` ของมันมีลายเซ็น Ed25519 แบบแยก (`<path>.sig`) ซึ่งตรวจสอบได้กับกุญแจสาธารณะใน `keyring/` ดังนั้นจึงตรวจสอบข้อมูลได้อย่างอิสระ
 
 `.prop` แต่ละไฟล์คือชุดคุณสมบัติฉบับเต็มที่จัดระเบียบแล้วสำหรับอุปกรณ์และ build นั้นโดยเฉพาะ ทุกพาร์ทิชัน พร้อม `ro.boot.vbmeta.digest`
 
 ## มีอะไรอยู่ข้างใน
 
 - **อุปกรณ์ Pixel รุ่นใหม่ทุกเครื่อง** (Pixel 6 ขึ้นไป)
-- **สาม channel ต่ออุปกรณ์** stable, beta และ canary ซึ่งเป็น build ล่าสุดของแต่ละอัน (ขึ้นอยู่กับสิ่งที่ Google เผยแพร่จริง อุปกรณ์ใหม่เอี่ยมบางเครื่องยังมีเพียงหนึ่งหรือสอง build บน canary)
+- **สาม channel ต่ออุปกรณ์** stable, beta และ canary ซึ่งเป็น build ล่าสุดของแต่ละอัน โดยขึ้นอยู่กับสิ่งที่ Google เผยแพร่จริง อุปกรณ์ใหม่เอี่ยมบางเครื่องยังมีเพียงหนึ่งหรือสอง build บน canary
 - **`build.prop` ฉบับเต็ม** ต่อ build (~300-390 คุณสมบัติ) รวมจากทุกพาร์ทิชัน
 - **`vbmeta.digest`** (hash ของ verified boot) ถูกเก็บไว้ข้างคุณสมบัติ
 
 ## สร้างเองสักไฟล์
 
-หากต้องการแยกไฟล์ `.prop` ในเครื่องเองแทนการดาวน์โหลด คุณต้องมีสภาพแวดล้อมแบบ Unix (Linux หรือ macOS ที่มี Bash) พร้อมกับ `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` และ Python ≥3.8 พร้อม `payload_dumper` โดย `requirements.sh` จะติดตั้ง dependency เหล่านี้ผ่านตัวจัดการแพ็กเกจส่วนใหญ่ (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux)
+หากต้องการแยกไฟล์ `.prop` ในเครื่องเองแทนการดาวน์โหลด คุณต้องมี Linux พร้อม Bash และ Python 3.9 ขึ้นไป โดย `requirements.sh` จะติดตั้งส่วนที่เหลือทั้งหมด (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` และเครื่องมือทั่วไปอีกเล็กน้อย) ด้วยตัวจัดการแพ็กเกจของดิสทริบิวชันที่คุณใช้
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-อุปกรณ์ที่รองรับคืออิมเมจ factory และ OTA ที่อยู่บน [Google Android Images](https://developers.google.com/android/images) และ [หน้า Beta OTA](https://developer.android.com/about/versions/17/download-ota) การแยกไฟล์จะอ่านแต่ละพาร์ทิชันของ payload ทีละรายการ (ใช้หน่วยความจำต่ำ) และรองรับอิมเมจแบบ EROFS, ext4, sparse และ boot/init_boot
+`--only` รับ codename หนึ่งรายการขึ้นไปโดยคั่นด้วยเครื่องหมายจุลภาค `--tracks` รับค่าใดก็ได้ตั้งแต่หนึ่งค่าขึ้นไปจาก `stable`, `beta` และ `canary` ส่วน `--per-track` คือจำนวน build ล่าสุด ๆ ของแต่ละ channel อุปกรณ์ที่รองรับคืออุปกรณ์ที่มีอิมเมจ factory หรือ OTA อยู่บน [Google Android Images](https://developers.google.com/android/images) และ [หน้า Beta OTA](https://developer.android.com/about/versions/18/download-ota) แต่ละ build ต้องดาวน์โหลดหลายกิกะไบต์ รองรับอิมเมจแบบ EROFS, ext4, sparse และ `super.img`
 
 ## ระบบอัตโนมัติ
 
-คลังเก็บจะเป็นปัจจุบันโดยอัตโนมัติ: เมื่อ Google เผยแพร่ build ใหม่ build เหล่านั้นจะถูกแยกออกมา (ฉบับเต็ม ทุกพาร์ทิชัน พร้อม `vbmeta.digest`) ไฟล์ `.prop` ใหม่จะถูก commit ไว้ภายใต้ `<codename>/` `index.json` จะถูกรีเฟรช และมีการสร้าง release ที่ระบุวันที่ (`build-YYYYMMDD`) เพื่อให้ผู้ติดตามได้รับแจ้งทุกระลอก
+คลังเก็บจะเป็นปัจจุบันโดยอัตโนมัติ เมื่อ Google เผยแพร่ build ใหม่ build เหล่านั้นจะถูกแยกออกมา (ฉบับเต็ม ทุกพาร์ทิชัน พร้อม `vbmeta.digest`) ไฟล์ `.prop` ใหม่จะถูก commit ไว้ภายใต้ `<codename>/` ส่วน `index.json` จะถูกรีเฟรช และมีการสร้าง release ที่ระบุวันที่ (`build-YYYYMMDD`) เพื่อให้ผู้ติดตามได้รับแจ้งทุกระลอก
 
 ไปป์ไลน์คือ `.github/workflows/build.yml` และยังสั่งรันตามต้องการ (`workflow_dispatch`) สำหรับอุปกรณ์และ channel ที่เลือกได้ด้วย
 
 ## เอเจนต์ AI
 
-คอร์ปัสนี้ถูกสร้างขึ้นเพื่อให้โปรแกรมและเอเจนต์นำไปใช้ ไม่ใช่เพียงให้คนอ่านเท่านั้น `index.json` คือสัญญาที่เครื่องอ่านได้ (อุปกรณ์, channel, build ล่าสุด พร้อมฟิลด์ลายนิ้วมือสำคัญ ๆ) `.prop` แต่ละไฟล์เป็นไฟล์ key/value ธรรมดา และ release ที่ระบุวันที่จะแนบ `.prop` ทุกไฟล์แยกต่างหาก ยินดีต้อนรับผู้ร่วมสนับสนุนที่เป็นเอเจนต์และระบบอัตโนมัติ โดยยึดเกณฑ์การรีวิวเดียวกันกับมนุษย์ ดู [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) สำหรับสัญญาข้อมูลและวิธีนำไปใช้
+คอร์ปัสนี้ถูกสร้างขึ้นเพื่อให้โปรแกรมและเอเจนต์นำไปใช้ ไม่ใช่เพียงให้คนอ่านเท่านั้น `index.json` คือสัญญาที่เครื่องอ่านได้ (อุปกรณ์, channel, build ล่าสุด พร้อมฟิลด์ลายนิ้วมือหลัก) `.prop` แต่ละไฟล์เป็นไฟล์ key/value ธรรมดา และ release ที่ระบุวันที่แต่ละรายการจะแนบไฟล์ `.prop` ของระลอกนั้นแยกต่างหาก ยินดีต้อนรับผู้ร่วมสนับสนุนที่เป็นเอเจนต์และระบบอัตโนมัติ โดยยึดเกณฑ์การรีวิวเดียวกันกับมนุษย์ ดู [`docs/AI-AGENTS.md`](docs/th/AI-AGENTS.md) สำหรับสัญญาข้อมูลและวิธีนำไปใช้
 
 ## เอกสาร
 
 เอกสารฉบับเต็มอยู่ใน [Wiki](../../wiki) หนึ่งหน้าต่อหนึ่งภาษา ครอบคลุมรูปแบบข้อมูล โครงสร้างไฟล์ของคอร์ปัส และสัญญาของเอเจนต์
 
-- [เอเจนต์ AI](docs/AI-AGENTS.md) สัญญาข้อมูลสำหรับโปรแกรมและเอเจนต์
-- [รูปแบบข้อมูล](docs/DATA-FORMAT.md) ความหมายของแต่ละฟิลด์ใน `.prop` และ `index.json`
-- [โครงสร้างไฟล์](docs/FILE-STRUCTURE.md) การจัดวางของคอร์ปัสและที่เก็บโค้ด
+- [เอเจนต์ AI](docs/th/AI-AGENTS.md) สัญญาข้อมูลสำหรับโปรแกรมและเอเจนต์
+- [รูปแบบข้อมูล](docs/th/DATA-FORMAT.md) ความหมายของแต่ละฟิลด์ใน `.prop` และ `index.json`
+- [โครงสร้างไฟล์](docs/th/FILE-STRUCTURE.md) การจัดวางของคอร์ปัสและที่เก็บโค้ด
 
 ## กิตติกรรมประกาศ
 
@@ -107,7 +106,7 @@ git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop &
 
 ## เครื่องหมายการค้า
 
-Android, Pixel และ Google เป็นเครื่องหมายการค้าของ Google LLC โปรเจกต์นี้เป็นคลังเก็บข้อมูลที่เปิดเผยต่อสาธารณะอย่างเป็นอิสระ และไม่ได้มีความเกี่ยวข้อง ได้รับการรับรอง หรือได้รับการสนับสนุนจาก Google
+Android, Pixel และ Google เป็นเครื่องหมายการค้าของ Google LLC โปรเจกต์นี้เป็นคลังเก็บอิสระของข้อมูลที่เปิดเผยต่อสาธารณะ และไม่ได้มีความเกี่ยวข้อง ได้รับการรับรอง หรือได้รับการสนับสนุนจาก Google
 
 ## สัญญาอนุญาต
 

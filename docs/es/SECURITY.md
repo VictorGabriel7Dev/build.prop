@@ -35,8 +35,8 @@ Por tanto, los problemas relevantes para la seguridad se limitan al **toolchain*
 
 - una dependencia o un paso de manejo de imágenes que podría ejecutar código no confiable durante la extracción
 - una mala configuración del workflow que podría filtrar un token o publicar algo no deseado
-- una preocupación de cadena de suministro en `requirements.sh` o los submódulos
-- un archivo firmado (`index.json` o un `.prop`) cuya firma no se verifica con la clave de `keyring/`
+- un problema de cadena de suministro en `requirements.sh` o los submódulos
+- un archivo firmado (`index.json` o un `.prop`) cuya firma no resulta válida con la clave de `keyring/`
 
 ## Reporte
 

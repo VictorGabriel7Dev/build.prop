@@ -33,11 +33,11 @@ Ce corpus est conçu pour être consommé par des programmes et des agents, pas 
 
 - **`index.json`** à la racine du dépôt : un manifeste lisible par machine qui associe chaque appareil à ses canaux, chacun avec ses builds récents et les champs d'empreinte du plus récent. C'est le point d'entrée, lisez-le en premier.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`** : le `build.prop` complet et fusionné pour un appareil et un build précis. De simples lignes `key=value`, une par propriété.
-- **Releases datées** taguées `build-YYYYMMDD` : chaque `.prop` joint individuellement, plus l'`index.json`. Surveillez les releases pour être notifié de chaque vague.
+- **Releases datées** taguées `build-YYYYMMDD` : les fichiers `.prop` de cette vague joints individuellement, plus l'`index.json`. Surveillez les releases pour être notifié de chaque vague.
 
 ## Forme d'`index.json`
 
-`devices` associe chaque codename à ses métadonnées matérielles (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) et à une map `channels`. Chaque canal (`release`, `beta`, `canary`) porte les champs de son build le plus récent, plus une liste `builds` des builds récents, du plus récent au plus ancien :
+`devices` associe chaque codename à ses métadonnées matérielles (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) et à une map `channels`. Chaque canal (`release` pour stable, `beta`, `canary`) porte les champs de son build le plus récent, plus une liste `builds` des builds récents, du plus récent au plus ancien :
 
 ```json
 {
@@ -77,7 +77,7 @@ Ce corpus est conçu pour être consommé par des programmes et des agents, pas 
 
 Les noms de champs sont stables. De nouveaux champs peuvent être ajoutés au fil du temps mais les champs existants ne sont pas renommés. Utilisez le champ `latest` (ou n'importe quel `builds[].prop`) pour localiser un `.prop`, ne reconstruisez pas le chemin à la main. Les champs sans valeur sont omis.
 
-Les builds plus anciens encore présents dans le dépôt sont répertoriés par incremental dans le champ `archive` du canal, présent seulement s'il y en a. L'appareil et l'incremental identifient un seul build dans un seul canal. Pour savoir à quel canal appartient un build, cherchez donc son incremental dans `builds` et `archive`. Ne déduisez pas le canal à partir de l'ID du build.
+Les builds complets plus anciens encore présents dans le dépôt sont répertoriés par incremental dans le champ `archive` du canal, présent seulement s'il y en a. L'appareil et l'incremental identifient un seul build dans un seul canal. Pour savoir à quel canal appartient un build, cherchez donc son incremental dans `builds` et `archive`. Ne déduisez pas le canal à partir de l'ID du build.
 
 ## Forme de `.prop`
 
@@ -85,13 +85,13 @@ Chaque `.prop` est l'ensemble **complet** des propriétés de ce build, fusionn�
 
 ## Comment le consommer
 
-1. Récupérez `index.json` (en raw depuis le dépôt, ou depuis l'asset de la release la plus récente).
+1. Récupérez `index.json` en raw depuis le dépôt.
 2. Choisissez l'appareil et le canal dont vous avez besoin, lisez son `latest` (ou n'importe quel `builds[].prop`).
-3. Récupérez ce `.prop` (en raw depuis le dépôt, ou l'asset de release correspondant).
+3. Récupérez ce `.prop` en raw depuis le dépôt.
 4. Analysez les lignes `key=value`, ignorez les lignes de commentaire.
-5. Pour vous fier à ce que vous avez récupéré, vérifiez sa signature détachée dans `<path>.sig`, voir [DATA-FORMAT](DATA-FORMAT.md).
+5. Pour vous fier à ce que vous avez récupéré, vérifiez sa signature détachée dans `<path>.sig` sur la branche `main`, voir [DATA-FORMAT](DATA-FORMAT.md).
 
-Préférez les assets de release pour un instantané figé à un moment précis. Préférez le `raw` du dépôt pour toujours le plus récent.
+Pour avoir toujours les données les plus récentes, récupérez le `raw` de la branche `main`. Pour un instantané figé à un moment précis, récupérez le `raw` du tag d'une release : il contient toute l'archive telle qu'elle était à cette vague.
 
 ## Contribuer en tant qu'agent
 

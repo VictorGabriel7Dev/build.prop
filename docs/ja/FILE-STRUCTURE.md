@@ -34,7 +34,7 @@
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,21 +56,21 @@ build.prop/
 
 ## データディレクトリ
 
-各デバイスには、そのコードネームで名付けられたディレクトリが 1 つあります（例：`akita/`、`husky/`）。その中には、各チャンネルの直近ビルドの `.prop` ファイルが入っています：
+各デバイスには、そのコードネームで名付けられたディレクトリが 1 つあります（例：`akita/`、`husky/`）。その中には、各チャンネルの `.prop` ファイル（最近のビルドとそれより古いもの）が入っています：
 
-- `<codename>_<incremental>.prop`, stable
-- `<codename>_beta_<incremental>.prop`, beta
-- `<codename>_canary_<incremental>.prop`, canary
+- `<codename>_<incremental>.prop`：stable
+- `<codename>_beta_<incremental>.prop`：beta
+- `<codename>_canary_<incremental>.prop`：canary
 
 各チャンネルの最近のビルドが保持されます（アーカイブは蓄積されます）。`.prop` の内容については [DATA-FORMAT](DATA-FORMAT.md) を参照してください。
 
 ## ツールチェーン
 
-スクリプト群は Google 公式のイメージから `.prop` を抽出します。payload パーティションを一度に 1 つずつ処理し（低メモリ）、EROFS、ext4、sparse、boot/init_boot イメージを扱います。`requirements.sh` は依存関係をインストールし、`download_latest_ota_build.sh` はイメージを取得し、`extract_images.sh` は `.prop` を生成します。`gen_index.py` は `index.json` を再構築します。このパイプラインは `.github/workflows/build.yml` で自動的に実行されます。
+`pixel_fullprop.py` は Google 公式のイメージをダウンロードし、一度に 1 ビルドずつ完全な `.prop` ファイルを抽出します。EROFS、ext4、sparse、`super.img` イメージを扱います。`requirements.sh` はその依存関係をインストールします。`gen_index.py` は `index.json` を再構築します。このパイプラインは `.github/workflows/build.yml` で自動的に実行されます。その他のシェルスクリプトは従来の手動の手順です。`download_latest_ota_build.sh` はイメージを `dl/` に取得し、`extract_images.sh` はそれを `.prop` に変換しますが、`ro.boot.vbmeta.digest` は含まれません。
 
 ## ドキュメント
 
-`docs/` は Wiki の真実の出所です：英語のページは `docs/*.md` に、その翻訳は `docs/<lang>/` に置かれ、ナビゲーションヘッダーと帰属フッターは `.github/scripts/gen-doc-nav.py` によって生成されます。Wiki は `.github/scripts/gen_wiki.sh` によって `docs/` から生成され、`.github/workflows/wiki-sync.yml` によって同期が保たれます。
+`docs/` は Wiki の信頼できる情報源です：英語のページは `docs/*.md` に、その翻訳は `docs/<lang>/` に置かれ、ナビゲーションヘッダーと帰属フッターは `.github/scripts/gen-doc-nav.py` によって生成されます。Wiki は `.github/scripts/gen_wiki.sh` によって `docs/` から生成され、`.github/workflows/wiki-sync.yml` によって同期が保たれます。
 
 <!-- doc-footer -->
 

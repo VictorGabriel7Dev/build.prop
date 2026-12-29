@@ -31,24 +31,24 @@ Dziękujemy za zainteresowanie projektem **Pixel Prop Builder**. To repozytorium
 
 ## Czym jest ten projekt
 
-Pliki `.prop` oraz `index.json` są **generowane** z oficjalnych obrazów factory i OTA Google przez skrypty w tym repozytorium oraz przez `.github/workflows/build.yml`. Nie są pisane ręcznie. Potok automatycznie utrzymuje korpus w aktualności i tworzy datowane wydanie (`build-YYYYMMDD`) dla każdej fali.
+Pliki `.prop` oraz `index.json` są **generowane** z oficjalnych obrazów fabrycznych i OTA Google przez skrypty w tym repozytorium oraz przez `.github/workflows/build.yml`. Nie są pisane ręcznie. Potok automatycznie dba o aktualność korpusu i tworzy datowane wydanie (`build-YYYYMMDD`) dla każdej fali.
 
 ## Jak pomóc
 
 - **Brakuje urządzenia, jest błędne lub nieaktualne?** Otwórz zgłoszenie z nazwą kodową urządzenia i kanałem (stable/beta/canary). Archiwum podąża za tym, co Google faktycznie publikuje, więc urządzenie pojawia się dopiero, gdy obraz jest dostępny.
 - **Ulepsz łańcuch narzędzi.** Poprawki do `requirements.sh`, `download_latest_ota_build.sh`, `extract_images.sh`, `build_props.sh`, `collect_prop.sh`, `pixel_fullprop.py`, `pixel_factory.py` lub `gen_index.py` są mile widziane: lepsze pokrycie menedżerów pakietów, solidniejsza obsługa obrazów, czytelniejsze błędy.
-- **Tłumaczenia.** README jest dostarczane w 22 językach, a dokumentacja w `docs/<lang>/`. Zachowaj tłumaczenie wierne angielskiemu źródłu i nie zmieniaj celów linków, kodu ani ścieżek.
+- **Tłumaczenia.** README jest dostarczane w 22 językach, a dokumentacja w `docs/<lang>/`. Dbaj o wierność tłumaczenia wobec angielskiego źródła i nie zmieniaj celów linków, kodu ani ścieżek.
 
 ## Zasady
 
 - **Nie edytuj ręcznie plików `.prop` ani `index.json`.** Są one regenerowane. Ręczna edycja zostanie nadpisana przy następnej fali. Zamiast tego popraw ekstraktor.
 - **Angielski** dla kodu, komentarzy i komunikatów commitów.
-- Utrzymuj ekstrakcję **o niskim zużyciu pamięci i deterministyczną** (po jednej partycji naraz), tak jak skrypty już działają.
+- Ekstrakcja ma pozostać **oszczędna pamięciowo i deterministyczna** (po jednej partycji naraz), tak jak skrypty już działają.
 - Uruchom `./requirements.sh`, a następnie ekstrakcję lokalnie, aby zweryfikować zmianę w łańcuchu narzędzi przed otwarciem PR.
 
 ## AI i agenci
 
-Współtwórcy będący agentami są mile widziani, obowiązuje ich ten sam próg przeglądu co ludzi. `index.json` to maszynowo czytelny kontrakt, a każdy `.prop` to zwykły plik klucz/wartość. Zobacz [`AI-AGENTS.md`](AI-AGENTS.md) dla kontraktu danych.
+Współtwórcy będący agentami są mile widziani, obowiązują ich te same wymagania przy przeglądzie co ludzi. `index.json` to maszynowo czytelny kontrakt, a każdy `.prop` to zwykły plik klucz/wartość. Zobacz [`AI-AGENTS.md`](AI-AGENTS.md), aby poznać kontrakt danych.
 
 ## Licencja
 

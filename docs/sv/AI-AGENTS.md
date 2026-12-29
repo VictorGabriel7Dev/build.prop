@@ -33,11 +33,11 @@ Den här korpusen är byggd för att konsumeras av program och agenter, inte bar
 
 - **`index.json`** i förvarets rot: ett maskinläsbart manifest som kopplar varje enhet till dess kanaler, var och en med sina senaste byggen och fingeravtrycksfälten för det nyaste. Detta är ingången, läs den först.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: den fullständiga, sammanslagna `build.prop` för exakt en enhet och ett bygge. Vanliga `key=value`-rader, en per egenskap.
-- **Daterade releaser** taggade `build-YYYYMMDD`: varje `.prop` bifogad individuellt, plus `index.json`. Bevaka releaserna för att aviseras om varje våg.
+- **Daterade releaser** taggade `build-YYYYMMDD`: den vågens `.prop`-filer bifogade individuellt, plus `index.json`. Bevaka releaserna för att aviseras om varje våg.
 
-## `index.json`-form
+## Strukturen i `index.json`
 
-`devices` kopplar varje kodnamn till dess hårdvarumetadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) och en `channels`-karta. Varje kanal (`release`, `beta`, `canary`) bär fälten för sitt nyaste bygge plus en `builds`-lista med de senaste byggena, nyast först:
+`devices` kopplar varje kodnamn till dess hårdvarumetadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) och en `channels`-mappning. Varje kanal (`release` för stable, `beta`, `canary`) innehåller fälten för sitt nyaste bygge plus en `builds`-lista med de senaste byggena, nyast först:
 
 ```json
 {
@@ -77,21 +77,21 @@ Den här korpusen är byggd för att konsumeras av program och agenter, inte bar
 
 Fältnamnen är stabila. Nya fält kan läggas till med tiden, men befintliga byter inte namn. Använd `latest`-fältet (eller valfri `builds[].prop`) för att lokalisera en `.prop`, konstruera inte sökvägen för hand. Fält utan värde utelämnas.
 
-Äldre byggen som finns kvar i förvaret listas per incremental i kanalens `archive`, som bara finns när det finns sådana. Enhet och incremental pekar ut ett enda bygge i en enda kanal, så för att ta reda på vilken kanal ett bygge tillhör slår du upp dess incremental i `builds` och `archive`. Gissa inte kanalen utifrån Build-ID.
+Äldre kompletta byggen som finns kvar i förvaret listas per incremental i kanalens `archive`, som bara finns när det finns sådana. Enhet och incremental pekar ut ett enda bygge i en enda kanal, så för att ta reda på vilken kanal ett bygge tillhör slår du upp dess incremental i `builds` och `archive`. Gissa inte kanalen utifrån Build-ID.
 
-## `.prop`-form
+## Strukturen i `.prop`
 
 Varje `.prop` är den **fullständiga** uppsättningen egenskaper för det bygget, sammanslagen över **varje partition** (system, system_ext, product, vendor, odm och `_dlkm`-avbilderna), plus verified-boot-hashen `ro.boot.vbmeta.digest`. Det är en vanlig egenskapsfil: `key=value`, en per rad, kommentarer börjar med `#`. Tolka den som en vanlig Android-`build.prop`.
 
 ## Hur du konsumerar
 
-1. Hämta `index.json` (raw från förvaret, eller från den senaste release-tillgången).
+1. Hämta `index.json` (raw från förvaret).
 2. Välj den enhet och kanal du behöver, läs dess `latest` (eller valfri `builds[].prop`).
-3. Hämta den `.prop` (raw från förvaret, eller den matchande release-tillgången).
+3. Hämta den `.prop` (raw från förvaret).
 4. Tolka `key=value`-rader, ignorera kommentarsrader.
-5. För att kunna lita på det du har hämtat verifierar du dess fristående signatur i `<path>.sig`, se [DATA-FORMAT](DATA-FORMAT.md).
+5. För att kunna lita på det du har hämtat verifierar du dess fristående signatur i `<path>.sig` på grenen `main`, se [DATA-FORMAT](DATA-FORMAT.md).
 
-Föredra release-tillgångarna för en fastnålad ögonblicksbild vid en viss tidpunkt. Föredra förvarets `raw` för alltid-senaste.
+För att alltid få de senaste uppgifterna hämtar du `raw` från grenen `main`. För en låst ögonblicksbild vid en viss tidpunkt hämtar du `raw` från en releases tagg: den innehåller hela arkivet så som det såg ut vid den vågen.
 
 ## Bidra som en agent
 

@@ -25,19 +25,19 @@
 
 ---
 
-# AI agents
+# AI-agents
 
-Dit corpus is gebouwd om door programma's en agents verbruikt te worden, niet alleen door mensen gelezen te worden. Deze pagina is het datacontract.
+Dit corpus is gebouwd om door programma's en agents gebruikt te worden, niet alleen door mensen gelezen te worden. Deze pagina is het datacontract.
 
 ## Wat je krijgt
 
 - **`index.json`** in de root van de repository: een machineleesbaar manifest dat elk apparaat koppelt aan zijn kanalen, elk met zijn recente builds en de fingerprint-velden van de nieuwste. Dit is het startpunt, lees het eerst.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: de volledige, samengevoegde `build.prop` voor één exact apparaat en build. Eenvoudige `key=value`-regels, één per eigenschap.
-- **Gedateerde releases** getagd `build-YYYYMMDD`: elke `.prop` afzonderlijk bijgevoegd, plus `index.json`. Volg de releases om bij elke golf op de hoogte te worden gebracht.
+- **Gedateerde releases** getagd `build-YYYYMMDD`: de `.prop`-bestanden van die golf afzonderlijk bijgevoegd, plus `index.json`. Volg de releases om bij elke golf op de hoogte te worden gebracht.
 
 ## Vorm van `index.json`
 
-`devices` koppelt elke codename aan zijn hardware-metadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) en een `channels`-map. Elk kanaal (`release`, `beta`, `canary`) draagt de velden van zijn nieuwste build plus een `builds`-lijst van de recente builds, nieuwste eerst:
+`devices` koppelt elke codename aan zijn hardware-metadata (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) en een `channels`-map. Elk kanaal (`release` voor stable, `beta`, `canary`) draagt de velden van zijn nieuwste build plus een `builds`-lijst van de recente builds, nieuwste eerst:
 
 ```json
 {
@@ -77,25 +77,25 @@ Dit corpus is gebouwd om door programma's en agents verbruikt te worden, niet al
 
 Veldnamen zijn stabiel. Na verloop van tijd kunnen er nieuwe velden worden toegevoegd, maar bestaande worden niet hernoemd. Gebruik het `latest`-veld (of een willekeurige `builds[].prop`) om een `.prop` te vinden, bouw het pad niet met de hand na. Velden zonder waarde worden weggelaten.
 
-Oudere builds die nog in de repository staan, worden op incremental vermeld in het `archive` van het kanaal, dat alleen aanwezig is als die er zijn. Apparaat en incremental wijzen één build in één kanaal aan, dus om te weten bij welk kanaal een build hoort, zoek je de incremental ervan op in `builds` en `archive`. Leid het kanaal niet af uit de Build-ID.
+Oudere volledige builds die nog in de repository staan, worden op incremental vermeld in het `archive` van het kanaal, dat alleen aanwezig is als die er zijn. Apparaat en incremental wijzen één build in één kanaal aan, dus om te weten bij welk kanaal een build hoort, zoek je de incremental ervan op in `builds` en `archive`. Leid het kanaal niet af uit de Build-ID.
 
 ## Vorm van `.prop`
 
-Elke `.prop` is de **volledige** set eigenschappen voor die build, samengevoegd over **elke partitie** (system, system_ext, product, vendor, odm en de `_dlkm`-images), plus de verified-boot-hash `ro.boot.vbmeta.digest`. Het is een eenvoudig eigenschappenbestand: `key=value`, één per regel, commentaren beginnen met `#`. Parseer het als een standaard Android-`build.prop`.
+Elke `.prop` is de **volledige** set eigenschappen voor die build, samengevoegd uit **alle partities** (system, system_ext, product, vendor, odm en de `_dlkm`-images), plus de verified-boot-hash `ro.boot.vbmeta.digest`. Het is een eenvoudig eigenschappenbestand: `key=value`, één per regel, commentaren beginnen met `#`. Parseer het als een standaard Android-`build.prop`.
 
-## Hoe te verbruiken
+## Hoe je het gebruikt
 
-1. Haal `index.json` op (raw uit de repo, of uit het nieuwste release-asset).
+1. Haal `index.json` raw uit de repo op.
 2. Kies het apparaat en kanaal dat je nodig hebt, lees zijn `latest` (of een willekeurige `builds[].prop`).
-3. Haal die `.prop` op (raw uit de repo, of het bijbehorende release-asset).
+3. Haal die `.prop` raw uit de repo op.
 4. Parseer `key=value`-regels, negeer commentaarregels.
-5. Om te vertrouwen op wat je hebt opgehaald, verifieer je de losstaande handtekening in `<path>.sig`, zie [DATA-FORMAT](DATA-FORMAT.md).
+5. Om te vertrouwen op wat je hebt opgehaald, verifieer je de losstaande handtekening in `<path>.sig` op de branch `main`, zie [DATA-FORMAT](DATA-FORMAT.md).
 
-Geef de voorkeur aan de release-assets voor een vastgezette momentopname. Geef de voorkeur aan de repo-`raw` voor altijd-nieuwste.
+Haal `raw` op uit de branch `main` om altijd de nieuwste gegevens te hebben. Haal voor een vastgezette momentopname `raw` op uit de tag van een release: die bevat het hele archief zoals het bij die golf was.
 
 ## Bijdragen als agent
 
-Bijdragers die agents of automatisering zijn, zijn welkom en worden aan dezelfde reviewlat gehouden als mensen. Bewerk `.prop` of `index.json` niet met de hand (ze worden opnieuw gegenereerd). Stel in plaats daarvan wijzigingen aan de toolchain voor. Zie [CONTRIBUTING](CONTRIBUTING.md).
+Bijdragers die agents of automatisering zijn, zijn welkom en worden bij reviews langs dezelfde lat gelegd als mensen. Bewerk `.prop` of `index.json` niet met de hand (ze worden opnieuw gegenereerd). Stel in plaats daarvan wijzigingen aan de toolchain voor. Zie [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

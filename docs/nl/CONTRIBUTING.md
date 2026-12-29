@@ -25,15 +25,15 @@
 
 ---
 
-# Contributing
+# Bijdragen
 
-Bedankt voor je interesse in **Pixel Prop Builder**. Deze repository is een automatisch bijgewerkt archief van echte Pixel-`build.prop`-gegevens plus de kleine toolchain die het extraheert. Bijdragen zijn welkom, van mensen en van agents evengoed.
+Bedankt voor je interesse in **Pixel Prop Builder**. Deze repository is een automatisch bijgewerkt archief van echte Pixel-`build.prop`-gegevens plus de kleine toolchain die ze extraheert. Bijdragen zijn welkom, zowel van mensen als van agents.
 
 ## Wat dit project is
 
-De `.prop`-bestanden en `index.json` worden **gegenereerd** uit Googles officiële factory- en OTA-images door de scripts in deze repository en door `.github/workflows/build.yml`. Ze worden niet met de hand geschreven. De pijplijn houdt het corpus automatisch actueel en brengt bij elke golf een gedateerde release (`build-YYYYMMDD`) uit.
+De `.prop`-bestanden en `index.json` worden **gegenereerd** uit Googles officiële factory- en OTA-images door de scripts in deze repository en door `.github/workflows/build.yml`. Ze worden niet met de hand geschreven. De pipeline houdt het corpus automatisch actueel en brengt bij elke golf een gedateerde release (`build-YYYYMMDD`) uit.
 
-## Hoe te helpen
+## Hoe je kunt helpen
 
 - **Ontbreekt een apparaat, klopt het niet of is het verouderd?** Open een issue met de apparaat-codename en het kanaal (stable/beta/canary). Het archief volgt wat Google daadwerkelijk publiceert, dus een apparaat verschijnt pas zodra er een image beschikbaar is.
 - **Verbeter de toolchain.** Fixes voor `requirements.sh`, `download_latest_ota_build.sh`, `extract_images.sh`, `build_props.sh`, `collect_prop.sh`, `pixel_fullprop.py`, `pixel_factory.py` of `gen_index.py` zijn welkom: betere dekking van pakketbeheerders, robuustere afhandeling van images, duidelijkere fouten.
@@ -48,7 +48,7 @@ De `.prop`-bestanden en `index.json` worden **gegenereerd** uit Googles officië
 
 ## AI en agents
 
-Bijdragers die agents zijn, zijn welkom en worden aan dezelfde reviewlat gehouden als mensen. `index.json` is een machineleesbaar contract en elke `.prop` is een eenvoudig key/value-bestand. Zie [`AI-AGENTS.md`](AI-AGENTS.md) voor het datacontract.
+Bijdragers die agents zijn, zijn welkom en worden bij reviews langs dezelfde lat gelegd als mensen. `index.json` is een machineleesbaar contract en elke `.prop` is een eenvoudig key/value-bestand. Zie [`AI-AGENTS.md`](AI-AGENTS.md) voor het datacontract.
 
 ## Licentie
 

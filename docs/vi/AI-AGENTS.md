@@ -33,11 +33,11 @@ Corpus này được xây dựng để được tiêu thụ bởi các chương 
 
 - **`index.json`** tại gốc kho: một manifest mà máy đọc được, ánh xạ mỗi thiết bị tới các kênh của nó, mỗi kênh kèm các bản build gần đây và các trường dấu vân tay của bản mới nhất. Đây là điểm vào, hãy đọc nó trước.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: tệp `build.prop` đầy đủ, đã được gộp cho đúng một thiết bị và bản build. Các dòng `key=value` thuần, mỗi dòng một thuộc tính.
-- **Các release có ngày tháng** được gắn thẻ `build-YYYYMMDD`: mỗi `.prop` được đính kèm riêng lẻ, kèm `index.json`. Hãy theo dõi các release để được thông báo về mỗi đợt.
+- **Các release có ngày tháng** được gắn thẻ `build-YYYYMMDD`: các tệp `.prop` của đợt đó được đính kèm riêng lẻ, kèm `index.json`. Hãy theo dõi các release để được thông báo về mỗi đợt.
 
-## Hình dạng của `index.json`
+## Cấu trúc của `index.json`
 
-`devices` ánh xạ mỗi codename tới siêu dữ liệu phần cứng của nó (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) và một map `channels`. Mỗi kênh (`release`, `beta`, `canary`) mang theo các trường của bản build mới nhất của nó, cộng với một danh sách `builds` gồm các bản build gần đây, mới nhất trước:
+`devices` ánh xạ mỗi codename tới siêu dữ liệu phần cứng của nó (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) và một map `channels`. Mỗi kênh (`release` cho stable, `beta`, `canary`) mang theo các trường của bản build mới nhất của nó, cộng với một danh sách `builds` gồm các bản build gần đây, mới nhất trước:
 
 ```json
 {
@@ -77,25 +77,25 @@ Corpus này được xây dựng để được tiêu thụ bởi các chương 
 
 Tên các trường là ổn định. Các trường mới có thể được thêm vào theo thời gian nhưng các trường hiện có không bị đổi tên. Dùng trường `latest` (hoặc bất kỳ `builds[].prop` nào) để định vị một `.prop`, đừng tự dựng lại đường dẫn bằng tay. Các trường không có giá trị sẽ bị lược bỏ.
 
-Các bản build cũ hơn vẫn còn trong kho được liệt kê theo incremental trong `archive` của kênh, trường này chỉ xuất hiện khi có. Thiết bị cùng với incremental xác định một bản build duy nhất trong một kênh duy nhất, vì vậy để biết một bản build thuộc kênh nào, hãy tra incremental của nó trong `builds` và `archive`. Đừng suy đoán kênh từ Build ID.
+Các bản build đầy đủ cũ hơn vẫn còn trong kho được liệt kê theo incremental trong `archive` của kênh, trường này chỉ xuất hiện khi có. Thiết bị cùng với incremental xác định một bản build duy nhất trong một kênh duy nhất, vì vậy để biết một bản build thuộc kênh nào, hãy tra incremental của nó trong `builds` và `archive`. Đừng suy đoán kênh từ Build ID.
 
-## Hình dạng của `.prop`
+## Cấu trúc của `.prop`
 
 Mỗi `.prop` là tập hợp thuộc tính **đầy đủ** cho bản build đó, được gộp từ **mọi phân vùng** (system, system_ext, product, vendor, odm và các ảnh `_dlkm`), cộng với hash verified boot `ro.boot.vbmeta.digest`. Nó là một tệp properties thuần: `key=value`, mỗi dòng một thuộc tính, chú thích bắt đầu bằng `#`. Hãy phân tích nó như một `build.prop` Android tiêu chuẩn.
 
 ## Cách tiêu thụ
 
-1. Lấy `index.json` (raw từ kho, hoặc từ tài nguyên release mới nhất).
+1. Lấy `index.json` ở dạng raw từ kho.
 2. Chọn thiết bị và kênh bạn cần, đọc `latest` (hoặc bất kỳ `builds[].prop` nào) của nó.
-3. Lấy `.prop` đó (raw từ kho, hoặc tài nguyên release khớp).
+3. Lấy `.prop` đó ở dạng raw từ kho.
 4. Phân tích các dòng `key=value`, bỏ qua các dòng chú thích.
-5. Để tin tưởng những gì bạn đã lấy về, hãy xác minh chữ ký tách rời của nó tại `<path>.sig`, xem [DATA-FORMAT](DATA-FORMAT.md).
+5. Để tin tưởng những gì bạn đã lấy về, hãy xác minh chữ ký tách rời của nó tại `<path>.sig` trên nhánh `main`, xem [DATA-FORMAT](DATA-FORMAT.md).
 
-Ưu tiên các tài nguyên release cho một ảnh chụp tại một thời điểm, được ghim. Ưu tiên `raw` của kho cho bản luôn mới nhất.
+Để có dữ liệu luôn mới nhất, hãy lấy `raw` từ nhánh `main`. Để có một ảnh chụp tại một thời điểm, được ghim, hãy lấy `raw` từ thẻ của một release: thẻ đó chứa toàn bộ kho lưu trữ tính đến đợt đó.
 
 ## Đóng góp với tư cách tác nhân
 
-Những người đóng góp là tác nhân và tự động hóa được chào đón, giữ ở cùng mức xét duyệt như con người. Đừng sửa `.prop` hay `index.json` bằng tay (chúng được tạo lại). Thay vào đó hãy đề xuất thay đổi cho chuỗi công cụ. Xem [CONTRIBUTING](CONTRIBUTING.md).
+Những người đóng góp là tác nhân và tự động hóa được chào đón, với cùng tiêu chuẩn xét duyệt như con người. Đừng sửa `.prop` hay `index.json` bằng tay (chúng được tạo lại). Thay vào đó hãy đề xuất thay đổi cho chuỗi công cụ. Xem [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

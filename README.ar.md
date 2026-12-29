@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-أرشيف مُصدَّر يضم **أحدث الإصدارات (builds) من كل قناة** (stable وbeta وcanary) لكل جهاز Pixel حديث، مُستخرَج مباشرة من صور factory وOTA الرسمية من Google. كل مُدخَل هو `build.prop` **الكامل**، مدموج عبر **كل الأقسام** (system وsystem_ext وproduct وvendor وodm وصور `_dlkm`)، ويحمل **`ro.boot.vbmeta.digest`** (قيمة تجزئة verified boot). كل شيء مُخزَّن في المستودع، ومُفهرَس في ملف `index.json` قابل للقراءة آلياً، ومنشور كأصول ضمن release. لا حاجة إلى أي أدوات.
+أرشيف مُرقَّم الإصدارات يضم **أحدث البناءات (builds) من كل قناة** (stable وbeta وcanary) لكل جهاز Pixel حديث، مُستخرَج مباشرة من صور factory وOTA الرسمية من Google. كل مُدخَل هو `build.prop` **الكامل**، مدموج عبر **كل الأقسام** (system وsystem_ext وproduct وvendor وodm وصور `_dlkm`)، ويحمل **`ro.boot.vbmeta.digest`** (قيمة تجزئة verified boot). كل شيء مُخزَّن في المستودع، ومُفهرَس في ملف `index.json` قابل للقراءة آلياً، ومنشور كأصول ضمن الإصدارات (releases). لا حاجة إلى أي أدوات.
 
 ## احصل على البيانات
 
@@ -41,50 +41,49 @@
   - `<codename>_<incremental>.prop`، stable
   - `<codename>_beta_<incremental>.prop`، beta
   - `<codename>_canary_<incremental>.prop`، canary
-- **`index.json`**: بيان قابل للقراءة آلياً يربط كل جهاز → قناة → أحدث build، مع `model` و`soc` و`first_api_level` و`vbmeta_public_key_digest` و`security_patch` و`android` و`build` و`incremental` و`vbmeta_digest`. مثالي للأتمتة والأدوات.
-- **Releases**: يُرفَق كل `.prop` على حِدة (بالإضافة إلى `index.json`) بأحدث [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (الموسوم بـ `build-YYYYMMDD`).
+- **`index.json`**: بيان قابل للقراءة آلياً يربط كل جهاز وقناة بأحدث بناء، مع `model` و`soc` و`first_api_level` و`vbmeta_public_key_digest` و`security_patch` و`android` و`build` و`incremental` و`vbmeta_digest`. مثالي للأتمتة والأدوات.
+- **Releases**: كل موجة بيانات هي [إصدار](https://github.com/VictorGabriel7Dev/build.prop/releases) موسوم بـ `build-YYYYMMDD`، مع إرفاق ملفات `.prop` الخاصة بتلك الموجة كلٌّ على حِدة، بالإضافة إلى `index.json`.
 
-**تحقَّق**: ملف `index.json` وكل `.prop` يدرجه يأتي مع توقيع Ed25519 منفصل (`<path>.sig`)، يمكن التحقق منه مقابل المفتاح العام في `keyring/`، فتتحقق البيانات من نفسها.
+**تحقَّق**: في المستودع، لملف `index.json` ولكل `.prop` مدرج في قوائم `builds` فيه توقيع Ed25519 منفصل (`<path>.sig`)، يمكن التحقق منه مقابل المفتاح العام في `keyring/`، وبذلك يمكن التحقق من البيانات بشكل مستقل.
 
-كل ملف `.prop` هو المجموعة الكاملة والمنظَّمة من الخصائص لذلك الجهاز وذلك الإصدار بالتحديد، كل الأقسام، بالإضافة إلى `ro.boot.vbmeta.digest`.
+كل ملف `.prop` هو المجموعة الكاملة والمنظَّمة من الخصائص لذلك الجهاز وذلك البناء بالتحديد، كل الأقسام، بالإضافة إلى `ro.boot.vbmeta.digest`.
 
 ## ما الذي يحتويه
 
 - **كل جهاز Pixel حديث** (Pixel 6 وما بعده).
-- **ثلاث قنوات لكل جهاز**، stable وbeta وcanary، أحدث إصدار من كل منها (رهناً بما تنشره Google فعلياً. بعض الأجهزة الجديدة تماماً لا تزال تحتوي على إصدار أو اثنين فقط على canary).
-- **`build.prop` الكامل** لكل build (نحو 300-390 خاصية)، مدموج من كل الأقسام.
+- **ثلاث قنوات لكل جهاز**، stable وbeta وcanary، أحدث البناءات من كل منها، رهناً بما تنشره Google فعلياً. بعض الأجهزة الجديدة تماماً لا تزال تحتوي على بناء أو اثنين فقط على canary.
+- **`build.prop` الكامل** لكل بناء (نحو 300-390 خاصية)، مدموج من كل الأقسام.
 - **`vbmeta.digest`** (قيمة تجزئة verified boot) مُخزَّن جنباً إلى جنب مع الخصائص.
 
 ## ابنِ نسخة بنفسك
 
-لاستخراج ملف `.prop` واحد محلياً بدلاً من تنزيله، تحتاج إلى بيئة شبيهة بـ Unix (Linux أو macOS مع Bash) بالإضافة إلى `p7zip-full` و`e2fsprogs` و`erofs-utils` و`lz4` و`cpio` و`dos2unix` و`aria2` و`curl` و`xxd` و`jq`، وPython ≥3.8 مع `payload_dumper`. يقوم `requirements.sh` بتثبيت التبعيات عبر معظم مديري الحزم (apt وpacman وdnf وyum وzypper وapk وxbps وbrew وTermux).
+لاستخراج ملف `.prop` محلياً بدلاً من تنزيله، تحتاج إلى Linux مع Bash وPython 3.9 أو أحدث. يثبِّت `requirements.sh` كل ما عدا ذلك (7-Zip و`erofs-utils` و`simg2img` و`payload_dumper` وبعض الأدوات الشائعة) باستخدام مدير الحزم الخاص بتوزيعتك.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-الأجهزة المدعومة هي صور factory وOTA الموجودة على [Google Android Images](https://developers.google.com/android/images) و[صفحات Beta OTA](https://developer.android.com/about/versions/17/download-ota). يقرأ الاستخراج كل قسم payload واحداً تلو الآخر (ذاكرة منخفضة) ويتعامل مع صور EROFS وext4 وsparse وboot/init_boot.
+يقبل `--only` اسماً رمزياً واحداً أو أكثر مفصولة بفواصل، ويقبل `--tracks` أياً من `stable` و`beta` و`canary`، ويحدد `--per-track` عدد البناءات الأخيرة من كل منها. الأجهزة المدعومة هي التي لها صور factory أو OTA على [Google Android Images](https://developers.google.com/android/images) و[صفحات Beta OTA](https://developer.android.com/about/versions/18/download-ota). كل بناء هو تنزيل بحجم بضعة غيغابايتات. تُعالَج صور EROFS وext4 وsparse و`super.img`.
 
 ## الأتمتة
 
-يبقى الأرشيف محدَّثاً تلقائياً: ما إن تنشر Google إصدارات جديدة حتى تُستخرَج (كاملة، كل الأقسام، مع `vbmeta.digest`)، وتُودَع ملفات `.prop` الجديدة ضمن `<codename>/`، ويُحدَّث `index.json`، ويُنشأ release مؤرَّخ (`build-YYYYMMDD`) كي يُخطَر المتابعون بكل موجة.
+يبقى الأرشيف محدَّثاً تلقائياً. ما إن تنشر Google بناءات جديدة حتى تُستخرَج (كاملة، كل الأقسام، مع `vbmeta.digest`)، وتُودَع ملفات `.prop` الجديدة ضمن `<codename>/`، ويُحدَّث `index.json`، ويُنشأ إصدار مؤرَّخ (`build-YYYYMMDD`) كي يُخطَر المتابعون بكل موجة.
 
-خط المعالجة هو `.github/workflows/build.yml`. ويمكن أيضاً تشغيله عند الطلب (`workflow_dispatch`) لأجهزة وقنوات محددة.
+خط الأنابيب هو `.github/workflows/build.yml`. ويمكن أيضاً تشغيله عند الطلب (`workflow_dispatch`) لأجهزة وقنوات محددة.
 
 ## وكلاء الذكاء الاصطناعي
 
-صُمِّمت هذه المجموعة (corpus) لتستهلكها البرامج والوكلاء، لا ليقرأها البشر فحسب. ملف `index.json` هو عقد قابل للقراءة آلياً (الجهاز، القناة، أحدث build، مع حقول البصمة الرئيسية)، وكل ملف `.prop` هو ملف مفاتيح/قيم بسيط، وتُرفِق الإصدارات المؤرَّخة كل ملف `.prop` على حِدة. المساهمون من الوكلاء وأنظمة الأتمتة مُرحَّب بهم، ويخضعون لمعيار المراجعة ذاته المطبَّق على البشر. راجع [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) لمعرفة عقد البيانات وكيفية استهلاكه.
+صُمِّمت هذه المجموعة (corpus) لتستهلكها البرامج والوكلاء، لا ليقرأها البشر فحسب. ملف `index.json` هو عقد قابل للقراءة آلياً (الجهاز، القناة، أحدث بناء، مع حقول البصمة الرئيسية)، وكل ملف `.prop` هو ملف مفاتيح/قيم بسيط، ويُرفِق كل إصدار مؤرَّخ ملفات `.prop` الخاصة بموجته كلاً على حِدة. المساهمون من الوكلاء وأنظمة الأتمتة مُرحَّب بهم، ويخضعون لمعيار المراجعة ذاته المطبَّق على البشر. راجع [`docs/AI-AGENTS.md`](docs/ar/AI-AGENTS.md) لمعرفة عقد البيانات وكيفية استهلاكه.
 
 ## التوثيق
 
 يوجد التوثيق الكامل في [الويكي](../../wiki)، صفحة واحدة لكل لغة. يغطي تنسيق البيانات وبنية ملفات المجموعة وعقد الوكلاء.
 
-- [وكلاء الذكاء الاصطناعي](docs/AI-AGENTS.md): عقد البيانات للبرامج والوكلاء.
-- [تنسيق البيانات](docs/DATA-FORMAT.md): معنى كل حقل في `.prop` و`index.json`.
-- [بنية الملفات](docs/FILE-STRUCTURE.md): كيفية تنظيم المجموعة والمستودع.
+- [وكلاء الذكاء الاصطناعي](docs/ar/AI-AGENTS.md): عقد البيانات للبرامج والوكلاء.
+- [تنسيق البيانات](docs/ar/DATA-FORMAT.md): معنى كل حقل في `.prop` و`index.json`.
+- [بنية الملفات](docs/ar/FILE-STRUCTURE.md): كيفية تنظيم المجموعة والمستودع.
 
 ## شكر وتقدير
 
@@ -111,7 +110,7 @@ Android وPixel وGoogle علامات تجارية لشركة Google LLC. هذا
 
 ## الترخيص
 
-**GNU GPL-3.0-or-later**، راجع [LICENSE](LICENSE). كوبي‌لفت: على كل من يوزّع نسخة معدَّلة أن يُتيح شفرتها المصدرية وفق الشروط ذاتها.
+**GNU GPL-3.0-or-later**، راجع [LICENSE](LICENSE). كوبيلفت: على كل من يوزّع نسخة معدَّلة أن يُتيح شفرتها المصدرية وفق الشروط ذاتها.
 
 ## الوسوم
 

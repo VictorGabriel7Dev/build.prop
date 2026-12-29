@@ -32,12 +32,12 @@ Ten korpus jest zbudowany tak, aby mogły z niego korzystać programy i agenci, 
 ## Co otrzymujesz
 
 - **`index.json`** w katalogu głównym repozytorium: maszynowo czytelny manifest mapujący każde urządzenie na jego kanały, każdy z jego ostatnimi kompilacjami i polami odcisku najnowszej. To punkt wejścia, przeczytaj go najpierw.
-- **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: pełny, scalony `build.prop` dla jednego dokładnego urządzenia i kompilacji. Zwykłe wiersze `key=value`, po jednym na właściwość.
-- **Datowane wydania** oznaczone tagiem `build-YYYYMMDD`: każdy `.prop` dołączony osobno, plus `index.json`. Obserwuj wydania, aby otrzymywać powiadomienia o każdej fali.
+- **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: pełny, scalony `build.prop` dla jednego konkretnego urządzenia i kompilacji. Zwykłe wiersze `key=value`, po jednym na właściwość.
+- **Datowane wydania** oznaczone tagiem `build-YYYYMMDD`: pliki `.prop` tej fali dołączone osobno, plus `index.json`. Obserwuj wydania, aby otrzymywać powiadomienia o każdej fali.
 
-## Kształt `index.json`
+## Struktura `index.json`
 
-`devices` mapuje każdą nazwę kodową na jej metadane sprzętowe (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) oraz mapę `channels`. Każdy kanał (`release`, `beta`, `canary`) niesie pola swojej najnowszej kompilacji oraz listę `builds` z ostatnimi kompilacjami, od najnowszej:
+`devices` mapuje każdą nazwę kodową na jej metadane sprzętowe (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) oraz mapę `channels`. Każdy kanał (`release` dla stable, `beta`, `canary`) zawiera pola swojej najnowszej kompilacji oraz listę `builds` z ostatnimi kompilacjami, od najnowszej:
 
 ```json
 {
@@ -75,27 +75,27 @@ Ten korpus jest zbudowany tak, aby mogły z niego korzystać programy i agenci, 
 }
 ```
 
-Nazwy pól są stabilne. Z czasem mogą pojawić się nowe pola, ale istniejące nie są zmieniane. Użyj pola `latest` (lub dowolnego `builds[].prop`), aby zlokalizować `.prop`, nie odtwarzaj ścieżki ręcznie. Pola bez wartości są pomijane.
+Nazwy pól są stabilne. Z czasem mogą pojawić się nowe pola, ale nazwy istniejących się nie zmieniają. Użyj pola `latest` (lub dowolnego `builds[].prop`), aby zlokalizować `.prop`, nie odtwarzaj ścieżki ręcznie. Pola bez wartości są pomijane.
 
-Starsze kompilacje, które nadal są w repozytorium, są wymienione według numeru incremental w polu `archive` kanału, które występuje tylko wtedy, gdy takie istnieją. Urządzenie i incremental wskazują jedną kompilację w jednym kanale, więc aby ustalić, do którego kanału należy kompilacja, wyszukaj jej incremental w `builds` i `archive`. Nie zgaduj kanału na podstawie Build ID.
+Starsze kompletne kompilacje, które nadal są w repozytorium, są wymienione według numeru incremental w polu `archive` kanału, które występuje tylko wtedy, gdy takie istnieją. Urządzenie i incremental wskazują jedną kompilację w jednym kanale, więc aby ustalić, do którego kanału należy kompilacja, wyszukaj jej incremental w `builds` i `archive`. Nie zgaduj kanału na podstawie Build ID.
 
-## Kształt `.prop`
+## Struktura `.prop`
 
 Każdy `.prop` to **pełny** zestaw właściwości dla tej kompilacji, scalony ze **wszystkich partycji** (system, system_ext, product, vendor, odm oraz obrazów `_dlkm`), plus hasz verified boot `ro.boot.vbmeta.digest`. To zwykły plik właściwości: `key=value`, po jednym na wiersz, komentarze zaczynają się od `#`. Parsuj go jak standardowy `build.prop` Androida.
 
 ## Jak korzystać
 
-1. Pobierz `index.json` (surowy z repozytorium lub z zasobu najnowszego wydania).
-2. Wybierz potrzebne urządzenie i kanał, odczytaj jego `latest` (lub dowolnego `builds[].prop`).
-3. Pobierz ten `.prop` (surowy z repozytorium lub pasujący zasób wydania).
+1. Pobierz `index.json` (surowy z repozytorium).
+2. Wybierz potrzebne urządzenie i kanał, odczytaj jego `latest` (lub dowolne `builds[].prop`).
+3. Pobierz ten `.prop` (surowy z repozytorium).
 4. Parsuj wiersze `key=value`, ignoruj wiersze komentarzy.
-5. Aby zaufać pobranym danym, zweryfikuj ich oddzielony podpis w `<path>.sig`, zobacz [DATA-FORMAT](DATA-FORMAT.md).
+5. Aby zaufać pobranym danym, zweryfikuj ich oddzielony podpis w `<path>.sig` w gałęzi `main`, zobacz [DATA-FORMAT](DATA-FORMAT.md).
 
-Preferuj zasoby wydania dla przypiętego, punktowego w czasie zrzutu. Preferuj `raw` z repozytorium dla zawsze najnowszego.
+Aby mieć zawsze najnowsze dane, pobieraj `raw` z gałęzi `main`. Aby uzyskać przypięty zrzut z określonego momentu, pobieraj `raw` z tagu wydania: zawiera on całe archiwum według stanu na tę falę.
 
 ## Współtworzenie jako agent
 
-Współtwórcy będący agentami i automatyzacją są mile widziani, obowiązuje ich ten sam próg przeglądu co ludzi. Nie edytuj ręcznie `.prop` ani `index.json` (są one regenerowane). Zamiast tego proponuj zmiany w łańcuchu narzędzi. Zobacz [CONTRIBUTING](CONTRIBUTING.md).
+Współtwórcy będący agentami i automatyzacją są mile widziani, obowiązują ich te same wymagania przy przeglądzie co ludzi. Nie edytuj ręcznie `.prop` ani `index.json` (są one regenerowane). Zamiast tego proponuj zmiany w łańcuchu narzędzi. Zobacz [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

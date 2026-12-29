@@ -34,7 +34,7 @@
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,17 +56,17 @@ build.prop/
 
 ## دایرکتوری‌های داده
 
-هر دستگاه یک دایرکتوری دارد که با نام‌رمز آن نام‌گذاری شده است (مثلاً `akita/`، `husky/`). درون آن، فایل‌های `.prop` برای آخرین build‌های هر کانال قرار دارند:
+هر دستگاه یک دایرکتوری دارد که با نام‌رمز آن نام‌گذاری شده است (مثلاً `akita/`، `husky/`). درون آن، فایل‌های `.prop` هر کانال قرار دارند، هم build‌های اخیر و هم قدیمی‌تر:
 
 - `<codename>_<incremental>.prop`، stable
 - `<codename>_beta_<incremental>.prop`، beta
 - `<codename>_canary_<incremental>.prop`، canary
 
-build‌های اخیر هر کانال نگه‌داری می‌شوند (آرشیو انباشته می‌شود). برای اینکه یک `.prop` شامل چه چیزی است [DATA-FORMAT](DATA-FORMAT.md) را ببینید.
+build‌های اخیر هر کانال نگهداری می‌شوند (آرشیو انباشته می‌شود). برای اینکه یک `.prop` شامل چه چیزی است [DATA-FORMAT](DATA-FORMAT.md) را ببینید.
 
 ## زنجیره‌ی ابزار
 
-اسکریپت‌ها یک `.prop` را از ایمیج‌های رسمی گوگل استخراج می‌کنند، هر بار یک پارتیشن payload (مصرف حافظه‌ی کم)، و ایمیج‌های EROFS، ext4، sparse و boot/init_boot را مدیریت می‌کنند. `requirements.sh` وابستگی‌ها را نصب می‌کند. `download_latest_ota_build.sh` یک ایمیج را دریافت می‌کند. `extract_images.sh` فایل `.prop` را تولید می‌کند. `gen_index.py` فایل `index.json` را بازسازی می‌کند. این خط‌لوله به‌صورت خودکار در `.github/workflows/build.yml` اجرا می‌شود.
+`pixel_fullprop.py` ایمیج‌های رسمی گوگل را دانلود و فایل‌های `.prop` کامل را استخراج می‌کند، هر بار یک build، و ایمیج‌های EROFS، ext4، sparse و `super.img` را مدیریت می‌کند. `requirements.sh` وابستگی‌های آن را نصب می‌کند. `gen_index.py` فایل `index.json` را بازسازی می‌کند. این خط‌لوله به‌صورت خودکار در `.github/workflows/build.yml` اجرا می‌شود. دیگر اسکریپت‌های shell همان مسیر دستی اولیه هستند: `download_latest_ota_build.sh` یک ایمیج را در `dl/` دریافت می‌کند و `extract_images.sh` آن را به یک `.prop` تبدیل می‌کند، بدون `ro.boot.vbmeta.digest`.
 
 ## مستندات
 

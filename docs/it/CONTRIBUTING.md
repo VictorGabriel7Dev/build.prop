@@ -27,7 +27,7 @@
 
 # Contribuire
 
-Grazie per il tuo interesse in **Pixel Prop Builder**. Questo repository è un archivio aggiornato automaticamente di dati reali di `build.prop` di Pixel, più la piccola toolchain che li estrae. I contributi sono benvenuti, sia dalle persone sia dagli agenti.
+Grazie per il tuo interesse per **Pixel Prop Builder**. Questo repository è un archivio aggiornato automaticamente di dati reali di `build.prop` di Pixel, più la piccola toolchain che li estrae. I contributi sono benvenuti, sia dalle persone sia dagli agenti.
 
 ## Cos'è questo progetto
 

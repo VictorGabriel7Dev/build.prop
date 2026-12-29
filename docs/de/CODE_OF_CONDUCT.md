@@ -29,7 +29,7 @@
 
 ## Unser Versprechen
 
-Wir als Mitglieder, Beitragende und Verantwortliche verpflichten uns, die Teilnahme an unserer Gemeinschaft für alle zu einer belästigungsfreien Erfahrung zu machen, unabhängig von Alter, Körpergröße, sichtbarer oder unsichtbarer Behinderung, Ethnie, Geschlechtsmerkmalen, Geschlechtsidentität und -ausdruck, Erfahrungsgrad, Bildung, sozioökonomischem Status, Nationalität, persönlichem Erscheinungsbild, Rasse, Religion oder sexueller Identität und Orientierung.
+Wir als Mitglieder, Beitragende und Verantwortliche verpflichten uns, die Teilnahme an unserer Gemeinschaft für alle zu einer belästigungsfreien Erfahrung zu machen, unabhängig von Alter, Körperbau, sichtbarer oder unsichtbarer Behinderung, Ethnie, Geschlechtsmerkmalen, Geschlechtsidentität und -ausdruck, Erfahrungsgrad, Bildung, sozioökonomischem Status, Nationalität, persönlichem Erscheinungsbild, Rasse, Religion oder sexueller Identität und Orientierung.
 
 Wir verpflichten uns, auf eine Weise zu handeln und zu interagieren, die zu einer offenen, einladenden, vielfältigen, inklusiven und gesunden Gemeinschaft beiträgt.
 
@@ -57,15 +57,15 @@ Die Projektbetreuer sind dafür verantwortlich, unsere Standards zu klären und 
 
 ## Geltungsbereich
 
-Dieser Verhaltenskodex gilt in allen Gemeinschaftsräumen und auch dann, wenn eine Person die Gemeinschaft offiziell in öffentlichen Räumen vertritt.
+Dieser Verhaltenskodex gilt in allen Bereichen der Gemeinschaft und auch dann, wenn eine Person die Gemeinschaft offiziell in öffentlichen Räumen vertritt.
 
 ## Durchsetzung
 
-Fälle von missbräuchlichem, belästigendem oder anderweitig inakzeptablem Verhalten können dem Projektbetreuer unter **contato@victorgabriel.dev** gemeldet werden. Alle Beschwerden werden umgehend und fair geprüft und untersucht. Der Betreuer ist verpflichtet, die Privatsphäre und Sicherheit der meldenden Person eines Vorfalls zu respektieren.
+Fälle von missbräuchlichem, belästigendem oder anderweitig inakzeptablem Verhalten können dem Projektbetreuer unter **contato@victorgabriel.dev** gemeldet werden. Alle Beschwerden werden umgehend und fair geprüft und untersucht. Der Betreuer ist verpflichtet, die Privatsphäre und Sicherheit der Person, die einen Vorfall meldet, zu respektieren.
 
-## Attribution
+## Quellenangabe
 
-This Code of Conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 2.1, available at <https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
+Dieser Verhaltenskodex ist eine angepasste Fassung des [Contributor Covenant](https://www.contributor-covenant.org), Version 2.1, verfügbar unter <https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
 
 <!-- doc-footer -->
 

@@ -27,11 +27,11 @@
 
 # Katkıda bulunma
 
-**Pixel Prop Builder** projesine gösterdiğiniz ilgi için teşekkürler. Bu depo, gerçek Pixel `build.prop` verilerinin otomatik güncellenen bir arşividir, artı bunu çıkaran küçük araç zinciri. Katkılar, hem insanlardan hem de ajanlardan memnuniyetle karşılanır.
+**Pixel Prop Builder** projesine gösterdiğiniz ilgi için teşekkürler. Bu depo, gerçek Pixel `build.prop` verilerinin otomatik güncellenen bir arşivini ve bu verileri çıkaran küçük araç zincirini içerir. Katkılar, hem insanlardan hem de ajanlardan memnuniyetle karşılanır.
 
 ## Bu proje nedir
 
-`.prop` dosyaları ve `index.json`, bu depodaki betikler ve `.github/workflows/build.yml` tarafından Google'ın resmi fabrika ve OTA imajlarından **oluşturulur**. Elle yazılmazlar. Ardışık düzen, külliyatı otomatik olarak güncel tutar ve her dalga için tarihli bir sürüm (`build-YYYYMMDD`) oluşturur.
+`.prop` dosyaları ve `index.json`, bu depodaki betikler ve `.github/workflows/build.yml` tarafından Google'ın resmi fabrika ve OTA imajlarından **oluşturulur**. Elle yazılmazlar. İşlem hattı, külliyatı otomatik olarak güncel tutar ve her dalga için tarihli bir sürüm (`build-YYYYMMDD`) oluşturur.
 
 ## Nasıl yardımcı olunur
 
@@ -41,14 +41,14 @@
 
 ## Kurallar
 
-- **`.prop` dosyalarını veya `index.json` dosyasını elle düzenlemeyin.** Bunlar yeniden oluşturulur. Elle yapılan bir düzenleme bir sonraki dalgada üzerine yazılır. Bunun yerine çıkarıcıyı düzeltin.
+- **`.prop` dosyalarını veya `index.json` dosyasını elle düzenlemeyin.** Bunlar yeniden oluşturulur. Elle yapılan bir düzenlemenin bir sonraki dalgada üzerine yazılır. Bunun yerine çıkarıcıyı düzeltin.
 - Kod, yorumlar ve commit mesajları için **İngilizce**.
 - Betiklerin zaten çalıştığı şekilde, çıkarmayı **düşük bellekli ve deterministik** tutun (her seferinde bir bölüm).
 - Bir araç zinciri değişikliğini bir PR açmadan önce doğrulamak için `./requirements.sh` çalıştırın, ardından çıkarmayı yerel olarak yapın.
 
 ## Yapay zeka ve ajanlar
 
-Ajan katkıcıları, insanlarla aynı inceleme ölçütüne tabi tutularak memnuniyetle karşılanır. `index.json` makine tarafından okunabilir bir sözleşmedir ve her `.prop` düz bir anahtar/değer dosyasıdır. Veri sözleşmesi için [`AI-AGENTS.md`](AI-AGENTS.md) dosyasına bakın.
+Ajan katkıcıları, memnuniyetle karşılanır ve insanlarla aynı inceleme ölçütüne tabidir. `index.json` makine tarafından okunabilir bir sözleşmedir ve her `.prop` düz bir anahtar/değer dosyasıdır. Veri sözleşmesi için [`AI-AGENTS.md`](AI-AGENTS.md) dosyasına bakın.
 
 ## Lisans
 

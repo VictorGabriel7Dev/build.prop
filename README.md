@@ -41,42 +41,41 @@ Three ways, no setup needed:
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, a machine-readable manifest mapping each device, channel and latest build, with `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` and `vbmeta_digest`. Ideal for automation and tooling.
-- **Releases**, each `.prop` is attached individually (plus `index.json`) to the latest [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (tagged `build-YYYYMMDD`).
+- **`index.json`**, a machine-readable manifest mapping each device and channel to its latest build, with `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` and `vbmeta_digest`. Ideal for automation and tooling.
+- **Releases**, each data wave is a [release](https://github.com/VictorGabriel7Dev/build.prop/releases) tagged `build-YYYYMMDD`, with the `.prop` files of that wave attached individually, plus `index.json`.
 
-**Verify:** `index.json` and every `.prop` it lists ship with a detached Ed25519 signature (`<path>.sig`), checkable against the public key in `keyring/`, so the data verifies on its own.
+**Verify:** in the repository, `index.json` and every `.prop` listed in its `builds` have a detached Ed25519 signature (`<path>.sig`), checkable against the public key in `keyring/`, so the data can be verified independently.
 
 Each `.prop` is the full, organized set of properties for that exact device and build, all partitions, plus `ro.boot.vbmeta.digest`.
 
 ## What's inside
 
 - **Every recent Pixel device** (Pixel 6 and newer).
-- **Three channels per device**, stable, beta and canary, the latest builds of each (subject to what Google actually publishes. Some brand-new devices still have only a build or two on canary).
+- **Three channels per device**, stable, beta and canary, the latest builds of each, subject to what Google actually publishes. Some brand-new devices still have only a build or two on canary.
 - **Full `build.prop`** per build (~300-390 properties), merged from all partitions.
 - **`vbmeta.digest`** (the verified boot hash) stored alongside the properties.
 
 ## Build one yourself
 
-To extract a single `.prop` locally instead of downloading it, you need a Unix-like environment (Linux or macOS with Bash) plus `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq`, and Python ≥3.8 with `payload_dumper`. `requirements.sh` installs the dependencies across most package managers (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+To extract a `.prop` locally instead of downloading it, you need Linux with Bash and Python 3.9 or newer. `requirements.sh` installs everything else (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` and a few common tools) with the package manager of your distribution.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-Supported devices are the factory and OTA images on [Google Android Images](https://developers.google.com/android/images) and the [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota). Extraction reads each payload partition one at a time (low memory) and handles EROFS, ext4, sparse and boot/init_boot images.
+`--only` takes one or more codenames separated by commas, `--tracks` any of `stable`, `beta` and `canary`, and `--per-track` how many recent builds of each. Supported devices are those with factory or OTA images on [Google Android Images](https://developers.google.com/android/images) and the [Beta OTA pages](https://developer.android.com/about/versions/18/download-ota). Each build is a download of a few gigabytes. EROFS, ext4, sparse and `super.img` images are handled.
 
 ## Automation
 
-The archive stays current automatically, as Google publishes new builds, they are extracted (full, all partitions, with `vbmeta.digest`), the new `.prop` are committed under `<codename>/`, `index.json` is refreshed, and a dated release (`build-YYYYMMDD`) is cut so watchers are notified of every wave.
+The archive stays current automatically. As Google publishes new builds, they are extracted (full, all partitions, with `vbmeta.digest`), the new `.prop` are committed under `<codename>/`, `index.json` is refreshed, and a dated release (`build-YYYYMMDD`) is cut so watchers are notified of every wave.
 
 The pipeline is `.github/workflows/build.yml`. It can also be run on demand (`workflow_dispatch`) for chosen devices and channels.
 
 ## AI agents
 
-The corpus is built to be consumed by programs and agents, not only read by people. `index.json` is a machine-readable contract (device, channel, latest build, with the key fingerprint fields), each `.prop` is a plain key/value file, and the dated releases attach every `.prop` individually. Agent and automation contributors are welcome, held to the same review bar as humans. See [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) for the data contract and how to consume it.
+The corpus is built to be consumed by programs and agents, not only read by people. `index.json` is a machine-readable contract (device, channel, latest build, with the main fingerprint fields), each `.prop` is a plain key/value file, and each dated release attaches the `.prop` files of its wave individually. Agent and automation contributors are welcome, held to the same review bar as humans. See [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) for the data contract and how to consume it.
 
 ## Documentation
 

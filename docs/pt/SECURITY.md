@@ -29,13 +29,13 @@
 
 ## Escopo
 
-O **Pixel Prop Builder** é um arquivo de dados **públicos**, as propriedades do `build.prop` publicadas pelo Google em suas imagens oficiais de fábrica e OTA, mais a toolchain que as extrai. O repositório não contém segredos, credenciais ou dados privados, e os arquivos `.prop` contêm apenas propriedades de aparelhos publicamente disponíveis.
+O **Pixel Prop Builder** é um acervo de dados **públicos**, as propriedades do `build.prop` publicadas pelo Google em suas imagens oficiais de fábrica e OTA, mais a toolchain que as extrai. O repositório não contém segredos, credenciais ou dados privados, e os arquivos `.prop` contêm apenas propriedades de aparelhos publicamente disponíveis.
 
 Questões relevantes para segurança, portanto, limitam-se à **toolchain** (os scripts de extração e o workflow), por exemplo:
 
 - uma dependência ou etapa de tratamento de imagem que possa executar código não confiável durante a extração
 - uma má configuração de workflow que possa vazar um token ou publicar algo não intencional
-- uma preocupação de cadeia de suprimentos em `requirements.sh` ou no(s) submódulo(s)
+- um problema de cadeia de suprimentos em `requirements.sh` ou no(s) submódulo(s)
 - um arquivo assinado (`index.json` ou um `.prop`) cuja assinatura não confere com a chave em `keyring/`
 
 ## Como reportar

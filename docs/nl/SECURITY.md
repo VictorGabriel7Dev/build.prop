@@ -25,17 +25,17 @@
 
 ---
 
-# Security Policy
+# Beveiligingsbeleid
 
 ## Reikwijdte
 
-**Pixel Prop Builder** is een archief van **publieke** gegevens, de `build.prop`-eigenschappen die Google publiceert in zijn officiële factory- en OTA-images, plus de toolchain die het extraheert. De repository bevat geen geheimen, inloggegevens of privégegevens, en de `.prop`-bestanden bevatten alleen publiek beschikbare apparaateigenschappen.
+**Pixel Prop Builder** is een archief van **publieke** gegevens, de `build.prop`-eigenschappen die Google publiceert in zijn officiële factory- en OTA-images, plus de toolchain die ze extraheert. De repository bevat geen geheimen, inloggegevens of privégegevens, en de `.prop`-bestanden bevatten alleen publiek beschikbare apparaateigenschappen.
 
 Beveiligingsrelevante kwesties zijn daarom beperkt tot de **toolchain** (de extractiescripts en de workflow), bijvoorbeeld:
 
 - een afhankelijkheid of image-verwerkingsstap die tijdens de extractie niet-vertrouwde code zou kunnen uitvoeren
 - een verkeerd geconfigureerde workflow die een token zou kunnen lekken of iets onbedoelds zou kunnen publiceren
-- een supply-chain-zorg in `requirements.sh` of de submodule(s)
+- een supply-chain-probleem in `requirements.sh` of de submodule(s)
 - een ondertekend bestand (`index.json` of een `.prop`) waarvan de handtekening niet klopt met de sleutel in `keyring/`
 
 ## Melden
@@ -47,7 +47,7 @@ Meld het alsjeblieft privé in plaats van een publiek issue te openen:
 
 Vermeld wat je hebt gevonden, hoe het te reproduceren is en de impact. Je krijgt een bevestiging en, zodra het is aangepakt, vermelding in de changelog als je dat wilt.
 
-## Niet in reikwijdte
+## Buiten de reikwijdte
 
 - De inhoud van de `.prop`-gegevens zelf (het zijn publieke Google-gegevens).
 - Apparaten die ontbreken of verouderd zijn, dat is een normaal issue, geen beveiligingsmelding.

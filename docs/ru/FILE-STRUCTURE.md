@@ -34,7 +34,7 @@
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,21 +56,21 @@ build.prop/
 
 ## Каталоги данных
 
-У каждого устройства есть один каталог, названный по его кодовому имени (напр. `akita/`, `husky/`). Внутри находятся файлы `.prop` для последних сборок каждого канала:
+У каждого устройства есть один каталог, названный по его кодовому имени (напр. `akita/`, `husky/`). Внутри находятся файлы `.prop` каждого канала, недавние сборки и более старые:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Сохраняются последние сборки каждого канала (архив накапливается). См. [DATA-FORMAT](DATA-FORMAT.md) для того, что содержит `.prop`.
+Сохраняются последние сборки каждого канала (архив пополняется). О том, что содержит `.prop`, см. [DATA-FORMAT](DATA-FORMAT.md).
 
 ## Инструментарий
 
-Скрипты извлекают `.prop` из официальных образов Google, по одному разделу payload за раз (низкое потребление памяти), обрабатывая образы EROFS, ext4, sparse и boot/init_boot. `requirements.sh` устанавливает зависимости. `download_latest_ota_build.sh` загружает образ. `extract_images.sh` создаёт `.prop`. `gen_index.py` перестраивает `index.json`. Конвейер запускается автоматически в `.github/workflows/build.yml`.
+`pixel_fullprop.py` загружает официальные образы Google и извлекает полные файлы `.prop`, по одной сборке за раз, обрабатывая образы EROFS, ext4, sparse и `super.img`. `requirements.sh` устанавливает его зависимости. `gen_index.py` перестраивает `index.json`. Конвейер запускается автоматически в `.github/workflows/build.yml`. Остальные shell-скрипты представляют собой исходный ручной путь: `download_latest_ota_build.sh` загружает образ в `dl/`, а `extract_images.sh` превращает его в `.prop`, без `ro.boot.vbmeta.digest`.
 
 ## Документация
 
-`docs/` представляет собой источник истины для Wiki: английские страницы находятся в `docs/*.md`, их переводы в `docs/<lang>/`, а навигационный заголовок плюс нижний колонтитул с атрибуцией генерируются `.github/scripts/gen-doc-nav.py`. Wiki создаётся из `docs/` с помощью `.github/scripts/gen_wiki.sh` и поддерживается в синхронизации `.github/workflows/wiki-sync.yml`.
+`docs/` представляет собой источник истины для Wiki: английские страницы находятся в `docs/*.md`, их переводы в `docs/<lang>/`, а навигационный заголовок плюс нижний колонтитул с атрибуцией генерируются скриптом `.github/scripts/gen-doc-nav.py`. Wiki создаётся из `docs/` с помощью `.github/scripts/gen_wiki.sh` и синхронизируется с помощью `.github/workflows/wiki-sync.yml`.
 
 <!-- doc-footer -->
 

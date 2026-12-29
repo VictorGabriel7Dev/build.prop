@@ -65,7 +65,7 @@
 
 ## 어트리뷰션
 
-이 행동 강령은 [Contributor Covenant](https://www.contributor-covenant.org) 버전 2.1에서 각색되었으며, <https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>에서 확인할 수 있습니다.
+이 행동 강령은 [Contributor Covenant](https://www.contributor-covenant.org) 버전 2.1을 바탕으로 작성되었으며, <https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>에서 확인할 수 있습니다.
 
 <!-- doc-footer -->
 

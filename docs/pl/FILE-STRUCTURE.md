@@ -27,14 +27,14 @@
 
 # Struktura plików
 
-Jak ułożony jest korpus i repozytorium.
+Jak zorganizowane są korpus i repozytorium.
 
 ## Najwyższy poziom
 
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,17 +56,17 @@ build.prop/
 
 ## Katalogi danych
 
-Każde urządzenie ma jeden katalog nazwany jego nazwą kodową (np. `akita/`, `husky/`). W środku znajdują się pliki `.prop` dla ostatnich kompilacji każdego kanału:
+Każde urządzenie ma jeden katalog nazwany jego nazwą kodową (np. `akita/`, `husky/`). W środku znajdują się pliki `.prop` każdego kanału, niedawne kompilacje i starsze:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Przechowywane są najnowsze kompilacje każdego kanału (archiwum się gromadzi). Zobacz [DATA-FORMAT](DATA-FORMAT.md), aby dowiedzieć się, co zawiera `.prop`.
+Przechowywane są najnowsze kompilacje każdego kanału (archiwum stale rośnie). Zobacz [DATA-FORMAT](DATA-FORMAT.md), aby dowiedzieć się, co zawiera `.prop`.
 
 ## Łańcuch narzędzi
 
-Skrypty wyodrębniają `.prop` z oficjalnych obrazów Google, po jednej partycji payload naraz (niskie zużycie pamięci), obsługując obrazy EROFS, ext4, sparse oraz boot/init_boot. `requirements.sh` instaluje zależności. `download_latest_ota_build.sh` pobiera obraz. `extract_images.sh` tworzy `.prop`. `gen_index.py` przebudowuje `index.json`. Potok działa automatycznie w `.github/workflows/build.yml`.
+`pixel_fullprop.py` pobiera oficjalne obrazy Google i wyodrębnia kompletne pliki `.prop`, po jednej kompilacji naraz, obsługując obrazy EROFS, ext4, sparse i `super.img`. `requirements.sh` instaluje jego zależności. `gen_index.py` przebudowuje `index.json`. Potok działa automatycznie w `.github/workflows/build.yml`. Pozostałe skrypty powłoki to pierwotna ścieżka ręczna: `download_latest_ota_build.sh` pobiera obraz do `dl/`, a `extract_images.sh` przekształca go w `.prop`, bez `ro.boot.vbmeta.digest`.
 
 ## Dokumentacja
 

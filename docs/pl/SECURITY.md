@@ -29,7 +29,7 @@
 
 ## Zakres
 
-**Pixel Prop Builder** to archiwum danych **publicznych**, właściwości `build.prop` publikowanych przez Google w jego oficjalnych obrazach factory i OTA, oraz łańcuch narzędzi, który je wyodrębnia. Repozytorium nie przechowuje żadnych sekretów, poświadczeń ani danych prywatnych, a pliki `.prop` zawierają wyłącznie publicznie dostępne właściwości urządzeń.
+**Pixel Prop Builder** to archiwum danych **publicznych**, właściwości `build.prop` publikowanych przez Google w jego oficjalnych obrazach fabrycznych i OTA, oraz łańcuch narzędzi, który je wyodrębnia. Repozytorium nie przechowuje żadnych sekretów, poświadczeń ani danych prywatnych, a pliki `.prop` zawierają wyłącznie publicznie dostępne właściwości urządzeń.
 
 Kwestie istotne dla bezpieczeństwa ograniczają się zatem do **łańcucha narzędzi** (skryptów wyodrębniających i workflow), na przykład:
 
@@ -45,7 +45,7 @@ Prosimy o zgłaszanie prywatnie, zamiast otwierania publicznego zgłoszenia:
 - **E-mail:** contato@victorgabriel.dev
 - **Telegram:** [@VictorGabriel_Dev](https://t.me/VictorGabriel_Dev)
 
-Dołącz informację o tym, co znalazłeś, jak to odtworzyć oraz jaki jest wpływ. Otrzymasz potwierdzenie, a po rozwiązaniu problemu, jeśli chcesz, wzmiankę w changelogu.
+Dołącz informację o tym, co udało się znaleźć, jak to odtworzyć oraz jaki jest wpływ. Otrzymasz potwierdzenie, a po rozwiązaniu problemu, jeśli chcesz, wzmiankę w changelogu.
 
 ## Poza zakresem
 

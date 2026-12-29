@@ -29,7 +29,7 @@
 
 ## Omfattning
 
-**Pixel Prop Builder** är ett arkiv med **offentliga** data, `build.prop`-egenskaperna som Google publicerar i sina officiella factory- och OTA-avbilder, plus verktygskedjan som extraherar dem. Förvaret innehåller inga hemligheter, autentiseringsuppgifter eller privata data, och `.prop`-filerna innehåller endast offentligt tillgängliga enhetsegenskaper.
+**Pixel Prop Builder** är ett arkiv med **offentliga** data, `build.prop`-egenskaperna som Google publicerar i sina officiella fabriks- och OTA-avbilder, plus verktygskedjan som extraherar dem. Förvaret innehåller inga hemligheter, autentiseringsuppgifter eller privata data, och `.prop`-filerna innehåller endast offentligt tillgängliga enhetsegenskaper.
 
 Säkerhetsrelevanta problem är därför begränsade till **verktygskedjan** (extraktionsskripten och arbetsflödet), till exempel:
 
@@ -47,7 +47,7 @@ Rapportera privat i stället för att öppna ett offentligt issue:
 
 Inkludera vad du hittade, hur det kan reproduceras och vilken påverkan det har. Du får en bekräftelse och, när det är åtgärdat, erkännande i ändringsloggen om du vill.
 
-## Inte inom omfattningen
+## Omfattas inte
 
 - Innehållet i själva `.prop`-datan (det är offentliga Google-data).
 - Enheter som saknas eller är inaktuella, det är ett vanligt issue, inte en säkerhetsrapport.

@@ -36,10 +36,10 @@ Ogni `<codename>/<codename>[_<channel>]_<incremental>.prop` è il `build.prop` *
 - `key=value`, una proprietà per riga.
 - Le righe che iniziano con `#` sono commenti (solo il banner di intestazione).
 - Le proprietà sono **unite da tutte le partizioni**: system, system_ext, product, vendor, odm e le immagini `_dlkm`. Un dispositivo reale compone `build.prop` a partire da tutte queste. Il corpus riproduce quella vista composta.
-- L'hash del verified boot è incluso come **`ro.boot.vbmeta.digest`** (SHA-256 esadecimale minuscolo del `vbmeta` del dispositivo), accanto alle proprietà. Alcune build più vecchie ne sono prive.
-- Il conteggio è tipicamente di ~300-390 proprietà per build.
+- L'hash del verified boot è incluso come **`ro.boot.vbmeta.digest`** (SHA-256 esadecimale minuscolo del `vbmeta` del dispositivo), accanto alle proprietà. Tutti i build completi lo hanno.
+- Il conteggio è tipicamente di ~300-390 proprietà per build. Un file a cui manca una partizione o che ha meno di 250 proprietà è un'estrazione incompleta, conservata nel repository ma non elencata in `index.json`.
 
-Il canale è codificato nel nome del file: nessun infisso = stable, `_beta_` = beta, `_canary_` = canary. L'`<incremental>` è il numero incrementale di build di Google.
+Il canale è codificato nel nome del file: nessun infisso = stable (il canale `release` in `index.json`), `_beta_` = beta, `_canary_` = canary. L'`<incremental>` è il numero incrementale di build di Google.
 
 ## `index.json`
 
@@ -50,7 +50,7 @@ Un manifest leggibile dalla macchina nella radice del repository. Due campi di p
 | `model` | Nome commerciale (es. `Pixel 8a`). Livello dispositivo. |
 | `soc` | System-on-chip. Livello dispositivo. |
 | `first_api_level` | `ro.product.first_api_level` (l'API con cui il dispositivo è stato lanciato). Livello dispositivo. |
-| `vbmeta_public_key_digest` | SHA-256 della chiave pubblica che firma il `vbmeta` del dispositivo, la stessa in ogni canale. Da Android 16 il bootloader la espone come `ro.boot.vbmeta.public_key_digest`, quindi non fa parte dei file `.prop`. Livello dispositivo. |
+| `vbmeta_public_key_digest` | SHA-256 della chiave pubblica che verifica il `vbmeta` del dispositivo, la stessa in ogni canale. Da Android 16 il bootloader espone questo digest come `ro.boot.vbmeta.public_key_digest`, quindi non fa parte dei file `.prop`. Livello dispositivo. |
 | `latest` | Percorso relativo al repo del `.prop` più recente del canale. Equivale a `builds[0].prop`. |
 | `build` | Build ID del build più recente (es. `BP31.250610.004`). |
 | `incremental` | Numero incrementale del build più recente. |
@@ -59,21 +59,21 @@ Un manifest leggibile dalla macchina nella radice del repository. Due campi di p
 | `vbmeta_digest` | Il `ro.boot.vbmeta.digest` del build più recente. |
 | `source` | Pipeline che ha prodotto il corpus committato (`ci` o `seed`). |
 | `builds` | Build recenti del canale, il più recente per primo (fino a 8). Ogni voce: `prop` (percorso `.prop` relativo al repo), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`. |
-| `archive` | Numeri incremental delle build più vecchie del canale ancora presenti nel repository, dalla più recente. Presente solo se ce ne sono. Dispositivo e incremental identificano una sola build in un solo canale, quindi cercala qui o in `builds` invece di dedurne il canale. |
+| `archive` | Numeri incrementali dei build completi più vecchi del canale ancora presenti nel repository, dal più recente. Presente solo se ce ne sono. Dispositivo e incremental identificano un solo build in un solo canale, quindi cercalo qui o in `builds` invece di dedurne il canale. |
 
-I nomi dei campi esistenti sono stabili. Nuovi campi possono essere aggiunti, nessuno viene rinominato. Un campo senza valore nella build di origine viene omesso, quindi considera facoltativi tutti i campi di una build tranne `prop` e `incremental`.
+I nomi dei campi esistenti sono stabili. Nuovi campi possono essere aggiunti, nessuno viene rinominato. Un campo senza valore nel build di origine viene omesso, quindi considera facoltativi tutti i campi di un build tranne `prop` e `incremental`.
 
 ## Release
 
-Ogni ondata di dati è una release con il tag `build-YYYYMMDD`, con ogni `.prop` allegato individualmente più `index.json`. Usa una release per uno snapshot fissato, o il `raw` del repo per avere sempre l'ultima versione.
+Ogni ondata di dati è una release con il tag `build-YYYYMMDD` (una seconda ondata nello stesso giorno riceve `.2`), con i file `.prop` di quell'ondata allegati individualmente più `index.json`. Per uno snapshot fissato dell'intero archivio, usa il tag della release. Per avere sempre i dati più recenti, usa il `raw` del branch `main`.
 
 ## Firme
 
-`index.json` e ogni `.prop` che elenca hanno accanto una firma separata in `<path>.sig`: una riga, `fp-victorgabriel7dev-buildprop-v1:<base64>`, dove il base64 è una firma Ed25519 sullo SHA-256 in hex minuscolo dei byte del file. La chiave pubblica è pubblicata grezza (32 byte) in `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, così il feed si verifica da solo: ricalcola lo SHA-256 in hex del file, decodifica il `.sig` da base64 e verificalo contro quella chiave con un qualsiasi verificatore Ed25519. Un consumatore che impone le firme recupera `<path>.sig` accanto a ogni file e lo rifiuta in caso di discrepanza o di firma mancante. Le build archiviate più vecchie, non presenti in `index.json`, possono essere prive di firma, e i file delle release non includono i `.sig`. Dopo ogni ondata di dati le nuove firme arrivano poco dopo, quindi davanti a una firma non aggiornata riprova più tardi invece di accettare il file senza verifica.
+`index.json` e ogni `.prop` elencato nei suoi `builds` hanno accanto una firma separata in `<path>.sig`: una riga, `fp-victorgabriel7dev-buildprop-v1:<base64>`, dove il base64 è una firma Ed25519 sullo SHA-256 in hex minuscolo dei byte del file. La chiave pubblica è pubblicata grezza (32 byte) in `keyring/fp-victorgabriel7dev-buildprop-v1.pub`, così il feed può essere verificato in modo indipendente: ricalcola lo SHA-256 in hex del file, decodifica il `.sig` da base64 e verificalo contro quella chiave con un qualsiasi verificatore Ed25519. Un consumatore che impone le firme recupera `<path>.sig` accanto a ogni file e lo rifiuta in caso di discrepanza o di firma mancante. I build elencati solo in `archive` possono essere privi di firma, e gli asset di release non includono file `.sig`. Dopo ogni ondata di dati le nuove firme arrivano poco dopo su `main`: se lì una firma non è aggiornata o manca, riprova più tardi invece di accettare il file senza verifica. Il tag di una release viene creato prima di esse e non cambia mai: l'`index.json` che contiene non supera la verifica, e un `.prop` preso da lì si verifica con il suo `.sig` su `main`. Se questa verifica non riesce perché il file è stato corretto in seguito, usa la copia su `main`.
 
 ## Fonte di verità
 
-Tutto è estratto dalle immagini ufficiali di fabbrica e OTA di Google ([Google Android Images](https://developers.google.com/android/images), [pagine OTA Beta](https://developer.android.com/about/versions/17/download-ota)). Nulla è scritto a mano. Vedi [FILE-STRUCTURE](FILE-STRUCTURE.md) per come è organizzato e [AI-AGENTS](AI-AGENTS.md) per il contratto di consumo.
+Tutto è estratto dalle immagini ufficiali di fabbrica e OTA di Google ([Google Android Images](https://developers.google.com/android/images), [pagine OTA Beta](https://developer.android.com/about/versions/18/download-ota)). Nulla è scritto a mano. Vedi [FILE-STRUCTURE](FILE-STRUCTURE.md) per come è organizzato e [AI-AGENTS](AI-AGENTS.md) per il contratto di consumo.
 
 <!-- doc-footer -->
 

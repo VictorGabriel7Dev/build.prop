@@ -34,7 +34,7 @@
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,17 +56,17 @@ build.prop/
 
 ## أدلة البيانات
 
-لكل جهاز دليل واحد مُسمّى باسمه الرمزي (مثل `akita/` و`husky/`). وبداخله ملفات `.prop` لأحدث إصدارات كل قناة:
+لكل جهاز دليل واحد مُسمّى باسمه الرمزي (مثل `akita/` و`husky/`). وبداخله ملفات `.prop` لكل قناة، من البناءات الأخيرة والأقدم:
 
 - `<codename>_<incremental>.prop`، stable
 - `<codename>_beta_<incremental>.prop`، beta
 - `<codename>_canary_<incremental>.prop`، canary
 
-يُحتفظ بالإصدارات الأخيرة لكل قناة (الأرشيف يتراكم). راجع [DATA-FORMAT](DATA-FORMAT.md) لمعرفة ما يحتويه ملف `.prop`.
+يُحتفظ بالبناءات الأخيرة لكل قناة (الأرشيف يتراكم). راجع [DATA-FORMAT](DATA-FORMAT.md) لمعرفة ما يحتويه ملف `.prop`.
 
 ## سلسلة الأدوات
 
-تستخرج السكربتات ملف `.prop` من صور Google الرسمية، قسم payload واحداً في كل مرة (ذاكرة منخفضة)، وتتعامل مع صور EROFS وext4 وsparse وboot/init_boot. يثبِّت `requirements.sh` التبعيات. ويجلب `download_latest_ota_build.sh` صورة. وينتج `extract_images.sh` ملف `.prop`. ويُعيد `gen_index.py` بناء `index.json`. يعمل خط الأنابيب تلقائياً في `.github/workflows/build.yml`.
+ينزِّل `pixel_fullprop.py` صور Google الرسمية ويستخرج ملفات `.prop` كاملة، بناءً واحداً في كل مرة، ويتعامل مع صور EROFS وext4 وsparse و`super.img`. يثبِّت `requirements.sh` تبعياته. ويُعيد `gen_index.py` بناء `index.json`. يعمل خط الأنابيب تلقائياً في `.github/workflows/build.yml`. أما سكربتات shell الأخرى فهي المسار اليدوي الأصلي: يجلب `download_latest_ota_build.sh` صورة إلى `dl/`، ويحوِّلها `extract_images.sh` إلى ملف `.prop`، دون `ro.boot.vbmeta.digest`.
 
 ## التوثيق
 

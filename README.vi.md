@@ -41,50 +41,49 @@ Ba cách, không cần thiết lập gì:
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, một manifest mà máy đọc được, ánh xạ mỗi thiết bị, kênh và bản build mới nhất, với `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` và `vbmeta_digest`. Lý tưởng cho tự động hóa và công cụ.
-- **Releases**, mỗi tệp `.prop` được đính kèm riêng lẻ (kèm `index.json`) vào [release](https://github.com/VictorGabriel7Dev/build.prop/releases) mới nhất (được gắn thẻ `build-YYYYMMDD`).
+- **`index.json`**, một manifest mà máy đọc được, ánh xạ mỗi thiết bị và kênh tới bản build mới nhất tương ứng, với `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` và `vbmeta_digest`. Lý tưởng cho tự động hóa và công cụ.
+- **Releases**, mỗi đợt dữ liệu là một [release](https://github.com/VictorGabriel7Dev/build.prop/releases) được gắn thẻ `build-YYYYMMDD`, với các tệp `.prop` của đợt đó được đính kèm riêng lẻ, cộng với `index.json`.
 
-**Xác minh:** `index.json` và mỗi `.prop` mà nó liệt kê đều kèm một chữ ký Ed25519 tách rời (`<path>.sig`), có thể kiểm tra đối chiếu với khóa công khai trong `keyring/`, nên dữ liệu tự xác minh được chính nó.
+**Xác minh:** trong kho, `index.json` và mỗi `.prop` được liệt kê trong `builds` của nó đều có một chữ ký Ed25519 tách rời (`<path>.sig`), có thể kiểm tra đối chiếu với khóa công khai trong `keyring/`, nên dữ liệu có thể được xác minh một cách độc lập.
 
 Mỗi `.prop` là tập hợp đầy đủ và được sắp xếp các thuộc tính cho đúng thiết bị và bản build đó, tất cả phân vùng, cộng với `ro.boot.vbmeta.digest`.
 
 ## Bên trong có gì
 
 - **Mọi thiết bị Pixel gần đây** (Pixel 6 trở lên).
-- **Ba kênh cho mỗi thiết bị**, stable, beta và canary, các bản build mới nhất của mỗi kênh (tùy theo những gì Google thực sự phát hành. Một số thiết bị hoàn toàn mới vẫn chỉ có một hoặc hai bản build trên canary).
+- **Ba kênh cho mỗi thiết bị**, stable, beta và canary, các bản build mới nhất của mỗi kênh, tùy theo những gì Google thực sự phát hành. Một số thiết bị hoàn toàn mới vẫn chỉ có một hoặc hai bản build trên canary.
 - **`build.prop` đầy đủ** cho mỗi bản build (~300-390 thuộc tính), được gộp từ tất cả phân vùng.
 - **`vbmeta.digest`** (hash verified boot) được lưu cùng với các thuộc tính.
 
 ## Tự build một bản
 
-Để trích xuất một `.prop` cục bộ thay vì tải xuống, bạn cần một môi trường kiểu Unix (Linux hoặc macOS có Bash) cùng với `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq`, và Python ≥3.8 có `payload_dumper`. `requirements.sh` cài đặt các phụ thuộc trên hầu hết các trình quản lý gói (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+Để trích xuất một `.prop` cục bộ thay vì tải xuống, bạn cần Linux có Bash và Python 3.9 trở lên. `requirements.sh` cài đặt mọi thứ còn lại (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` và một vài công cụ phổ biến) bằng trình quản lý gói của bản phân phối bạn dùng.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-Các thiết bị được hỗ trợ là những ảnh factory và OTA trên [Google Android Images](https://developers.google.com/android/images) và các [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota). Quá trình trích xuất đọc từng phân vùng payload một lần một (ít bộ nhớ) và xử lý các ảnh EROFS, ext4, sparse và boot/init_boot.
+`--only` nhận một hoặc nhiều codename phân tách bằng dấu phẩy, `--tracks` nhận một hoặc nhiều giá trị trong số `stable`, `beta` và `canary`, còn `--per-track` là số bản build gần đây của mỗi kênh. Các thiết bị được hỗ trợ là những thiết bị có ảnh factory hoặc OTA trên [Google Android Images](https://developers.google.com/android/images) và các [trang Beta OTA](https://developer.android.com/about/versions/18/download-ota). Mỗi bản build cần tải xuống vài gigabyte. Các ảnh EROFS, ext4, sparse và `super.img` đều được xử lý.
 
 ## Tự động hóa
 
-Kho lưu trữ tự động được giữ cập nhật: khi Google phát hành các bản build mới, chúng được trích xuất (đầy đủ, tất cả phân vùng, kèm `vbmeta.digest`), các tệp `.prop` mới được commit vào `<codename>/`, `index.json` được làm mới, và một release có ngày tháng (`build-YYYYMMDD`) được tạo để những người theo dõi được thông báo về mỗi đợt.
+Kho lưu trữ tự động được giữ cập nhật. Khi Google phát hành các bản build mới, chúng được trích xuất (đầy đủ, tất cả phân vùng, kèm `vbmeta.digest`), các tệp `.prop` mới được commit vào `<codename>/`, `index.json` được làm mới, và một release có ngày tháng (`build-YYYYMMDD`) được tạo để những người theo dõi được thông báo về mỗi đợt.
 
-Quy trình nằm trong `.github/workflows/build.yml`. Bạn cũng có thể chạy theo yêu cầu (`workflow_dispatch`) cho các thiết bị và kênh đã chọn.
+Pipeline nằm trong `.github/workflows/build.yml`. Bạn cũng có thể chạy theo yêu cầu (`workflow_dispatch`) cho các thiết bị và kênh đã chọn.
 
 ## Tác nhân AI
 
-Corpus được xây dựng để được tiêu thụ bởi các chương trình và tác nhân, không chỉ để con người đọc. `index.json` là một hợp đồng mà máy đọc được (thiết bị, kênh, bản build mới nhất, kèm các trường dấu vân tay quan trọng), mỗi `.prop` là một tệp key/value thuần, và các release có ngày tháng đính kèm mỗi `.prop` riêng lẻ. Những người đóng góp là tác nhân và tự động hóa được chào đón, giữ ở cùng mức xét duyệt như con người. Xem [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) để biết hợp đồng dữ liệu và cách tiêu thụ nó.
+Corpus được xây dựng để được tiêu thụ bởi các chương trình và tác nhân, không chỉ để con người đọc. `index.json` là một hợp đồng mà máy đọc được (thiết bị, kênh, bản build mới nhất, kèm các trường dấu vân tay chính), mỗi `.prop` là một tệp key/value thuần, và mỗi release có ngày tháng đính kèm riêng lẻ các tệp `.prop` của đợt đó. Những người đóng góp là tác nhân và tự động hóa được chào đón, với cùng tiêu chuẩn xét duyệt như con người. Xem [`docs/AI-AGENTS.md`](docs/vi/AI-AGENTS.md) để biết hợp đồng dữ liệu và cách tiêu thụ nó.
 
 ## Tài liệu
 
 Tài liệu đầy đủ nằm trong [Wiki](../../wiki), một trang cho mỗi ngôn ngữ. Nó bao gồm định dạng dữ liệu, cấu trúc tệp của corpus và hợp đồng tác nhân.
 
-- [Tác nhân AI](docs/AI-AGENTS.md), hợp đồng dữ liệu cho các chương trình và tác nhân.
-- [Định dạng dữ liệu](docs/DATA-FORMAT.md), ý nghĩa của mỗi trường trong `.prop` và `index.json`.
-- [Cấu trúc tệp](docs/FILE-STRUCTURE.md), cách corpus và kho được bố trí.
+- [Tác nhân AI](docs/vi/AI-AGENTS.md), hợp đồng dữ liệu cho các chương trình và tác nhân.
+- [Định dạng dữ liệu](docs/vi/DATA-FORMAT.md), ý nghĩa của mỗi trường trong `.prop` và `index.json`.
+- [Cấu trúc tệp](docs/vi/FILE-STRUCTURE.md), cách corpus và kho được bố trí.
 
 ## Ghi nhận
 

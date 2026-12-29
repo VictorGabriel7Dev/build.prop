@@ -39,7 +39,7 @@ Ejemplos de comportamiento que contribuyen a un entorno positivo:
 
 - Demostrar empatía y amabilidad hacia otras personas.
 - Ser respetuoso con las opiniones, los puntos de vista y las experiencias diferentes.
-- Dar y aceptar con gracia la retroalimentación constructiva.
+- Dar y aceptar con cortesía la retroalimentación constructiva.
 - Aceptar la responsabilidad y disculparse con quienes se vean afectados por nuestros errores.
 - Centrarse en lo que es mejor para la comunidad en su conjunto.
 
@@ -61,7 +61,7 @@ Este Código de Conducta se aplica dentro de todos los espacios de la comunidad,
 
 ## Aplicación
 
-Las instancias de comportamiento abusivo, acosador o de otro modo inaceptable pueden reportarse al mantenedor del proyecto en **contato@victorgabriel.dev**. Todas las quejas serán revisadas e investigadas con prontitud y de manera justa. El mantenedor está obligado a respetar la privacidad y la seguridad de quien reporte cualquier incidente.
+Los casos de comportamiento abusivo, acosador o de otro modo inaceptable pueden reportarse al mantenedor del proyecto en **contato@victorgabriel.dev**. Todas las quejas serán revisadas e investigadas con prontitud y de manera justa. El mantenedor está obligado a respetar la privacidad y la seguridad de quien reporte cualquier incidente.
 
 ## Atribución
 

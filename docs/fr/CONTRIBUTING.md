@@ -52,7 +52,7 @@ Les contributeurs agents sont les bienvenus, soumis au même niveau d'exigence d
 
 ## Licence
 
-En contribuant, vous acceptez que votre contribution soit sous licence **GNU GPL-3.0-or-later** du projet.
+En contribuant, vous acceptez que votre contribution soit placée sous la licence **GNU GPL-3.0-or-later** du projet.
 
 <!-- doc-footer -->
 

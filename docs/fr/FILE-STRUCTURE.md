@@ -34,7 +34,7 @@ Comment le corpus et le dépôt sont organisés.
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,17 +56,17 @@ build.prop/
 
 ## Les répertoires de données
 
-Chaque appareil a un répertoire nommé d'après son codename (p. ex. `akita/`, `husky/`). À l'intérieur se trouvent les fichiers `.prop` des derniers builds de chaque canal :
+Chaque appareil a un répertoire nommé d'après son codename (p. ex. `akita/`, `husky/`). À l'intérieur se trouvent les fichiers `.prop` de chaque canal, les builds récents comme les plus anciens :
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Les builds récents de chaque canal sont conservés (l'archive s'accumule). Voir [DATA-FORMAT](DATA-FORMAT.md) pour ce que contient un `.prop`.
+Les builds récents de chaque canal sont conservés (l'archive est cumulative). Voir [DATA-FORMAT](DATA-FORMAT.md) pour ce que contient un `.prop`.
 
 ## La chaîne d'outils
 
-Les scripts extraient un `.prop` des images officielles de Google, une partition de payload à la fois (faible consommation de mémoire), en gérant les images EROFS, ext4, sparse et boot/init_boot. `requirements.sh` installe les dépendances. `download_latest_ota_build.sh` récupère une image. `extract_images.sh` produit le `.prop`. `gen_index.py` reconstruit `index.json`. Le pipeline s'exécute automatiquement dans `.github/workflows/build.yml`.
+`pixel_fullprop.py` télécharge les images officielles de Google et extrait des fichiers `.prop` complets, un build à la fois, en gérant les images EROFS, ext4, sparse et `super.img`. `requirements.sh` installe ses dépendances. `gen_index.py` reconstruit `index.json`. Le pipeline s'exécute automatiquement dans `.github/workflows/build.yml`. Les autres scripts shell constituent la voie manuelle d'origine : `download_latest_ota_build.sh` récupère une image dans `dl/` et `extract_images.sh` la transforme en `.prop`, sans `ro.boot.vbmeta.digest`.
 
 ## Documentation
 

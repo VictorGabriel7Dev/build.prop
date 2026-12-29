@@ -45,7 +45,7 @@ Harap laporkan secara privat alih-alih membuka issue publik:
 - **E-mail:** contato@victorgabriel.dev
 - **Telegram:** [@VictorGabriel_Dev](https://t.me/VictorGabriel_Dev)
 
-Sertakan apa yang Anda temukan, cara mereproduksinya, dan dampaknya. Anda akan mendapatkan tanda terima dan, setelah ditangani, kredit dalam changelog jika Anda menginginkannya.
+Sertakan apa yang Anda temukan, cara mereproduksinya, dan dampaknya. Anda akan mendapatkan konfirmasi penerimaan dan, setelah ditangani, kredit dalam changelog jika Anda menginginkannya.
 
 ## Di luar cakupan
 

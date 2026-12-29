@@ -34,7 +34,7 @@ Bagaimana korpus dan repositori ditata.
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,17 +56,17 @@ build.prop/
 
 ## Direktori data
 
-Setiap perangkat memiliki satu direktori yang dinamai menurut codename-nya (mis. `akita/`, `husky/`). Di dalamnya ada file `.prop` untuk build terakhir dari setiap channel:
+Setiap perangkat memiliki satu direktori yang dinamai menurut codename-nya (mis. `akita/`, `husky/`). Di dalamnya ada file `.prop` dari setiap channel, baik build terkini maupun yang lebih lama:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Build terbaru dari setiap channel disimpan (arsip terus bertambah). Lihat [DATA-FORMAT](DATA-FORMAT.md) untuk isi sebuah `.prop`.
+Build terkini dari setiap channel disimpan (arsip terus bertambah). Lihat [DATA-FORMAT](DATA-FORMAT.md) untuk isi sebuah `.prop`.
 
 ## Toolchain
 
-Skrip mengekstrak sebuah `.prop` dari image resmi Google, satu partisi payload pada satu waktu (memori rendah), menangani image EROFS, ext4, sparse dan boot/init_boot. `requirements.sh` memasang dependensi. `download_latest_ota_build.sh` mengambil sebuah image. `extract_images.sh` menghasilkan `.prop`. `gen_index.py` membangun ulang `index.json`. Pipeline berjalan otomatis di `.github/workflows/build.yml`.
+`pixel_fullprop.py` mengunduh image resmi Google dan mengekstrak file `.prop` lengkap, satu build pada satu waktu, menangani image EROFS, ext4, sparse dan `super.img`. `requirements.sh` memasang dependensinya. `gen_index.py` membangun ulang `index.json`. Pipeline berjalan otomatis di `.github/workflows/build.yml`. Skrip shell lainnya adalah jalur manual asli: `download_latest_ota_build.sh` mengambil sebuah image ke `dl/` dan `extract_images.sh` mengubahnya menjadi `.prop`, tanpa `ro.boot.vbmeta.digest`.
 
 ## Dokumentasi
 

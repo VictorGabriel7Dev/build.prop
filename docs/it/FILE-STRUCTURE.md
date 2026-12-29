@@ -34,7 +34,7 @@ Come sono organizzati il corpus e il repository.
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,17 +56,17 @@ build.prop/
 
 ## Le directory dei dati
 
-Ogni dispositivo ha una directory nominata con il suo codename (es. `akita/`, `husky/`). All'interno ci sono i file `.prop` per gli ultimi build di ogni canale:
+Ogni dispositivo ha una directory nominata con il suo codename (es. `akita/`, `husky/`). All'interno ci sono i file `.prop` di ogni canale, sia i build recenti sia quelli più vecchi:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Vengono conservati i build recenti di ogni canale (l'archivio si accumula). Vedi [DATA-FORMAT](DATA-FORMAT.md) per cosa contiene un `.prop`.
+Vengono conservati i build recenti di ogni canale (l'archivio è cumulativo). Vedi [DATA-FORMAT](DATA-FORMAT.md) per cosa contiene un `.prop`.
 
 ## La toolchain
 
-Gli script estraggono un `.prop` dalle immagini ufficiali di Google, una partizione del payload alla volta (basso consumo di memoria), gestendo immagini EROFS, ext4, sparse e boot/init_boot. `requirements.sh` installa le dipendenze. `download_latest_ota_build.sh` scarica un'immagine. `extract_images.sh` produce il `.prop`. `gen_index.py` ricostruisce `index.json`. La pipeline gira automaticamente in `.github/workflows/build.yml`.
+`pixel_fullprop.py` scarica le immagini ufficiali di Google ed estrae file `.prop` completi, un build alla volta, gestendo immagini EROFS, ext4, sparse e `super.img`. `requirements.sh` installa le sue dipendenze. `gen_index.py` ricostruisce `index.json`. La pipeline gira automaticamente in `.github/workflows/build.yml`. Gli altri script shell sono il percorso manuale originale: `download_latest_ota_build.sh` scarica un'immagine in `dl/` ed `extract_images.sh` la trasforma in un `.prop`, senza `ro.boot.vbmeta.digest`.
 
 ## Documentazione
 

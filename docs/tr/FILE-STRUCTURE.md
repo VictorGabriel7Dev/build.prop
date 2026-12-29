@@ -34,7 +34,7 @@ Külliyatın ve deponun nasıl düzenlendiği.
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,17 +56,17 @@ build.prop/
 
 ## Veri dizinleri
 
-Her cihazın, kod adıyla adlandırılmış bir dizini vardır (ör. `akita/`, `husky/`). İçinde, her kanalın son derlemeleri için `.prop` dosyaları bulunur:
+Her cihazın, kod adıyla adlandırılmış bir dizini vardır (ör. `akita/`, `husky/`). İçinde, her kanalın `.prop` dosyaları, son derlemeler ve daha eskileri bulunur:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-Her kanalın son derlemeleri saklanır (arşiv birikir). Bir `.prop` dosyasının ne içerdiği için [DATA-FORMAT](DATA-FORMAT.md) dosyasına bakın.
+Her kanalın son derlemeleri saklanır (arşiv büyümeye devam eder). Bir `.prop` dosyasının ne içerdiği için [DATA-FORMAT](DATA-FORMAT.md) dosyasına bakın.
 
 ## Araç zinciri
 
-Betikler, Google'ın resmi imajlarından bir `.prop` dosyasını her seferinde bir payload bölümü olarak çıkarır (düşük bellek). EROFS, ext4, sparse ve boot/init_boot imajlarını işler. `requirements.sh` bağımlılıkları kurar. `download_latest_ota_build.sh` bir imaj getirir. `extract_images.sh` `.prop` dosyasını üretir. `gen_index.py`, `index.json` dosyasını yeniden oluşturur. Ardışık düzen `.github/workflows/build.yml` içinde otomatik olarak çalışır.
+`pixel_fullprop.py`, Google'ın resmi imajlarını indirir ve her seferinde bir derleme olmak üzere tam `.prop` dosyalarını çıkarır. EROFS, ext4, sparse ve `super.img` imajlarını işler. `requirements.sh` onun bağımlılıklarını kurar. `gen_index.py`, `index.json` dosyasını yeniden oluşturur. İşlem hattı `.github/workflows/build.yml` içinde otomatik olarak çalışır. Diğer kabuk betikleri özgün elle yürütülen yoldur: `download_latest_ota_build.sh` bir imajı `dl/` içine getirir ve `extract_images.sh` onu `ro.boot.vbmeta.digest` olmadan bir `.prop` dosyasına dönüştürür.
 
 ## Belgeler
 

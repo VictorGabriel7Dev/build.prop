@@ -31,7 +31,7 @@ Tack för ditt intresse för **Pixel Prop Builder**. Det här förvaret är ett 
 
 ## Vad det här projektet är
 
-`.prop`-filerna och `index.json` **genereras** från Googles officiella factory- och OTA-avbilder av skripten i det här förvaret och av `.github/workflows/build.yml`. De är inte handskrivna. Pipelinen håller korpusen aktuell automatiskt och skapar en daterad release (`build-YYYYMMDD`) för varje våg.
+`.prop`-filerna och `index.json` **genereras** från Googles officiella fabriks- och OTA-avbilder av skripten i det här förvaret och av `.github/workflows/build.yml`. De är inte handskrivna. Pipelinen håller korpusen aktuell automatiskt och skapar en daterad release (`build-YYYYMMDD`) för varje våg.
 
 ## Hur du kan hjälpa till
 
@@ -43,7 +43,7 @@ Tack för ditt intresse för **Pixel Prop Builder**. Det här förvaret är ett 
 
 - **Handredigera inte `.prop`-filer eller `index.json`.** De regenereras. En manuell ändring skrivs över vid nästa våg. Rätta extraktorn i stället.
 - **Engelska** för kod, kommentarer och commit-meddelanden.
-- Håll extraktionen **lågminnes och deterministisk** (en partition i taget), så som skripten redan fungerar.
+- Håll extraktionen **minnessnål och deterministisk** (en partition i taget), så som skripten redan fungerar.
 - Kör `./requirements.sh` och sedan extraktionen lokalt för att verifiera en ändring i verktygskedjan innan du öppnar en PR.
 
 ## AI och agenter

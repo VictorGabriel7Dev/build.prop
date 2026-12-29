@@ -41,32 +41,31 @@ Her yeni Pixel için **her kanalın son derlemelerinin** (stable, beta ve canary
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, her cihazı, kanalı ve en son derlemeyi eşleyen, makine tarafından okunabilir bir manifesto, `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` ve `vbmeta_digest` ile. Otomasyon ve araçlar için idealdir.
-- **Releases**, her `.prop` en son [sürüme](https://github.com/VictorGabriel7Dev/build.prop/releases) ayrı ayrı eklenir (artı `index.json`) (`build-YYYYMMDD` etiketli).
+- **`index.json`**, her cihazı ve kanalı en son derlemesine eşleyen, makine tarafından okunabilir bir manifest, `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` ve `vbmeta_digest` ile. Otomasyon ve araçlar için idealdir.
+- **Sürümler**, her veri dalgası `build-YYYYMMDD` etiketli bir [sürümdür](https://github.com/VictorGabriel7Dev/build.prop/releases), o dalganın `.prop` dosyaları `index.json` ile birlikte ayrı ayrı eklenir.
 
-**Doğrulayın:** `index.json` ve listelediği her `.prop` ayrı bir Ed25519 imzasıyla (`<path>.sig`) birlikte gelir, `keyring/` içindeki açık anahtara karşı doğrulanabilir, böylece veriler kendi kendini doğrular.
+**Doğrulayın:** depoda `index.json` ve onun `builds` listelerinde yer alan her `.prop` için ayrık bir Ed25519 imzası (`<path>.sig`) bulunur, bu imza `keyring/` içindeki genel anahtara karşı doğrulanabilir, böylece veriler bağımsız olarak doğrulanabilir.
 
 Her `.prop`, tam olarak o cihaz ve derleme için eksiksiz, düzenlenmiş özellikler kümesidir, tüm bölümler, artı `ro.boot.vbmeta.digest`.
 
 ## İçeriği
 
 - **Her yeni Pixel cihazı** (Pixel 6 ve sonrası).
-- **Cihaz başına üç kanal**, stable, beta ve canary, her birinin en son derlemeleri (Google'ın gerçekte yayımladıklarına bağlıdır. Bazı yepyeni cihazlarda canary'de hâlâ yalnızca bir veya iki derleme bulunur).
+- **Cihaz başına üç kanal**, stable, beta ve canary, her birinin en son derlemeleri, Google'ın gerçekte yayımladıklarına bağlıdır. Bazı yepyeni cihazlarda canary'de hâlâ yalnızca bir veya iki derleme bulunur.
 - **Tam `build.prop`** her derleme için (~300-390 özellik), tüm bölümlerden birleştirilmiş.
 - **`vbmeta.digest`** (verified boot hash) özelliklerin yanında saklanır.
 
 ## Kendiniz derleyin
 
-Bir `.prop` dosyasını indirmek yerine yerel olarak çıkarmak için, Unix benzeri bir ortama (Bash ile Linux veya macOS) ve ayrıca `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` ve `payload_dumper` ile Python ≥3.8 sürümüne ihtiyacınız vardır. `requirements.sh` bağımlılıkları çoğu paket yöneticisinde kurar (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+Bir `.prop` dosyasını indirmek yerine yerel olarak çıkarmak için Bash bulunan bir Linux sistemine ve Python 3.9 veya daha yeni bir sürüme ihtiyacınız vardır. `requirements.sh` geri kalan her şeyi (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` ve birkaç yaygın araç) dağıtımınızın paket yöneticisiyle kurar.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-Desteklenen cihazlar, [Google Android Images](https://developers.google.com/android/images) ve [Beta OTA sayfalarındaki](https://developer.android.com/about/versions/17/download-ota) fabrika ve OTA imajlarıdır. Çıkarma işlemi her payload bölümünü teker teker okur (düşük bellek) ve EROFS, ext4, sparse ve boot/init_boot imajlarını işler.
+`--only` virgülle ayrılmış bir veya daha fazla kod adı alır, `--tracks` `stable`, `beta` ve `canary` değerlerinden istediklerinizi alır, `--per-track` ise her kanaldan kaç son derlemenin alınacağını belirler. Desteklenen cihazlar, [Google Android Images](https://developers.google.com/android/images) ve [Beta OTA sayfalarında](https://developer.android.com/about/versions/18/download-ota) fabrika veya OTA imajları bulunan cihazlardır. Her derleme birkaç gigabaytlık bir indirmedir. EROFS, ext4, sparse ve `super.img` imajları işlenir.
 
 ## Otomasyon
 
@@ -76,19 +75,19 @@ Arşiv otomatik olarak güncel kalır: Google yeni derlemeler yayımladıkça bu
 
 ## Yapay zeka ajanları
 
-Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve ajanlar tarafından tüketilmek üzere oluşturulmuştur. `index.json`, makine tarafından okunabilir bir sözleşmedir (cihaz, kanal, en son derleme, anahtar parmak izi alanlarıyla), her `.prop` düz bir anahtar/değer dosyasıdır ve tarihli sürümler her `.prop` dosyasını ayrı ayrı ekler. Ajan ve otomasyon katkıcıları, insanlarla aynı inceleme ölçütüne tabi tutularak memnuniyetle karşılanır. Veri sözleşmesi ve bunu nasıl tüketeceğiniz için [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) dosyasına bakın.
+Bu külliyat, yalnızca insanlar tarafından okunmak için değil, programlar ve ajanlar tarafından tüketilmek üzere oluşturulmuştur. `index.json`, makine tarafından okunabilir bir sözleşmedir (cihaz, kanal, en son derleme, temel parmak izi alanlarıyla), her `.prop` düz bir anahtar/değer dosyasıdır ve her tarihli sürüm kendi dalgasının `.prop` dosyalarını ayrı ayrı ekler. Ajan ve otomasyon katkıcıları, memnuniyetle karşılanır ve insanlarla aynı inceleme ölçütüne tabidir. Veri sözleşmesi ve bunu nasıl tüketeceğiniz için [`docs/AI-AGENTS.md`](docs/tr/AI-AGENTS.md) dosyasına bakın.
 
 ## Belgeler
 
 Tüm belgeler, her dil için bir sayfa olmak üzere [Wiki](../../wiki) içinde yer alır. Veri biçimini, külliyatın dosya yapısını ve ajan sözleşmesini kapsar.
 
-- [Yapay zeka ajanları](docs/AI-AGENTS.md), programlar ve ajanlar için veri sözleşmesi.
-- [Veri biçimi](docs/DATA-FORMAT.md), her `.prop` ve `index.json` alanının ne anlama geldiği.
-- [Dosya yapısı](docs/FILE-STRUCTURE.md), külliyatın ve deponun nasıl düzenlendiği.
+- [Yapay zeka ajanları](docs/tr/AI-AGENTS.md), programlar ve ajanlar için veri sözleşmesi.
+- [Veri biçimi](docs/tr/DATA-FORMAT.md), her `.prop` ve `index.json` alanının ne anlama geldiği.
+- [Dosya yapısı](docs/tr/FILE-STRUCTURE.md), külliyatın ve deponun nasıl düzenlendiği.
 
 ## Teşekkürler
 
-Bu proje, OTA'dan prop'a çıkarma ardışık düzenine öncülük eden **[@T3SL4](https://github.com/0x11DFE)** tarafından geliştirilen **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** projesinin bir çatalıdır. Orijinal çalışmanın tüm övgüsü yazarına aittir.
+Bu proje, OTA'dan prop'a çıkarma işlem hattına öncülük eden **[@T3SL4](https://github.com/0x11DFE)** tarafından geliştirilen **[Pixel-Props/build.prop](https://github.com/Pixel-Props/build.prop)** projesinin bir çatalıdır. Orijinal çalışmanın tüm övgüsü yazarına aittir.
 
 ## Ayrıca bakınız
 

@@ -25,7 +25,7 @@
 
 ---
 
-# File structure
+# Bestandsstructuur
 
 Hoe het corpus en de repository zijn opgebouwd.
 
@@ -34,7 +34,7 @@ Hoe het corpus en de repository zijn opgebouwd.
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,7 +56,7 @@ build.prop/
 
 ## De datamappen
 
-Elk apparaat heeft één map, genoemd naar zijn codename (bijv. `akita/`, `husky/`). Daarin staan de `.prop`-bestanden voor de laatste builds van elk kanaal:
+Elk apparaat heeft één map, genoemd naar zijn codename (bijv. `akita/`, `husky/`). Daarin staan de `.prop`-bestanden van elk kanaal, zowel recente als oudere builds:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
@@ -66,7 +66,7 @@ Recente builds van elk kanaal worden bewaard (het archief groeit). Zie [DATA-FOR
 
 ## De toolchain
 
-De scripts extraheren een `.prop` uit Googles officiële images, één payload-partitie per keer (laag geheugengebruik), waarbij EROFS-, ext4-, sparse- en boot/init_boot-images worden verwerkt. `requirements.sh` installeert de afhankelijkheden. `download_latest_ota_build.sh` haalt een image op. `extract_images.sh` produceert de `.prop`. `gen_index.py` bouwt `index.json` opnieuw op. De pijplijn draait automatisch in `.github/workflows/build.yml`.
+`pixel_fullprop.py` downloadt Googles officiële images en extraheert volledige `.prop`-bestanden, één build per keer, waarbij EROFS-, ext4-, sparse- en `super.img`-images worden verwerkt. `requirements.sh` installeert de afhankelijkheden ervan. `gen_index.py` bouwt `index.json` opnieuw op. De pipeline draait automatisch in `.github/workflows/build.yml`. De overige shellscripts zijn de oorspronkelijke handmatige route: `download_latest_ota_build.sh` haalt een image op naar `dl/` en `extract_images.sh` maakt er een `.prop` van, zonder `ro.boot.vbmeta.digest`.
 
 ## Documentatie
 

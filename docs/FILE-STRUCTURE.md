@@ -34,7 +34,7 @@ How the corpus and the repository are laid out.
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,7 +56,7 @@ build.prop/
 
 ## The data directories
 
-Each device has one directory named by its codename (e.g. `akita/`, `husky/`). Inside are the `.prop` files for the last builds of each channel:
+Each device has one directory named by its codename (e.g. `akita/`, `husky/`). Inside are the `.prop` files of each channel, recent builds and older ones:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
@@ -66,7 +66,7 @@ Recent builds of each channel are kept (the archive accumulates). See [DATA-FORM
 
 ## The toolchain
 
-The scripts extract a `.prop` from Google's official images, one payload partition at a time (low memory), handling EROFS, ext4, sparse and boot/init_boot images. `requirements.sh` installs the dependencies. `download_latest_ota_build.sh` fetches an image. `extract_images.sh` produces the `.prop`. `gen_index.py` rebuilds `index.json`. The pipeline runs automatically in `.github/workflows/build.yml`.
+`pixel_fullprop.py` downloads Google's official images and extracts complete `.prop` files, one build at a time, handling EROFS, ext4, sparse and `super.img` images. `requirements.sh` installs its dependencies. `gen_index.py` rebuilds `index.json`. The pipeline runs automatically in `.github/workflows/build.yml`. The other shell scripts are the original manual path: `download_latest_ota_build.sh` fetches an image into `dl/` and `extract_images.sh` turns it into a `.prop`, without `ro.boot.vbmeta.digest`.
 
 ## Documentation
 

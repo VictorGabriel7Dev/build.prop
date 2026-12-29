@@ -41,50 +41,49 @@ Tři způsoby, bez nutnosti nastavení:
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, strojově čitelný manifest mapující každé zařízení, kanál a nejnovější sestavení, s `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` a `vbmeta_digest`. Ideální pro automatizaci a nástroje.
-- **Vydání**, každý soubor `.prop` je přiložen samostatně (plus `index.json`) k nejnovějšímu [vydání](https://github.com/VictorGabriel7Dev/build.prop/releases) (se značkou `build-YYYYMMDD`).
+- **`index.json`**, strojově čitelný manifest mapující každé zařízení a kanál na jeho nejnovější sestavení, s `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` a `vbmeta_digest`. Ideální pro automatizaci a nástroje.
+- **Vydání**, každá datová vlna je [vydání](https://github.com/VictorGabriel7Dev/build.prop/releases) se značkou `build-YYYYMMDD`, k němuž jsou samostatně přiloženy soubory `.prop` dané vlny, plus `index.json`.
 
-**Ověřit:** `index.json` a každý `.prop`, který uvádí, je dodáván s odpojeným podpisem Ed25519 (`<path>.sig`), ověřitelným proti veřejnému klíči v `keyring/`, takže data se ověří sama.
+**Ověřit:** v repozitáři mají `index.json` a každý `.prop` uvedený v jeho seznamech `builds` oddělený podpis Ed25519 (`<path>.sig`), ověřitelný proti veřejnému klíči v `keyring/`, takže data lze ověřit samostatně.
 
 Každý `.prop` je kompletní, uspořádaná sada vlastností pro přesně dané zařízení a sestavení, všechny oddíly, plus `ro.boot.vbmeta.digest`.
 
 ## Co je uvnitř
 
 - **Každé současné zařízení Pixel** (Pixel 6 a novější).
-- **Tři kanály na zařízení**, stable, beta a canary, nejnovější sestavení každého z nich (podle toho, co Google skutečně publikuje. Některá zcela nová zařízení mají zatím jen jedno nebo dvě sestavení na canary).
+- **Tři kanály na zařízení**, stable, beta a canary, nejnovější sestavení každého z nich, podle toho, co Google skutečně publikuje. Některá zcela nová zařízení mají zatím jen jedno nebo dvě sestavení na canary.
 - **Kompletní `build.prop`** na každé sestavení (~300-390 vlastností), sloučený ze všech oddílů.
 - **`vbmeta.digest`** (hash verified boot) uložený spolu s vlastnostmi.
 
 ## Sestavit svépomocí
 
-Chcete-li extrahovat jeden `.prop` lokálně místo jeho stažení, potřebujete prostředí podobné Unixu (Linux nebo macOS s Bash) plus `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` a Python ≥3.8 s `payload_dumper`. `requirements.sh` nainstaluje závislosti ve většině správců balíčků (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+Chcete-li extrahovat `.prop` lokálně místo jeho stažení, potřebujete Linux s Bash a Python 3.9 nebo novější. `requirements.sh` nainstaluje vše ostatní (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` a několik běžných nástrojů) pomocí správce balíčků vaší distribuce.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-Podporovaná zařízení jsou tovární a OTA obrazy na [Google Android Images](https://developers.google.com/android/images) a [stránkách Beta OTA](https://developer.android.com/about/versions/17/download-ota). Extrakce čte každý oddíl payloadu po jednom (nízká spotřeba paměti) a zpracovává obrazy EROFS, ext4, sparse a boot/init_boot.
+`--only` přijímá jeden nebo více kódových názvů oddělených čárkami, `--tracks` libovolné z hodnot `stable`, `beta` a `canary` a `--per-track` určuje, kolik nedávných sestavení každého kanálu se má zpracovat. Podporována jsou zařízení, pro která existují tovární nebo OTA obrazy na [Google Android Images](https://developers.google.com/android/images) a [stránkách Beta OTA](https://developer.android.com/about/versions/18/download-ota). Každé sestavení znamená stažení několika gigabajtů. Zpracovávají se obrazy EROFS, ext4, sparse a `super.img`.
 
 ## Automatizace
 
 Archiv se automaticky udržuje aktuální: jakmile Google publikuje nová sestavení, jsou extrahována (kompletně, všechny oddíly, s `vbmeta.digest`), nové `.prop` jsou commitovány do `<codename>/`, `index.json` je obnoven a je vytvořeno datované vydání (`build-YYYYMMDD`), aby byli sledující upozorněni na každou vlnu.
 
-Celý proces běží v `.github/workflows/build.yml`. Lze jej také spustit na vyžádání (`workflow_dispatch`) pro vybraná zařízení a kanály.
+Pipeline je `.github/workflows/build.yml`. Lze ji také spustit na vyžádání (`workflow_dispatch`) pro vybraná zařízení a kanály.
 
 ## AI agenti
 
-Korpus je vytvořen tak, aby jej konzumovaly programy a agenti, nejen aby jej četli lidé. `index.json` je strojově čitelný kontrakt (zařízení, kanál, nejnovější sestavení, s klíčovými poli otisku), každý `.prop` je prostý soubor klíč/hodnota a datovaná vydání přikládají každý `.prop` samostatně. Přispěvatelé z řad agentů a automatizace jsou vítáni, platí pro ně stejná laťka recenze jako pro lidi. Datový kontrakt a způsob, jak jej konzumovat, najdete v [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md).
+Korpus je vytvořen tak, aby jej konzumovaly programy a agenti, nejen aby jej četli lidé. `index.json` je strojově čitelný kontrakt (zařízení, kanál, nejnovější sestavení, s hlavními poli otisku), každý `.prop` je prostý soubor klíč/hodnota a ke každému datovanému vydání jsou samostatně přiloženy soubory `.prop` jeho vlny. Přispěvatelé z řad agentů a automatizace jsou vítáni, platí pro ně stejné nároky při revizi jako pro lidi. Datový kontrakt a způsob, jak jej konzumovat, najdete v [`docs/AI-AGENTS.md`](docs/cs/AI-AGENTS.md).
 
 ## Dokumentace
 
-Kompletní dokumentace žije na [Wiki](../../wiki), jedna stránka na jazyk. Pokrývá datový formát, strukturu souborů korpusu a kontrakt pro agenty.
+Kompletní dokumentace je na [Wiki](../../wiki), jedna stránka na jazyk. Pokrývá datový formát, strukturu souborů korpusu a kontrakt pro agenty.
 
-- [AI agenti](docs/AI-AGENTS.md), datový kontrakt pro programy a agenty.
-- [Datový formát](docs/DATA-FORMAT.md), co znamená každé pole `.prop` a `index.json`.
-- [Struktura souborů](docs/FILE-STRUCTURE.md), jak jsou korpus a repozitář uspořádány.
+- [AI agenti](docs/cs/AI-AGENTS.md), datový kontrakt pro programy a agenty.
+- [Datový formát](docs/cs/DATA-FORMAT.md), co znamená každé pole `.prop` a `index.json`.
+- [Struktura souborů](docs/cs/FILE-STRUCTURE.md), jak jsou korpus a repozitář uspořádány.
 
 ## Poděkování
 

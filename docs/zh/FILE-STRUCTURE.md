@@ -34,7 +34,7 @@
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,17 +56,17 @@ build.prop/
 
 ## 数据目录
 
-每台设备有一个以其代号命名的目录（例如 `akita/`、`husky/`）。里面是每个渠道最近几个构建的 `.prop` 文件：
+每台设备有一个以其代号命名的目录（例如 `akita/`、`husky/`）。里面是每个渠道的 `.prop` 文件，包括近期构建和较旧的构建：
 
 - `<codename>_<incremental>.prop`，stable
 - `<codename>_beta_<incremental>.prop`，beta
 - `<codename>_canary_<incremental>.prop`，canary
 
-保留每个渠道最近的构建（归档会不断累积）。`.prop` 包含什么内容，参见 [DATA-FORMAT](DATA-FORMAT.md) 。
+保留每个渠道最近的构建（归档会不断累积）。`.prop` 包含什么内容，参见 [DATA-FORMAT](DATA-FORMAT.md)。
 
 ## 工具链
 
-这些脚本从 Google 官方镜像中提取 `.prop`，一次处理一个 payload 分区（低内存占用），处理 EROFS、ext4、sparse 以及 boot/init_boot 镜像。`requirements.sh` 安装依赖。`download_latest_ota_build.sh` 获取镜像。`extract_images.sh` 生成 `.prop`。`gen_index.py` 重建 `index.json`。该流水线在 `.github/workflows/build.yml` 中自动运行。
+`pixel_fullprop.py` 下载 Google 官方镜像并提取完整的 `.prop` 文件，一次处理一个构建，可处理 EROFS、ext4、sparse 以及 `super.img` 镜像。`requirements.sh` 安装它的依赖。`gen_index.py` 重建 `index.json`。该流水线在 `.github/workflows/build.yml` 中自动运行。其他 shell 脚本是原有的手动方式：`download_latest_ota_build.sh` 将镜像获取到 `dl/`，`extract_images.sh` 将其转换为 `.prop`，但不含 `ro.boot.vbmeta.digest`。
 
 ## 文档
 

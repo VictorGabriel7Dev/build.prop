@@ -34,7 +34,7 @@ Hur korpusen och förvaret är upplagda.
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,7 +56,7 @@ build.prop/
 
 ## Datakatalogerna
 
-Varje enhet har en katalog namngiven efter sitt kodnamn (t.ex. `akita/`, `husky/`). Inuti finns `.prop`-filerna för de senaste byggena av varje kanal:
+Varje enhet har en katalog namngiven efter sitt kodnamn (t.ex. `akita/`, `husky/`). Inuti finns `.prop`-filerna för varje kanal, både nyare och äldre byggen:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
@@ -66,11 +66,11 @@ De senaste byggena för varje kanal behålls (arkivet växer). Se [DATA-FORMAT](
 
 ## Verktygskedjan
 
-Skripten extraherar en `.prop` från Googles officiella avbilder, en payload-partition i taget (lågt minnesbehov), och hanterar EROFS-, ext4-, sparse- och boot/init_boot-avbilder. `requirements.sh` installerar beroendena. `download_latest_ota_build.sh` hämtar en avbild. `extract_images.sh` producerar `.prop`. `gen_index.py` bygger om `index.json`. Pipelinen körs automatiskt i `.github/workflows/build.yml`.
+`pixel_fullprop.py` laddar ner Googles officiella avbilder och extraherar kompletta `.prop`-filer, ett bygge i taget, och hanterar EROFS-, ext4-, sparse- och `super.img`-avbilder. `requirements.sh` installerar dess beroenden. `gen_index.py` bygger om `index.json`. Pipelinen körs automatiskt i `.github/workflows/build.yml`. De övriga skalskripten är den ursprungliga manuella vägen: `download_latest_ota_build.sh` hämtar en avbild till `dl/` och `extract_images.sh` gör om den till en `.prop`, utan `ro.boot.vbmeta.digest`.
 
 ## Dokumentation
 
-`docs/` är sanningskällan för Wikin: de engelska sidorna finns i `docs/*.md`, deras översättningar i `docs/<lang>/`, och navigeringsrubriken plus attributionsfoten genereras av `.github/scripts/gen-doc-nav.py`. Wikin produceras från `docs/` av `.github/scripts/gen_wiki.sh` och hålls synkroniserad av `.github/workflows/wiki-sync.yml`.
+`docs/` är sanningskällan för Wikin: de engelska sidorna finns i `docs/*.md`, deras översättningar i `docs/<lang>/`, och navigeringshuvudet plus attributionsfoten genereras av `.github/scripts/gen-doc-nav.py`. Wikin produceras från `docs/` av `.github/scripts/gen_wiki.sh` och hålls synkroniserad av `.github/workflows/wiki-sync.yml`.
 
 <!-- doc-footer -->
 

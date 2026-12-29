@@ -31,13 +31,13 @@ Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca o
 
 ## Apa yang Anda dapatkan
 
-- **`index.json`** di root repositori: manifes yang dapat dibaca mesin yang memetakan setiap perangkat ke channel-nya, masing-masing dengan build terbarunya dan field sidik jari dari yang terbaru. Ini adalah titik masuk, baca ini terlebih dahulu.
+- **`index.json`** di root repositori: manifes yang dapat dibaca mesin yang memetakan setiap perangkat ke channel-nya, masing-masing dengan build terkininya dan field sidik jari dari build terbaru. Ini adalah titik masuk, baca ini terlebih dahulu.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: `build.prop` lengkap dan tergabung untuk satu perangkat dan build yang persis. Baris `key=value` biasa, satu per properti.
-- **Rilis bertanggal** dengan tag `build-YYYYMMDD`: setiap `.prop` dilampirkan secara individual, plus `index.json`. Pantau rilis untuk diberi tahu tentang setiap gelombang.
+- **Rilis bertanggal** dengan tag `build-YYYYMMDD`: file `.prop` dari gelombang tersebut dilampirkan secara individual, plus `index.json`. Pantau rilis untuk diberi tahu tentang setiap gelombang.
 
 ## Bentuk `index.json`
 
-`devices` memetakan setiap codename ke metadata perangkat kerasnya (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) dan sebuah peta `channels`. Setiap channel (`release`, `beta`, `canary`) membawa field build terbarunya plus daftar `builds` berisi build terkini, yang terbaru lebih dulu:
+`devices` memetakan setiap codename ke metadata perangkat kerasnya (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) dan sebuah map `channels`. Setiap channel (`release` untuk stable, `beta`, `canary`) membawa field build terbarunya plus daftar `builds` berisi build terkini, yang terbaru lebih dulu:
 
 ```json
 {
@@ -77,7 +77,7 @@ Korpus ini dibangun untuk dikonsumsi oleh program dan agen, bukan hanya dibaca o
 
 Nama field stabil. Field baru mungkin ditambahkan seiring waktu tetapi yang sudah ada tidak diganti namanya. Gunakan field `latest` (atau `builds[].prop` mana pun) untuk menemukan sebuah `.prop`, jangan menyusun ulang path secara manual. Field tanpa nilai dihilangkan.
 
-Build lama yang masih ada di repositori dicantumkan berdasarkan incremental di `archive` milik channel, yang hanya ada jika memang tersedia. Perangkat dan incremental menunjuk tepat satu build di satu channel, jadi untuk mengetahui channel sebuah build, cari incremental-nya di `builds` dan `archive`. Jangan menebak channel dari Build ID.
+Build lengkap yang lebih lama dan masih ada di repositori dicantumkan berdasarkan incremental di `archive` milik channel, yang hanya ada jika memang tersedia. Perangkat dan incremental menunjuk tepat satu build di satu channel, jadi untuk mengetahui channel sebuah build, cari incremental-nya di `builds` dan `archive`. Jangan menebak channel dari Build ID.
 
 ## Bentuk `.prop`
 
@@ -85,13 +85,13 @@ Setiap `.prop` adalah kumpulan properti **lengkap** untuk build tersebut, digabu
 
 ## Cara mengonsumsi
 
-1. Ambil `index.json` (raw dari repo, atau dari aset rilis terbaru).
+1. Ambil `index.json` secara raw dari repo.
 2. Pilih perangkat dan channel yang Anda butuhkan, baca `latest`-nya (atau `builds[].prop` mana pun).
-3. Ambil `.prop` tersebut (raw dari repo, atau aset rilis yang sesuai).
+3. Ambil `.prop` tersebut secara raw dari repo.
 4. Parse baris `key=value`, abaikan baris komentar.
-5. Untuk memercayai apa yang Anda ambil, verifikasi tanda tangan terpisahnya di `<path>.sig`, lihat [DATA-FORMAT](DATA-FORMAT.md).
+5. Untuk memercayai apa yang Anda ambil, verifikasi tanda tangan terpisahnya di `<path>.sig` pada branch `main`, lihat [DATA-FORMAT](DATA-FORMAT.md).
 
-Gunakan aset rilis untuk snapshot yang tersemat pada satu titik waktu. Gunakan `raw` repo untuk yang selalu terbaru.
+Untuk data yang selalu terbaru, ambil `raw` dari branch `main`. Untuk snapshot yang tersemat pada satu titik waktu, ambil `raw` dari tag sebuah rilis: tag itu memuat seluruh arsip per gelombang tersebut.
 
 ## Berkontribusi sebagai agen
 

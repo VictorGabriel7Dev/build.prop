@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Un archivio versionato degli **build recenti di ogni canale** (stable, beta e canary) di ogni Pixel recente, estratto direttamente dalle immagini ufficiali di fabbrica e OTA di Google. Ogni voce è il `build.prop` **completo**, unito da **tutte le partizioni** (system, system_ext, product, vendor, odm e le immagini `_dlkm`), e porta con sé il **`ro.boot.vbmeta.digest`** (hash del verified boot). Tutto è conservato nel repository, indicizzato in un `index.json` leggibile dalla macchina e pubblicato come asset di release. Nessuno strumento necessario.
+Un archivio versionato dei **build recenti di ogni canale** (stable, beta e canary) di ogni Pixel recente, estratto direttamente dalle immagini ufficiali di fabbrica e OTA di Google. Ogni voce è il `build.prop` **completo**, unito da **tutte le partizioni** (system, system_ext, product, vendor, odm e le immagini `_dlkm`), e porta con sé il **`ro.boot.vbmeta.digest`** (hash del verified boot). Tutto è conservato nel repository, indicizzato in un `index.json` leggibile dalla macchina e pubblicato come asset di release. Nessuno strumento necessario.
 
 ## Ottieni i dati
 
@@ -41,32 +41,31 @@ Tre modi, senza alcuna configurazione:
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, un manifest leggibile dalla macchina che mappa ogni dispositivo, canale e build più recente, con `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` e `vbmeta_digest`. Ideale per automazione e strumenti.
-- **Releases**, ogni `.prop` è allegato individualmente (più l'`index.json`) all'ultima [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (con il tag `build-YYYYMMDD`).
+- **`index.json`**, un manifest leggibile dalla macchina che associa ogni dispositivo e canale al suo build più recente, con `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` e `vbmeta_digest`. Ideale per automazione e strumenti.
+- **Releases**, ogni ondata di dati è una [release](https://github.com/VictorGabriel7Dev/build.prop/releases) con il tag `build-YYYYMMDD`, con i file `.prop` di quell'ondata allegati individualmente, più l'`index.json`.
 
-**Verifica:** `index.json` e ogni `.prop` che elenca includono una firma Ed25519 separata (`<path>.sig`), verificabile rispetto alla chiave pubblica in `keyring/`, così i dati si verificano da soli.
+**Verifica:** nel repository, `index.json` e ogni `.prop` elencato nei suoi `builds` hanno una firma Ed25519 separata (`<path>.sig`), verificabile rispetto alla chiave pubblica in `keyring/`, così i dati possono essere verificati in modo indipendente.
 
 Ogni `.prop` è l'insieme completo e organizzato delle proprietà per quel preciso dispositivo e build, tutte le partizioni, più il `ro.boot.vbmeta.digest`.
 
 ## Cosa contiene
 
 - **Ogni dispositivo Pixel recente** (Pixel 6 e successivi).
-- **Tre canali per dispositivo**, stable, beta e canary, i build più recenti di ciascuno (soggetto a ciò che Google pubblica effettivamente. Alcuni dispositivi appena usciti hanno ancora solo uno o due build su canary).
+- **Tre canali per dispositivo**, stable, beta e canary, i build più recenti di ciascuno, in base a ciò che Google pubblica effettivamente. Alcuni dispositivi appena usciti hanno ancora solo uno o due build su canary.
 - **`build.prop` completo** per build (~300-390 proprietà), unito da tutte le partizioni.
 - **`vbmeta.digest`** (l'hash del verified boot) conservato accanto alle proprietà.
 
-## Compilalo da solo
+## Generane uno da solo
 
-Per estrarre un singolo `.prop` localmente invece di scaricarlo, ti serve un ambiente Unix-like (Linux o macOS con Bash) oltre a `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` e Python ≥3.8 con `payload_dumper`. `requirements.sh` installa le dipendenze sulla maggior parte dei gestori di pacchetti (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+Per estrarre un `.prop` localmente invece di scaricarlo, ti servono Linux con Bash e Python 3.9 o più recente. `requirements.sh` installa tutto il resto (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` e alcuni strumenti comuni) con il gestore di pacchetti della tua distribuzione.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-I dispositivi supportati sono le immagini di fabbrica e OTA su [Google Android Images](https://developers.google.com/android/images) e sulle [pagine OTA Beta](https://developer.android.com/about/versions/17/download-ota). L'estrazione legge ogni partizione del payload una alla volta (basso consumo di memoria) e gestisce immagini EROFS, ext4, sparse e boot/init_boot.
+`--only` accetta uno o più codename separati da virgole, `--tracks` uno o più tra `stable`, `beta` e `canary`, e `--per-track` quanti build recenti di ciascuno. I dispositivi supportati sono quelli con immagini di fabbrica o OTA su [Google Android Images](https://developers.google.com/android/images) e sulle [pagine OTA Beta](https://developer.android.com/about/versions/18/download-ota). Ogni build è un download di alcuni gigabyte. Sono gestite immagini EROFS, ext4, sparse e `super.img`.
 
 ## Automazione
 
@@ -76,15 +75,15 @@ La pipeline è `.github/workflows/build.yml`. Può anche essere avviata su richi
 
 ## Agenti AI
 
-Il corpus è costruito per essere consumato da programmi e agenti, non solo letto dalle persone. `index.json` è un contratto leggibile dalla macchina (dispositivo, canale, build più recente, con i campi chiave del fingerprint), ogni `.prop` è un semplice file chiave/valore e le release datate allegano ogni `.prop` individualmente. I contributori agenti e di automazione sono i benvenuti, soggetti allo stesso standard di revisione degli esseri umani. Vedi [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) per il contratto sui dati e come consumarlo.
+Il corpus è costruito per essere consumato da programmi e agenti, non solo letto dalle persone. `index.json` è un contratto leggibile dalla macchina (dispositivo, canale, build più recente, con i principali campi del fingerprint), ogni `.prop` è un semplice file chiave/valore e ogni release datata allega individualmente i file `.prop` della sua ondata. I contributori agenti e di automazione sono i benvenuti, soggetti allo stesso standard di revisione degli esseri umani. Vedi [`docs/AI-AGENTS.md`](docs/it/AI-AGENTS.md) per il contratto sui dati e come consumarlo.
 
 ## Documentazione
 
 La documentazione completa risiede nella [Wiki](../../wiki), una pagina per lingua. Copre il formato dei dati, la struttura dei file del corpus e il contratto per gli agenti.
 
-- [Agenti AI](docs/AI-AGENTS.md), il contratto sui dati per programmi e agenti.
-- [Formato dei dati](docs/DATA-FORMAT.md), cosa significa ogni campo di `.prop` e `index.json`.
-- [Struttura dei file](docs/FILE-STRUCTURE.md), come sono organizzati il corpus e il repository.
+- [Agenti AI](docs/it/AI-AGENTS.md), il contratto sui dati per programmi e agenti.
+- [Formato dei dati](docs/it/DATA-FORMAT.md), cosa significa ogni campo di `.prop` e `index.json`.
+- [Struttura dei file](docs/it/FILE-STRUCTURE.md), come sono organizzati il corpus e il repository.
 
 ## Ringraziamenti
 
@@ -107,7 +106,7 @@ Questo progetto è un fork di **[Pixel-Props/build.prop](https://github.com/Pixe
 
 ## Marchi
 
-Android, Pixel e Google sono marchi di Google LLC. Questo progetto è un archivio indipendente di dati pubblicamente disponibili e non è affiliato, approvato o sponsorizzato da Google.
+Android, Pixel e Google sono marchi di Google LLC. Questo progetto è un archivio indipendente di dati pubblicamente disponibili e non è affiliato a Google, né approvato o sponsorizzato da Google.
 
 ## Licenza
 

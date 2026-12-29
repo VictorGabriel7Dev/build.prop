@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Версійований архів **останніх складань кожного каналу** (stable, beta та canary) для кожного сучасного Pixel, витягнутих напряму з офіційних заводських (factory) та OTA образів Google. Кожен запис є **повним** `build.prop`, об'єднаним з **усіх розділів** (system, system_ext, product, vendor, odm та образів `_dlkm`), і містить **`ro.boot.vbmeta.digest`** (хеш перевіреного завантаження). Усе зберігається в репозиторії, індексується у машиночитаному `index.json` і публікується як ресурси релізів. Жодних інструментів не потрібно.
+Версійований архів **останніх збірок кожного каналу** (stable, beta та canary) для кожного сучасного Pixel, витягнутих напряму з офіційних заводських (factory) та OTA-образів Google. Кожен запис є **повним** `build.prop`, об'єднаним з **усіх розділів** (system, system_ext, product, vendor, odm та образів `_dlkm`), і містить **`ro.boot.vbmeta.digest`** (хеш перевіреного завантаження). Усе зберігається в репозиторії, індексується у машиночитаному `index.json` і публікується як ресурси релізів. Жодних інструментів не потрібно.
 
 ## Отримати дані
 
@@ -41,50 +41,49 @@
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, машиночитаний маніфест, що зіставляє кожен пристрій, канал та останнє складання, з полями `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` та `vbmeta_digest`. Ідеально для автоматизації та інструментів.
-- **Релізи**, кожен `.prop` додається окремо (разом з `index.json`) до останнього [релізу](https://github.com/VictorGabriel7Dev/build.prop/releases) (з тегом `build-YYYYMMDD`).
+- **`index.json`**, машиночитаний маніфест, що зіставляє кожному пристрою та каналу його останню збірку, з полями `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` та `vbmeta_digest`. Ідеально для автоматизації та інструментів.
+- **Релізи**, кожна хвиля даних є [релізом](https://github.com/VictorGabriel7Dev/build.prop/releases) з тегом `build-YYYYMMDD`, до якого окремо додано файли `.prop` цієї хвилі, а також `index.json`.
 
-**Перевірка:** `index.json` і кожен зазначений у ньому `.prop` постачається з окремим підписом Ed25519 (`<path>.sig`), який можна перевірити за відкритим ключем у `keyring/`, тож дані перевіряються самі собою.
+**Перевірка:** у репозиторії `index.json` і кожен `.prop`, зазначений у його списках `builds`, мають відокремлений підпис Ed25519 (`<path>.sig`), який можна перевірити за відкритим ключем у `keyring/`, тож дані можна перевірити автономно.
 
-Кожен `.prop` є повним, упорядкованим набором властивостей для цього конкретного пристрою та складання, усі розділи, плюс `ro.boot.vbmeta.digest`.
+Кожен `.prop` є повним, упорядкованим набором властивостей для цього конкретного пристрою та збірки, усі розділи, плюс `ro.boot.vbmeta.digest`.
 
 ## Що всередині
 
 - **Кожен сучасний пристрій Pixel** (Pixel 6 і новіші).
-- **Три канали на пристрій**, stable, beta та canary, останні складання кожного (залежно від того, що Google фактично публікує. Деякі зовсім нові пристрої мають лише одне-два складання на canary).
-- **Повний `build.prop`** на складання (~300-390 властивостей), об'єднаний з усіх розділів.
+- **Три канали на пристрій**, stable, beta та canary, останні збірки кожного, залежно від того, що Google фактично публікує. Деякі зовсім нові пристрої поки що мають лише одну-дві збірки на canary.
+- **Повний `build.prop`** на збірку (~300-390 властивостей), об'єднаний з усіх розділів.
 - **`vbmeta.digest`** (хеш перевіреного завантаження) зберігається поряд із властивостями.
 
 ## Зібрати самостійно
 
-Щоб витягти один `.prop` локально замість завантаження, потрібне Unix-подібне середовище (Linux або macOS з Bash), а також `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` і Python ≥3.8 з `payload_dumper`. `requirements.sh` встановлює залежності для більшості пакетних менеджерів (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+Щоб витягти `.prop` локально замість завантаження, потрібен Linux з Bash і Python 3.9 або новіший. `requirements.sh` встановлює все інше (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` і кілька поширених інструментів) за допомогою пакетного менеджера вашого дистрибутива.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-Підтримувані пристрої є заводськими та OTA образами на [Google Android Images](https://developers.google.com/android/images) та [сторінках Beta OTA](https://developer.android.com/about/versions/17/download-ota). Витягування читає кожен розділ payload по черзі (низьке споживання пам'яті) та обробляє образи EROFS, ext4, sparse і boot/init_boot.
+`--only` приймає одне або кілька кодових імен через кому, `--tracks` будь-які з `stable`, `beta` і `canary`, а `--per-track` задає, скільки нещодавніх збірок кожного каналу брати. Підтримуються пристрої, для яких є заводські або OTA-образи на [Google Android Images](https://developers.google.com/android/images) та [сторінках Beta OTA](https://developer.android.com/about/versions/18/download-ota). Для кожної збірки завантажується кілька гігабайтів. Обробляються образи EROFS, ext4, sparse і `super.img`.
 
 ## Автоматизація
 
-Архів оновлюється автоматично: щойно Google публікує нові складання, вони витягуються (повністю, усі розділи, з `vbmeta.digest`), нові `.prop` комітяться в `<codename>/`, `index.json` оновлюється, і створюється датований реліз (`build-YYYYMMDD`), щоб спостерігачі отримували сповіщення про кожну хвилю.
+Архів оновлюється автоматично: щойно Google публікує нові збірки, вони витягуються (повністю, усі розділи, з `vbmeta.digest`), нові `.prop` комітяться в `<codename>/`, `index.json` оновлюється, і створюється датований реліз (`build-YYYYMMDD`), щоб спостерігачі отримували сповіщення про кожну хвилю.
 
 Увесь конвеєр міститься в `.github/workflows/build.yml`. Його також можна запустити на вимогу (`workflow_dispatch`) для вибраних пристроїв і каналів.
 
-## AI агенти
+## AI-агенти
 
-Корпус створено для споживання програмами та агентами, а не лише для читання людьми. `index.json` є машиночитаним контрактом (пристрій, канал, останнє складання, з ключовими полями відбитка), кожен `.prop` є звичайним файлом ключ/значення, а датовані релізи додають кожен `.prop` окремо. Контриб'ютори-агенти та автоматизація вітаються і тримаються того самого рівня перевірки, що й люди. Див. [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) щодо контракту даних і способу його споживання.
+Корпус створено для споживання програмами та агентами, а не лише для читання людьми. `index.json` є машиночитаним контрактом (пристрій, канал, остання збірка, з основними полями відбитка), кожен `.prop` є звичайним файлом ключ/значення, а до кожного датованого релізу окремо додано файли `.prop` його хвилі. Контриб'ютори-агенти та автоматизація вітаються й оцінюються за тими самими критеріями перевірки, що й люди. Див. [`docs/AI-AGENTS.md`](docs/uk/AI-AGENTS.md) щодо контракту даних і способу його споживання.
 
 ## Документація
 
 Повна документація знаходиться у [Wiki](../../wiki), по одній сторінці на мову. Вона охоплює формат даних, файлову структуру корпусу та контракт агента.
 
-- [AI агенти](docs/AI-AGENTS.md), контракт даних для програм та агентів.
-- [Формат даних](docs/DATA-FORMAT.md), що означає кожне поле `.prop` та `index.json`.
-- [Файлова структура](docs/FILE-STRUCTURE.md), як організовано корпус і репозиторій.
+- [AI-агенти](docs/uk/AI-AGENTS.md), контракт даних для програм та агентів.
+- [Формат даних](docs/uk/DATA-FORMAT.md), що означає кожне поле `.prop` та `index.json`.
+- [Файлова структура](docs/uk/FILE-STRUCTURE.md), як організовано корпус і репозиторій.
 
 ## Подяки
 

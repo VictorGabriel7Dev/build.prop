@@ -25,7 +25,7 @@
 
 ---
 
-# Contributor Covenant Code of Conduct
+# Gedragscode van de Contributor Covenant
 
 ## Onze belofte
 
@@ -45,7 +45,7 @@ Voorbeelden van gedrag dat bijdraagt aan een positieve omgeving:
 
 Voorbeelden van onaanvaardbaar gedrag:
 
-- Het gebruik van geseksualiseerde taal of beeldspraak, en seksuele aandacht of avances van welke aard dan ook.
+- Het gebruik van geseksualiseerde taal of beelden, en seksuele aandacht of avances van welke aard dan ook.
 - Trollen, beledigende of denigrerende opmerkingen, en persoonlijke of politieke aanvallen.
 - Publieke of private intimidatie.
 - Het publiceren van andermans privé-informatie zonder hun uitdrukkelijke toestemming.
@@ -57,15 +57,15 @@ Projectbeheerders zijn verantwoordelijk voor het verduidelijken en handhaven van
 
 ## Reikwijdte
 
-Deze Gedragscode is van toepassing binnen alle gemeenschapsruimtes, en is ook van toepassing wanneer een individu de gemeenschap officieel vertegenwoordigt in openbare ruimtes.
+Deze Gedragscode is van toepassing binnen alle ruimtes van de gemeenschap, en is ook van toepassing wanneer een individu de gemeenschap officieel vertegenwoordigt in openbare ruimtes.
 
 ## Handhaving
 
-Gevallen van beledigend, intimiderend of anderszins onaanvaardbaar gedrag kunnen worden gemeld aan de projectbeheerder op **contato@victorgabriel.dev**. Alle klachten worden snel en eerlijk beoordeeld en onderzocht. De beheerder is verplicht de privacy en veiligheid van de melder van elk incident te respecteren.
+Gevallen van beledigend, intimiderend of anderszins onaanvaardbaar gedrag kunnen worden gemeld aan de projectbeheerder via **contato@victorgabriel.dev**. Alle klachten worden snel en eerlijk beoordeeld en onderzocht. De beheerder is verplicht de privacy en veiligheid van de melder van elk incident te respecteren.
 
 ## Attributie
 
-Deze Gedragscode is overgenomen van de [Contributor Covenant](https://www.contributor-covenant.org), versie 2.1, beschikbaar op <https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
+Deze Gedragscode is een aangepaste versie van de [Contributor Covenant](https://www.contributor-covenant.org), versie 2.1, beschikbaar op <https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
 
 <!-- doc-footer -->
 

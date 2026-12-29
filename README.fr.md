@@ -37,36 +37,35 @@ Une archive versionnée des **builds récents de chaque canal** (stable, beta et
 
 Trois façons, sans aucune configuration :
 
-- **Parcourir le dépôt**, ouvrez [`<codename>/`](.) et choisissez un fichier. Nommage par canal :
+- **Parcourez le dépôt**, ouvrez [`<codename>/`](.) et choisissez un fichier. Nommage par canal :
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, un manifeste lisible par machine qui associe chaque appareil, canal et build le plus récent, avec `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` et `vbmeta_digest`. Idéal pour l'automatisation et l'outillage.
-- **Releases**, chaque `.prop` est joint individuellement (plus l'`index.json`) à la [release](https://github.com/VictorGabriel7Dev/build.prop/releases) la plus récente (avec le tag `build-YYYYMMDD`).
+- **`index.json`**, un manifeste lisible par machine qui associe chaque appareil et canal à son build le plus récent, avec `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` et `vbmeta_digest`. Idéal pour l'automatisation et l'outillage.
+- **Releases**, chaque vague de données est une [release](https://github.com/VictorGabriel7Dev/build.prop/releases) taguée `build-YYYYMMDD`, avec les fichiers `.prop` de cette vague joints individuellement, plus l'`index.json`.
 
-**Vérifier :** `index.json` et chaque `.prop` qu'il répertorie sont livrés avec une signature Ed25519 détachée (`<path>.sig`), vérifiable face à la clé publique dans `keyring/`, de sorte que les données se vérifient d'elles-mêmes.
+**Vérifier :** dans le dépôt, `index.json` et chaque `.prop` répertorié dans ses `builds` ont une signature Ed25519 détachée (`<path>.sig`), vérifiable avec la clé publique dans `keyring/`, de sorte que les données peuvent être vérifiées de manière indépendante.
 
 Chaque `.prop` est l'ensemble complet et organisé des propriétés pour cet appareil et ce build précis, toutes les partitions, plus le `ro.boot.vbmeta.digest`.
 
 ## Ce qu'elle contient
 
 - **Chaque appareil Pixel récent** (Pixel 6 et plus récents).
-- **Trois canaux par appareil**, stable, beta et canary, les builds les plus récents de chacun (selon ce que Google publie réellement. Certains appareils tout nouveaux n'ont encore qu'un build ou deux sur canary).
+- **Trois canaux par appareil**, stable, beta et canary, les builds les plus récents de chacun, selon ce que Google publie réellement. Certains appareils tout nouveaux n'ont encore qu'un build ou deux sur canary.
 - **`build.prop` complet** par build (~300-390 propriétés), fusionné depuis toutes les partitions.
 - **`vbmeta.digest`** (le hash du verified boot) stocké aux côtés des propriétés.
 
-## Compilez-le vous-même
+## Générez-en un vous-même
 
-Pour extraire un seul `.prop` localement au lieu de le télécharger, il vous faut un environnement de type Unix (Linux ou macOS avec Bash) ainsi que `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq`, et Python ≥3.8 avec `payload_dumper`. `requirements.sh` installe les dépendances sur la plupart des gestionnaires de paquets (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+Pour extraire un `.prop` localement au lieu de le télécharger, il vous faut Linux avec Bash et Python 3.9 ou plus récent. `requirements.sh` installe tout le reste (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` et quelques outils courants) avec le gestionnaire de paquets de votre distribution.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-Les appareils pris en charge sont les images d'usine et OTA sur [Google Android Images](https://developers.google.com/android/images) et les [pages OTA Beta](https://developer.android.com/about/versions/17/download-ota). L'extraction lit chaque partition du payload une par une (faible consommation de mémoire) et gère les images EROFS, ext4, sparse et boot/init_boot.
+`--only` accepte un ou plusieurs codenames séparés par des virgules, `--tracks` n'importe lesquels parmi `stable`, `beta` et `canary`, et `--per-track` le nombre de builds récents de chacun. Les appareils pris en charge sont ceux qui disposent d'images d'usine ou OTA sur [Google Android Images](https://developers.google.com/android/images) et les [pages OTA Beta](https://developer.android.com/about/versions/18/download-ota). Chaque build représente un téléchargement de quelques gigaoctets. Les images EROFS, ext4, sparse et `super.img` sont prises en charge.
 
 ## Automatisation
 
@@ -76,15 +75,15 @@ Le pipeline est `.github/workflows/build.yml`. Il peut aussi être lancé à la 
 
 ## Agents IA
 
-Le corpus est conçu pour être consommé par des programmes et des agents, pas seulement lu par des personnes. `index.json` est un contrat lisible par machine (appareil, canal, build le plus récent, avec les champs d'empreinte clés), chaque `.prop` est un simple fichier clé/valeur, et les releases datées joignent chaque `.prop` individuellement. Les contributeurs agents et d'automatisation sont les bienvenus, soumis au même niveau d'exigence de revue que les humains. Voir [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) pour le contrat de données et la façon de le consommer.
+Le corpus est conçu pour être consommé par des programmes et des agents, pas seulement lu par des personnes. `index.json` est un contrat lisible par machine (appareil, canal, build le plus récent, avec les principaux champs d'empreinte), chaque `.prop` est un simple fichier clé/valeur, et chaque release datée joint individuellement les fichiers `.prop` de sa vague. Les contributeurs agents et d'automatisation sont les bienvenus, soumis au même niveau d'exigence de revue que les humains. Voir [`docs/AI-AGENTS.md`](docs/fr/AI-AGENTS.md) pour le contrat de données et la façon de le consommer.
 
 ## Documentation
 
 La documentation complète réside dans le [Wiki](../../wiki), une page par langue. Elle couvre le format des données, la structure des fichiers du corpus et le contrat des agents.
 
-- [Agents IA](docs/AI-AGENTS.md), le contrat de données pour les programmes et les agents.
-- [Format des données](docs/DATA-FORMAT.md), ce que signifie chaque champ de `.prop` et d'`index.json`.
-- [Structure des fichiers](docs/FILE-STRUCTURE.md), comment le corpus et le dépôt sont organisés.
+- [Agents IA](docs/fr/AI-AGENTS.md), le contrat de données pour les programmes et les agents.
+- [Format des données](docs/fr/DATA-FORMAT.md), ce que signifie chaque champ de `.prop` et d'`index.json`.
+- [Structure des fichiers](docs/fr/FILE-STRUCTURE.md), comment le corpus et le dépôt sont organisés.
 
 ## Remerciements
 

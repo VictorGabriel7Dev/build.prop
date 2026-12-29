@@ -33,11 +33,11 @@ Este corpus é feito para ser consumido por programas e agentes, não apenas lid
 
 - **`index.json`** na raiz do repositório: um manifesto legível por máquina que mapeia cada aparelho para seus canais, cada um com seus builds recentes e os campos de fingerprint do mais recente. Este é o ponto de entrada, leia-o primeiro.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: o `build.prop` completo e mesclado de um aparelho e build exatos. Linhas simples `key=value`, uma por propriedade.
-- **Releases datadas** com a tag `build-YYYYMMDD`: cada `.prop` anexado individualmente, mais o `index.json`. Acompanhe as releases para ser notificado a cada leva.
+- **Releases datadas** com a tag `build-YYYYMMDD`: os arquivos `.prop` daquela leva anexados individualmente, mais o `index.json`. Acompanhe as releases para ser notificado a cada leva.
 
 ## Formato do `index.json`
 
-`devices` mapeia cada codename para seus metadados de hardware (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) e um mapa `channels`. Cada canal (`release`, `beta`, `canary`) carrega os campos do seu build mais recente, mais uma lista `builds` dos builds recentes, do mais recente primeiro:
+`devices` mapeia cada codename para seus metadados de hardware (`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`) e para um mapa `channels`. Cada canal (`release` para stable, `beta`, `canary`) carrega os campos do seu build mais recente, mais uma lista `builds` dos builds recentes, com o mais recente primeiro:
 
 ```json
 {
@@ -77,7 +77,7 @@ Este corpus é feito para ser consumido por programas e agentes, não apenas lid
 
 Os nomes dos campos são estáveis. Novos campos podem ser adicionados ao longo do tempo, mas os existentes não são renomeados. Use o campo `latest` (ou qualquer `builds[].prop`) para localizar um `.prop`, não reconstrua o caminho à mão. Campos sem valor são omitidos.
 
-Os builds mais antigos que ainda estão no repositório são listados por incremental no `archive` do canal, que só aparece quando há algum. Aparelho e incremental identificam um único build em um único canal, então, para saber a qual canal um build pertence, procure o incremental dele em `builds` e `archive`. Não deduza o canal a partir do Build ID.
+Os builds completos mais antigos que ainda estão no repositório são listados por incremental no `archive` do canal, que só aparece quando há algum. Aparelho e incremental identificam um único build em um único canal, então, para saber a qual canal um build pertence, procure o incremental dele em `builds` e `archive`. Não deduza o canal a partir do Build ID.
 
 ## Formato do `.prop`
 
@@ -85,17 +85,17 @@ Cada `.prop` é o conjunto **completo** de propriedades daquele build, mesclado 
 
 ## Como consumir
 
-1. Baixe o `index.json` (raw do repositório ou do asset da release mais recente).
+1. Baixe o `index.json` (raw do repositório).
 2. Escolha o aparelho e o canal que você precisa, leia seu `latest` (ou qualquer `builds[].prop`).
-3. Baixe aquele `.prop` (raw do repositório ou o asset de release correspondente).
+3. Baixe aquele `.prop` (raw do repositório).
 4. Faça o parse das linhas `key=value`, ignore as linhas de comentário.
-5. Para confiar no que você baixou, verifique a assinatura separada em `<path>.sig`, veja [DATA-FORMAT](DATA-FORMAT.md).
+5. Para confiar no que você baixou, verifique a assinatura separada em `<path>.sig` na branch `main`, veja [DATA-FORMAT](DATA-FORMAT.md).
 
-Prefira os assets de release para um snapshot fixo e pontual. Prefira o `raw` do repositório para o sempre-mais-recente.
+Para ter sempre os dados mais recentes, baixe o `raw` da branch `main`. Para um snapshot fixo e pontual, baixe o `raw` da tag de uma release: ela contém o acervo inteiro como estava naquela leva.
 
 ## Contribuindo como agente
 
-Contribuidores que sejam agentes ou automações são bem-vindos, submetidos ao mesmo nível de revisão que os humanos. Não edite `.prop` ou `index.json` à mão (eles são regenerados). Proponha mudanças na toolchain. Veja [CONTRIBUTING](CONTRIBUTING.md).
+Contribuidores que sejam agentes ou automações são bem-vindos, submetidos ao mesmo nível de revisão que os humanos. Não edite `.prop` ou `index.json` à mão (eles são regenerados). Em vez disso, proponha mudanças na toolchain. Veja [CONTRIBUTING](CONTRIBUTING.md).
 
 <!-- doc-footer -->
 

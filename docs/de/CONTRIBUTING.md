@@ -37,18 +37,18 @@ Die `.prop`-Dateien und `index.json` werden aus Googles offiziellen Factory- und
 
 - **Ein Gerät fehlt, ist falsch oder veraltet?** Öffne ein Issue mit dem Gerätecodenamen und dem Kanal (stable/beta/canary). Das Archiv folgt dem, was Google tatsächlich veröffentlicht, ein Gerät erscheint also erst, sobald ein Image verfügbar ist.
 - **Verbessere die Toolchain.** Fixes an `requirements.sh`, `download_latest_ota_build.sh`, `extract_images.sh`, `build_props.sh`, `collect_prop.sh`, `pixel_fullprop.py`, `pixel_factory.py` oder `gen_index.py` sind willkommen: bessere Abdeckung von Paketmanagern, robustere Image-Verarbeitung, klarere Fehler.
-- **Übersetzungen.** Das README gibt es in 22 Sprachen und die Dokumentation in `docs/<lang>/`. Halte eine Übersetzung der englischen Quelle treu und fasse Linkziele, Code oder Pfade nicht an.
+- **Übersetzungen.** Das README gibt es in 22 Sprachen und die Dokumentation in `docs/<lang>/`. Halte eine Übersetzung nah an der englischen Quelle und ändere Linkziele, Code oder Pfade nicht.
 
 ## Regeln
 
-- **Bearbeite `.prop`-Dateien oder `index.json` nicht von Hand.** Sie werden neu generiert. Eine manuelle Änderung wird bei der nächsten Welle überschrieben. Behebe stattdessen den Extraktor.
+- **Bearbeite `.prop`-Dateien oder `index.json` nicht von Hand.** Sie werden neu generiert. Eine manuelle Änderung wird bei der nächsten Welle überschrieben. Korrigiere stattdessen den Extraktor.
 - **Englisch** für Code, Kommentare und Commit-Nachrichten.
 - Halte die Extraktion **speicherarm und deterministisch** (eine Partition nach der anderen), so wie die Skripte bereits funktionieren.
 - Führe `./requirements.sh` und dann die Extraktion lokal aus, um eine Änderung an der Toolchain zu verifizieren, bevor du einen PR öffnest.
 
 ## KI und Agenten
 
-Beitragende aus Agenten sind willkommen, gemessen an derselben Review-Latte wie Menschen. `index.json` ist ein maschinenlesbarer Vertrag und jede `.prop` ist eine einfache Schlüssel/Wert-Datei. Siehe [`AI-AGENTS.md`](AI-AGENTS.md) für den Datenvertrag.
+Agenten sind als Beitragende willkommen, für sie gelten dieselben Review-Maßstäbe wie für Menschen. `index.json` ist ein maschinenlesbarer Vertrag und jede `.prop` ist eine einfache Schlüssel/Wert-Datei. Siehe [`AI-AGENTS.md`](AI-AGENTS.md) für den Datenvertrag.
 
 ## Lizenz
 

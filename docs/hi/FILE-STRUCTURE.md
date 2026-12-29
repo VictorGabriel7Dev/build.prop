@@ -34,7 +34,7 @@
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,21 +56,21 @@ build.prop/
 
 ## डेटा डायरेक्टरियाँ
 
-प्रत्येक डिवाइस की एक डायरेक्टरी होती है जिसका नाम उसके codename पर होता है (जैसे `akita/`, `husky/`)। अंदर प्रत्येक channel के अंतिम builds के लिए `.prop` फ़ाइलें होती हैं:
+प्रत्येक डिवाइस की एक डायरेक्टरी होती है जिसका नाम उसके codename पर होता है (जैसे `akita/`, `husky/`)। अंदर प्रत्येक channel की `.prop` फ़ाइलें होती हैं, हाल के builds और पुराने builds दोनों की:
 
 - `<codename>_<incremental>.prop`, stable
 - `<codename>_beta_<incremental>.prop`, beta
 - `<codename>_canary_<incremental>.prop`, canary
 
-प्रत्येक channel के हाल के builds रखे जाते हैं (archive बढ़ता जाता है)। `.prop` में क्या होता है इसके लिए [DATA-FORMAT](DATA-FORMAT.md) देखें।
+प्रत्येक channel के हाल के builds रखे जाते हैं (संग्रह बढ़ता जाता है)। `.prop` में क्या होता है इसके लिए [DATA-FORMAT](DATA-FORMAT.md) देखें।
 
 ## Toolchain
 
-स्क्रिप्ट Google की आधिकारिक इमेज से एक `.prop` निकालती हैं, एक बार में एक payload पार्टीशन (कम मेमोरी), EROFS, ext4, sparse और boot/init_boot इमेज को संभालते हुए। `requirements.sh` निर्भरताएँ स्थापित करता है। `download_latest_ota_build.sh` एक इमेज प्राप्त करता है। `extract_images.sh` `.prop` बनाता है। `gen_index.py` `index.json` को फिर से बनाता है। पाइपलाइन `.github/workflows/build.yml` में स्वचालित रूप से चलती है।
+`pixel_fullprop.py` Google की आधिकारिक इमेज डाउनलोड करता है और पूर्ण `.prop` फ़ाइलें निकालता है, एक बार में एक build, EROFS, ext4, sparse और `super.img` इमेज को संभालते हुए। `requirements.sh` उसकी निर्भरताएँ स्थापित करता है। `gen_index.py` `index.json` को फिर से बनाता है। पाइपलाइन `.github/workflows/build.yml` में स्वचालित रूप से चलती है। अन्य shell स्क्रिप्ट मूल मैन्युअल तरीका हैं: `download_latest_ota_build.sh` एक इमेज को `dl/` में प्राप्त करता है और `extract_images.sh` उसे `.prop` में बदलता है, `ro.boot.vbmeta.digest` के बिना।
 
 ## दस्तावेज़ीकरण
 
-`docs/` Wiki के लिए सत्य का स्रोत है: अंग्रेज़ी पृष्ठ `docs/*.md` पर रहते हैं, उनके अनुवाद `docs/<lang>/` पर, और नेविगेशन हेडर तथा attribution फ़ुटर `.github/scripts/gen-doc-nav.py` द्वारा उत्पन्न किए जाते हैं। Wiki को `docs/` से `.github/scripts/gen_wiki.sh` द्वारा बनाया जाता है और `.github/workflows/wiki-sync.yml` द्वारा सिंक में रखा जाता है।
+`docs/` Wiki के लिए सत्य का स्रोत है: अंग्रेज़ी पृष्ठ `docs/*.md` में हैं, उनके अनुवाद `docs/<lang>/` में, और नेविगेशन हेडर तथा श्रेय फ़ुटर `.github/scripts/gen-doc-nav.py` द्वारा उत्पन्न किए जाते हैं। Wiki को `docs/` से `.github/scripts/gen_wiki.sh` द्वारा बनाया जाता है और `.github/workflows/wiki-sync.yml` द्वारा सिंक में रखा जाता है।
 
 <!-- doc-footer -->
 

@@ -29,13 +29,13 @@
 
 ## Kapsam
 
-**Pixel Prop Builder**, **herkese açık** verilerin bir arşividir, Google'ın resmi fabrika ve OTA imajlarında yayımladığı `build.prop` özellikleri, artı bunu çıkaran araç zinciri. Depo hiçbir gizli bilgi, kimlik bilgisi veya özel veri içermez ve `.prop` dosyaları yalnızca herkese açık cihaz özelliklerini içerir.
+**Pixel Prop Builder**, **herkese açık** verilerin, yani Google'ın resmi fabrika ve OTA imajlarında yayımladığı `build.prop` özelliklerinin bir arşividir ve bunları çıkaran araç zincirini de içerir. Depo hiçbir gizli bilgi, kimlik bilgisi veya özel veri içermez ve `.prop` dosyaları yalnızca herkese açık cihaz özelliklerini içerir.
 
 Bu nedenle güvenlikle ilgili sorunlar **araç zinciri** (çıkarma betikleri ve iş akışı) ile sınırlıdır, örneğin:
 
 - çıkarma sırasında güvenilmeyen kod çalıştırabilecek bir bağımlılık veya imaj işleme adımı
 - bir token sızdırabilecek veya istenmeyen bir şey yayımlayabilecek bir iş akışı yanlış yapılandırması
-- `requirements.sh` veya alt modül(ler)deki bir tedarik zinciri endişesi
+- `requirements.sh` veya alt modül(ler)deki bir tedarik zinciri sorunu
 - imzası `keyring/` içindeki anahtarla doğrulanamayan imzalı bir dosya (`index.json` veya bir `.prop`)
 
 ## Bildirme
@@ -45,7 +45,7 @@ Lütfen herkese açık bir issue açmak yerine özel olarak bildirin:
 - **E-mail:** contato@victorgabriel.dev
 - **Telegram:** [@VictorGabriel_Dev](https://t.me/VictorGabriel_Dev)
 
-Ne bulduğunuzu, nasıl yeniden üretileceğini ve etkisini ekleyin. Bir onay alacaksınız ve sorun giderildikten sonra, isterseniz changelog'da kredi alacaksınız.
+Ne bulduğunuzu, nasıl yeniden üretileceğini ve etkisini ekleyin. Bir onay alacaksınız ve sorun giderildikten sonra, isterseniz değişiklik günlüğünde adınıza yer verilecektir.
 
 ## Kapsam dışı
 

@@ -41,32 +41,31 @@ Três maneiras, sem configuração necessária:
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, um manifesto legível por máquina que mapeia cada aparelho → canal → build mais recente, com `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` e `vbmeta_digest`. Ideal para automação e ferramentas.
-- **Releases**, cada `.prop` é anexado individualmente (mais o `index.json`) à [release](https://github.com/VictorGabriel7Dev/build.prop/releases) mais recente (com a tag `build-YYYYMMDD`).
+- **`index.json`**, um manifesto legível por máquina que mapeia cada aparelho e canal para o seu build mais recente, com `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` e `vbmeta_digest`. Ideal para automação e ferramentas.
+- **Releases**, cada leva de dados é uma [release](https://github.com/VictorGabriel7Dev/build.prop/releases) com a tag `build-YYYYMMDD`, com os arquivos `.prop` daquela leva anexados individualmente, mais o `index.json`.
 
-**Verifique:** o `index.json` e cada `.prop` que ele lista vêm com uma assinatura Ed25519 destacada (`<path>.sig`), conferível contra a chave pública em `keyring/`, de modo que os dados se verificam por conta própria.
+**Verifique:** no repositório, o `index.json` e cada `.prop` listado em seus `builds` têm uma assinatura Ed25519 separada (`<path>.sig`), conferível contra a chave pública em `keyring/`, de modo que os dados podem ser verificados de forma independente.
 
 Cada `.prop` é o conjunto completo e organizado de propriedades daquele aparelho e build exatos, todas as partições, mais o `ro.boot.vbmeta.digest`.
 
 ## O que há dentro
 
 - **Todo Pixel recente** (Pixel 6 e mais novos).
-- **Três canais por aparelho**, stable, beta e canary, os builds mais recentes de cada (sujeito ao que o Google realmente publica. Alguns aparelhos recém-lançados ainda têm só um ou dois builds no canary).
+- **Três canais por aparelho**, stable, beta e canary, os builds mais recentes de cada, sujeito ao que o Google realmente publica. Alguns aparelhos recém-lançados ainda têm só um ou dois builds no canary.
 - **`build.prop` completo** por build (~300-390 propriedades), mesclado de todas as partições.
 - **`vbmeta.digest`** (o hash do verified boot) armazenado junto das propriedades.
 
-## Compile você mesmo
+## Gere um você mesmo
 
-Para extrair um único `.prop` localmente em vez de baixá-lo, você precisa de um ambiente Unix-like (Linux ou macOS com Bash) além de `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` e Python ≥3.8 com `payload_dumper`. O `requirements.sh` instala as dependências na maioria dos gerenciadores de pacotes (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+Para extrair um `.prop` localmente em vez de baixá-lo, você precisa de Linux com Bash e Python 3.9 ou mais recente. O `requirements.sh` instala todo o resto (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` e algumas ferramentas comuns) com o gerenciador de pacotes da sua distribuição.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-Os aparelhos suportados são as imagens de fábrica e OTA em [Google Android Images](https://developers.google.com/android/images) e nas [páginas de OTA Beta](https://developer.android.com/about/versions/17/download-ota). A extração lê cada partição do payload uma de cada vez (baixo consumo de memória) e lida com imagens EROFS, ext4, sparse e boot/init_boot.
+`--only` aceita um ou mais codenames separados por vírgulas, `--tracks` um ou mais entre `stable`, `beta` e `canary`, e `--per-track` quantos builds recentes de cada. Os aparelhos suportados são os que têm imagens de fábrica ou OTA em [Google Android Images](https://developers.google.com/android/images) e nas [páginas de OTA Beta](https://developer.android.com/about/versions/18/download-ota). Cada build é um download de alguns gigabytes. Imagens EROFS, ext4, sparse e `super.img` são suportadas.
 
 ## Automação
 
@@ -76,15 +75,15 @@ O pipeline é o `.github/workflows/build.yml`. Ele também pode ser executado so
 
 ## Agentes de IA
 
-O corpus é feito para ser consumido por programas e agentes, não apenas lido por pessoas. O `index.json` é um contrato legível por máquina (aparelho, canal, build mais recente, com os principais campos de fingerprint), cada `.prop` é um arquivo simples de chave/valor e as releases datadas anexam cada `.prop` individualmente. Contribuidores que sejam agentes ou automações são bem-vindos, submetidos ao mesmo nível de revisão que os humanos. Veja [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) para o contrato de dados e como consumi-lo.
+O corpus é feito para ser consumido por programas e agentes, não apenas lido por pessoas. O `index.json` é um contrato legível por máquina (aparelho, canal, build mais recente, com os principais campos de fingerprint), cada `.prop` é um arquivo simples de chave/valor e cada release datada anexa individualmente os arquivos `.prop` da sua leva. Contribuidores que sejam agentes ou automações são bem-vindos, submetidos ao mesmo nível de revisão que os humanos. Veja [`docs/AI-AGENTS.md`](docs/pt/AI-AGENTS.md) para o contrato de dados e como consumi-lo.
 
 ## Documentação
 
 A documentação completa fica na [Wiki](../../wiki), uma página por idioma. Ela cobre o formato dos dados, a estrutura de arquivos do corpus e o contrato dos agentes.
 
-- [Agentes de IA](docs/AI-AGENTS.md), o contrato de dados para programas e agentes.
-- [Formato dos dados](docs/DATA-FORMAT.md), o que significa cada campo do `.prop` e do `index.json`.
-- [Estrutura de arquivos](docs/FILE-STRUCTURE.md), como o corpus e o repositório são organizados.
+- [Agentes de IA](docs/pt/AI-AGENTS.md), o contrato de dados para programas e agentes.
+- [Formato dos dados](docs/pt/DATA-FORMAT.md), o que significa cada campo do `.prop` e do `index.json`.
+- [Estrutura de arquivos](docs/pt/FILE-STRUCTURE.md), como o corpus e o repositório são organizados.
 
 ## Agradecimentos
 
@@ -107,7 +106,7 @@ Este projeto é um fork de **[Pixel-Props/build.prop](https://github.com/Pixel-P
 
 ## Marcas registradas
 
-Android, Pixel e Google são marcas registradas da Google LLC. Este projeto é um acervo independente de dados publicamente disponíveis e não é afiliado, endossado ou patrocinado pelo Google.
+Android, Pixel e Google são marcas registradas da Google LLC. Este projeto é um acervo independente de dados publicamente disponíveis e não é afiliado ao Google, nem endossado ou patrocinado por ele.
 
 ## Licença
 

@@ -61,7 +61,7 @@ Questo Codice di condotta si applica all'interno di tutti gli spazi della comuni
 
 ## Applicazione
 
-Le istanze di comportamento offensivo, molesto o altrimenti inaccettabile possono essere segnalate al manutentore del progetto all'indirizzo **contato@victorgabriel.dev**. Tutti i reclami saranno esaminati e indagati in modo tempestivo ed equo. Il manutentore è obbligato a rispettare la privacy e la sicurezza di chi segnala un incidente.
+I casi di comportamento offensivo, molesto o altrimenti inaccettabile possono essere segnalati al manutentore del progetto all'indirizzo **contato@victorgabriel.dev**. Tutti i reclami saranno esaminati e indagati in modo tempestivo ed equo. Il manutentore è obbligato a rispettare la privacy e la sicurezza di chi segnala un incidente.
 
 ## Attribuzione
 

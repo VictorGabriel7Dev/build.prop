@@ -33,11 +33,11 @@
 
 - **`index.json`**(저장소 루트): 모든 기기를 해당 채널에 매핑하는 머신 판독용 매니페스트로, 각 채널에는 최근 빌드들과 그중 최신 빌드의 지문 필드가 포함됩니다. 이것이 진입점이니 먼저 읽으세요.
 - **`<codename>/<codename>[_<channel>]_<incremental>.prop`**: 정확히 하나의 기기와 빌드에 대한 전체 병합 `build.prop`입니다. 속성당 한 줄씩, 평범한 `key=value` 형식입니다.
-- **날짜가 붙은 릴리스**(`build-YYYYMMDD` 태그): 모든 `.prop`이 개별적으로 첨부되며 `index.json`도 포함됩니다. 릴리스를 watch하면 매 업데이트 물결마다 알림을 받습니다.
+- **날짜가 붙은 릴리스**(`build-YYYYMMDD` 태그): 해당 업데이트의 `.prop` 파일이 개별적으로 첨부되며 `index.json`도 포함됩니다. 릴리스를 watch하면 업데이트마다 알림을 받습니다.
 
 ## `index.json` 형태
 
-`devices`는 각 코드네임을 해당 하드웨어 메타데이터(`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`)와 `channels` 맵에 매핑합니다. 각 채널(`release`, `beta`, `canary`)은 최신 빌드의 필드와 함께 최근 빌드를 최신순으로 담은 `builds` 목록을 가집니다:
+`devices`는 각 코드네임을 해당 하드웨어 메타데이터(`model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`)와 `channels` 맵에 매핑합니다. 각 채널(stable에 해당하는 `release`, `beta`, `canary`)은 최신 빌드의 필드와 함께 최근 빌드를 최신순으로 담은 `builds` 목록을 가집니다:
 
 ```json
 {
@@ -77,7 +77,7 @@
 
 필드 이름은 안정적입니다. 시간이 지나면서 새 필드가 추가될 수 있지만 기존 필드의 이름은 바뀌지 않습니다. `.prop`의 위치를 찾을 때는 `latest` 필드(또는 임의의 `builds[].prop`)를 사용하고, 경로를 손으로 재구성하지 마세요. 값이 없는 필드는 생략됩니다.
 
-저장소에 남아 있는 오래된 빌드는 채널의 `archive`에 incremental로 나열되며, 이 필드는 해당 빌드가 있을 때만 존재합니다. 기기와 incremental의 조합은 한 채널의 한 빌드를 가리키므로, 빌드가 어느 채널에 속하는지 알려면 그 incremental을 `builds`와 `archive`에서 찾으세요. 빌드 ID로 채널을 추측하지 마세요.
+저장소에 남아 있는 오래된 완전한 빌드는 채널의 `archive`에 incremental로 나열되며, 이 필드는 해당 빌드가 있을 때만 존재합니다. 기기와 incremental의 조합은 한 채널의 한 빌드를 가리키므로, 빌드가 어느 채널에 속하는지 알려면 그 incremental을 `builds`와 `archive`에서 찾으세요. 빌드 ID로 채널을 추측하지 마세요.
 
 ## `.prop` 형태
 
@@ -85,13 +85,13 @@
 
 ## 소비 방법
 
-1. `index.json`을 가져옵니다(저장소의 raw 또는 최신 릴리스 자산에서).
+1. `index.json`을 저장소의 raw에서 가져옵니다.
 2. 필요한 기기와 채널을 고르고, 그 `latest`(또는 임의의 `builds[].prop`)를 읽습니다.
-3. 해당 `.prop`을 가져옵니다(저장소의 raw 또는 대응하는 릴리스 자산에서).
+3. 해당 `.prop`을 저장소의 raw에서 가져옵니다.
 4. `key=value` 줄을 파싱하고 주석 줄은 무시합니다.
-5. 가져온 내용을 신뢰하려면 `<path>.sig`에 있는 분리된 서명을 검증합니다. [DATA-FORMAT](DATA-FORMAT.md)을 참고하세요.
+5. 가져온 내용을 신뢰하려면 `main` 브랜치의 `<path>.sig`에 있는 분리된 서명을 검증합니다. [DATA-FORMAT](DATA-FORMAT.md)을 참조하세요.
 
-고정된 시점 스냅샷에는 릴리스 자산을, 항상 최신 상태에는 저장소의 `raw`를 선호하세요.
+항상 최신 데이터가 필요하면 `main` 브랜치에서 `raw`를 가져오세요. 고정된 시점 스냅샷이 필요하면 릴리스의 태그에서 `raw`를 가져오세요. 태그에는 해당 업데이트 시점의 전체 아카이브가 들어 있습니다.
 
 ## 에이전트로서 기여하기
 

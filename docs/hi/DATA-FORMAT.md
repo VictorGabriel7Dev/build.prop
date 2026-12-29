@@ -36,10 +36,10 @@
 - `key=value`, प्रति पंक्ति एक प्रॉपर्टी।
 - `#` से शुरू होने वाली पंक्तियाँ टिप्पणियाँ हैं (केवल हेडर बैनर)।
 - प्रॉपर्टीज़ **हर पार्टीशन से विलय की जाती हैं**: system, system_ext, product, vendor, odm और `_dlkm` इमेज। एक असली डिवाइस `build.prop` को इन सबसे संयोजित करता है। कॉर्पस उस संयोजित दृश्य को पुनरुत्पादित करता है।
-- verified-boot hash को **`ro.boot.vbmeta.digest`** के रूप में शामिल किया गया है (डिवाइस के `vbmeta` का लोअरकेस hex SHA-256), प्रॉपर्टीज़ के साथ। कुछ पुराने builds में यह नहीं होता।
-- गिनती आमतौर पर प्रति build ~300-390 प्रॉपर्टीज़ होती है।
+- verified-boot hash को **`ro.boot.vbmeta.digest`** के रूप में शामिल किया गया है (डिवाइस के `vbmeta` का लोअरकेस hex SHA-256), प्रॉपर्टीज़ के साथ। प्रत्येक पूर्ण build में यह होता है।
+- गिनती आमतौर पर प्रति build ~300-390 प्रॉपर्टीज़ होती है। जिस फ़ाइल में कोई पार्टीशन न हो या 250 से कम प्रॉपर्टीज़ हों, वह अधूरा निष्कर्षण है, जिसे रिपॉज़िटरी में रखा जाता है पर `index.json` में सूचीबद्ध नहीं किया जाता।
 
-Channel को फ़ाइल नाम में एन्कोड किया जाता है: कोई infix नहीं = stable, `_beta_` = beta, `_canary_` = canary। `<incremental>` Google का build incremental नंबर है।
+Channel को फ़ाइल नाम में एन्कोड किया जाता है: कोई infix नहीं = stable (`index.json` में `release` channel), `_beta_` = beta, `_canary_` = canary। `<incremental>` Google का build incremental नंबर है।
 
 ## `index.json`
 
@@ -50,30 +50,30 @@ Channel को फ़ाइल नाम में एन्कोड किय�
 | `model` | मार्केटिंग नाम (जैसे `Pixel 8a`)। डिवाइस स्तर। |
 | `soc` | System-on-chip। डिवाइस स्तर। |
 | `first_api_level` | `ro.product.first_api_level` (वह API जिस पर डिवाइस लॉन्च हुआ)। डिवाइस स्तर। |
-| `vbmeta_public_key_digest` | उस सार्वजनिक कुंजी का SHA-256 जो डिवाइस के `vbmeta` पर हस्ताक्षर करती है, हर channel में एक ही। Android 16 से बूटलोडर इसे `ro.boot.vbmeta.public_key_digest` के रूप में उपलब्ध कराता है, इसलिए यह `.prop` फ़ाइलों का हिस्सा नहीं है। डिवाइस स्तर। |
+| `vbmeta_public_key_digest` | उस सार्वजनिक कुंजी का SHA-256 जो डिवाइस के `vbmeta` को सत्यापित करती है, हर channel में एक ही। Android 16 से बूटलोडर इस digest को `ro.boot.vbmeta.public_key_digest` के रूप में उपलब्ध कराता है, इसलिए यह `.prop` फ़ाइलों का हिस्सा नहीं है। डिवाइस स्तर। |
 | `latest` | channel के नवीनतम `.prop` का रिपॉज़िटरी-सापेक्ष पथ। `builds[0].prop` के बराबर। |
 | `build` | नवीनतम build की Build ID (जैसे `BP31.250610.004`)। |
-| `incremental` | नवीनतम build का Build incremental नंबर। |
+| `incremental` | नवीनतम build का build incremental नंबर। |
 | `security_patch` | नवीनतम build का `ro.build.version.security_patch`। |
 | `android` | नवीनतम build का Android संस्करण। |
 | `vbmeta_digest` | नवीनतम build का `ro.boot.vbmeta.digest`। |
-| `source` | वह pipeline जिसने कमिट किए गए corpus को बनाया (`ci` या `seed`)। |
+| `source` | वह पाइपलाइन जिसने कमिट किए गए कॉर्पस को बनाया (`ci` या `seed`)। |
 | `builds` | channel के हाल के builds, नवीनतम पहले (अधिकतम 8)। प्रत्येक प्रविष्टि: `prop` (रिपॉज़िटरी-सापेक्ष `.prop` पथ), `build`, `incremental`, `security_patch`, `android`, `vbmeta_digest`। |
-| `archive` | चैनल के उन पुराने builds के incremental नंबर जो अब भी रिपॉज़िटरी में हैं, नवीनतम पहले। केवल तब मौजूद जब ऐसे builds हों। डिवाइस और incremental मिलकर एक channel में एक ही build की पहचान करते हैं, इसलिए channel का अनुमान लगाने के बजाय build को यहाँ या `builds` में खोजें। |
+| `archive` | channel के उन पुराने पूर्ण builds के incremental नंबर जो अब भी रिपॉज़िटरी में हैं, नवीनतम पहले। केवल तब मौजूद जब ऐसे builds हों। डिवाइस और incremental मिलकर एक channel में एक ही build की पहचान करते हैं, इसलिए channel का अनुमान लगाने के बजाय build को यहाँ या `builds` में खोजें। |
 
 मौजूदा फ़ील्ड नाम स्थिर हैं। नए फ़ील्ड जोड़े जा सकते हैं, किसी का नाम नहीं बदला जाता। जिस फ़ील्ड का स्रोत build में कोई मान नहीं होता उसे छोड़ दिया जाता है, इसलिए `prop` और `incremental` को छोड़कर build के सभी फ़ील्ड को वैकल्पिक मानें।
 
 ## Releases
 
-प्रत्येक डेटा लहर एक release है जिसका टैग `build-YYYYMMDD` है, जिसमें प्रत्येक `.prop` अलग-अलग संलग्न होता है साथ में `index.json`। पिन किए गए स्नैपशॉट के लिए एक release का उपयोग करें, या हमेशा-नवीनतम के लिए रिपॉज़िटरी `raw` का।
+प्रत्येक डेटा लहर एक release है जिसका टैग `build-YYYYMMDD` है (उसी दिन की दूसरी लहर को `.2` मिलता है), जिसमें उस लहर की `.prop` फ़ाइलें अलग-अलग संलग्न होती हैं, साथ में `index.json`। पूरे संग्रह के पिन किए गए स्नैपशॉट के लिए release के टैग का उपयोग करें। हमेशा-नवीनतम डेटा के लिए `main` ब्रांच से `raw` का उपयोग करें।
 
 ## हस्ताक्षर
 
-`index.json` और उसमें सूचीबद्ध प्रत्येक `.prop` के बगल में `<path>.sig` पर एक अलग हस्ताक्षर होता है: एक पंक्ति, `fp-victorgabriel7dev-buildprop-v1:<base64>`, जहाँ base64 फ़ाइल के बाइट्स के lowercase-hex SHA-256 पर एक Ed25519 हस्ताक्षर है। सार्वजनिक कुंजी raw (32 बाइट) रूप में `keyring/fp-victorgabriel7dev-buildprop-v1.pub` पर प्रकाशित है, इसलिए feed स्वयं को सत्यापित कर लेता है: फ़ाइल का SHA-256 hex फिर से गणना करें, `.sig` को base64 से डिकोड करें, और किसी भी Ed25519 सत्यापक से उसे उस कुंजी के विरुद्ध जाँचें। हस्ताक्षर लागू करने वाला उपभोक्ता प्रत्येक फ़ाइल के बगल में `<path>.sig` प्राप्त करता है और बेमेल या अनुपस्थित हस्ताक्षर पर अस्वीकार कर देता है। `index.json` से बाहर के पुराने संग्रहीत builds में हस्ताक्षर नहीं भी हो सकता है, और releases की फ़ाइलों के साथ `.sig` नहीं आता। हर डेटा वेव के थोड़ी देर बाद नए हस्ताक्षर प्रकाशित होते हैं, इसलिए पुराना हस्ताक्षर मिलने पर फ़ाइल को बिना सत्यापन स्वीकार करने के बजाय बाद में फिर कोशिश करें।
+`index.json` और उसके `builds` में सूचीबद्ध प्रत्येक `.prop` के बगल में `<path>.sig` पर एक अलग हस्ताक्षर होता है: एक पंक्ति, `fp-victorgabriel7dev-buildprop-v1:<base64>`, जहाँ base64 फ़ाइल के बाइट्स के लोअरकेस hex SHA-256 पर एक Ed25519 हस्ताक्षर है। सार्वजनिक कुंजी raw (32 बाइट) रूप में `keyring/fp-victorgabriel7dev-buildprop-v1.pub` पर प्रकाशित है, इसलिए feed को स्वतंत्र रूप से सत्यापित किया जा सकता है: फ़ाइल का SHA-256 hex फिर से गणना करें, `.sig` को base64 से डिकोड करें, और किसी भी Ed25519 सत्यापक से उसे उस कुंजी के विरुद्ध जाँचें। हस्ताक्षर लागू करने वाला उपभोक्ता प्रत्येक फ़ाइल के बगल में `<path>.sig` प्राप्त करता है और बेमेल या अनुपस्थित हस्ताक्षर पर अस्वीकार कर देता है। केवल `archive` में सूचीबद्ध builds में हस्ताक्षर नहीं भी हो सकता है, और release एसेट के साथ `.sig` फ़ाइलें नहीं आतीं। हर डेटा लहर के थोड़ी देर बाद नए हस्ताक्षर `main` पर प्रकाशित होते हैं: वहाँ हस्ताक्षर पुराना या अनुपस्थित मिलने पर फ़ाइल को बिना सत्यापन स्वीकार करने के बजाय बाद में फिर कोशिश करें। release का टैग उनसे पहले बनाया जाता है और कभी नहीं बदलता: वहाँ का `index.json` सत्यापित नहीं होता, और उससे ली गई `.prop` को `main` पर मौजूद उसके `.sig` के विरुद्ध जाँचा जाता है। यदि यह जाँच इसलिए विफल हो कि फ़ाइल को बाद में सुधारा गया था, तो `main` पर मौजूद प्रति का उपयोग करें।
 
 ## सत्य का स्रोत
 
-सब कुछ Google की आधिकारिक factory और OTA इमेज से निकाला जाता है ([Google Android Images](https://developers.google.com/android/images), [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota))। कुछ भी हाथ से नहीं लिखा जाता। यह कैसे व्यवस्थित है इसके लिए [FILE-STRUCTURE](FILE-STRUCTURE.md) और उपभोग अनुबंध के लिए [AI-AGENTS](AI-AGENTS.md) देखें।
+सब कुछ Google की आधिकारिक factory और OTA इमेज से निकाला जाता है ([Google Android Images](https://developers.google.com/android/images), [Beta OTA पृष्ठ](https://developer.android.com/about/versions/18/download-ota))। कुछ भी हाथ से नहीं लिखा जाता। यह कैसे व्यवस्थित है इसके लिए [FILE-STRUCTURE](FILE-STRUCTURE.md) और उपभोग अनुबंध के लिए [AI-AGENTS](AI-AGENTS.md) देखें।
 
 <!-- doc-footer -->
 

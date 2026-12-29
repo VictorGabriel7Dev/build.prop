@@ -34,7 +34,7 @@
 ```
 build.prop/
 ├── <codename>/                 # one directory per Pixel device
-│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build index.json lists)
+│   ├── <codename>[_<channel>]_<incremental>.prop  (plus a .prop.sig for every build in the builds lists of index.json)
 │   └── vbmeta_public_key.sha256
 ├── index.json                  # machine-readable manifest (device -> channel -> latest + recent builds), signed by index.json.sig
 ├── keyring/                    # raw ed25519 public key for the detached .prop / index.json signatures
@@ -56,21 +56,21 @@ build.prop/
 
 ## ไดเรกทอรีข้อมูล
 
-อุปกรณ์แต่ละเครื่องมีไดเรกทอรีหนึ่งอันที่ตั้งชื่อตาม codename ของมัน (เช่น `akita/`, `husky/`) ภายในคือไฟล์ `.prop` สำหรับ build ล่าสุดของแต่ละ channel:
+อุปกรณ์แต่ละเครื่องมีไดเรกทอรีหนึ่งอันที่ตั้งชื่อตาม codename ของมัน (เช่น `akita/`, `husky/`) ภายในคือไฟล์ `.prop` ของแต่ละ channel ทั้ง build ล่าสุด ๆ และ build ที่เก่ากว่า:
 
 - `<codename>_<incremental>.prop` stable
 - `<codename>_beta_<incremental>.prop` beta
 - `<codename>_canary_<incremental>.prop` canary
 
-จะเก็บ build ล่าสุดของแต่ละ channel ไว้ (ที่เก็บจะสะสมเพิ่มขึ้นเรื่อย ๆ) ดู [DATA-FORMAT](DATA-FORMAT.md) สำหรับสิ่งที่ `.prop` บรรจุอยู่
+จะเก็บ build ล่าสุด ๆ ของแต่ละ channel ไว้ (คลังเก็บจะสะสมเพิ่มขึ้นเรื่อย ๆ) ดู [DATA-FORMAT](DATA-FORMAT.md) สำหรับสิ่งที่ `.prop` บรรจุอยู่
 
 ## Toolchain
 
-สคริปต์เหล่านี้แยก `.prop` ออกจากอิมเมจอย่างเป็นทางการของ Google ทีละพาร์ทิชันของ payload (ใช้หน่วยความจำต่ำ) โดยรองรับอิมเมจแบบ EROFS, ext4, sparse และ boot/init_boot `requirements.sh` ติดตั้ง dependency `download_latest_ota_build.sh` ดึงอิมเมจ `extract_images.sh` สร้าง `.prop` ขึ้นมา `gen_index.py` สร้าง `index.json` ขึ้นใหม่ ไปป์ไลน์นี้ทำงานโดยอัตโนมัติใน `.github/workflows/build.yml`
+`pixel_fullprop.py` ดาวน์โหลดอิมเมจอย่างเป็นทางการของ Google และแยกไฟล์ `.prop` ที่สมบูรณ์ออกมาทีละ build โดยรองรับอิมเมจแบบ EROFS, ext4, sparse และ `super.img` ส่วน `requirements.sh` ติดตั้ง dependency ของสคริปต์นี้ และ `gen_index.py` สร้าง `index.json` ขึ้นใหม่ ไปป์ไลน์นี้ทำงานโดยอัตโนมัติใน `.github/workflows/build.yml` เชลล์สคริปต์อื่น ๆ เป็นวิธีแบบทำเองดั้งเดิม: `download_latest_ota_build.sh` ดึงอิมเมจมาไว้ใน `dl/` และ `extract_images.sh` แปลงอิมเมจนั้นเป็น `.prop` โดยไม่มี `ro.boot.vbmeta.digest`
 
 ## เอกสาร
 
-`docs/` คือแหล่งความจริงสำหรับ Wiki: หน้าภาษาอังกฤษอยู่ที่ `docs/*.md` คำแปลอยู่ที่ `docs/<lang>/` และส่วนหัวนำทางพร้อมส่วนท้ายเครดิตถูกสร้างโดย `.github/scripts/gen-doc-nav.py` Wiki ถูกสร้างจาก `docs/` โดย `.github/scripts/gen_wiki.sh` และคงความสอดคล้องไว้โดย `.github/workflows/wiki-sync.yml`
+`docs/` คือแหล่งข้อมูลอ้างอิงหลักของ Wiki: หน้าภาษาอังกฤษอยู่ที่ `docs/*.md` คำแปลอยู่ที่ `docs/<lang>/` และส่วนหัวนำทางพร้อมส่วนท้ายเครดิตถูกสร้างโดย `.github/scripts/gen-doc-nav.py` Wiki ถูกสร้างจาก `docs/` โดย `.github/scripts/gen_wiki.sh` และคงความสอดคล้องไว้โดย `.github/workflows/wiki-sync.yml`
 
 <!-- doc-footer -->
 

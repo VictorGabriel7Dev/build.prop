@@ -31,7 +31,7 @@
 [![Release](https://img.shields.io/github/v/release/VictorGabriel7Dev/build.prop)](https://github.com/VictorGabriel7Dev/build.prop/releases)
 [![Languages](https://img.shields.io/badge/languages-22-orange.svg)](README.md)
 
-Ett versionshanterat arkiv med **de senaste byggena i varje kanal** (stable, beta och canary) för varje modern Pixel, extraherat direkt från Googles officiella factory- och OTA-avbilder. Varje post är den **fullständiga** `build.prop`, sammanslagen över **varje partition** (system, system_ext, product, vendor, odm och `_dlkm`-avbilderna), och innehåller **`ro.boot.vbmeta.digest`** (verified boot-hash). Allt lagras i förvaret, indexeras i en maskinläsbar `index.json` och publiceras som release-tillgångar. Inga verktyg krävs.
+Ett versionshanterat arkiv med **de senaste byggena i varje kanal** (stable, beta och canary) för varje modern Pixel, extraherat direkt från Googles officiella fabriks- och OTA-avbilder. Varje post är den **fullständiga** `build.prop`, sammanslagen över **varje partition** (system, system_ext, product, vendor, odm och `_dlkm`-avbilderna), och innehåller **`ro.boot.vbmeta.digest`** (verified boot-hash). Allt lagras i förvaret, indexeras i en maskinläsbar `index.json` och publiceras som release-tillgångar. Inga verktyg krävs.
 
 ## Hämta data
 
@@ -41,32 +41,31 @@ Tre sätt, ingen konfiguration behövs:
   - `<codename>_<incremental>.prop`, stable
   - `<codename>_beta_<incremental>.prop`, beta
   - `<codename>_canary_<incremental>.prop`, canary
-- **`index.json`**, ett maskinläsbart manifest som kopplar varje enhet, kanal och senaste bygge, med `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` och `vbmeta_digest`. Perfekt för automatisering och verktyg.
-- **Releases**, varje `.prop` bifogas individuellt (plus `index.json`) till den senaste [release](https://github.com/VictorGabriel7Dev/build.prop/releases) (taggad `build-YYYYMMDD`).
+- **`index.json`**, ett maskinläsbart manifest som kopplar varje enhet och kanal till dess senaste bygge, med `model`, `soc`, `first_api_level`, `vbmeta_public_key_digest`, `security_patch`, `android`, `build`, `incremental` och `vbmeta_digest`. Perfekt för automatisering och verktyg.
+- **Releaser**, varje datavåg är en [release](https://github.com/VictorGabriel7Dev/build.prop/releases) taggad `build-YYYYMMDD`, med den vågens `.prop`-filer bifogade individuellt, plus `index.json`.
 
-**Verifiera:** `index.json` och varje `.prop` som den listar levereras med en fristående Ed25519-signatur (`<path>.sig`), verifierbar mot den publika nyckeln i `keyring/`, så att datan verifierar sig själv.
+**Verifiera:** i förvaret har `index.json` och varje `.prop` som listas i dess `builds` en fristående Ed25519-signatur (`<path>.sig`), verifierbar mot den publika nyckeln i `keyring/`, så att datan kan verifieras på egen hand.
 
 Varje `.prop` är den fullständiga, organiserade uppsättningen egenskaper för exakt den enheten och det bygget, alla partitioner, plus `ro.boot.vbmeta.digest`.
 
 ## Vad som finns inuti
 
 - **Varje modern Pixel-enhet** (Pixel 6 och nyare).
-- **Tre kanaler per enhet**, stable, beta och canary, de senaste byggena av var och en (beroende på vad Google faktiskt publicerar. Vissa helt nya enheter har hittills bara ett bygge eller två på canary).
+- **Tre kanaler per enhet**, stable, beta och canary, de senaste byggena av var och en, beroende på vad Google faktiskt publicerar. Vissa helt nya enheter har hittills bara ett bygge eller två på canary.
 - **Fullständig `build.prop`** per bygge (~300-390 egenskaper), sammanslagen från alla partitioner.
 - **`vbmeta.digest`** (verified boot-hashen) lagrad tillsammans med egenskaperna.
 
 ## Bygg en själv
 
-För att extrahera en enskild `.prop` lokalt i stället för att ladda ner den behöver du en Unix-liknande miljö (Linux eller macOS med Bash) plus `p7zip-full`, `e2fsprogs`, `erofs-utils`, `lz4`, `cpio`, `dos2unix`, `aria2`, `curl`, `xxd`, `jq` och Python ≥3.8 med `payload_dumper`. `requirements.sh` installerar beroendena för de flesta pakethanterare (apt, pacman, dnf, yum, zypper, apk, xbps, brew, Termux).
+För att extrahera en `.prop` lokalt i stället för att ladda ner den behöver du Linux med Bash och Python 3.9 eller senare. `requirements.sh` installerar allt annat (7-Zip, `erofs-utils`, `simg2img`, `payload_dumper` och några vanliga verktyg) med din distributions pakethanterare.
 
 ```bash
 git clone --recurse-submodules https://github.com/VictorGabriel7Dev/build.prop && cd build.prop
 ./requirements.sh
-./download_latest_ota_build.sh <device_name> [device_name ...]   # e.g. husky  |  husky_beta17
-./extract_images.sh                                              # -> <codename>/<codename>[_<channel>]_<incremental>.prop
+python3 pixel_fullprop.py --only husky --tracks stable --per-track 1 --fork output   # -> output/husky/husky_<incremental>.prop
 ```
 
-Stödda enheter är factory- och OTA-avbilderna på [Google Android Images](https://developers.google.com/android/images) och [Beta OTA pages](https://developer.android.com/about/versions/17/download-ota). Extraktionen läser varje payload-partition en i taget (lågt minnesbehov) och hanterar EROFS-, ext4-, sparse- och boot/init_boot-avbilder.
+`--only` tar ett eller flera kodnamn avgränsade med kommatecken, `--tracks` valfria av `stable`, `beta` och `canary`, och `--per-track` anger hur många av de senaste byggena av varje. Enheter som stöds är de som har fabriks- eller OTA-avbilder på [Google Android Images](https://developers.google.com/android/images) och [Beta OTA-sidorna](https://developer.android.com/about/versions/18/download-ota). Varje bygge innebär en nedladdning på några gigabyte. EROFS-, ext4-, sparse- och `super.img`-avbilder hanteras.
 
 ## Automatisering
 
@@ -76,15 +75,15 @@ Pipelinen är `.github/workflows/build.yml`. Den kan också köras på begäran 
 
 ## AI-agenter
 
-Korpusen är byggd för att konsumeras av program och agenter, inte bara läsas av människor. `index.json` är ett maskinläsbart kontrakt (enhet, kanal, senaste bygge, med de viktigaste fingeravtrycksfälten), varje `.prop` är en vanlig nyckel/värde-fil, och de daterade releaserna bifogar varje `.prop` individuellt. Agent- och automatiseringsbidrag är välkomna, med samma granskningskrav som för människor. Se [`docs/AI-AGENTS.md`](docs/AI-AGENTS.md) för datakontraktet och hur du konsumerar det.
+Korpusen är byggd för att konsumeras av program och agenter, inte bara läsas av människor. `index.json` är ett maskinläsbart kontrakt (enhet, kanal, senaste bygge, med de viktigaste fingeravtrycksfälten), varje `.prop` är en vanlig nyckel/värde-fil, och varje daterad release bifogar sin vågs `.prop`-filer individuellt. Agent- och automatiseringsbidrag är välkomna, med samma granskningskrav som för människor. Se [`docs/AI-AGENTS.md`](docs/sv/AI-AGENTS.md) för datakontraktet och hur du konsumerar det.
 
 ## Dokumentation
 
 Fullständig dokumentation finns i [Wikin](../../wiki), en sida per språk. Den täcker dataformatet, korpusens filstruktur och agentkontraktet.
 
-- [AI-agenter](docs/AI-AGENTS.md), datakontraktet för program och agenter.
-- [Dataformat](docs/DATA-FORMAT.md), vad varje `.prop`- och `index.json`-fält betyder.
-- [Filstruktur](docs/FILE-STRUCTURE.md), hur korpusen och förvaret är upplagda.
+- [AI-agenter](docs/sv/AI-AGENTS.md), datakontraktet för program och agenter.
+- [Dataformat](docs/sv/DATA-FORMAT.md), vad varje `.prop`- och `index.json`-fält betyder.
+- [Filstruktur](docs/sv/FILE-STRUCTURE.md), hur korpusen och förvaret är upplagda.
 
 ## Tack
 

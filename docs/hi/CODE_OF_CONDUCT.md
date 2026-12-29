@@ -61,11 +61,11 @@
 
 ## प्रवर्तन
 
-अपमानजनक, उत्पीड़नकारी या अन्यथा अस्वीकार्य व्यवहार के उदाहरणों की रिपोर्ट परियोजना के अनुरक्षक को **contato@victorgabriel.dev** पर की जा सकती है। सभी शिकायतों की समीक्षा और जाँच तुरंत और निष्पक्ष रूप से की जाएगी। अनुरक्षक किसी भी घटना के रिपोर्टकर्ता की गोपनीयता और सुरक्षा का सम्मान करने के लिए बाध्य है।
+अपमानजनक, उत्पीड़नकारी या अन्यथा अस्वीकार्य व्यवहार के मामलों की रिपोर्ट परियोजना के अनुरक्षक को **contato@victorgabriel.dev** पर की जा सकती है। सभी शिकायतों की समीक्षा और जाँच तुरंत और निष्पक्ष रूप से की जाएगी। अनुरक्षक किसी भी घटना के रिपोर्टकर्ता की गोपनीयता और सुरक्षा का सम्मान करने के लिए बाध्य है।
 
-## Attribution
+## श्रेय
 
-This Code of Conduct is adapted from the [Contributor Covenant](https://www.contributor-covenant.org), version 2.1, available at <https://www.contributor-covenant.org/version/2/1/code_of_conduct.html>.
+यह आचार संहिता [Contributor Covenant](https://www.contributor-covenant.org) के संस्करण 2.1 से अनुकूलित है, जो <https://www.contributor-covenant.org/version/2/1/code_of_conduct.html> पर उपलब्ध है।
 
 <!-- doc-footer -->
 
